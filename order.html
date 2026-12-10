@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3c9d5">
+<meta name="theme-color" content="#e8b4b8">
 <title>Order a cake, ButterKreme Queen</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
    PICTURE: the slip, with the cake you design printed on it
    COLOUR: porcelain ground, cocoa ink, her wall pink, raspberry for action, gold pearls
    TYPE: Hanken Grotesk, heavy for headlines, Caveat only for words on the cake */
-:root{--bg:#fbf8f6;--paper:#fffdfb;--ink:#24161a;--soft:#6f5a5f;--mute:#a8969a;--hair:#ece3e5;--hair2:#ddd0d3;--pink:#f3c9d5;--pink2:#fae6ec;--rasp:#b01f4e;--gold:#c79a3e;--ez:cubic-bezier(.22,1,.36,1)}
+:root{--bg:#fbf7f2;--paper:#fffdfb;--ink:#24161a;--soft:#6f5a5f;--mute:#a8969a;--hair:#ece3e5;--hair2:#ddd0d3;--pink:#e8b4b8;--pink2:#f6e4e3;--rasp:#9e3b4d;--gold:#c79a3e;--ez:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -75,7 +75,7 @@ select.in{appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg
 .hint{margin:10px 0 0;font-size:14px;color:var(--soft)}.hint b{color:var(--ink)}
 /* studio */
 .studio{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:18px;margin-top:20px}
-.stage{position:relative;aspect-ratio:1;border-radius:18px;background:radial-gradient(circle at 50% 40%,#fff 0,#f4ecee 72%);box-shadow:inset 0 0 0 1px var(--hair);overflow:hidden;touch-action:none}
+.stage{position:relative;aspect-ratio:1;border-radius:18px;background:radial-gradient(circle at 50% 40%,#fff 0,#f4ebe8 72%);box-shadow:inset 0 0 0 1px var(--hair);overflow:hidden;touch-action:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .stage.mv canvas{cursor:grab}
 .tools{display:grid;gap:16px;align-content:start}
@@ -186,10 +186,10 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 </head>
 <body>
 <header class="hero"><div class="hin">
-  <div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="ButterKreme Queen logo" width="46" height="46"><b>ButterKreme Queen</b></a><p>7703 St. Andrews Rd<br>Irmo, SC 29063</p></div>
+  <div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="ButterKreme Queen logo" width="46" height="46"><b>ButterKreme Queen</b></a><p>7703 St. Andrews Rd, Suite D<br>(803) 862-0037</p></div>
   <h1>Tell us about the party. <em>We'll make the cake.</em></h1>
   <div class="hsub"><p>Describe it, drop in a few photos, and Jackie calls or texts you back with the price, usually the same day.</p>
-    <dl><div><dt>Tue to Fri</dt><dd>8am to 7pm</dd></div><div><dt>Sat and Sun</dt><dd>10am to 6pm</dd></div><div><dt>Notice</dt><dd>2 days</dd></div></dl></div>
+    <dl><div><dt>Wed to Fri</dt><dd>11am to 6pm</dd></div><div><dt>Saturday</dt><dd>10am to 5pm</dd></div><div><dt>Custom cakes</dt><dd>2 weeks</dd></div></dl></div>
 </div></header>
 <div class="wrap" id="wrap"><main id="app"></main><aside class="slip" id="slip" aria-label="Your order slip"></aside></div>
 <div class="bar" id="bar"><div class="in2"><p id="sum"></p><button type="button" class="send" data-send="1">Send request</button></div></div>
@@ -210,7 +210,7 @@ function drawStamp(x,o){const s=o.s,cx=o.x,cy=o.y;x.save();x.translate(cx,cy);x.
   x.restore()}
 const shade=(c,a)=>{const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.max(0,Math.min(255,Math.round(v+a)));return `rgb(${f(r)},${f(g)},${f(b)})`};
 const paintOps=(x,W,H,ops,sel,clr=true)=>{if(clr)x.clearRect(0,0,W,H);ops.forEach((o,i)=>{
-  if(o.t==='stamp'){drawStamp(x,{...o,x:o.x*W,y:o.y*H,s:o.s*W});if(i===sel){x.save();x.strokeStyle='#c0163f';x.setLineDash([4,4]);x.lineWidth=1.5;x.beginPath();x.arc(o.x*W,o.y*H,o.s*W*.6,0,7);x.stroke();x.restore()}return}
+  if(o.t==='stamp'){drawStamp(x,{...o,x:o.x*W,y:o.y*H,s:o.s*W});if(i===sel){x.save();x.strokeStyle='#8f3142';x.setLineDash([4,4]);x.lineWidth=1.5;x.beginPath();x.arc(o.x*W,o.y*H,o.s*W*.6,0,7);x.stroke();x.restore()}return}
   const P=o.p.map(([a,b])=>[a*W,b*H]),w=o.s*W;if(!P.length)return;x.lineCap=x.lineJoin='round';
   const path=(dy=0)=>{x.beginPath();x.moveTo(P[0][0],P[0][1]+dy);for(let k=1;k<P.length;k++){const m=[(P[k-1][0]+P[k][0])/2,(P[k-1][1]+P[k][1])/2+dy];x.quadraticCurveTo(P[k-1][0],P[k-1][1]+dy,m[0],m[1])}x.lineTo(P[P.length-1][0]+.01,P[P.length-1][1]+dy)};
   if(o.t==='frost'){x.strokeStyle=shade(o.c,-28);x.lineWidth=w+2;path(1.5);x.stroke();x.strokeStyle=o.c;x.lineWidth=w;path();x.stroke();x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=w*.35;path(-w*.18);x.stroke()}
@@ -218,29 +218,29 @@ const paintOps=(x,W,H,ops,sel,clr=true)=>{if(clr)x.clearRect(0,0,W,H);ops.forEac
   else{const gap=w*.62;let acc=gap,pts=[P[0]];for(let k=1;k<P.length;k++){let [x0,y0]=P[k-1];const [x1,y1]=P[k];let d=Math.hypot(x1-x0,y1-y0);while(acc+d>=gap&&d>0){const t=(gap-acc)/d;x0+=(x1-x0)*t;y0+=(y1-y0)*t;pts.push([x0,y0]);d=Math.hypot(x1-x0,y1-y0);acc=0}acc+=d}
     pts.forEach(([px,py],j)=>{const r=w*.62,rot=j*.6;x.save();x.translate(px,py);x.rotate(rot);x.fillStyle=shade(o.c,-30);x.beginPath();for(let q=0;q<16;q++){const a=q/16*Math.PI*2,rr=q%2?r*.72:r;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr+1.2)}x.fill();x.fillStyle=o.c;x.beginPath();for(let q=0;q<16;q++){const a=q/16*Math.PI*2,rr=q%2?r*.7:r*.97;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.fill();
       x.strokeStyle=shade(o.c,-38);x.globalAlpha=.55;x.lineWidth=Math.max(.8,r*.09);for(let q=0;q<8;q++){const a=q/8*Math.PI*2;x.beginPath();x.moveTo(Math.cos(a)*r*.22,Math.sin(a)*r*.22);x.lineTo(Math.cos(a)*r*.8,Math.sin(a)*r*.8);x.stroke()}x.globalAlpha=1;x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(-r*.25,-r*.3,r*.16,0,7);x.fill();x.restore()})}});};
-const OCC=['Birthday','Gender reveal','Baby shower','Quinceañera','Wedding','First communion','Graduation','Other'];
-const ICON={custom:'<path d="M8 30h28M10 30V20h24v10M14 20v-6h16v6" stroke="#24161a" stroke-width="1.8" fill="#fae6ec"/><path d="M22 6c0 3 2 4 2 6a2 2 0 0 1-4 0c0-2 2-3 2-6z" fill="#b01f4e"/>',
- tres:'<rect x="8" y="14" width="28" height="16" rx="3" fill="#fbecd9" stroke="#24161a" stroke-width="1.8"/><path d="M8 20h28" stroke="#e0b878" stroke-width="2"/><circle cx="16" cy="14" r="2.5" fill="#b01f4e"/><circle cx="28" cy="14" r="2.5" fill="#b01f4e"/>',
+const OCC=['Birthday','Gender reveal','Baby shower','Anniversary','Wedding','Retirement','Graduation','Other'];
+const ICON={custom:'<path d="M8 30h28M10 30V20h24v10M14 20v-6h16v6" stroke="#24161a" stroke-width="1.8" fill="#f6e4e3"/><path d="M22 6c0 3 2 4 2 6a2 2 0 0 1-4 0c0-2 2-3 2-6z" fill="#9e3b4d"/>',
+ tres:'<rect x="8" y="14" width="28" height="16" rx="3" fill="#fbecd9" stroke="#24161a" stroke-width="1.8"/><path d="M8 20h28" stroke="#e0b878" stroke-width="2"/><circle cx="16" cy="14" r="2.5" fill="#9e3b4d"/><circle cx="28" cy="14" r="2.5" fill="#9e3b4d"/>',
  cheese:'<path d="M8 28l26-12v12z" fill="#fbe7b6" stroke="#24161a" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 28h26" stroke="#c98a4a" stroke-width="3"/>',
  choc:'<rect x="9" y="12" width="26" height="18" rx="4" fill="#6a3f28" stroke="#24161a" stroke-width="1.8"/><path d="M9 18c4 3 6 0 9 3s6 0 8 2 6 0 9-2" stroke="#3b2116" stroke-width="2" fill="none"/>',
- cup:'<path d="M12 22h20l-3 10H15z" fill="#f3c9d5" stroke="#24161a" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 22c0-6 5-10 11-10s11 4 11 10z" fill="#fff" stroke="#24161a" stroke-width="1.8"/>',
- cups:'<path d="M12 12h20l-2 20H14z" fill="#fff" stroke="#24161a" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 20h18" stroke="#e0b878" stroke-width="5"/><circle cx="18" cy="13" r="2.5" fill="#b01f4e"/><circle cx="25" cy="12" r="2" fill="#f2b33a"/>'};
-const ITEMS=[['custom','Custom celebration cake','Any theme, priced by guests',null],['tres','Whole tres leches','About 15 slices',60],['cheese','Whole cheesecake','About 12 slices',60],['choc','Whole chocolate cake','About 15 slices',60],['cup','Cupcakes','By the dozen, general design',25],['cups','Tres leches cups with fruit','By the dozen',96]];
+ cup:'<path d="M12 22h20l-3 10H15z" fill="#e8b4b8" stroke="#24161a" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 22c0-6 5-10 11-10s11 4 11 10z" fill="#fff" stroke="#24161a" stroke-width="1.8"/>',
+ cups:'<path d="M12 12h20l-2 20H14z" fill="#fff" stroke="#24161a" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 20h18" stroke="#e0b878" stroke-width="5"/><circle cx="18" cy="13" r="2.5" fill="#9e3b4d"/><circle cx="25" cy="12" r="2" fill="#f2b33a"/>'};
+const ITEMS=[['custom','Custom celebration cake','From $150, book 2 weeks ahead',null],['tres','Whole pound cake','About 12 slices',60],['cheese','Whole cheesecake','About 12 slices',60],['choc','Whole chocolate cake','About 15 slices',60],['cup','Cinnamon buns','Iced, by the dozen',25],['cups','Cookie and brownie tray','Chewies, cookies and brownies, serves about 24',96]];
 const SIZEMAP=[[10,'mini','a 6 inch cake'],[20,'classic','an 8 inch cake'],[35,'twelve','a 10 inch round'],[50,'tier','a 2 tier cake'],[1e9,'sheet','a half sheet cake']];
 const sizeFor=n=>{const r=SIZEMAP.find(x=>n<=x[0]);return{k:r[1],n:r[2]}};
-const BASE={mini:45,classic:60,twelve:85,tier:150,sheet:110};
-const FLAV=['Tres leches','Vanilla','Chocolate','Marble','Strawberry','Red velvet','Churro','Dulce de leche'];
-const FILL=['Dulce de leche','Strawberries and cream','Pineapple','Bavarian cream','Nutella'];
+const BASE={mini:150,classic:165,twelve:185,tier:240,sheet:210};
+const FLAV=['Butter pecan','Vanilla','Chocolate','Marble','Strawberry','Red velvet','Lemon','Salted caramel'];
+const FILL=['Salted caramel','Strawberries and cream','Lemon curd','Cream cheese','Chocolate ganache'];
 const BASES=[['#f5b3c6','pink'],['#fffaf3','white'],['#c9e0f2','baby blue'],['#d8c7ec','lavender'],['#f6e3a8','butter yellow'],['#6a3f28','chocolate']];
 const PAL=['#ffffff','#f2a1b4','#e0527e','#c41e3a','#cfa63b','#8db4de','#c8b4e2','#a9b89b','#6a3f28','#24161a'];
 const STAMPS=[['heart','Heart'],['bow','Bow'],['butterfly','Butterfly'],['crown','Crown'],['flower','Flower'],['cherry','Cherry'],['pearl','Pearl'],['disco','Disco ball']];
 const TOOLS=[['pipe','Piping'],['frost','Frosting'],['line','Pen'],['move','Move']];
 const TODAY=new Date().toISOString().slice(0,10);
 const D=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-const hrs=d=>[0,6].includes(D(d).getDay())?['10:00','18:00']:['08:00','19:00'];
+const hrs=d=>D(d).getDay()===6?['10:00','17:00']:['11:00','18:00'];
 const WK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const t12=s=>{let[h,m]=s.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+ap};
-const blank=()=>({occ:'',item:'',guests:20,qty:1,flavor:'Tres leches',filling:'Dulce de leche',idea:'',colors:'',text:'',day:'',time:'',name:'',phone:'',email:'',reach:'Text',ig:'',allergies:'',sketch:false,art:{shape:'Heart',base:'#f5b3c6',ops:[]}});
+const blank=()=>({occ:'',item:'',guests:20,qty:1,flavor:'Butter pecan',filling:'Salted caramel',idea:'',colors:'',text:'',day:'',time:'',name:'',phone:'',email:'',reach:'Text',ig:'',allergies:'',sketch:false,art:{shape:'Heart',base:'#f5b3c6',ops:[]}});
 let O=blank(),photos=[],errs={},sent=null;
 try{const d=JSON.parse(localStorage.getItem('bkq-req-draft'));if(d)O={...O,...d,art:{...O.art,...(d.art||{})}}}catch(e){}
 const keep=()=>{try{localStorage.setItem('bkq-req-draft',JSON.stringify(O))}catch(e){}};
@@ -260,12 +260,12 @@ const cakeTop=(x,W)=>{const a=O.art,round=a.shape==='Round';x.save();
   x.fillStyle=shade(a.base,-26);x.save();x.translate(0,W*.012);sh();x.fill();x.restore();
   x.fillStyle=a.base;sh();x.fill();
   const g=x.createRadialGradient(W*.38,W*.34,W*.02,W/2,W/2,W*.45);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;sh();x.fill();
-  if(O.text){x.fillStyle=a.base==='#6a3f28'?'#fffaf3':'#b01f4e';x.textAlign='center';x.textBaseline='middle';let fs=W*.11;x.font=`700 ${fs}px Caveat, cursive`;while(x.measureText(O.text).width>W*.56&&fs>W*.05){fs-=2;x.font=`700 ${fs}px Caveat, cursive`}x.fillText(O.text,W/2,W*.5)}
+  if(O.text){x.fillStyle=a.base==='#6a3f28'?'#fffaf3':'#9e3b4d';x.textAlign='center';x.textBaseline='middle';let fs=W*.11;x.font=`700 ${fs}px Caveat, cursive`;while(x.measureText(O.text).width>W*.56&&fs>W*.05){fs-=2;x.font=`700 ${fs}px Caveat, cursive`}x.fillText(O.text,W/2,W*.5)}
   x.restore()};
 const drawAll=(x,W,sel,keepBg)=>{if(!keepBg)x.clearRect(0,0,W,W);cakeTop(x,W);paintOps(x,W,W,O.art.ops,sel,false)};
 const fit=c=>{const r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dp);if(W&&c.width!==W){c.width=W;c.height=W}return W};
 const redraw=()=>{const c=$('paint');if(c){const W=fit(c);if(W)drawAll(c.getContext('2d'),W,ST.tool==='move'?ST.sel:-1)}slipArt()};
-const snap=(W,q)=>{const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');x.fillStyle='#fbf8f6';x.fillRect(0,0,W,W);drawAll(x,W,-1,true);return c.toDataURL('image/jpeg',q)};
+const snap=(W,q)=>{const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');x.fillStyle='#fbf7f2';x.fillRect(0,0,W,W);drawAll(x,W,-1,true);return c.toDataURL('image/jpeg',q)};
 const hist=()=>{ST.hist.push(JSON.stringify(O.art.ops));if(ST.hist.length>60)ST.hist.shift()};
 const SZ={stroke:[.016,.028,.042],stamp:[.08,.12,.17]};
 const bindPaint=()=>{const c=$('paint');if(!c)return;
@@ -320,12 +320,12 @@ const render=()=>{NOW=new Set();
     <div class="drop" id="drop"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><div><b>Drop your photos here</b><span>Screenshots from Instagram, Pinterest or a past cake. Up to 6.</span></div><button type="button" class="up" id="up">Choose photos</button><input type="file" id="file" accept="image/*" multiple hidden></div>
     <div class="pics" id="pics">${photoHTML()}</div>
     ${pt?`<div class="sketch"><button type="button" class="chip" id="sk" aria-expanded="${O.sketch}" style="margin-top:22px">${O.sketch?'Hide the sketch':'Want to sketch it instead? Open the cake drawing'}</button>${O.sketch?`<div class="${G('sk').trim()}">${studio()}</div>`:''}</div>`:''}</div></section>
-  <section class="sec" id="s-day">${head(4,'When do you need it?','Pickup at the bakery. We are closed on Mondays.')}
-    <div class="body"><div class="days">${days().map(d=>{const x=D(d),mon=x.getDay()===1;return `<button type="button" class="day" data-day="${d}" aria-pressed="${O.day===d}"${mon?' disabled':''}><small>${WK[x.getDay()]}</small><b>${x.getDate()}</b><small>${mon?'Closed':x.toLocaleDateString('en-US',{month:'short'})}</small></button>`}).join('')}</div>${E('day')}
+  <section class="sec" id="s-day">${head(4,'When do you need it?','Pickup at the bakery, Wednesday to Saturday.')}
+    <div class="body"><div class="days">${days().map(d=>{const x=D(d),mon=![3,4,5,6].includes(x.getDay());return `<button type="button" class="day" data-day="${d}" aria-pressed="${O.day===d}"${mon?' disabled':''}><small>${WK[x.getDay()]}</small><b>${x.getDate()}</b><small>${mon?'Closed':x.toLocaleDateString('en-US',{month:'short'})}</small></button>`}).join('')}</div>${E('day')}
     ${O.day?`<label class="f${G('time')}" for="time">Pickup time<small>optional, open ${t12(hrs(O.day)[0])} to ${t12(hrs(O.day)[1])}</small><input class="in" id="time" type="time" step="900" min="${hrs(O.day)[0]}" max="${hrs(O.day)[1]}" data-k="time" value="${esc(O.time)}"></label>`:''}</div></section>
   <section class="sec" id="s-you">${head(5,'How do we reach you?','Jackie will call or text you with the price.')}
     <div class="body"><div class="row2"><label class="f" for="nm" style="margin-top:0">Your name<input class="in" id="nm" data-k="name" value="${esc(O.name)}" autocomplete="name"></label>
-    <label class="f" for="ph" style="margin-top:0">Phone number<input class="in" id="ph" data-k="phone" type="tel" inputmode="tel" value="${esc(O.phone)}" autocomplete="tel" placeholder="(484) 555-0100"></label></div>${E('name')}${E('phone')}
+    <label class="f" for="ph" style="margin-top:0">Phone number<input class="in" id="ph" data-k="phone" type="tel" inputmode="tel" value="${esc(O.phone)}" autocomplete="tel" placeholder="(803) 555-0100"></label></div>${E('name')}${E('phone')}
     <label class="f">Best way to reach you</label><div class="chips" style="margin-top:8px">${['Call','Text','WhatsApp','Instagram'].map(r=>`<button type="button" class="chip" data-reach="${r}" aria-pressed="${O.reach===r}">${r}</button>`).join('')}</div>
     ${O.reach==='Instagram'?`<label class="f${G('ig')}" for="ig">Instagram username<input class="in" id="ig" data-k="ig" value="${esc(O.ig)}" placeholder="@"></label>`:''}
     <div class="row2"><label class="f" for="em">Email<small>optional</small><input class="in" id="em" type="email" data-k="email" value="${esc(O.email)}" autocomplete="email"></label>
@@ -388,7 +388,7 @@ const submit=()=>{errs={};
   const hasArt=paints()&&O.art.ops.length>0;
   const pn=photos.map((p,i)=>p.note?`Photo ${i+1}: ${p.note}`:'').filter(Boolean);
   const o={id:'w'+id,name:O.name.trim(),phone:O.phone.trim(),email:O.email.trim(),pickup:O.day,time:O.time,size:sk,qty:isDoz()?+O.qty:1,
-    shape:hasArt&&sk!=='sheet'?O.art.shape:(isDoz()||O.item==='cheese'?'':'Round'),flavor:O.item==='tres'?'Tres leches':O.item==='choc'?'Chocolate':O.item==='cheese'?'':O.item==='cups'?'Tres leches':O.flavor,
+    shape:hasArt&&sk!=='sheet'?O.art.shape:(isDoz()||O.item==='cheese'?'':'Round'),flavor:O.item==='tres'?'Butter pecan':O.item==='choc'?'Chocolate':O.item==='cheese'?'':O.item==='cups'?'Butter pecan':O.flavor,
     filling:isCustom()?O.filling:'',frosting:'',colors:O.colors.split(/,| and /).map(s=>s.trim().toLowerCase()).filter(Boolean).slice(0,6),text:O.text.trim(),addons:[],
     placed:TODAY,status:'new',invoicedOn:'',picker:{type:'me'},forWho:O.occ+(isCustom()?`, about ${O.guests} guests`:''),allergies:O.allergies.trim()||'None',
     notes:[O.idea.trim(),...pn,`Reach by ${O.reach}${O.reach==='Instagram'&&O.ig?' ('+O.ig.trim()+')':''}.`].filter(Boolean).join('\n'),
@@ -412,21 +412,21 @@ if(/[?&#]demo/.test(location.search+location.hash)){
     const c=document.createElement('canvas');c.width=c.height=900;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,900);g.addColorStop(0,'#f6cfdb');g.addColorStop(1,'#efb8c9');x.fillStyle=g;x.fillRect(0,0,900,900);drawAll(x,900,-1,true);O.art=keepArt;O.text=keepT;
     c.toBlob(b=>res(new File([b],'instagram-heart-cake.jpg',{type:'image/jpeg'})),'image/jpeg',.88)});
   const DEMO_ART=()=>{const pts=heartPts(70);return{shape:'Heart',base:'#f5b3c6',ops:[{t:'pipe',c:'#ffffff',s:.03,p:pts},{t:'stamp',k:'crown',x:.5,y:.22,s:.15,c:'#cfa63b'},{t:'stamp',k:'bow',x:.29,y:.6,s:.11,c:'#ffffff'},{t:'stamp',k:'bow',x:.71,y:.6,s:.11,c:'#ffffff'},{t:'stamp',k:'pearl',x:.4,y:.72,s:.07,c:'#cfa63b'},{t:'stamp',k:'pearl',x:.5,y:.76,s:.07,c:'#cfa63b'},{t:'stamp',k:'pearl',x:.6,y:.72,s:.07,c:'#cfa63b'}]}};
-  const fillNow=async()=>{O={...blank(),occ:'Quinceañera',item:'custom',guests:45,flavor:'Tres leches',filling:'Strawberries and cream',
+  const fillNow=async()=>{O={...blank(),occ:'Birthday',item:'custom',guests:45,flavor:'Butter pecan',filling:'Strawberries and cream',
       idea:'Two tier heart cake in pink with white piping all around, a gold crown on top, and white bows on the sides. Like the photo below.',
-      colors:'Pink, white and gold',text:'Feliz 15 Valeria',day:'2026-12-03',time:'15:00',name:'Daniela Reyes',phone:'(484) 555-0142',reach:'Text',sketch:true,art:DEMO_ART()};
+      colors:'Pink, white and gold',text:'Sweet 16 Valeria',day:'2026-12-03',time:'15:00',name:'Daniela Reyes',phone:'(803) 555-0142',reach:'Text',sketch:true,art:DEMO_ART()};
     photos=[];ST.hist=[];keep();render();const f=await photoFile();addFiles([f]);setTimeout(()=>{if(photos[0]){photos[0].note='Same crown and bows please';$('pics').innerHTML=photoHTML()}},700)};
   db.textContent='Replay typing';
   addEventListener('load',()=>setTimeout(fillNow,300));
   db.onclick=async()=>{db.disabled=true;db.textContent='Filling...';
     try{localStorage.removeItem('bkq-req-draft')}catch(e){}O=blank();photos=[];ST.hist=[];render();scrollTo({top:0,behavior:'smooth'});await sl(700);
-    await tap('[data-occ="Quinceañera"]');
+    await tap('[data-occ="Birthday"]');
     await tap('[data-item="custom"]');
     for(let i=0;i<5;i++){$('gout')&&document.querySelector('[data-g="5"]').click();await sl(160)}
     await sl(300);$('fill').value='Strawberries and cream';$('fill').dispatchEvent(new Event('input',{bubbles:true}));
     await type('idea','Two tier heart cake in pink with white piping all around, a gold crown on top, and white bows on the sides. Like the photo below.',14);
     await type('cl','Pink, white and gold');
-    await type('text','Feliz 15 Valeria',45);
+    await type('text','Sweet 16 Valeria',45);
     const f=await photoFile();await go($('drop'));$('drop').classList.add('over');await sl(450);$('drop').classList.remove('over');addFiles([f]);await sl(900);
     const n=document.querySelector('[data-pnote="0"]');if(n){photos[0].note='';for(const ch of 'Same crown and bows please'){n.value+=ch;photos[0].note=n.value;await sl(28)}}
     await tap('#sk');await sl(300);
@@ -437,7 +437,7 @@ if(/[?&#]demo/.test(location.search+location.hash)){
     const dd=document.querySelector('[data-day="2026-12-03"]:not([disabled])')||[...document.querySelectorAll('.day:not([disabled])')].find(b=>D(b.dataset.day).getDay()===4);await tap(dd?`[data-day="${dd.dataset.day}"]`:'.day:not([disabled])');
     $('time').value='15:00';$('time').dispatchEvent(new Event('input',{bubbles:true}));await sl(300);
     await type('nm','Daniela Reyes',40);
-    await type('ph','(484) 555-0142',40);
+    await type('ph','(803) 555-0142',40);
     await tap('[data-reach="Text"]');
     const sb=[...document.querySelectorAll('[data-send]')].find(b=>b.offsetParent);if(sb){await go(sb);sb.classList.add('pulse')}
     db.textContent='Sample filled. Press Send';setTimeout(()=>db.remove(),2500)};

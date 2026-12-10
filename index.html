@@ -11,12 +11,12 @@
 <style>
 /* VOICE everyday work tool for one busy bakery owner: sweet, light, calm
    IDEA her Notes-app week turned into a pink order book with a tab for each job she does by hand today
-   PICTURE the week board: Tue to Fri rails of white order slips, cake writing in hand lettering
+   PICTURE the week board: Wed to Sat rails of white order slips, cake writing in hand lettering
    COLOUR white ground, her blush #fadadd band, burgundy ink, cherry only for things that need her
    TYPE Young Serif display + "Hanken Grotesk" text, Caveat only for the writing on cakes
    LAYOUT blush header with tabs; each tab opens on its working thing; phone stacks title, list, details */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
-:root{--bg:#fbf8f6;--band:#fbf8f6;--rail:#ffffff;--rail2:#f4ecee;--paper:#ffffff;--ink:#24161a;--soft:#6f5a5f;--line:#ece2e4;--cherry:#b01f4e;--mute:#bfaeb2;--c-new:#b01f4e;--c-inv:#c27a00;--c-paid:#2f7d57;--c-done:#b49aa1}
+:root{--bg:#fbf7f2;--band:#fbf7f2;--rail:#ffffff;--rail2:#f4ebe8;--paper:#ffffff;--ink:#24161a;--soft:#6f5a5f;--line:#ece2e4;--cherry:#9e3b4d;--mute:#bfaeb2;--c-new:#9e3b4d;--c-inv:#c27a00;--c-paid:#2f7d57;--c-done:#b49aa1}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -133,7 +133,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .cell.open{background:#fff;box-shadow:0 1px 2px rgba(61,33,38,.06),0 10px 22px -18px rgba(61,33,38,.55)}
 .cell.open em{color:var(--c-paid)}
 .cell.full{background:var(--band)}.cell.full em{color:var(--ink)}
-.cell.closed,.cell.hol{background:repeating-linear-gradient(135deg,#f6eaed 0 7px,#fcf6f7 7px 14px);color:var(--soft)}
+.cell.closed,.cell.hol{background:repeating-linear-gradient(135deg,#f6eaed 0 7px,#fcf7f4 7px 14px);color:var(--soft)}
 .cell.closed .ch b,.cell.hol .ch b{color:var(--soft)}
 .cell.later{background:#fdf8f9}
 .cell.off .ch b,.cell.past .ch b,.cell.later .ch b{color:var(--mute)}
@@ -147,7 +147,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .cnote{margin-top:auto;font-size:12px;color:var(--soft);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px;color:var(--soft)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:7px}
-.lg-open{background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.25)}.lg-full{background:var(--band)}.lg-shut{background:repeating-linear-gradient(135deg,#ecd6db 0 3px,#fcf6f7 3px 6px)}.legend i.lg-dot{width:9px;height:9px;border-radius:50%;background:var(--c-paid);vertical-align:0}
+.lg-open{background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.25)}.lg-full{background:var(--band)}.lg-shut{background:repeating-linear-gradient(135deg,#ecd6db 0 3px,#fcf7f4 3px 6px)}.legend i.lg-dot{width:9px;height:9px;border-radius:50%;background:var(--c-paid);vertical-align:0}
 .mfig{display:flex;flex-wrap:wrap;gap:8px 40px;margin:-4px 0 22px}
 .mfig b{display:block;font:30px/1.05 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.mfig span{font-size:13px;color:var(--soft)}
 .cside{display:grid;gap:14px}
@@ -286,7 +286,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .xt th,.xt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 10px;white-space:nowrap;text-align:left;vertical-align:middle}
 .xt thead th{position:sticky;top:0;z-index:2;background:var(--rail);padding:0}
 .xt thead th button{width:100%;text-align:inherit;background:none;border:0;padding:9px 10px;font-weight:700;font-size:13px;color:var(--soft);min-height:38px;white-space:nowrap}.xt thead th button:hover{color:var(--ink)}
-.xt .rn{position:sticky;left:0;z-index:1;background:#fcf6f7;color:var(--mute);text-align:center;font-size:12px;min-width:38px;padding:7px 6px}.xt thead .rn{z-index:3;background:var(--rail2);color:var(--soft)}
+.xt .rn{position:sticky;left:0;z-index:1;background:#fcf7f4;color:var(--mute);text-align:center;font-size:12px;min-width:38px;padding:7px 6px}.xt thead .rn{z-index:3;background:var(--rail2);color:var(--soft)}
 .xt .n{text-align:right}.xt thead th.n button{text-align:right}
 .xt tbody tr{cursor:pointer}.xt tbody tr:hover td{background:#fdf4f6}.xt tbody tr:hover td.rn{background:var(--rail2)}
 .xt tbody tr:focus-visible td{background:#fbe7eb}
@@ -645,7 +645,7 @@ html{-webkit-tap-highlight-color:transparent}
    IDEA: the pink cake box and its piped edge, everything else porcelain and ink
    COLOUR: porcelain ground, cocoa ink, her wall pink as signature, raspberry for action
    TYPE: Hanken Grotesk throughout, weight does the work */
-:root{--ease:cubic-bezier(.22,1,.36,1);--pink:#f2c4d2;--gold:#b8965a;--hair:#e9dfe1}
+:root{--ease:cubic-bezier(.22,1,.36,1);--pink:#e8b4b8;--gold:#b8965a;--hair:#e9dfe1}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{font-weight:700!important;letter-spacing:-.025em}
 /* header */
@@ -770,15 +770,15 @@ button:not(:disabled):active,.btn:active{transform:scale(.965)}
 {
 const TODAY='2026-11-30';
 const HOL={};
-const SIZES={mini:{n:'6" cake',p:45,k:'cake'},classic:{n:'8" cake',p:60,k:'cake'},twelve:{n:'10" round',p:85,k:'cake'},tier:{n:'2 tier cake',p:150,k:'cake'},sheet:{n:'Half sheet cake',p:110,k:'cake'},cup:{n:'Cupcakes',p:25,doz:1,k:'cup'},floral:{n:'Tres leches cups with fruit',p:96,doz:1,k:'cup'},minicup:{n:'Conchas',p:18,doz:1,k:'cup'},taste:{n:'Whole cheesecake',p:60,k:'taste'},baby:{n:'Whole tres leches',p:60,k:'cake'}};
+const SIZES={mini:{n:'6" cake',p:150,k:'cake'},classic:{n:'8" cake',p:165,k:'cake'},twelve:{n:'10" round',p:185,k:'cake'},tier:{n:'2 tier cake',p:240,k:'cake'},sheet:{n:'Half sheet cake',p:210,k:'cake'},cup:{n:'Cinnamon buns',p:25,doz:1,k:'cup'},floral:{n:'Cookie and brownie tray',p:96,doz:1,k:'cup'},minicup:{n:'Chewies',p:18,doz:1,k:'cup'},taste:{n:'Whole cheesecake',p:60,k:'taste'},baby:{n:'Whole pound cake',p:60,k:'cake'}};
 const ADD={'Wafer butterflies':10,'Crown topper':15,'Fondant numbers':5,'Cherries':5,'Bows':5,'Gold pearls':5,'Silver pearls':5,'White pearls':5,'Fresh flowers':15,'Edible photo print':15,'Acrylic topper':10,'Shimmer':5,'Gold leaf':10,'Little buttercream hearts':5};
-const UP={'Dulce de leche':5};
-const FLAV=['Tres leches','Vanilla','Chocolate','Marble','Strawberry','Red velvet','Churro','Dulce de leche'];
-const FILL=['Dulce de leche','Strawberries and cream','Pineapple','Bavarian cream','Nutella'];
+const UP={'Butter pecan':5};
+const FLAV=['Butter pecan','Vanilla','Chocolate','Marble','Strawberry','Red velvet','Lemon','Salted caramel'];
+const FILL=['Salted caramel','Strawberries and cream','Lemon curd','Cream cheese','Chocolate ganache'];
 const SW={pink:'#f2a1b4',red:'#c41e3a',white:'#ffffff',sage:'#a9b89b','butter yellow':'#f2df95',gold:'#cfa63b',black:'#1b1416',silver:'#bfc1c6',blue:'#8db4de',cream:'#f4e6cc',peach:'#f6bf9f',lavender:'#c8b4e2','chocolate brown':'#6a3f28'};
-const HMENU=[{k:'crisp',n:'Flan',p:35,c:'#c98a2b',bg:'#fcf1e1',d:'Classic caramel flan, serves 8 to 10'},{k:'pump',n:'Tres leches cake',p:45,c:'#d46a8a',bg:'#fdeaf0',d:'Three milks, whipped cream, cinnamon on top'},{k:'tart',n:'Churro cheesecake',p:40,c:'#7a4a2a',bg:'#f6ece4',d:'Cinnamon sugar crust and crumble, creamy cheesecake'}];
+const HMENU=[{k:'crisp',n:'Bread pudding',p:35,c:'#c98a2b',bg:'#fcf1e1',d:'Warm and buttery, serves 8 to 10'},{k:'pump',n:'Whole pound cake',p:45,c:'#d46a8a',bg:'#fdeaf0',d:'Classic butter pound cake, serves 12'},{k:'tart',n:'Cheesecake',p:40,c:'#7a4a2a',bg:'#f6ece4',d:'Rich and creamy, serves 12'}];
 const HDAYS=['2026-12-23','2026-12-24'];
-const WEEKS=Array.from({length:9},(_,i)=>{const d=new Date('2026-12-01T12:00:00');d.setDate(d.getDate()+7*i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
+const WEEKS=Array.from({length:9},(_,i)=>{const d=new Date('2026-12-02T12:00:00');d.setDate(d.getDate()+7*i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
 const CM=['2026-11-01','2026-12-01','2027-01-01'];
 
 const D=s=>new Date(s+'T12:00:00');
@@ -796,25 +796,25 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const first=o=>String(o.name).split(' ')[0];
 const $=id=>document.getElementById(id);
 
-const mk=p=>({time:'',size:'classic',shape:'Round',flavor:'Vanilla',filling:'',frosting:'Vanilla',colors:[],text:'',addons:[],status:'done',invoicedOn:'',picker:{type:'me'},forWho:'',allergies:'None',notes:'',photo:false,qty:1,hon:'',bday:false,phone:'(484) 555-01'+String(10+(p.name.length*7)%89).padStart(2,'0'),email:p.name.toLowerCase().replace(/[^a-z]+/g,'.')+'@gmail.com',...p});
+const mk=p=>({time:'',size:'classic',shape:'Round',flavor:'Vanilla',filling:'',frosting:'Vanilla',colors:[],text:'',addons:[],status:'done',invoicedOn:'',picker:{type:'me'},forWho:'',allergies:'None',notes:'',photo:false,qty:1,hon:'',bday:false,phone:'(803) 555-01'+String(10+(p.name.length*7)%89).padStart(2,'0'),email:p.name.toLowerCase().replace(/[^a-z]+/g,'.')+'@gmail.com',...p});
 const SEED=[
-mk({id:'a1',via:'ig',name:'Jessica Moreno',pickup:'2026-12-01',size:'classic',shape:'Heart',flavor:'Strawberry',filling:'Strawberries and cream',colors:['pink','red'],text:'Happy 30th Jess',addons:['Cherries','Bows'],status:'paid',placed:'2026-11-17',invoicedOn:'2026-11-18',picker:{type:'me'},forWho:'Herself',notes:'Pink heart with red cherries all around the edge. Bows on top please.',photo:true,bday:true,hon:'Jess'}),
-mk({id:'a2',name:'Priya Shah',pickup:'2026-12-01',time:'12:00',size:'taste',shape:'',flavor:'',frosting:'',status:'paid',placed:'2026-11-19',invoicedOn:'2026-11-19',forWho:'Me and my fiance, for our wedding',notes:'For a family dinner. Can you write Feliz Navidad on top?'}),
-mk({id:'a3',via:'phone',name:'Marisol Ortiz',pickup:'2026-12-02',size:'tier',filling:'Dulce de leche',colors:['white','sage','butter yellow','gold'],text:'Sofia 1',addons:['Fondant numbers','Wafer butterflies','Gold pearls'],status:'invoiced',placed:'2026-11-21',invoicedOn:'2026-11-28',forWho:'My daughter',notes:'Garden theme for her first birthday, like the butterfly cake on your Instagram. Fondant 1 on the top tier.',photo:true,bday:true,hon:'Sofia'}),
-mk({id:'a4',via:'wa',name:'Daniela Rivera',pickup:'2026-12-02',size:'cup',qty:2,shape:'',flavor:'Chocolate',frosting:'Chocolate',colors:['chocolate brown'],addons:['Gold pearls'],status:'new',placed:'2026-11-27',picker:{type:'other',name:'Karla Rivera',phone:'(484) 555-0177'},forWho:'Office party at St. Luke\'s',allergies:'One coworker is gluten free',notes:'Gold pearls on half of them if that works.'}),
+mk({id:'a1',via:'ig',name:'Jessica Moreno',pickup:'2026-12-03',size:'classic',shape:'Heart',flavor:'Strawberry',filling:'Strawberries and cream',colors:['pink','red'],text:'Happy 30th Jess',addons:['Cherries','Bows'],status:'paid',placed:'2026-11-17',invoicedOn:'2026-11-18',picker:{type:'me'},forWho:'Herself',notes:'Pink heart with red cherries all around the edge. Bows on top please.',photo:true,bday:true,hon:'Jess'}),
+mk({id:'a2',name:'Priya Shah',pickup:'2026-12-03',time:'12:00',size:'taste',shape:'',flavor:'',frosting:'',status:'paid',placed:'2026-11-19',invoicedOn:'2026-11-19',forWho:'Me and my fiance, for our wedding',notes:'For a family dinner. Can you write Merry Christmas on top?'}),
+mk({id:'a3',via:'phone',name:'Marisol Ortiz',pickup:'2026-12-02',size:'tier',filling:'Salted caramel',colors:['white','sage','butter yellow','gold'],text:'Sofia 1',addons:['Fondant numbers','Wafer butterflies','Gold pearls'],status:'invoiced',placed:'2026-11-21',invoicedOn:'2026-11-28',forWho:'My daughter',notes:'Garden theme for her first birthday, like the butterfly cake on your Instagram. Fondant 1 on the top tier.',photo:true,bday:true,hon:'Sofia'}),
+mk({id:'a4',via:'wa',name:'Daniela Rivera',pickup:'2026-12-02',size:'cup',qty:2,shape:'',flavor:'Chocolate',frosting:'Chocolate',colors:['chocolate brown'],addons:['Gold pearls'],status:'new',placed:'2026-11-27',picker:{type:'other',name:'Karla Rivera',phone:'(803) 555-0177'},forWho:'Office party at St. Luke\'s',allergies:'One coworker is gluten free',notes:'Gold pearls on half of them if that works.'}),
 mk({id:'a5',via:'fb',name:'Brianna Torres',pickup:'2026-12-04',size:'mini',shape:'Heart',colors:['black','silver'],text:'Finally 21',addons:['Crown topper','Shimmer'],status:'new',placed:'2026-11-26',forWho:'My roommate',notes:'Black and silver, very sparkly.',photo:true,bday:true,hon:'Maddie'}),
-mk({id:'a6',via:'walk',name:'Tyler Nguyen',pickup:'2026-12-05',size:'sheet',shape:'Sheet',flavor:'Marble',filling:'Bavarian cream',colors:['blue','white'],text:'Congrats Maya',addons:['Edible photo print'],status:'paid',placed:'2026-11-22',invoicedOn:'2026-11-23',picker:{type:'me'},forWho:'My sister, graduation',notes:'Photo of her in her cap and gown attached for the print.',photo:true}),
-mk({id:'a7',name:'Amanda Ruiz',pickup:'2026-12-08',flavor:'Tres leches',filling:'Bavarian cream',colors:['cream','peach'],text:'Feliz cumpleaños Mamá',addons:['Cherries'],status:'paid',placed:'2026-11-25',invoicedOn:'2026-11-25',forWho:'My mom',bday:true,hon:'Mom'}),
-mk({id:'a8',name:'Lauren Peña',pickup:'2026-12-10',size:'twelve',flavor:'Vanilla',filling:'Strawberries and cream',colors:['pink','red','white','lavender'],text:'Happy Bday Ava',addons:['Cherries','Little buttercream hearts'],status:'invoiced',placed:'2026-11-28',invoicedOn:'2026-11-29',forWho:'My daughter Ava',allergies:'Ava has a nut allergy, no Nutella please',notes:'Lots of little hearts.',photo:true,bday:true,hon:'Ava'}),
+mk({id:'a6',via:'walk',name:'Tyler Nguyen',pickup:'2026-12-05',size:'sheet',shape:'Sheet',flavor:'Marble',filling:'Cream cheese',colors:['blue','white'],text:'Congrats Maya',addons:['Edible photo print'],status:'paid',placed:'2026-11-22',invoicedOn:'2026-11-23',picker:{type:'me'},forWho:'My sister, graduation',notes:'Photo of her in her cap and gown attached for the print.',photo:true}),
+mk({id:'a7',name:'Amanda Ruiz',pickup:'2026-12-09',flavor:'Butter pecan',filling:'Cream cheese',colors:['cream','peach'],text:'Happy Birthday Mom',addons:['Cherries'],status:'paid',placed:'2026-11-25',invoicedOn:'2026-11-25',forWho:'My mom',bday:true,hon:'Mom'}),
+mk({id:'a8',name:'Lauren Peña',pickup:'2026-12-10',size:'twelve',flavor:'Vanilla',filling:'Strawberries and cream',colors:['pink','red','white','lavender'],text:'Happy Bday Ava',addons:['Cherries','Little buttercream hearts'],status:'invoiced',placed:'2026-11-28',invoicedOn:'2026-11-29',forWho:'My daughter Ava',allergies:'Ava has a nut allergy, no pecans please',notes:'Lots of little hearts.',photo:true,bday:true,hon:'Ava'}),
 mk({id:'a9',name:'Hannah Lee',pickup:'2026-12-11',size:'floral',shape:'',colors:['pink','peach','sage'],status:'paid',placed:'2026-11-27',invoicedOn:'2026-11-28',picker:{type:'other',name:'Grace Lee',phone:'(610) 555-0184'},forWho:'Baby shower',notes:'Soft spring colors.'}),
-mk({id:'b1',name:'Sarah Mitchell',pickup:'2025-12-11',flavor:'Chocolate',filling:'Dulce de leche',colors:['blue','white'],text:'Happy 3rd Leo',placed:'2025-11-27',invoicedOn:'2025-11-28',forWho:'My son Leo',bday:true,hon:'Leo'}),
+mk({id:'b1',name:'Sarah Mitchell',pickup:'2025-12-11',flavor:'Chocolate',filling:'Salted caramel',colors:['blue','white'],text:'Happy 3rd Leo',placed:'2025-11-27',invoicedOn:'2025-11-28',forWho:'My son Leo',bday:true,hon:'Leo'}),
 mk({id:'b2',name:'Kayla Johnson',pickup:'2025-12-18',shape:'Heart',flavor:'Strawberry',colors:['pink','white'],text:'Mia is 5',addons:['Cherries'],placed:'2025-12-05',invoicedOn:'2025-12-05',forWho:'My daughter Mia',bday:true,hon:'Mia'}),
 mk({id:'b3',name:'Megan Torres',pickup:'2025-12-25',size:'sheet',shape:'Sheet',flavor:'Marble',colors:['red','white'],text:'Happy 40th Noah',placed:'2025-12-09',invoicedOn:'2025-12-10',forWho:'My husband Noah',bday:true,hon:'Noah'}),
 mk({id:'b4',name:'Chris Bauer',pickup:'2026-01-15',size:'mini',flavor:'Vanilla',colors:['lavender'],text:'Ellie 1',placed:'2025-12-27',invoicedOn:'2025-12-28',forWho:'My daughter Ellie',bday:true,hon:'Ellie'})];
 {let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
  const POOL=['Sarah Mitchell','Jess Moreno','Marisol Ortiz','Tyler Nguyen','Amanda Ruiz','Lauren Park','Kayla Johnson','Megan Torres','Chris Bauer','Alyssa Grant','Nicole Chavez','Hailey Brooks','Danielle Fox','Jordan Price','Emily Sandoval','Rachel Kim','Sam Ortega','Brianna Cole','Tess Hall','Mia Rivera','Grace Chen','Lily Adams','Ashley Moore','Erin Walsh','Monica Diaz','Kelsey Ward','Vanessa Lopez','Jade Turner','Olivia Grant','Nina Patel','Courtney Bell','Sofia Reyes','Rebecca Long','Andrea Silva','Holly Mason','Taylor Reed','Caitlin Ross','Jasmine Ford','Leah Cooper','Maria Santos','Bailey Scott','Kristen Hayes'];
  const HON=['Leo','Mia','Ava','Noah','Ellie','Jack','Zoe','Liam','Nora','Owen'],CL=Object.keys(SW).filter(c=>c!=='chocolate brown'),AK=Object.keys(ADD).slice(0,12);
- for(let i=0;i<52;i++){let d=add(TODAY,-(Math.floor(rnd()**1.5*290)+4));while(D(d).getDay()===1)d=add(d,-1);
+ for(let i=0;i<52;i++){let d=add(TODAY,-(Math.floor(rnd()**1.5*290)+4));while(![3,4,5,6].includes(D(d).getDay()))d=add(d,-1);
   const name=i<8?POOL[i%8]:pick(POOL),size=pick(['classic','classic','classic','mini','mini','tier','cup','sheet','twelve','floral','baby']),bday=rnd()<.6,hon=bday?pick(HON):'',dz=!!SIZES[size].doz;
   const c1=pick(CL),c2=pick(CL);
   SEED.push(mk({id:'h'+i,name,pickup:d,time:'10:00',size,qty:dz?1+Math.floor(rnd()*2):1,shape:dz?'':size==='sheet'?'Sheet':rnd()<.35&&size!=='twelve'?'Heart':'Round',flavor:pick(FLAV.slice(0,6)),filling:rnd()<.5?pick(FILL):'',colors:c1===c2?[c1]:[c1,c2],addons:rnd()<.6?[pick(AK)]:[],placed:add(d,-12),invoicedOn:add(d,-11),bday,hon,text:bday?'Happy Birthday '+hon:'Congrats!',forWho:bday?hon:'A celebration'}))}}
@@ -842,14 +842,14 @@ const fresh=()=>({friClr:1,orders:JSON.parse(JSON.stringify(SEED)),hol:JSON.pars
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.orders)||!Array.isArray(S.hol))S=fresh();
 S.chk=S.chk||{};if(!S.friClr){S.friClr=1;S.orders=S.orders.filter(o=>o.via==='web'||o.pickup!=='2026-12-04')}if(!S.hkFri){S.hkFri=1;S.orders.forEach(o=>{if(o.via==='web'&&o.name==='Handsome Kevin')o.pickup='2026-12-04'})}if(!S.mailSeed){S.mailSeed=1;const nw=S.orders.filter(o=>o.status==='new');if(nw[0]){const o=nw[0],d0=new Date(Date.now()-26*3600e3).toISOString(),d1=new Date(Date.now()-20*3600e3).toISOString();o.mail=[{id:'ms1',at:d0,dir:'out',k:'ask',subj:'Quick question about your cake order',body:`Hi ${String(o.name).split(' ')[0]},\n\nThank you for your order! Quick question before I confirm: did you want the writing in white or in a darker color so it pops?\n\nThank you!\nJackie`,st:'Replied'},{id:'ms2',at:d1,dir:'in',subj:'Re: Quick question about your cake order',body:'Hi Jackie! A darker color please, like a deep red. Thank you so much!',st:'New'}];o.rv='replied'}S.orders.filter(o=>o.status!=='new').forEach(o=>{o.rv='ok'})}S.capd=S.capd||{};S.extra=S.extra||[];S.hrs=S.hrs||{};S.note=S.note||{};S.msgd=S.msgd||{};
-const FC0=()=>({live:true,title:'Cake order form',intro:'Pickup at the bakery, 7703 St. Andrews Rd.\nOrder at least 2 days ahead. Book up to 2 months out.\nJackie emails your invoice. Pay within 2 days to hold your date.',
+const FC0=()=>({live:true,title:'Cake order form',intro:'Pickup at the bakery, 7703 St. Andrews Rd.\nOrder treats at least 2 days ahead. Custom cakes need 2 weeks.\nJackie emails your invoice. Pay within 2 days to hold your date.',
   thanks:'Thank you! Your order is in. Jackie will email your invoice within a day.',accent:'#24161a',showPrices:true,showTotal:true,
-  lead:2,rushOn:false,rush:0,win:60,pay:2,deposit:100,days:[0,2,3,4,5,6],tierRule:true,tierDays:7,needIdea:false,rushWarn:true,
+  lead:2,rushOn:false,rush:0,win:60,pay:2,deposit:100,days:[3,4,5,6],tierRule:true,tierDays:14,needIdea:false,rushWarn:true,
   sizes:Object.fromEntries(Object.entries(SIZES).map(([k,v])=>[k,{on:true,p:v.p}])),flav:FLAV.map(n=>({n,on:true,up:UP[n]||0})),fill:FILL.map(n=>({n,on:true})),fillFee:5,
   cols:Object.keys(SW).map(n=>({n,on:true})),incl:3,colFee:5,adds:Object.entries(ADD).map(([n,p])=>({n,p,on:true})),
   q:{ig:{on:true,req:false,l:'Instagram'},pk:{on:true,l:'Who picks it up?'},shape:{on:true,l:'Cake shape'},frost:{on:true,l:'Buttercream'},text:{on:true,req:true,l:'Writing on the cake'},forWho:{on:true,req:true,l:'Who is it for?'},notes:{on:true,req:false,l:'Describe your cake'},allergies:{on:true,req:true,l:'Allergies or dietary needs'},heard:{on:true,req:true,l:'How did you hear about me?'},photo:{on:true,req:false,l:'Inspiration photos'}},
   cut:{on:true,kick:'after pickup',title:'How to cut your cake',lede:'Cut it like this and everyone gets a neat, even slice. You also get way more slices than cutting wedges.',steps:['Cut a 2 inch slab off the side.','Lay the slab flat on the board.','Slice it into 1 inch pieces.','Plate it up, then repeat with the rest.']},
-  notes:{"hello": "Hi! I'm Jackie. Please read these before you order, so your cake comes out exactly how you picture it.", "sign": "Thank you! xo, Jackie", "heroKick": "hey, cake lover", "heroTitle": "Let's make your cake.", "heroLede": "Tell me what you're dreaming up. Pick your size, flavor and colors, and watch it come together as you go.", "groups": [{"id": "g1", "ic": "pin", "t": "Pickup", "on": true, "body": "At the bakery, | 7703 St. Andrews Rd, Irmo.\nTuesday to Friday, 8am to 7pm. | Saturday and Sunday, 10am to 6pm. Closed Mondays.\nSomeone else picking up? | Tell me their name so I hand it to the right person.\nPickup time | I text you the day before to set an exact time."}, {"id": "g2", "ic": "car", "t": "Getting it home", "on": true, "body": "Keep it cold. | Buttercream cakes stay in the fridge until party time.\nCarry it flat. | Flat spot in the car, AC on, no long drives in the heat.\nOnce it leaves the bakery, | I can't fix damage on the way."}, {"id": "g3", "ic": "clock", "t": "Booking", "on": true, "body": "Order at least 2 days ahead. | Need it sooner? Call or message the bakery and we'll see if we can fit it in.\nBook up to 2 months out. | Weddings and big parties, book early.\nDate not showing? | That day is full."}, {"id": "g4", "ic": "mail", "t": "Ordering and payment", "on": true, "body": "Put everything on the form. | Flavors, fillings, colors and design all go here.\nCustom cakes are priced by guests and theme. | I'll confirm your final price by text or call.\nPay at the bakery | with cash, credit or debit.\nPrices on the form are starting prices. | Add-ons are extra."}, {"id": "g5", "ic": "gift", "t": "Gender reveal cakes", "on": true, "body": "Send me the gender privately | at butterkremequeen@gmail.com, or tell me at the counter. It stays a secret.\nWaiting on results? | You can still book the date and send the gender later."}]},
+  notes:{"hello": "Hi! I'm Jackie, the ButterKreme Queen. Please read these before you order, so your cake comes out exactly how you picture it.", "sign": "Thank you! xo, Jackie", "heroKick": "making the ordinary extraordinary", "heroTitle": "Let's make your cake.", "heroLede": "Tell me what you're dreaming up. Pick your size, flavor and colors, and watch it come together as you go.", "groups": [{"id": "g1", "ic": "pin", "t": "Pickup", "on": true, "body": "At the bakery, | 7703 St. Andrews Rd, Suite D, Irmo.\nWednesday to Friday, 11am to 6pm. | Saturday, 10am to 5pm. Closed Sunday to Tuesday.\nSomeone else picking up? | They need the name of the person who placed and paid for the order.\nPickup time | I text you the day before to set an exact time."}, {"id": "g2", "ic": "car", "t": "Getting it home", "on": true, "body": "Keep it cool. | Buttercream and cheesecakes stay in the fridge until party time.\nCarry it flat. | Flat spot in the car, AC on, no long drives in the heat.\nOnce it leaves the bakery, | I can't fix damage on the way."}, {"id": "g3", "ic": "clock", "t": "Booking", "on": true, "body": "Custom cakes need 2 weeks. | I only take a few each week, so reach out early.\nEveryday treats need 2 days. | Cinnamon buns, cookies, brownies, pound cakes and cheesecakes.\nDate not showing? | That day is full."}, {"id": "g4", "ic": "mail", "t": "Ordering and payment", "on": true, "body": "Put everything on the form. | Flavors, fillings, colors and design all go here.\nCustom cakes start at $150. | I'll confirm your final price by email.\nNo character or cartoon cakes, | but I'm happy to match your colors and theme.\nPay at the bakery | with cash, credit or debit."}, {"id": "g5", "ic": "gift", "t": "Catering", "on": true, "body": "Feeding a crowd? | Catering starts at $500.\nEmail me | at butterkremequeen@gmail.com for this season's menu and rates."}]},
   custom:[]});
 if(S.fc&&S.fc.ver!==3){S.fc=null;S.fcd=null;S.fch=[];setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},0)}S.fc=Object.assign(FC0(),S.fc||{});S.fc.ver=3;if(S.fcd)S.fcd.ver=3;if(!S.fc.notes)S.fc.notes=FC0().notes;if(!S.fc.cut)S.fc.cut=FC0().cut;[S.fc,S.fcd].forEach(x=>{if(x&&x.q&&!x.q.heard)x.q.heard=FC0().q.heard});if(S.fcd&&!S.fcd.cut)S.fcd.cut=FC0().cut;S.fch=S.fch||[];S.goal=S.goal||3000;S.cnote=S.cnote||{};S.auto=S.auto||{inv:true,pay:true,rem:true,pick:true,thx:true};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
@@ -857,7 +857,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catc
 const MDB=()=>new Promise((r,j)=>{try{const q=indexedDB.open('bkq-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}catch(e){j(e)}});
 const mput=async(k,v)=>{const d=await MDB();return new Promise((r,j)=>{const t=d.transaction('m','readwrite');t.objectStore('m').put(v,k);t.oncomplete=()=>r(true);t.onerror=()=>j(t.error)})};
 const mget=async k=>{const d=await MDB();return new Promise((r,j)=>{const q=d.transaction('m').objectStore('m').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})};
-const SERV={mini:'About 8 to 10 servings',classic:'About 15 to 20 servings',twelve:'About 30 to 35 servings. Round only.',tier:'About 40 to 50 servings',sheet:'About 40 to 48 servings',cup:'Sold by the dozen, general design. Custom themes cost more.',floral:'Sold by the dozen, $8 each. Milk-soaked with fruit.',minicup:'Sold by the dozen. Pink, vanilla or chocolate.',taste:'Classic cheesecake, about 12 slices',baby:'Our classic tres leches, about 15 slices. One color, no add-ons.'};
+const SERV={mini:'About 8 to 10 servings',classic:'About 15 to 20 servings',twelve:'About 30 to 35 servings. Round only.',tier:'About 40 to 50 servings',sheet:'About 40 to 48 servings',cup:'Sold by the dozen, general design. Custom themes cost more.',floral:'Sold by the dozen, $8 each. Milk-soaked with fruit.',minicup:'Sold by the dozen. Pink, vanilla or chocolate.',taste:'Classic cheesecake, about 12 slices',baby:'Our classic butter pecan, about 15 slices. One color, no add-ons.'};
 const MC={};const loadMedia=o=>{if(!o.media||MC[o.id])return;MC[o.id]='loading';mget(o.media).then(v=>{MC[o.id]=v||{missing:true};if(openId===o.id)renderMedia(o)}).catch(()=>{MC[o.id]={missing:true};if(openId===o.id)renderMedia(o)})};
 const mediaOf=o=>{const m=MC[o.id];if(!o.media)return{artFull:o.artFull||o.art||(SA[o.id]&&SA[o.id].full)||'',photos:o.photos||[]};if(!m||m==='loading')return null;return{artFull:m.artFull||o.art||'',photos:m.photos||[],missing:m.missing}};
 const cakeSVG=o=>{const O={...o,text:o.text||'',colors:o.colors||[],addons:o.addons||[]};const sz=()=>SIZES[O.size]||SIZES.classic,isCup=()=>!!sz().doz&&O.size!=='taste',isTaste=()=>O.size==='taste';
@@ -887,7 +887,7 @@ function drawStamp(x,o){const s=o.s,cx=o.x,cy=o.y;x.save();x.translate(cx,cy);x.
   x.restore()}
 const shade=(c,a)=>{const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.max(0,Math.min(255,Math.round(v+a)));return `rgb(${f(r)},${f(g)},${f(b)})`};
 const paintOps=(x,W,H,ops,sel,clr=true)=>{if(clr)x.clearRect(0,0,W,H);ops.forEach((o,i)=>{
-  if(o.t==='stamp'){drawStamp(x,{...o,x:o.x*W,y:o.y*H,s:o.s*W});if(i===sel){x.save();x.strokeStyle='#c0163f';x.setLineDash([4,4]);x.lineWidth=1.5;x.beginPath();x.arc(o.x*W,o.y*H,o.s*W*.6,0,7);x.stroke();x.restore()}return}
+  if(o.t==='stamp'){drawStamp(x,{...o,x:o.x*W,y:o.y*H,s:o.s*W});if(i===sel){x.save();x.strokeStyle='#8f3142';x.setLineDash([4,4]);x.lineWidth=1.5;x.beginPath();x.arc(o.x*W,o.y*H,o.s*W*.6,0,7);x.stroke();x.restore()}return}
   const P=o.p.map(([a,b])=>[a*W,b*H]),w=o.s*W;if(!P.length)return;x.lineCap=x.lineJoin='round';
   const path=(dy=0)=>{x.beginPath();x.moveTo(P[0][0],P[0][1]+dy);for(let k=1;k<P.length;k++){const m=[(P[k-1][0]+P[k][0])/2,(P[k-1][1]+P[k][1])/2+dy];x.quadraticCurveTo(P[k-1][0],P[k-1][1]+dy,m[0],m[1])}x.lineTo(P[P.length-1][0]+.01,P[P.length-1][1]+dy)};
   if(o.t==='frost'){x.strokeStyle=shade(o.c,-28);x.lineWidth=w+2;path(1.5);x.stroke();x.strokeStyle=o.c;x.lineWidth=w;path();x.stroke();x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=w*.35;path(-w*.18);x.stroke()}
@@ -937,7 +937,7 @@ addEventListener('keydown',e=>{const lb=$('lb');if(!lb||lb.hidden)return;if(e.ke
 let cur='week',wk=0,cm=0,openId=null,last=null,undoFn=null,tt,of='upcoming',oq='',sf=null,zd=null;
 
 const cnt=d=>S.orders.filter(o=>o.pickup===d).length;
-const capOf=d=>S.capd[d]||S.cap,DEFH=d=>[0,6].includes(D(d).getDay())?['10:00','18:00']:['08:00','19:00'],hrsOf=d=>S.hrs[d]||DEFH(d),isReg=d=>{const w=D(d).getDay();return (S.fc?S.fc.days:[0,2,3,4,5,6]).includes(w)&&!HOL[d]};
+const capOf=d=>S.capd[d]||S.cap,DEFH=d=>D(d).getDay()===6?['10:00','17:00']:['11:00','18:00'],hrsOf=d=>S.hrs[d]||DEFH(d),isReg=d=>{const w=D(d).getDay();return (S.fc?S.fc.days:[3,4,5,6]).includes(w)&&!HOL[d]};
 const dayState=d=>{const n=cnt(d),c=capOf(d),x=S.extra.includes(d);
   if(d<=TODAY)return{k:'past',n,c};if(S.closed.includes(d))return{k:'closed',n,c};
   if(!x&&!isReg(d))return{k:HOL[d]?'hol':'off',n,c};if(d>add(TODAY,S.fc?S.fc.win:60))return{k:'later',n,c,x};
@@ -967,25 +967,25 @@ const tallyData=os=>{const it={},dz={};os.forEach(o=>{const[k,n,d]=itemKey(o);it
   const adds=tally(os.flatMap(o=>o.addons.map(a=>[a,1]))),fr=tally(os.filter(o=>o.frosting).map(o=>[o.frosting+' buttercream',1])),cols=tally(os.flatMap(o=>o.colors.map(c=>[c,1])));
   const cakes=os.filter(o=>!SIZES[o.size].doz&&o.size!=='taste').length,doz=os.filter(o=>SIZES[o.size].doz).reduce((t,o)=>t+o.qty,0),tb=os.filter(o=>o.size==='taste').length;
   return{items,adds,fr,cols,cakes,doz,tb}};
-const renderTally=()=>{const el=$('tally');if(!el)return;const days=[0,1,2,3,4,5].map(i=>add(WEEKS[wk],i)),scope=zd?'day':S.tscope||'week',day=zd||(tday&&days.includes(tday)?tday:days[0]);
+const renderTally=()=>{const el=$('tally');if(!el)return;const days=[0,1,2,3].map(i=>add(WEEKS[wk],i)),scope=zd?'day':S.tscope||'week',day=zd||(tday&&days.includes(tday)?tday:days[0]);
   const os=S.orders.filter(o=>o.status!=='done'&&(scope==='week'?o.pickup>=days[0]&&o.pickup<=days[days.length-1]:o.pickup===day)),T=tallyData(os),unpaid=os.filter(o=>o.status==='new'||o.status==='invoiced').length;
   const wkey=WEEKS[wk],note=(S.prep||{})[wkey]||'';
-  const sum=[T.cakes&&`${T.cakes} cake${T.cakes>1?'s':''}`,T.doz&&`${T.doz} dozen cupcakes`,T.tb&&`${T.tb} whole cheesecake${T.tb>1?'s':''}`].filter(Boolean).join(', ')||'Nothing yet';
+  const sum=[T.cakes&&`${T.cakes} cake${T.cakes>1?'s':''}`,T.doz&&`${T.doz} dozen buns and treats`,T.tb&&`${T.tb} whole cheesecake${T.tb>1?'s':''}`].filter(Boolean).join(', ')||'Nothing yet';
   const L=(a,fmt)=>`<ul class="tl">${a.map(x=>`<li><b>${fmt?fmt(x):x[1]+' &times;'}</b><span>${esc(x[0])}</span></li>`).join('')}</ul>`;
   el.open=S.tallyOpen==null?innerWidth>700:S.tallyOpen;
   el.innerHTML=`<summary><span class="tsum"><b>Bake tally and prep notes</b><span>${scope==='week'?(wk===0?'This week':'Week of '+md(days[0])):wds(day)}: ${sum}</span></span><i class="chev" aria-hidden="true"></i></summary>
   <div class="tbody"><div class="tcol">
     ${zd?'':`<div class="tscope" role="group" aria-label="Count for"><button type="button" data-tsc="week" aria-pressed="${scope==='week'}">Whole week</button>${days.map(d=>`<button type="button" data-tsc="day" data-tday="${d}" aria-pressed="${scope==='day'&&day===d}">${wd(d).slice(0,3)} ${D(d).getDate()}</button>`).join('')}</div>`}
-    ${os.length?`<h3>Cakes and cupcakes</h3>${L(T.items,x=>x[2]?`${x[1]} doz`:`${x[1]} &times;`)}
+    ${os.length?`<h3>Cakes and treats</h3>${L(T.items,x=>x[2]?`${x[1]} doz`:`${x[1]} &times;`)}
     ${T.fr.length?`<h3>Buttercream</h3>${L(T.fr)}`:''}${T.cols.length?`<div class="tcols">${T.cols.map(([c,n])=>`<span><i class="sw" style="background:${SW[c]||'#fff'}"></i>${esc(c)} <small>${n}</small></span>`).join('')}</div>`:''}
     ${T.adds.length?`<h3>Add-ons</h3>${L(T.adds)}`:''}
     <p class="tfoot">${os.length} order${os.length>1?'s':''} not picked up yet${unpaid?`, <b>${unpaid} not paid</b>`:''}. <button type="button" class="lk" data-tcopy="1">Copy list</button></p>`:'<p class="sub">No orders for this '+(scope==='week'?'week':'day')+' yet.</p>'}
   </div><div class="tcol tnote"><label for="prepn"><b>My prep notes</b><span id="prepst">${note?'Saved':'Only you see these'}</span></label>
     <textarea id="prepn" placeholder="My weekly prep notes... shopping list, buttercream, bake day plan">${esc(note)}</textarea><p class="tfoot">Saved for the week of ${md(days[0])}.</p></div></div>`};
-const tallyText=()=>{const days=[0,1,2,3,4,5].map(i=>add(WEEKS[wk],i)),scope=zd?'day':S.tscope||'week',day=zd||(tday&&days.includes(tday)?tday:days[0]);
+const tallyText=()=>{const days=[0,1,2,3].map(i=>add(WEEKS[wk],i)),scope=zd?'day':S.tscope||'week',day=zd||(tday&&days.includes(tday)?tday:days[0]);
   const os=S.orders.filter(o=>o.status!=='done'&&(scope==='week'?o.pickup>=days[0]&&o.pickup<=days[days.length-1]:o.pickup===day)),T=tallyData(os);
   return [(scope==='week'?'Week of '+md(days[0]):wds(day)),'',...T.items.map(([k,n,d])=>`${d?n+' doz':n+' x'} ${k}`),...(T.fr.length?['',...T.fr.map(([k,n])=>`${n} x ${k}`)]:[]),...(T.cols.length?['Colors: '+T.cols.map(([c,n])=>`${c} (${n})`).join(', ')]:[]),...(T.adds.length?['','Add-ons',...T.adds.map(([k,n])=>`${n} x ${k}`)]:[])].join('\n')};
-const renderWeek=()=>{const days=zd?[zd]:[0,1,2,3,4,5].map(i=>add(WEEKS[wk],i)),wo=S.orders.filter(o=>o.pickup>=days[0]&&o.pickup<=days[days.length-1]),zi=ALLD.indexOf(zd);
+const renderWeek=()=>{const days=zd?[zd]:[0,1,2,3].map(i=>add(WEEKS[wk],i)),wo=S.orders.filter(o=>o.pickup>=days[0]&&o.pickup<=days[days.length-1]),zi=ALLD.indexOf(zd);
   $('title').textContent=zd?wd(zd)+', '+md(zd):(wk===0?'This week, ':'Week of ')+md(days[0]);
   $('sub').textContent=zd?`${wo.length} order${wo.length===1?'':'s'} for this pickup day. Pickups at the bakery during shop hours.`:`${wo.length} order${wo.length===1?'':'s'} for pickup ${md(days[0])} to ${md(days[days.length-1])}. Pickups at the bakery during shop hours.`;
   $('prev').disabled=zd?zi<=0:wk===0;$('next').disabled=zd?zi>=ALLD.length-1:wk===WEEKS.length-1;$('zback').hidden=!zd;$('board').className='board'+(zd?' zoom':'');$('bake').hidden=!zd;
@@ -1005,7 +1005,7 @@ const renderWeek=()=>{const days=zd?[zd]:[0,1,2,3,4,5].map(i=>add(WEEKS[wk],i)),
     const isDoz=k=>Object.values(SIZES).some(s=>s.n===k&&s.doz);
     const ul=(arr,dz)=>`<ul>${arr.map(([k,n])=>`<li><b>${dz&&isDoz(k)?n+' doz':n+'x'}</b><span>${esc(k)}</span></li>`).join('')}</ul>`;
     const fl=tally(b.filter(o=>o.flavor).map(o=>[o.flavor,1])),fi=tally(b.filter(o=>o.filling).map(o=>[o.filling,1])),ad=tally(b.flatMap(o=>o.addons.map(a=>[a,1]))),cols=[...new Set(b.flatMap(o=>o.colors))];
-    $('bake').innerHTML=`<h2>What to bake</h2><p class="sub">Paid orders only</p><h3>Cakes and cupcakes</h3>${ul(items,1)}<h3>Cake flavors</h3>${ul(fl)}${fi.length?`<h3>Fillings</h3>${ul(fi)}`:''}
+    $('bake').innerHTML=`<h2>What to bake</h2><p class="sub">Paid orders only</p><h3>Cakes and treats</h3>${ul(items,1)}<h3>Cake flavors</h3>${ul(fl)}${fi.length?`<h3>Fillings</h3>${ul(fi)}`:''}
     ${cols.length?`<h3>Buttercream colors</h3><div class="cols">${cols.map(c=>`<span><i class="sw" style="background:${SW[c]||'#ccc'}"></i>${esc(c)}</span>`).join('')}</div>`:''}${ad.length?`<h3>Add-ons to have ready</h3>${ul(ad)}`:''}${pend}`}}
   const sum=st=>wo.filter(o=>st.includes(o.status)).reduce((t,o)=>t+total(o),0),p=sum(['paid','done']),w=sum(['invoiced']),n=sum(['new']),T=p+w+n||1;
   $('wmoney').innerHTML=`<h2>${zd?'This day\'s money':'This week\'s money'}</h2><div class="bar" aria-hidden="true"><i style="width:${p/T*100}%;background:var(--c-paid)"></i><i style="width:${w/T*100}%;background:var(--c-inv)"></i><i style="width:${n/T*100}%;background:var(--c-new)"></i></div>
@@ -1079,7 +1079,7 @@ const renderCal=()=>{const f=CM[cm],d0=D(f),start=add(f,-d0.getDay()),mo=f.slice
   $('v-calendar').innerHTML=`<div class="vhead"><div><h1>${D(f).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h1><p class="sub">Tap any day to close it, change its cake limit or hours, or leave yourself a note.</p></div>
   <div class="ctl"><div class="nav"><button type="button" id="cprev" aria-label="Previous month"${cm===0?' disabled':''}>&#8249;</button><button type="button" id="cnext" aria-label="Next month"${cm===CM.length-1?' disabled':''}>&#8250;</button></div></div></div>
   <div class="mfig"><div><b>${MO.length}</b><span>orders this month</span></div><div><b>${money(MO.reduce((t,o)=>t+total(o),0))}</b><span>booked</span></div><div><b>${openLeft}</b><span>days still open</span></div><div><b>${shut}</b><span>days you closed</span></div></div>
-  <div class="split"><div><div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((x,i)=>`<span class="wd${(S.fc?S.fc.days:[0,2,3,4,5,6]).includes(i)?' wdp':''}">${x}</span>`).join('')}${cells}</div>
+  <div class="split"><div><div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((x,i)=>`<span class="wd${(S.fc?S.fc.days:[3,4,5,6]).includes(i)?' wdp':''}">${x}</span>`).join('')}${cells}</div>
   <div class="legend"><span><i class="lg-open"></i>Open on your form</span><span><i class="lg-full"></i>Full</span><span><i class="lg-shut"></i>Closed</span><span><i class="lg-dot"></i>One cake spot, colored by order step</span></div></div>
   <div class="cside"><div class="panel"><h2>Cakes per day</h2><p class="sub" style="margin:0 0 12px">Your usual limit. A day turns full and drops off your form when it hits this. You can change single days by tapping them.</p>
   <div class="step"><button type="button" data-cap="-1" aria-label="Fewer">&minus;</button><b>${S.cap}</b><button type="button" data-cap="1" aria-label="More">+</button></div></div>
@@ -1087,7 +1087,7 @@ const renderCal=()=>{const f=CM[cm],d0=D(f),start=add(f,-d0.getDay()),mo=f.slice
   <div class="g2"><label class="f" for="off1">From<input type="date" id="off1" min="${add(TODAY,1)}"></label><label class="f" for="off2">To<input type="date" id="off2" min="${add(TODAY,1)}"></label></div>
   <button type="button" class="btn" id="offgo">Close these days</button>
   ${offs.length?`<h3 class="mini">Closed coming up</h3>${offs.map(d=>`<div class="mr"><span>${wds(d)}</span><button type="button" class="lk" data-shut="${d}">Reopen</button></div>`).join('')}`:''}</div>
-  <div class="panel"><h2>Booking rules</h2><div class="mr"><span>Pickup days</span><b>Tue to Sun</b></div><div class="mr"><span>Book ahead up to</span><b>2 months</b></div></div></div></div>`;
+  <div class="panel"><h2>Booking rules</h2><div class="mr"><span>Pickup days</span><b>Wed to Sat</b></div><div class="mr"><span>Book ahead up to</span><b>2 months</b></div></div></div></div>`;
 };
 
 /* ---------- All orders ---------- */
@@ -1155,7 +1155,7 @@ const renderHolPop=()=>{const h=hd,old=S.hol.find(x=>x.id===h.id),T=htotal(h),dn
       <div class="pbtns"><button type="button" class="btn soft" id="hback">Go back</button><button type="button" class="btn" id="hconfirm">${old?'Save changes':'Add order'}</button></div>`;return}
   $('pop').innerHTML=top(old?'Holiday order':'New holiday order',old?esc(old.name):'Who is it for?')+`
   <div class="pg2"><label class="prow col" for="hf-name"><b>Name</b><input id="hf-name" data-hfld="name" value="${esc(h.name)}" autocomplete="off" placeholder="Customer name"></label>
-  <label class="prow col" for="hf-phone"><b>Phone <small style="display:inline">optional</small></b><input id="hf-phone" data-hfld="phone" inputmode="tel" value="${esc(h.phone||'')}" placeholder="(484) 555-0100"></label></div>
+  <label class="prow col" for="hf-phone"><b>Phone <small style="display:inline">optional</small></b><input id="hf-phone" data-hfld="phone" inputmode="tel" value="${esc(h.phone||'')}" placeholder="(803) 555-0100"></label></div>
   <div class="pg2"><div class="prow col"><b>Pickup day</b><div class="seg">${HDAYS.map(d=>`<button type="button" data-hday="${d}" aria-pressed="${h.day===d}">${dn(d)}</button>`).join('')}</div></div></div>
   <div class="pg2">${HMENU.map(m=>`<div class="prow"><div class="hpi"><i style="background:${m.c}"></i><div><b>${m.n}</b><small>${money(m.p)} each</small></div></div><div class="step sm"><button type="button" data-hq="${m.k}:-1" aria-label="One less ${m.n}"${h.q[m.k]?'':' disabled'}>&minus;</button><b>${h.q[m.k]||0}</b><button type="button" data-hq="${m.k}:1" aria-label="One more ${m.n}">+</button></div></div>`).join('')}</div>
   <div class="pg2"><div class="prow"><div><b>Paid</b><small>${h.paid?'Money is in':'Still waiting on payment'}</small></div><button type="button" class="tg" role="switch" aria-checked="${h.paid}" aria-label="Paid" id="hpt"></button></div>
@@ -1171,7 +1171,7 @@ const quiet=c=>c.orders.length>1&&!c.next&&c.last&&gap(c.last.pickup,TODAY)>100;
 const sentOn=k=>S.msgd[k];
 const ring=p=>{const r=54,C=2*Math.PI*r;return `<svg viewBox="0 0 140 140" width="150" height="150" aria-hidden="true"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#fff" stroke-width="16"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--cherry)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 70 70)" class="ringa"/></svg>`};
 let cAnim=false;
-const sprinkle=(el,n)=>{if(RM()||!el||!document.body.animate)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,C=['#c0163f','#f6a5b8','#2f7d57','#c27a00','#9fc3ea','#f3d36b','#fff'];
+const sprinkle=(el,n)=>{if(RM()||!el||!document.body.animate)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,C=['#8f3142','#f6a5b8','#2f7d57','#c27a00','#9fc3ea','#f3d36b','#fff'];
   for(let i=0;i<(n||22);i++){const d=document.createElement('i');d.className='spk';d.style.cssText=`left:${cx}px;top:${cy}px;background:${C[i%C.length]}`;document.body.appendChild(d);
     const a=Math.random()*Math.PI*2,v=50+Math.random()*90,x=Math.cos(a)*v,y=Math.sin(a)*v-40;
     d.animate([{transform:'translate(-50%,-50%) rotate(0deg) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y+90}px)) rotate(${Math.random()*540-270}deg) scale(.8)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}};
@@ -1179,7 +1179,7 @@ const countUp=()=>document.querySelectorAll('#v-customers [data-count]').forEach
   const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 const renderCustomers=()=>{const C=custs(),rep=C.filter(c=>c.orders.length>1),R=reminders();
   const all=C.reduce((t,c)=>t+c.spent,0),repS=rep.reduce((t,c)=>t+c.spent,0),pc=repS/(all||1),rw=C.filter(c=>c.pts>=300),Q=C.filter(quiet);
-  const top=C.slice().sort((a,b)=>b.spent-a.spent).slice(0,3),RK=['#c0163f','#c27a00','#8a5a63'];
+  const top=C.slice().sort((a,b)=>b.spent-a.spent).slice(0,3),RK=['#8f3142','#c27a00','#8a5a63'];
   const row=(k,name,sub,btn)=>`<div class="ew-r"><div><b>${name}</b><small>${sub}</small></div>${sentOn(k)?`<span class="sent">Sent ${md(sentOn(k))}</span>`:`<button type="button" class="qa" data-cmsg="${esc(k)}">${btn}</button>`}</div>`;
   const ew=[['Birthdays coming up','var(--cherry)',`${R.length} customer${R.length===1?'':'s'} ordered a birthday cake about a year ago and have nothing booked.`,R.map(x=>row('bd:'+x.o.id,esc(x.o.hon)+"'s birthday",`${md(x.on)}, ${esc(x.o.name)}`,'Send text'))],
     ['$25 off waiting','var(--c-paid)',`${rw.length} people have earned a reward. Telling them brings them back.`,rw.sort((a,b)=>b.pts-a.pts).map(c=>row('rw:'+c.email,esc(c.name),`${c.pts} points, ${Math.floor(c.pts/300)} reward${c.pts>=600?'s':''}`,'Let them know'))],
@@ -1252,7 +1252,7 @@ const renderMoney=()=>{const st=mStat(fm),pi=MONTHS.indexOf(fm),pv=pi>0?mStat(MO
   const rev90=R90.reduce((t,o)=>t+total(o),0),EX={'Add-ons':0,'Flavor upgrades':0,'Fillings':0,'Extra colors':0,'Rush fees':0};
   R90.forEach(o=>lines(o).slice(1).forEach(([k,v])=>{const c=/^Filling/.test(k)?'Fillings':/extra color/.test(k)?'Extra colors':/^Rush/.test(k)?'Rush fees':UP[k]?'Flavor upgrades':'Add-ons';EX[c]+=v}));
   const exT=Object.values(EX).reduce((a,b)=>a+b,0),exL=Object.entries(EX).sort((a,b)=>b[1]-a[1]),exM=Math.max(...exL.map(x=>x[1]),1);
-  const DW=[['Tue',2],['Wed',3],['Thu',4],['Fri',5],['Sat',6],['Sun',0]].map(([n,w])=>({n,c:R90.filter(o=>D(o.pickup).getDay()===w).length})),dmx=Math.max(...DW.map(x=>x.c),1);
+  const DW=[['Wed',3],['Thu',4],['Fri',5],['Sat',6]].map(([n,w])=>({n,c:R90.filter(o=>D(o.pickup).getDay()===w).length})),dmx=Math.max(...DW.map(x=>x.c),1);
   const M3=['2026-09','2026-10','2026-11'].map(mStat),perMo=M3.reduce((t,m)=>t+m.n,0)/3;
   $('v-money').innerHTML=`<div class="fhero"><div class="fh-l"><div class="mtabs">${MONTHS.map(m=>`<button type="button" data-fm="${m}" aria-pressed="${m===fm}">${mName(m,{month:'short'})}</button>`).join('')}</div>
     <p class="hk">${fut?'Booked so far for':past?'Total for':'So far in'} ${mName(fm)}</p><div class="fbig"><b data-fcount="${Math.round(st.all)}">${money(st.all)}</b>${dl!==null?`<span class="dlt ${dl>=0?'up':'dn'}">${dl>=0?'&#9650;':'&#9660;'} ${Math.abs(Math.round(dl*100))}% vs ${mName(MONTHS[pi-1],{month:'short'})}</span>`:''}</div>
@@ -1415,14 +1415,14 @@ const builderHTML=()=>{const f=VIEWF(),Q=f.q,T=[['q','Questions'],['menu','Menu'
     <div class="br lock"><div class="bln">Hide full and closed days<small>Always on, so you never get double booked</small></div><span class="lockt">Always on</span></div>`;
   if(btab==='look')body=`<h3 class="bsh">Top of the form</h3><label class="bf">Form title<input class="bi wide" value="${esc(f.title)}" data-fcs="title"></label>
     <label class="bf">Intro, one point per line<textarea class="bi wide" rows="4" data-fcs="intro">${esc(f.intro)}</textarea></label>
-    <h3 class="bsh">Button color</h3><div class="chips">${[['#24161a','Burgundy'],['#c0163f','Cherry'],['#2f7d57','Sage'],['#b5741c','Caramel']].map(([c,n])=>`<button type="button" class="chip" aria-pressed="${f.accent===c}" data-fcacc="${c}"><i class="sw" style="background:${c}"></i>${n}</button>`).join('')}</div>
+    <h3 class="bsh">Button color</h3><div class="chips">${[['#24161a','Burgundy'],['#8f3142','Cherry'],['#2f7d57','Sage'],['#b5741c','Caramel']].map(([c,n])=>`<button type="button" class="chip" aria-pressed="${f.accent===c}" data-fcacc="${c}"><i class="sw" style="background:${c}"></i>${n}</button>`).join('')}</div>
     <h3 class="bsh">Prices</h3><div class="br"><div class="bln">Show prices next to options</div>${tgl('showPrices','Show prices')}</div><div class="br"><div class="bln">Show the running total<small>Customers see the price add up as they pick</small></div>${tgl('showTotal','Show running total')}</div>
     <h3 class="bsh">After they send it</h3><label class="bf">Thank you message<textarea class="bi wide" rows="3" data-fcs="thanks">${esc(f.thanks)}</textarea></label>`;
   if(btab==='notes'){const N=f.notes,IC={pin:'Pin',car:'Car',clock:'Clock',mail:'Mail',gift:'Gift',cal:'Calendar'};body=`<h3 class="bsh">Top of the form</h3><p class="bnote">The big welcome customers see first.</p>
     <label class="bf">Small handwritten line<input class="bi wide" value="${esc(N.heroKick)}" data-fcs="notes.heroKick"></label>
     <label class="bf">Big headline<input class="bi wide" value="${esc(N.heroTitle)}" data-fcs="notes.heroTitle"></label>
     <label class="bf">Line under it<textarea class="bi wide" rows="2" data-fcs="notes.heroLede">${esc(N.heroLede)}</textarea></label>
-    <h3 class="bsh">Your note card</h3><p class="bnote">One note per line. Put a <b>|</b> after the part you want in bold, like: <i>Closed Mondays, | open Tuesday to Sunday.</i></p>
+    <h3 class="bsh">Your note card</h3><p class="bnote">One note per line. Put a <b>|</b> after the part you want in bold, like: <i>Closed Sunday to Tuesday, | open Wednesday to Saturday.</i></p>
     <label class="bf">Hello line<textarea class="bi wide" rows="2" data-fcs="notes.hello">${esc(N.hello)}</textarea></label>
     ${N.groups.map((g,i)=>`<div class="bcq${g.on?'':' off'}"><div class="br"><input class="bi" value="${esc(g.t)}" data-fcs="notes.groups.${i}.t" aria-label="Section title"><select class="bsel" data-fcsel="notes.groups.${i}.ic" aria-label="Icon">${Object.entries(IC).map(([k,l])=>`<option value="${k}"${g.ic===k?' selected':''}>${l}</option>`).join('')}</select>${tgl(`notes.groups.${i}.on`,'Show '+g.t)}</div>
       <textarea class="bi wide" rows="${Math.min(8,g.body.split('\n').length+1)}" data-fcs="notes.groups.${i}.body" aria-label="Notes for ${esc(g.t)}">${esc(g.body)}</textarea>
@@ -1514,7 +1514,7 @@ const renderDrawer=()=>{const o=S.orders.find(x=>x.id===openId);if(!o){closeD();
   ${mediaHTML(o)}
   ${o.notes?`<div class="callout"><b>${esc(first(o))}'s note</b><p>${esc(o.notes).replace(/\n/g,'<br>')}</p></div>`:''}
   ${o.allergies&&!/^(none|no|n\/a|na)\.?$/i.test(o.allergies.trim())?`<div class="callout warn"><b>Allergies or dietary needs</b><p>${esc(o.allergies)}</p></div>`:''}
-  ${kv('Came in by',esc(viaOf(o)))}<h4>The cake</h4>${kv('Size',esc(s.n))}${kv('Servings',esc(SERV[o.size]||''))}${s.doz?kv('Quantity',`${o.qty} dozen, ${o.qty*12} ${o.size==='minicup'?'conchas':o.size==='floral'?'tres leches cups':'cupcakes'}`):''}${kv('Shape',s.doz||o.size==='taste'?'':esc(o.shape))}${kv('Cake flavor',esc(o.flavor))}${kv('Filling',esc(o.filling)||(s.doz||o.size==='taste'?'':'None'))}
+  ${kv('Came in by',esc(viaOf(o)))}<h4>The cake</h4>${kv('Size',esc(s.n))}${kv('Servings',esc(SERV[o.size]||''))}${s.doz?kv('Quantity',`${o.qty} dozen, ${o.qty*12} ${o.size==='minicup'?'chewies':o.size==='floral'?'treat trays':'cinnamon buns'}`):''}${kv('Shape',s.doz||o.size==='taste'?'':esc(o.shape))}${kv('Cake flavor',esc(o.flavor))}${kv('Filling',esc(o.filling)||(s.doz||o.size==='taste'?'':'None'))}
   ${kv('Buttercream',o.frosting?esc(o.frosting):'')}${o.colors.length?`<div class="kv"><span>Colors</span><span class="cls">${o.colors.map(c=>`<span><i class="sw" style="background:${SW[c]||'#fff'}"></i>${esc(c)}</span>`).join('')}</span></div>`:''}
   ${o.text?`<div class="kv"><span>Writing</span><span class="wr">${esc(o.text)}</span></div>`:''}${kv('Add-ons',esc(o.addons.join(', '))||'None')}${kv('Painted on the form',(o.artN||SA[o.id]?.n)?`${o.artN||SA[o.id].n} decoration${(o.artN||SA[o.id].n)>1?'s':''}`:'')}${kv('Inspiration photos',o.photoN?String(o.photoN):'')}
   <h4>Pickup</h4>${kv('Day',wds(o.pickup)+(rush?' <span class="hot2">rush</span>':''))}${kv('Pickup window',hrsOf(o.pickup).map(t12).join(' to '))}
@@ -1559,14 +1559,14 @@ const renderLogPop=()=>{const top=(k,h)=>`<div class="ptop"><div><p class="pk2">
   $('pop').innerHTML=top('Log an order','Where did it come in?')+`
   <div class="lsrc" role="group" aria-label="Where the order came from">${LSRC.map(([k,l])=>`<button type="button" data-lsrc="${k}" aria-pressed="${lg.via===k}">${l}</button>`).join('')}</div>
   <div class="pg2"><label class="prow col" for="lf-name"><b>Name</b><input id="lf-name" data-lfld="name" value="${esc(lg.name)}" autocomplete="off" placeholder="Customer name"></label>
-  <label class="prow col" for="lf-phone"><b>Phone</b><input id="lf-phone" data-lfld="phone" inputmode="tel" value="${esc(lg.phone)}" placeholder="(484) 555-0100"></label>
+  <label class="prow col" for="lf-phone"><b>Phone</b><input id="lf-phone" data-lfld="phone" inputmode="tel" value="${esc(lg.phone)}" placeholder="(803) 555-0100"></label>
   <label class="prow col" for="lf-email"><b>Email <small style="display:inline">optional</small></b><input id="lf-email" data-lfld="email" type="email" value="${esc(lg.email)}" placeholder="For the invoice and reminders"></label></div>
   <div class="pg2"><label class="prow col" for="lf-size"><b>What they want</b>${sel('lf-size','size',Object.entries(SIZES).map(([k,v])=>[k,v.n+', from '+money(v.p)+(v.doz?' a dozen':'')]))}</label>
   ${s.doz?`<label class="prow col" for="lf-qty"><b>How many dozen</b>${sel('lf-qty','qty',[1,2,3,4,5,6,8,10].map(n=>[n,n+' dozen']))}</label>`:''}
   ${!s.doz&&lg.size!=='taste'?`<div class="prow col"><b>Shape</b><div class="seg">${['Round','Heart'].map(x=>`<button type="button" data-lshape="${x}" aria-pressed="${lg.shape===x}">${x}</button>`).join('')}</div></div>
   <label class="prow col" for="lf-flav"><b>Cake flavor</b>${sel('lf-flav','flavor',FLAV.map(x=>[x,x]))}</label>
   <label class="prow col" for="lf-fill"><b>Filling</b>${sel('lf-fill','filling',[['','No filling'],...FILL.map(x=>[x,x])])}</label>`:''}
-  <label class="prow col" for="lf-text"><b>Writing on the cake <small style="display:inline">optional</small></b><input id="lf-text" data-lfld="text" value="${esc(lg.text)}" placeholder="Feliz cumpleaños Mamá"></label>
+  <label class="prow col" for="lf-text"><b>Writing on the cake <small style="display:inline">optional</small></b><input id="lf-text" data-lfld="text" value="${esc(lg.text)}" placeholder="Happy Birthday Mom"></label>
   <label class="prow col" for="lf-notes"><b>What they asked for</b><textarea id="lf-notes" data-lfld="notes" rows="3" placeholder="Theme, colors, how many guests. You can paste the DM or text here.">${esc(lg.notes)}</textarea></label>
   <label class="prow col" for="lf-all"><b>Allergies <small style="display:inline">optional</small></b><input id="lf-all" data-lfld="allergies" value="${esc(lg.allergies)}" placeholder="None"></label></div>
   <div class="pg2"><label class="prow col" for="lf-day"><b>Pickup day</b><input id="lf-day" data-lfld="pickup" type="date" min="${add(TODAY,1)}" value="${esc(lg.pickup)}"></label>
@@ -1616,7 +1616,7 @@ let cxl=null;
 const toast=(msg,undo)=>{undoFn=undo||null;$('toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
 const showBox=t=>{const b=$('cbx');if(!b)return false;b.hidden=false;b.value=t;b.focus();b.select();return true};
-const invoiceText=o=>`Hi ${first(o)}! Here's your order with ButterKreme Queen:\n\n${lines(o).map(l=>`${l[0]}: $${l[1]}`).join('\n')}\nTotal: $${total(o)}\n\nPickup: ${wds(o.pickup)} at the bakery. I'll message you the day before with a time.\nYou can pay at the bakery with cash, credit or debit, or call us at (484) 350-9098 to pay by card.\n\nThank you!\nJackie`;
+const invoiceText=o=>`Hi ${first(o)}! Here's your order with ButterKreme Queen:\n\n${lines(o).map(l=>`${l[0]}: $${l[1]}`).join('\n')}\nTotal: $${total(o)}\n\nPickup: ${wds(o.pickup)} at the bakery. I'll message you the day before with a time.\nYou can pay at the bakery with cash, credit or debit, or call us at (803) 862-0037 to pay by card.\n\nThank you!\nJackie`;
 const pickupText=o=>`Hi ${first(o)}! Your order is ready for pickup ${o.pickup===add(TODAY,1)?'tomorrow, ':'on '}${wds(o.pickup)}. ${o.time?`Does ${t12(o.time)} work for you?`:`What time works for you between ${hrsOf(o.pickup).map(t12).join(' and ')}?`}${o.picker.type==='other'&&o.picker.name?` I have ${o.picker.name} down for pickup.`:''} Thank you!`;
 const logM=(o,m)=>{o.log=o.log&&o.log.length?o.log:[];o.log.push({d:TODAY,m})};
 const setSt=(o,st,msg)=>{const prev={status:o.status,invoicedOn:o.invoicedOn,log:o.log?o.log.slice():o.log,remindedOn:o.remindedOn,ptSent:o.ptSent};o.status=st;if(st==='invoiced')o.invoicedOn=TODAY;save();render();pulse(o.id);toast(msg,()=>{Object.assign(o,prev);save();render()})};
@@ -1685,7 +1685,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('a[href^="tel"],
     if(t.dataset.lshape){lg.shape=t.dataset.lshape;renderPop();return}
     if(t.id==='lpaid'){lg.paid=!lg.paid;renderPop();return}
     if(t.id==='lback'){lstep='edit';renderPop();return}
-    if(t.id==='lnext'){const e=!lg.name.trim()?'Add the customer name.':!lg.phone.trim()?'Add a phone number so you can reach them.':!lg.pickup?'Pick a pickup day.':lg.pickup<=TODAY?'Pick a day after today.':D(lg.pickup).getDay()===1?'The bakery is closed Mondays. Pick another day.':(lg.extra&&isNaN(+lg.extra))?'Write the extra as a number, like 20.':'';if(e){$('lperr').hidden=false;$('lperr').textContent=e;return}lstep='confirm';renderPop();return}
+    if(t.id==='lnext'){const e=!lg.name.trim()?'Add the customer name.':!lg.phone.trim()?'Add a phone number so you can reach them.':!lg.pickup?'Pick a pickup day.':lg.pickup<=TODAY?'Pick a day after today.':![3,4,5,6].includes(D(lg.pickup).getDay())?'The bakery is open Wednesday to Saturday. Pick another day.':(lg.extra&&isNaN(+lg.extra))?'Write the extra as a number, like 20.':'';if(e){$('lperr').hidden=false;$('lperr').textContent=e;return}lstep='confirm';renderPop();return}
     if(t.id==='lconfirm'){const o=lgO();o.id='m'+Date.now();S.orders.push(o);last=o.id;zd=null;save();closePop();wk=Math.max(0,WEEKS.findIndex(w=>o.pickup>=w&&o.pickup<=add(w,5)));if(cur!=='week')location.hash='week';else render();setTimeout(()=>{last=null},900);setTimeout(()=>document.querySelector(`[data-open="${o.id}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),60);toast(`${first(o)}'s order from ${VIA[o.via]} is on the board.`,()=>{S.orders=S.orders.filter(x=>x.id!==o.id);save();render()});return}
   }
   if(t.dataset.hopen||t.id==='hnew'){const o=S.hol.find(x=>x.id===t.dataset.hopen);hd=o?JSON.parse(JSON.stringify(o)):{id:null,name:'',phone:'',day:HDAYS[0],q:{crisp:0,pump:0,tart:0},paid:false,note:''};hstep='edit';openPop('hol',t);if(!o)setTimeout(()=>$('hf-name')?.focus(),50);return}
