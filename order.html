@@ -7,7 +7,7 @@
 <title>Order a cake, ButterKreme Queen</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,900,100,1&family=Paytone+One&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ButterKreme Queen cake request
    VOICE: the order counter at a from-scratch Irmo bakery, warm, quick, sure of itself
@@ -182,18 +182,117 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 .send.pulse{animation:pulse 1.6s var(--ez) 3}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(176,31,78,.5)}70%{box-shadow:0 0 0 16px rgba(176,31,78,0)}100%{box-shadow:0 0 0 0 rgba(176,31,78,0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- HERO: the cake table under the shop sign ----------
+   frame: cocoa #2e1a1f, panel: her wall pink #e8b4b8, arch: butter #fbefe0,
+   ink and shadows: rose #9e3b4d, live stickers: gold #e0b04a
+   curves: big .77,0,.175,1 / settle .22,1,.36,1 / spring .3,1.6,.5,1 */
+.frame{background:#2e1a1f;padding:10px}
+.h2o{position:relative;overflow:hidden;background:#e8b4b8;border-radius:30px;height:max(660px,min(calc(100svh - 20px),900px));isolation:isolate}
+.hnav{position:absolute;z-index:6;top:18px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hnav .hb img{width:48px;height:48px;border-radius:50%;display:block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.hnav .hb:hover img{transform:rotate(-8deg) scale(1.06)}
+.hl{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(46,26,31,.08)}
+.hl a{font:14px/1 "Paytone One",sans-serif;letter-spacing:.02em;color:#2e1a1f;text-decoration:none;padding:10px 15px;border-radius:99px;transition:background .3s,transform .2s}
+.hl a.on{background:#fbefe0}.hl a:hover{background:rgba(251,239,224,.6)}.hl a:active{transform:scale(.95)}
+.wm{position:absolute;z-index:4;top:86px;left:0;right:0;margin:0;text-align:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;
+  font-size:min(8.4vw,17vh);line-height:.9;letter-spacing:-.035em;color:#2e1a1f;text-shadow:.045em .05em 0 #9e3b4d}
+.wm .wd{display:inline-block;overflow:hidden;padding:0 .02em .14em;margin-bottom:-.14em;vertical-align:top}
+.wm .hch{display:inline-block;transform:translateY(115%);transition:transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i)*40ms)}
+.go .wm .hch{transform:none}
+.loc{position:absolute;z-index:5;top:calc(86px + min(8.4vw,17vh)*.98);right:max(4vw,calc(50% - min(8.4vw,17vh)*4.6));font:12px/1 "Paytone One",sans-serif;letter-spacing:.16em;color:#9e3b4d;opacity:0;transition:opacity .6s .9s}
+.tagl{position:absolute;z-index:5;top:calc(86px + min(8.4vw,17vh)*1.02);left:max(4vw,calc(50% - min(8.4vw,17vh)*4.6));margin:0;font:italic 500 17px/1.3 Fraunces,Georgia,serif;color:#5a2430;opacity:0;transition:opacity .6s .8s}
+.go .loc,.go .tagl{opacity:1}
+.hstage{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none}
+.arch{position:absolute;left:50%;bottom:0;width:min(1180px,96vw,122vh);transform:translate(-50%,104%);transition:transform 1.1s cubic-bezier(.77,0,.175,1) .15s;display:block}
+.go .arch{transform:translate(-50%,0)}
+.arch text{font:17px "Paytone One",sans-serif;letter-spacing:.14em;fill:#9e3b4d}
+.plate{position:absolute;bottom:0;pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;
+  transform:translateY(70%) rotate(-120deg) scale(.6);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+.plate canvas{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.plate:hover canvas{transform:rotate(14deg)}.plate:active canvas{transform:rotate(14deg) scale(.95)}
+.p-c{width:min(40vw,47vh);height:min(40vw,47vh);left:50%;margin-left:calc(min(40vw,47vh)/-2);bottom:max(2vh,10px);transition-delay:.5s;z-index:3}
+.p-l,.p-r{width:min(29vw,34vh);height:min(29vw,34vh);bottom:max(1vh,6px);z-index:2}
+.p-l{left:-3vw;transition-delay:.62s}.p-r{right:-3vw;transition-delay:.72s}
+.go .plate{transform:none;opacity:1}
+.hpn{position:absolute;left:50%;top:6%;transform:translate(-50%,8px) scale(.7);opacity:0;white-space:nowrap;background:#fbefe0;color:#2e1a1f;font:13px/1 "Paytone One",sans-serif;letter-spacing:.03em;padding:9px 13px;border-radius:99px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none}
+.plate:hover .hpn,.plate:focus-visible .hpn{opacity:1;transform:translate(-50%,0) scale(1)}
+.hst{position:absolute;z-index:5;pointer-events:none;transform:scale(0);transition:transform .55s cubic-bezier(.3,1.7,.45,1)}
+.hst-pill{left:calc(50% + min(40vw,47vh)*.28);bottom:calc(max(2vh,10px) + min(40vw,47vh)*.84);background:#9e3b4d;color:#fbefe0;font:15px/1 "Paytone One",sans-serif;letter-spacing:.02em;padding:12px 16px;border-radius:99px;transition-delay:1.2s;--r:-9deg}
+.hst-star{left:calc(50% - min(40vw,47vh)*.62);bottom:calc(max(2vh,10px) + min(40vw,47vh)*.62);width:118px;height:118px;display:grid;place-items:center;transition-delay:1.35s;--r:12deg}
+.hst-star svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 30s linear infinite}
+.hst-star b{position:relative;width:84px;text-align:center;font:15px/1.05 "Paytone One",sans-serif;color:#2e1a1f}
+.go .hst{transform:rotate(var(--r)) scale(1)}
+.hst-pipe{left:calc(50% + min(40vw,47vh)*.30);bottom:calc(max(2vh,10px) + min(40vw,47vh)*.12);background:#fbefe0;color:#2e1a1f;font:14px/1 "Paytone One",sans-serif;padding:10px 14px;border-radius:99px;transition-delay:2s;--r:6deg}
+.gobtn{position:absolute;z-index:6;left:22px;bottom:22px;display:inline-flex;align-items:center;gap:10px;background:#2e1a1f;color:#fbefe0;text-decoration:none;font:15px/1 "Paytone One",sans-serif;letter-spacing:.02em;padding:15px 20px;border-radius:99px;box-shadow:4px 5px 0 #9e3b4d;opacity:0;transform:translateY(14px);transition:opacity .5s 2s,transform .6s cubic-bezier(.22,1,.36,1) 2s,box-shadow .15s}
+.gobtn i{font-style:normal;display:inline-block;animation:nudge 1.6s cubic-bezier(.22,1,.36,1) infinite}
+.go .gobtn{opacity:1;transform:none}
+.gobtn:hover{transform:translateY(-2px) rotate(-2deg)}.gobtn:active{transform:translate(3px,4px) scale(.97);box-shadow:1px 1px 0 #9e3b4d}
+.smp{position:absolute;z-index:6;right:22px;bottom:24px;margin:0;font-size:12px;color:#5a2430;opacity:.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.intro{background:#f6e4e3}.intro .hin{padding-top:46px}.intro h2{margin:0;font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:clamp(34px,5.2vw,64px);line-height:.95;letter-spacing:-.03em;max-width:900px;text-wrap:balance}
+.intro h2 em{font-style:normal;color:var(--rasp)}
+/* opening act */
+.curtain{position:fixed;inset:0;z-index:200;background:#2e1a1f;display:grid;place-items:center;border-radius:0 0 50% 50%/0 0 0 0;transition:transform 1.05s cubic-bezier(.77,0,.175,1),border-radius 1.05s cubic-bezier(.77,0,.175,1);cursor:pointer}
+.curtain.lift{transform:translateY(-104%);border-radius:0 0 50% 50%/0 0 14vh 14vh}
+.curtain .ca{position:absolute;left:50%;bottom:0;width:min(760px,130vw);transform:translate(-50%,100%);animation:archUp 1s cubic-bezier(.22,1,.36,1) .1s forwards}
+.curtain .cr{width:92px;transform:translateY(-60vh) rotate(-30deg);animation:crownDrop .8s cubic-bezier(.3,1.6,.5,1) .55s forwards;position:relative;top:-8vh}
+.curtain .cw{position:absolute;top:50%;left:0;right:0;text-align:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-size:min(9vw,84px);line-height:.9;color:#fbefe0;letter-spacing:-.03em;text-shadow:.045em .05em 0 #9e3b4d}
+.curtain .cw span{display:inline-block;opacity:0;transform:translateY(40%);animation:rise2 .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(1s + var(--i)*40ms)}
+.curtain .skip{position:absolute;bottom:20px;right:22px;font:12px "Paytone One",sans-serif;letter-spacing:.12em;color:#c9a3ab}
+@keyframes archUp{to{transform:translate(-50%,0)}}
+@keyframes crownDrop{to{transform:none}}
+@keyframes rise2{to{opacity:1;transform:none}}
+@media(max-width:700px){
+  .h2o{border-radius:24px;height:max(620px,calc(100svh - 20px))}
+  .hl a:not(.on){display:none}
+  .wm{top:84px;font-size:15.2vw;line-height:.86}.wm .w3{display:block}
+  .loc{top:calc(84px + 15.2vw*1.78);right:8vw}.tagl{top:calc(84px + 15.2vw*1.78);left:8vw;font-size:15px}
+  .arch{width:240vw}.arch text{font-size:24px}
+  .p-c{width:74vw;height:74vw;margin-left:-37vw;bottom:19vh}
+  .p-l,.p-r{width:44vw;height:44vw;bottom:11vh}.p-l{left:-20vw}.p-r{right:-20vw}
+  .hst-pill{left:auto;right:4vw;bottom:calc(19vh + 74vw*.9);font-size:13px;padding:10px 13px}
+  .hst-star{left:3vw;bottom:calc(19vh + 74vw*.72);width:96px;height:96px}.hst-star b{font-size:13px;width:70px}
+  .hst-pipe{left:auto;right:6vw;bottom:calc(19vh + 2vw);font-size:12.5px}
+  .gobtn{left:50%;transform:translate(-50%,14px);bottom:96px;white-space:nowrap}.go .gobtn{transform:translateX(-50%)}
+  .gobtn:hover{transform:translateX(-50%)}.gobtn:active{transform:translate(calc(-50% + 3px),4px)}
+  .smp{right:auto;left:8vw;bottom:auto;top:calc(84px + 15.2vw*1.78 + 28px);font-size:11px;max-width:70vw}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="hin">
-  <div class="nav"><a class="brand" href="index.html"><img src="logo.png" alt="ButterKreme Queen logo" width="46" height="46"><b>ButterKreme Queen</b></a><p>7703 St. Andrews Rd, Suite D<br>(803) 862-0037</p></div>
-  <h1>Tell us about the party. <em>We'll make the cake.</em></h1>
+<div class="curtain" id="curtain" aria-hidden="true"><svg class="ca" viewBox="0 0 1000 500"><path d="M0 500A500 500 0 0 1 1000 500Z" fill="#e8b4b8"/></svg><svg class="cr" viewBox="0 0 120 92" aria-hidden="true"><path d="M8 30 32 52 60 10 88 52 112 30 102 80H18Z" fill="#e0b04a" stroke="#2e1a1f" stroke-width="5" stroke-linejoin="round"/><circle cx="8" cy="28" r="8" fill="#fbefe0" stroke="#2e1a1f" stroke-width="4"/><circle cx="60" cy="9" r="8" fill="#fbefe0" stroke="#2e1a1f" stroke-width="4"/><circle cx="112" cy="28" r="8" fill="#fbefe0" stroke="#2e1a1f" stroke-width="4"/><rect x="18" y="74" width="84" height="12" rx="6" fill="#9e3b4d" stroke="#2e1a1f" stroke-width="4"/></svg><div class="cw" id="cw">ButterKreme Queen</div><span class="skip">TAP TO SKIP</span></div>
+<div class="frame" id="top"><header class="h2o" id="hero">
+  <nav class="hnav"><a class="hb" href="index.html" aria-label="Owner board"><img src="logo.png" alt="ButterKreme Queen logo" width="48" height="48"></a>
+    <div class="hl"><a class="on" href="#wrap">Order a cake</a><a href="#pickup">Pickup and hours</a><a href="tel:+18038620037">(803) 862-0037</a></div></nav>
+  <h1 class="wm" id="wm" aria-label="ButterKreme Queen"><span class="w1">ButterKreme</span> <span class="w3">Queen</span></h1>
+  <span class="loc">IRMO, SC</span>
+  <p class="tagl">Making the ordinary extraordinary.</p>
+  <div class="hstage">
+    <svg class="arch" viewBox="0 0 1000 520" aria-hidden="true"><defs><path id="archTxt" d="M 62 520 A 438 438 0 0 1 938 520"/></defs>
+      <path d="M0 520A500 500 0 0 1 1000 520Z" fill="#fbefe0"/>
+      <path d="M 26 520 A 474 474 0 0 1 974 520" fill="none" stroke="#9e3b4d" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+      <text><textPath href="#archTxt" startOffset="50%" text-anchor="middle">CAKES ✦ COOKIES ✦ CINNAMON ROLLS ✦ SAVORIES ✦ CHEWIES ✦ POUND CAKE ✦ CHEESECAKE</textPath></text></svg>
+    <button type="button" class="plate p-l" data-plate="1" aria-label="Pipe the birthday cake"><canvas></canvas><span class="hpn">Birthday cakes</span></button>
+    <button type="button" class="plate p-c" data-plate="0" aria-label="Pipe the custom crown cake"><canvas></canvas><span class="hpn">Custom cakes</span></button>
+    <button type="button" class="plate p-r" data-plate="2" aria-label="Pipe the celebration cake"><canvas></canvas><span class="hpn">Celebration cakes</span></button>
+    <span class="hst hst-pill">Custom cakes: book 2 weeks ahead</span>
+    <span class="hst hst-star"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#e0b04a" points="98.0,50.0 87.7,60.1 91.6,74.0 77.6,77.6 74.0,91.6 60.1,87.7 50.0,98.0 39.9,87.7 26.0,91.6 22.4,77.6 8.4,74.0 12.3,60.1 2.0,50.0 12.3,39.9 8.4,26.0 22.4,22.4 26.0,8.4 39.9,12.3 50.0,2.0 60.1,12.3 74.0,8.4 77.6,22.4 91.6,26.0 87.7,39.9"/></svg><b id="liveHrs">Open Wed to Sat</b></span>
+    <span class="hst hst-pipe">Tap a cake to pipe it</span>
+  </div>
+  <a class="gobtn" href="#wrap">Start your order <i>&darr;</i></a>
+  <p class="smp">Sample cakes drawn for the demo. Jackie's own photos go here at launch.</p>
+</header></div>
+<section class="hero intro" id="pickup"><div class="hin">
+  <h2>Tell us about the party. <em>We'll make the cake.</em></h2>
   <div class="hsub"><p>Describe it, drop in a few photos, and Jackie calls or texts you back with the price, usually the same day.</p>
     <dl><div><dt>Wed to Fri</dt><dd>11am to 6pm</dd></div><div><dt>Saturday</dt><dd>10am to 5pm</dd></div><div><dt>Custom cakes</dt><dd>2 weeks</dd></div></dl></div>
-</div></header>
+</div></section>
 <div class="wrap" id="wrap"><main id="app"></main><aside class="slip" id="slip" aria-label="Your order slip"></aside></div>
 <div class="bar" id="bar"><div class="in2"><p id="sum"></p><button type="button" class="send" data-send="1">Send request</button></div></div>
-<footer>Sample order page made by Studio 1801. In this demo, requests stay in this browser and show up on the owner board.</footer>
+<footer>Sample order page made by Studio 1801. In this demo, requests stay in this browser and show up on the owner board. <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="#top">Back to top</a></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -445,6 +544,49 @@ if(/[?&#]demo/.test(location.search+location.hash)){
 document.body.classList.add('first');setTimeout(()=>document.body.classList.remove('first'),1400);
 render();
 document.fonts&&document.fonts.ready.then(redraw);
+/* ---------- hero: cakes on the table, piped live ---------- */
+(()=>{const hero=$('hero');if(!hero)return;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const heartPts=n=>[...Array(n)].map((_,i)=>{const a=i/(n-1)*Math.PI*2,x=16*Math.sin(a)**3,y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));return[+(.5+x/16*.3).toFixed(3),+(.52+y/17*.3).toFixed(3)]});
+  const circ=(n,r,cx=.5,cy=.5)=>[...Array(n)].map((_,i)=>{const a=i/(n-1)*Math.PI*2-Math.PI/2;return[+(cx+r*Math.cos(a)).toFixed(3),+(cy+r*Math.sin(a)).toFixed(3)]});
+  const PIPES=[['#ffffff','#e0b04a','#9e3b4d'],['#fff4e0','#f3c2cd','#e0b04a'],['#e98aa3','#ffffff','#9e3b4d']];
+  const P=[
+    {shape:'Heart',base:'#f2b8c4',text:'',pipe:()=>heartPts(70),pw:.032,st:[{k:'crown',x:.5,y:.22,s:.16,c:'#cfa63b'},{k:'bow',x:.29,y:.6,s:.11,c:'#ffffff'},{k:'bow',x:.71,y:.6,s:.11,c:'#ffffff'},{k:'pearl',x:.4,y:.72,s:.07,c:'#cfa63b'},{k:'pearl',x:.5,y:.76,s:.07,c:'#cfa63b'},{k:'pearl',x:.6,y:.72,s:.07,c:'#cfa63b'}]},
+    {shape:'Round',base:'#6a3f28',text:'Happy Bday',pipe:()=>circ(64,.34),pw:.04,st:[{k:'cherry',x:.5,y:.2,s:.1},{k:'cherry',x:.8,y:.5,s:.1},{k:'cherry',x:.5,y:.8,s:.1},{k:'cherry',x:.2,y:.5,s:.1}]},
+    {shape:'Round',base:'#f6df9a',text:'Congrats!',pipe:()=>circ(64,.34),pw:.04,st:[{k:'bow',x:.5,y:.26,s:.12,c:'#e98aa3'},{k:'pearl',x:.3,y:.72,s:.07,c:'#ffffff'},{k:'pearl',x:.5,y:.76,s:.07,c:'#ffffff'},{k:'pearl',x:.7,y:.72,s:.07,c:'#ffffff'}]}];
+  const els=[0,1,2].map(n=>hero.querySelector(`.plate[data-plate="${n}"]`)),cv=els.map(e=>e.querySelector('canvas')),state=P.map(()=>({t0:null,ci:0}));
+  const back=t=>{t=Math.min(1,Math.max(0,t));const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+  const draw=(i,now)=>{const c=cv[i],r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dp);if(!W)return true;if(c.width!==W){c.width=W;c.height=W}
+    const p=P[i],s=state[i],el=s.t0==null?1e9:now-s.t0,pt=p.pipe(),k=Math.max(2,Math.ceil(pt.length*Math.min(1,el/900)));
+    const ops=[{t:'pipe',c:PIPES[i][s.ci%3],s:p.pw,p:pt.slice(0,k)}];
+    p.st.forEach((o,j)=>{const t=(el-900-j*140)/420;if(t<=0)return;const b=back(t);ops.push({t:'stamp',...o,s:o.s*b,y:o.k==='crown'?o.y-(1-Math.min(1,t*1.4))*.25:o.y})});
+    const ka=O.art,kt=O.text;O.art={shape:p.shape,base:p.base,ops};O.text=el>800?p.text:'';try{drawAll(c.getContext('2d'),W,-1)}finally{O.art=ka;O.text=kt}
+    return el>=900+p.st.length*140+420};
+  let raf=0;const loop=now=>{let done=true;P.forEach((_,i)=>{if(!draw(i,now))done=false});raf=done?0:requestAnimationFrame(loop)};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  const pipe=(i,delay=0)=>{state[i].t0=RM?-1e9:performance.now()+delay;kick()};
+  els.forEach((e,i)=>e.addEventListener('click',()=>{state[i].ci++;pipe(i);navigator.vibrate&&navigator.vibrate(8)}));
+  addEventListener('resize',()=>P.forEach((_,i)=>draw(i,performance.now())));
+  /* live hours, Irmo time */
+  const live=()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>f.find(x=>x.type===t).value;
+    const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d=dn.indexOf(g('weekday')),h=+g('hour')+(+g('minute'))/60;
+    const H=d=>d===6?[10,17]:d>=3&&d<=5?[11,18]:null,ap=n=>(n>12?n-12:n)+(n>=12?' PM':' AM');
+    let txt;const t=H(d);if(t&&h>=t[0]&&h<t[1])txt='Open till '+(t[1]-12);else if(t&&h<t[0])txt='Opens '+ap(t[0]);
+    else{let n=d;for(let k=1;k<8;k++){n=(d+k)%7;if(H(n))break}txt='Opens '+dn[n]+' '+ap(H(n)[0])}
+    $('liveHrs').textContent=txt};
+  try{live();setInterval(live,60000)}catch(e){}
+  /* letters */
+  const wm=$('wm');wm.querySelectorAll('span').forEach(sp=>{const w=sp.textContent;sp.classList.add('wd');sp.innerHTML=[...w].map((c,j)=>`<span class="hch" aria-hidden="true">${c}</span>`).join('')});
+  let n=0;wm.querySelectorAll('.hch').forEach(c=>c.style.setProperty('--i',n++));
+  const cw=$('cw');cw.innerHTML=[...cw.textContent].map((c,j)=>c===' '?' ':`<span style="--i:${j}">${c}</span>`).join('');
+  /* opening act */
+  const cur=$('curtain');let started=false;
+  const start=()=>{if(started)return;started=true;hero.classList.add('go');P.forEach((_,i)=>pipe(i,RM?0:600+i*120))};
+  const lift=()=>{if(!cur.isConnected)return;cur.classList.add('lift');setTimeout(start,350);setTimeout(()=>cur.remove(),1200)};
+  const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
+  if(RM||inFrame||scrollY>40||location.hash){cur.remove();requestAnimationFrame(()=>requestAnimationFrame(start))}
+  else{cur.addEventListener('click',lift);addEventListener('keydown',lift,{once:true});addEventListener('scroll',lift,{once:true,passive:true});setTimeout(lift,2600)}
+})();
+
 
 }
 </script>
