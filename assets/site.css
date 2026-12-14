@@ -1,10 +1,9 @@
 /* ButterKreme Queen, website
    Idea: the cake turntable. A real photograph you can turn, then the case, the menu and the counter.
    Colour: her wall pink, sugar white, ganache ink, a little raspberry for live states, gold from the cake boards.
-   Type: Bodoni Moda for anything you'd read across the room, Figtree for everything you read up close.
+   Type: Fraunces for anything you'd read across the room, Figtree for everything you read up close.
    Scale (perfect fourth, 17px body): 13 / 15 / 17 / 19 / 23 / 30 / 40 / 53 / 71 / 94 / 125+ */
 
-@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-italic.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
@@ -15,7 +14,7 @@
   --ganache:#3a1d24;--ganache-2:#57303a;--ink-2:#6b4c53;--ink-3:#97787e;
   --rasp:#a3304b;--gold:#b38a45;--ok:#3f6e45;
   --line:rgba(58,29,36,.14);--line-2:rgba(58,29,36,.24);
-  --display:"Fraunces",Georgia,serif;--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
+  --display:"Fraunces",Georgia,serif;--serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut:clamp(20px,4.4vw,72px);
   --ez:cubic-bezier(.22,1,.36,1);--ez-io:cubic-bezier(.65,0,.35,1);
@@ -321,7 +320,7 @@ body.leaving{opacity:0}
 }
 
 /* headlines: Fraunces Black, soft and wonky, with a hard raspberry shadow */
-.h-xl,.wordmark,.foot .foot-mark,.sh h2,.check label,.quote-done h3,.done h1,.tile h3{font-family:var(--display)!important;font-weight:900!important;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;text-transform:none;letter-spacing:-.01em!important;line-height:.92!important}
+.h-xl,.wordmark,.foot .foot-mark,.sh h2,.check label,.quote-done h3,.done h1,.tile h3{font-family:var(--display)!important;font-weight:900!important;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;text-transform:none;letter-spacing:0!important;line-height:.92!important}
 .h-xl,.wordmark,.sh h2,.check label,.quote-done h3,.done h1{text-shadow:.055em .055em 0 #8e3a4c}
 .h-xl{font-size:clamp(50px,6.2vw,104px)}
 .wordmark{font-size:clamp(60px,9.2vw,168px);padding-bottom:.08em}
@@ -339,3 +338,15 @@ body.leaving{opacity:0}
   .hero-copy{grid-row:3;align-self:start;margin-top:clamp(28px,3.4vw,48px)}
 }
 .wordmark .ln:last-child{padding-left:0}
+
+/* supporting serif: Fraunces, softer and lighter than the headlines */
+body{font-variation-settings:normal}
+.brand span,.mi h4,.facts dd,.addr,.words blockquote,.tt-cap b,.ofacts dd,.slip .st b,.slip .tot b,.guests output,.sh .n,.steps li::before{font-family:var(--serif)!important;font-weight:650!important;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;letter-spacing:-.01em!important}
+.brand span{font-size:22px}
+.mi h4{font-size:24px}
+.facts{border-top:0;padding-top:0;gap:14px;grid-template-columns:repeat(3,auto)}
+.facts div{background:var(--rose-2);border-radius:18px;padding:18px 22px 20px}
+.facts dd{font-size:clamp(26px,2.3vw,34px)!important;font-weight:800!important}
+.count output{font-family:var(--display)!important;font-weight:900!important;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.01em!important;text-shadow:.05em .05em 0 #8e3a4c;line-height:.9}
+.words blockquote{font-weight:500!important}
+.addr{font-weight:700!important}
