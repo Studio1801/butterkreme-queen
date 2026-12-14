@@ -85,7 +85,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 
 /* ---------- header ---------- */
 .top{--tone:252,247,245;position:fixed;z-index:50;top:0;left:0;right:0;height:76px;padding:0 var(--gut);display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:28px;transition:height .45s var(--ez),background-color .6s var(--ez),box-shadow .45s}
-.top.solid{height:64px;background-color:rgba(var(--tone),.84);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);box-shadow:0 1px 0 var(--line)}
+.top.solid{height:64px;background-color:rgba(var(--tone),.96);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);box-shadow:0 1px 0 var(--line)}
 .top-simple{grid-template-columns:auto 1fr auto!important}
 @media (max-width:560px){.top-simple{grid-template-columns:1fr auto!important}}
 .brand{display:flex;align-items:center;text-decoration:none;justify-self:start}

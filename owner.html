@@ -501,6 +501,7 @@ i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 .mtog{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--rail);border-radius:16px;padding:12px 16px;text-align:left;color:var(--ink)}.mtog span{flex:1;display:flex;flex-direction:column}.mtog b{font-size:15px}.mtog small{font-size:12.5px;color:var(--soft)}.mtog[aria-expanded=true] .chev{transform:rotate(-135deg)}.mload{border-radius:18px;background:var(--rail);padding:28px;text-align:center;color:var(--soft);font-size:14px}
 .artf{margin:0}.zbtn{display:block;width:100%;border:0;padding:0;background:#fff;border-radius:14px;position:relative;cursor:zoom-in;overflow:hidden}.zbtn img{display:block;width:100%}.zh{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--ink)}
 .phs b{display:block;font-size:14.5px;margin:0 0 8px}.phs small{color:var(--soft);font-weight:600;margin-left:4px}.phg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.phg .ph:only-child{grid-column:1/-1;aspect-ratio:4/3}
 .ph{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--rail);cursor:zoom-in}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s cubic-bezier(.22,1,.36,1)}.ph:hover img{transform:scale(1.05)}
 .mwarn{margin:0;font-size:13px;color:var(--cherry);background:#fff3f5;border-radius:12px;padding:10px 12px}
 .callout{margin:16px 0 0;border-radius:18px;padding:14px 16px;background:#fff7e6;box-shadow:inset 0 0 0 1.5px #f0c56a}.callout b{display:block;font-size:13px;font-weight:700;color:#8a5a00;margin-bottom:4px}.callout p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
@@ -787,15 +788,15 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .pvh span i{margin-left:8px}
 .pvstage{display:grid;place-items:start center;padding:20px;border-radius:22px;background:#f3ece8;min-height:420px}
 .pvdev{width:100%;overflow:hidden;background:#2e1a1f;border-radius:14px;box-shadow:0 2px 4px rgba(58,29,36,.12),0 30px 50px -30px rgba(58,29,36,.55);transition:width .55s cubic-bezier(.22,1,.36,1),padding .55s cubic-bezier(.22,1,.36,1),border-radius .55s}
-.pvdev .bar{display:flex;align-items:center;gap:6px;padding:10px 12px}
-.pvdev .bar i{width:10px;height:10px;border-radius:50%;background:#5a3a42}
-.pvdev .bar span{flex:1;margin-left:8px;background:#46282f;color:#e9d3cf;border-radius:99px;font-size:11.5px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pvdev .bar a{color:#e9d3cf;text-decoration:none;font-size:14px;padding:0 4px}
+.pvdev .pvchrome{display:flex;align-items:center;gap:7px;height:42px;padding:0 14px;background:#2e1a1f}
+.pvdev .pvchrome i{width:10px;height:10px;border-radius:50%;background:#5a3a42}
+.pvdev .pvchrome span{flex:1;max-width:420px;margin:0 auto 0 10px;background:#46282f;color:#e9d3cf;border-radius:99px;font-size:11.5px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvdev .pvchrome a{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:#e9d3cf;text-decoration:none;font-size:14px;transition:background .2s}.pvdev .pvchrome a:hover{background:#46282f}
 .vp{position:relative;overflow:hidden;background:#fbefe0}
 .vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fcf7f5}
 .pvdev .vp{aspect-ratio:1280/800}
 .pvdev[data-dev=tab]{width:min(100%,520px);padding:14px;border-radius:32px;background:#1d1013}
-.pvdev[data-dev=tab] .bar,.pvdev[data-dev=ph] .bar{display:none}
+.pvdev[data-dev=tab] .pvchrome,.pvdev[data-dev=ph] .pvchrome{display:none}
 .pvdev[data-dev=tab] .vp{aspect-ratio:820/1180;border-radius:18px}
 .pvdev[data-dev=ph]{position:relative;width:min(100%,300px);padding:10px;border-radius:42px;background:#1d1013}
 .pvdev[data-dev=ph] .vp{aspect-ratio:390/844;border-radius:32px}
@@ -955,7 +956,8 @@ const mput=async(k,v)=>{const d=await MDB();return new Promise((r,j)=>{const t=d
 const mget=async k=>{const d=await MDB();return new Promise((r,j)=>{const q=d.transaction('m').objectStore('m').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})};
 const SERV={mini:'About 8 to 10 servings',classic:'About 15 to 20 servings',twelve:'About 30 to 35 servings. Round only.',tier:'About 40 to 50 servings',sheet:'About 40 to 48 servings',cup:'Sold by the dozen, general design. Custom themes cost more.',floral:'Sold by the dozen, $8 each. Milk-soaked with fruit.',minicup:'Sold by the dozen. Pink, vanilla or chocolate.',taste:'Classic cheesecake, about 12 slices',baby:'Our classic butter pecan, about 15 slices. One color, no add-ons.'};
 const MC={};const loadMedia=o=>{if(!o.media||MC[o.id])return;MC[o.id]='loading';mget(o.media).then(v=>{MC[o.id]=v||{missing:true};if(openId===o.id)renderMedia(o)}).catch(()=>{MC[o.id]={missing:true};if(openId===o.id)renderMedia(o)})};
-const mediaOf=o=>{const m=MC[o.id];if(!o.media)return{artFull:o.artFull||o.art||(SA[o.id]&&SA[o.id].full)||'',photos:o.photos||[]};if(!m||m==='loading')return null;return{artFull:m.artFull||o.art||'',photos:m.photos||[],missing:m.missing}};
+const SPH={a1:'assets/img/insp/a1.webp',a3:'assets/img/insp/a3.webp',a4:'assets/img/insp/a4.webp',a5:'assets/img/insp/a5.webp',a8:'assets/img/insp/a8.webp',a9:'assets/img/insp/a9.webp'};
+const mediaOf=o=>{const m=MC[o.id];if(!o.media)return{artFull:o.artFull||o.art||'',photos:o.photos||(SPH[o.id]?[{url:SPH[o.id],name:'Saved from Instagram (sample)'}]:[])};if(!m||m==='loading')return null;return{artFull:m.artFull||o.art||'',photos:m.photos||[],missing:m.missing}};
 const cakeSVG=o=>{const O={...o,text:o.text||'',colors:o.colors||[],addons:o.addons||[]};const sz=()=>SIZES[O.size]||SIZES.classic,isCup=()=>!!sz().doz&&O.size!=='taste',isTaste=()=>O.size==='taste';
 const preview=(big)=>{const c1=SW[O.colors[0]]||'#f8efe6',c2=SW[O.colors[1]]||(O.colors[0]?'#fff':'#f1d6db'),c3=SW[O.colors[2]]||c2;
   const txt=esc(O.text||(big?'Your words':'')),W=240,H=200,dots=n=>[...Array(n)].map((_,i)=>{const a=i/n*Math.PI*2;return[Math.cos(a),Math.sin(a)]});
@@ -1014,9 +1016,9 @@ const sampleOps=o=>{const s=SIZES[o.size],r=hsh(o.id),col=SW[o.colors[1]]||SW[o.
 const genArt=(o,ops,W,H)=>new Promise(res=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
   const im=new Image();im.onload=()=>{x.drawImage(im,0,0,W,H);paintOps(x,W,H,ops,-1,false);res(c.toDataURL('image/png'))};im.onerror=()=>{paintOps(x,W,H,ops,-1,false);res(c.toDataURL('image/png'))};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cakeSVG(o).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" '))});
-const artOf=o=>o.art||(SA[o.id]&&SA[o.id].thumb)||'';
+const artOf=o=>o.art||'';
 const genSamples=async()=>{for(const o of S.orders){if(o.via==='web'||o.art||SA[o.id])continue;const ops=sampleOps(o);if(!ops.length)continue;SA[o.id]={n:ops.length,thumb:await genArt(o,ops,360,300),full:await genArt(o,ops,1440,1200)}}render();if(openId)renderDrawer()};
-const mediaHTML=o=>{const F=esc(first(o)),m=mediaOf(o),aN=o.artN||(SA[o.id]&&SA[o.id].n)||0;if(!artOf(o)&&!o.photoN&&!o.photo)return'';
+const mediaHTML=o=>{const F=esc(first(o)),m=mediaOf(o),aN=o.artN||(SA[o.id]&&SA[o.id].n)||0;if(!artOf(o)&&!o.photoN&&!o.photo&&!SPH[o.id])return'';
   if(!m)return`<div class="mdia"><div class="mload">Loading ${F}'s design and photos</div></div>`;
   const want=o.photoN||0,got=m.photos.length,warn=(o.artN&&!m.artFull)||got<want?`<p class="mwarn">${got<want?`${want-got} of ${want} photo${want>1?'s':''}`:'The design'} could not be loaded on this device. Open the order on the computer it was placed from, or ask ${F} to resend.</p>`:'';
   const art=m.artFull?`<figure class="artf"><button type="button" class="zbtn" data-zoom="art" aria-label="Zoom in on ${F}'s design"><img src="${m.artFull}" alt="${F}'s painted cake design"><span class="zh">Tap to zoom</span></button><figcaption><b>${F}'s design</b>Painted on the order form${aN?`, ${aN} decoration${aN>1?'s':''}`:''}${o.via==='web'?'':' (sample)'}. <a href="${m.artFull}" download="${esc(o.name).replace(/\s+/g,'-')}-design.png">Save image</a></figcaption></figure>`:'';
@@ -1612,7 +1614,7 @@ const renderDrawer=()=>{const o=S.orders.find(x=>x.id===openId);if(!o){closeD();
   ${o.allergies&&!/^(none|no|n\/a|na)\.?$/i.test(o.allergies.trim())?`<div class="callout warn"><b>Allergies or dietary needs</b><p>${esc(o.allergies)}</p></div>`:''}
   ${kv('Came in by',esc(viaOf(o)))}<h4>The cake</h4>${kv('Size',esc(s.n))}${kv('Servings',esc(SERV[o.size]||''))}${s.doz?kv('Quantity',`${o.qty} dozen, ${o.qty*12} ${o.size==='minicup'?'chewies':o.size==='floral'?'treat trays':'cinnamon buns'}`):''}${kv('Shape',s.doz||o.size==='taste'?'':esc(o.shape))}${kv('Cake flavor',esc(o.flavor))}${kv('Filling',esc(o.filling)||(s.doz||o.size==='taste'?'':'None'))}
   ${kv('Buttercream',o.frosting?esc(o.frosting):'')}${o.colors.length?`<div class="kv"><span>Colors</span><span class="cls">${o.colors.map(c=>`<span><i class="sw" style="background:${SW[c]||'#fff'}"></i>${esc(c)}</span>`).join('')}</span></div>`:''}
-  ${o.text?`<div class="kv"><span>Writing</span><span class="wr">${esc(o.text)}</span></div>`:''}${kv('Add-ons',esc(o.addons.join(', '))||'None')}${kv('Painted on the form',(o.artN||SA[o.id]?.n)?`${o.artN||SA[o.id].n} decoration${(o.artN||SA[o.id].n)>1?'s':''}`:'')}${kv('Inspiration photos',o.photoN?String(o.photoN):'')}
+  ${o.text?`<div class="kv"><span>Writing</span><span class="wr">${esc(o.text)}</span></div>`:''}${kv('Add-ons',esc(o.addons.join(', '))||'None')}${kv('Painted on the form',o.artN?`${o.artN} decoration${o.artN>1?'s':''}`:'')}${kv('Inspiration photos',o.photoN?String(o.photoN):SPH[o.id]?'1':'')}
   <h4>Pickup</h4>${kv('Day',wds(o.pickup)+(rush?' <span class="hot2">rush</span>':''))}${kv('Pickup window',hrsOf(o.pickup).map(t12).join(' to '))}
   <label class="kv" for="d-time"><span>Exact time</span><input id="d-time" type="time" min="${hrsOf(o.pickup)[0]}" max="${hrsOf(o.pickup)[1]}" step="900" value="${esc(o.time)}"></label>
   <fieldset class="pk"><legend>Who picks up</legend>${[['me','The customer'],['other','Someone else']].map(([v,l])=>`<label for="pk-${v}"><input type="radio" name="dpk" id="pk-${v}" value="${v}"${pk===v?' checked':''}>${l}</label>`).join('')}</fieldset>
@@ -1713,7 +1715,7 @@ const renderSite=()=>{const v=$('v-site');if(!v)return;const S=sGet(),out=CASE.f
     <div class="sgrid"><div id="sed"></div>
       <div class="pvs"><div class="pvh"><span>Preview <i>Live</i></span>
           <div class="pvt" role="radiogroup" aria-label="Preview size">${[['pc','Computer'],['tab','Tablet'],['ph','Phone']].map(([k,n])=>`<button type="button" role="radio" data-dev="${k}" aria-checked="${pvDev()===k}">${n}</button>`).join('')}</div></div>
-        <div class="pvstage"><div class="pvdev" id="pvdev" data-dev="${pvDev()}"><div class="bar"><i></i><i></i><i></i><span>butterkremequeen.com</span><a href="/" target="_blank" rel="noopener" aria-label="Open the website in a new tab">&#8599;</a></div><div class="vp"><iframe title="Your website preview" src="/" loading="lazy" tabindex="-1"></iframe></div></div></div>
+        <div class="pvstage"><div class="pvdev" id="pvdev" data-dev="${pvDev()}"><div class="pvchrome"><i></i><i></i><i></i><span>butterkremequeen.com</span><a href="/" target="_blank" rel="noopener" aria-label="Open the website in a new tab">&#8599;</a></div><div class="vp"><iframe title="Your website preview" src="/" loading="lazy" tabindex="-1"></iframe></div></div></div>
         <p class="pvnote">Mark something sold out and watch the menu and the treat's sticker change. In this demo the changes stay in this browser.</p></div></div>`;
     addEventListener('resize',sScale);
     v.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.dev){setDev(t.dataset.dev);return}const S=sGet();
@@ -1933,7 +1935,7 @@ const pullInbox=()=>{let ib=[];try{ib=JSON.parse(localStorage.getItem('bkq-inbox
   nw.forEach((o,i)=>setTimeout(()=>{land(o);pending.delete(o.id);toast(`New order from ${first(o)} for ${wds(o.pickup)}, ${money(total(o))}.`);
     if(!pending.size){if(save()){try{const left=JSON.parse(localStorage.getItem('bkq-inbox')||'[]').filter(x=>!S.orders.some(y=>y.id===x.id));if(left.length)localStorage.setItem('bkq-inbox',JSON.stringify(left));else localStorage.removeItem('bkq-inbox')}catch(e){}}else toast('Storage is full, so new orders are kept in the inbox until there is room.')}},i*900))};
 const pending=new Set();
-genSamples();pullInbox();addEventListener('storage',e=>{if(e.key==='bkq-inbox'&&e.newValue)pullInbox()});addEventListener('focus',pullInbox);
+void 0;pullInbox();addEventListener('storage',e=>{if(e.key==='bkq-inbox'&&e.newValue)pullInbox()});addEventListener('focus',pullInbox);
 }
 </script>
 </body>
