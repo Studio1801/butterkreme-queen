@@ -85,14 +85,19 @@
 <!-- MENU -->
 <section class="menu" id="menu" aria-labelledby="menu-h">
   <div class="menu-head">
-    <h2 id="menu-h" class="h-xl">The menu</h2>
+    <h2 id="menu-h" class="menu-word">Menu</h2>
     <div class="menu-side">
-      <p class="intro">Everyday prices are at the counter. Things can sell out while you're in line, so come early.</p>
-      <label class="toggle"><input type="checkbox" id="onlyToday"><span class="sw" aria-hidden="true"></span><span id="onlyLabel">Only what's in today</span></label>
+      <p class="intro">Small batch, baked to sell out every day. Sometimes things run out while you're in line, so come early. Today's flavors go up on Instagram.</p>
+      <p class="mtoday" id="mtoday"></p>
     </div>
   </div>
-  <div class="menu-cols" id="menuCols"></div>
+  <div class="mtools">
+    <div class="cats" id="cats" role="tablist" aria-label="Menu sections"></div>
+    <label class="search"><span>Search</span><input id="msearch" type="search" placeholder="Try biscuit, brownie, focaccia" autocomplete="off"></label>
+  </div>
+  <div class="mlist" id="mlist" aria-live="polite"></div>
   <div class="peek" id="peek" aria-hidden="true"></div>
+  <p class="mnote">No prices are listed online yet. Everyday prices are at the counter.</p>
 </section>
 
 <!-- CUSTOM CAKES -->
