@@ -70,37 +70,30 @@ const go=()=>{document.body.classList.add('ready');if(!RM)intro={t0:performance.
 if(RM){document.body.classList.add('ready');document.documentElement.classList.remove('js');render()}
 else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
 
-/* ---------- in the case ---------- */
+/* ---------- in the case: four poster panels ---------- */
 const PRODUCTS=[
- {id:'slices',k:'slice',name:'Cake slices',src:'assets/img/slice.webp',w:690,h:820,alt:'Tall slice of red velvet layer cake with cream cheese frosting',
-  desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today's.",parts:['Four layers, scratch-made sponge','Cream cheese frosting','Red velvet crumbs on top','Boxed by the slice']},
- {id:'cinnamon',k:'cinnamon',name:'Cinnamon buns',src:'assets/img/cinnamon.webp',w:820,h:749,alt:'Cinnamon bun covered in thick white icing',
-  desc:'Soft dough rolled up with cinnamon sugar and butter, then iced while warm. Some days they are gone by noon.',parts:['Thick icing, all over','Cinnamon sugar and butter swirl','Soft, pillowy dough','Big enough to share']},
- {id:'chewies',k:'chewies',name:'Chewies and brownies',src:'assets/img/chewies.webp',w:731,h:820,alt:'Stack of a red velvet chewie, a Charleston chewie, a brownie and a chocolate chunk cookie',
-  desc:'Charleston chewies, red velvet chewies, fudgy brownies and cookies, baked in small batches. Mix a box for the office.',parts:['Charleston chewie','Red velvet chewie','Fudgy brownie','Chocolate chunk cookie']},
- {id:'biscuits',k:'biscuit',name:'Saturday biscuits',src:'assets/img/biscuit.webp',w:820,h:682,alt:'Square bacon jalapeño cheddar biscuits, one pulled open',sat:true,
-  desc:'Square, craggy biscuits with bacon, jalapeño and sharp cheddar baked right in. Saturdays only, alongside the sticky buns.',parts:['Crispy bacon','Jalapeño','Sharp cheddar','Flaky layers inside']}];
+ {id:'slices',name:'Cake slices',src:'assets/img/slice.webp',w:690,h:820,alt:'Slice of red velvet layer cake with cream cheese frosting',
+  desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today's.",inside:'Four layers, cream cheese frosting, red velvet crumbs',t:{w:'33%',x:'9%',y:'9%',r:'-4deg'}},
+ {id:'cinnamon',name:'Cinnamon buns',src:'assets/img/cinnamon.webp',w:820,h:749,alt:'Cinnamon bun covered in thick white icing',
+  desc:'Soft dough rolled up with cinnamon sugar and butter, then iced while warm. Some days they are gone by noon.',inside:'Thick icing, cinnamon sugar swirl, big enough to share',t:{w:'92%',x:'-18%',y:'-14%',r:'9deg'}},
+ {id:'chewies',name:'Chewies and brownies',src:'assets/img/chewies.webp',w:731,h:820,alt:'Stack of a red velvet chewie, a Charleston chewie, a brownie and a chocolate chunk cookie',
+  desc:'Charleston chewies, red velvet chewies, fudgy brownies and cookies, baked in small batches. Mix a box for the office.',inside:'Charleston, red velvet, brownie, chocolate chunk',t:{w:'58%',x:'-12%',y:'-12%',r:'-8deg'}},
+ {id:'biscuits',name:'Saturday biscuits',src:'assets/img/biscuit.webp',w:820,h:682,alt:'Square bacon jalapeño cheddar biscuits, one pulled open',sat:true,
+  desc:'Square, craggy biscuits with bacon, jalapeño and sharp cheddar baked right in. Saturdays only, next to the sticky buns.',inside:'Bacon, jalapeño, sharp cheddar, flaky layers',t:{w:'60%',x:'-5%',y:'-12%',r:'5deg'}}];
 const pStatus=p=>{const{d}=now();if(S.sold[p.id])return{t:'Sold out today',k:'out'};if(S.closed||!HRS(d))return{t:p.sat?'Saturdays only':'Back '+DN[nextOpen(d)],k:''};
   if(p.sat)return d===6?{t:'In the case today',k:'in'}:{t:'Saturdays only',k:''};return{t:'In the case today',k:'in'}};
-const list=$('caseList'),stage=$('caseStage');let sel=0;
-list.innerHTML=PRODUCTS.map((p,i)=>`<button type="button" class="ci" role="tab" id="ct-${p.id}" aria-controls="caseStage" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-i="${i}"><span class="nm">${p.name}</span><span class="st" data-st="${p.id}"><i aria-hidden="true"></i><span></span></span></button>`).join('');
-stage.setAttribute('role','tabpanel');
-stage.innerHTML=`<div class="shots">${PRODUCTS.map((p,i)=>`<div class="shot${i===0?' on':''}" data-i="${i}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${i===0?p.alt:''}" loading="${i===0?'eager':'lazy'}" draggable="false"></div>`).join('')}</div>
-  <div class="about" id="about"><p class="fade" id="aboutP"></p><ul class="fade" id="aboutL" aria-label="What's in it"></ul></div>`;
-const fillAbout=p=>{$('aboutP').textContent=p.desc;$('aboutL').innerHTML=p.parts.map(t=>`<li>${t}</li>`).join('');stage.setAttribute('aria-labelledby','ct-'+p.id)};
-fillAbout(PRODUCTS[0]);
-const select=(i,focus)=>{i=(i+PRODUCTS.length)%PRODUCTS.length;if(i===sel){if(focus)$$('.ci')[i].focus();return}const prev=sel;sel=i;
-  $$('.ci').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(focus)$$('.ci')[i].focus();
-  if(matchMedia('(max-width:860px)').matches)$$('.ci')[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest',inline:'center'});
-  $$('.shot').forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('was',j===prev);const im=s.querySelector('img');im.alt=j===i?PRODUCTS[j].alt:''});
-  const ab=$('about');ab.classList.add('swap');clearTimeout(ab._t);ab._t=setTimeout(()=>{fillAbout(PRODUCTS[i]);ab.classList.remove('swap')},RM?0:220)};
-list.addEventListener('click',e=>{const b=e.target.closest('.ci');if(b)select(+b.dataset.i)});
-list.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.ci');if(b)select(+b.dataset.i)});
-list.addEventListener('keydown',e=>{const k=e.key;if(/Arrow(Down|Right)/.test(k)){e.preventDefault();select(sel+1,true)}else if(/Arrow(Up|Left)/.test(k)){e.preventDefault();select(sel-1,true)}else if(k==='Home'){e.preventDefault();select(0,true)}else if(k==='End'){e.preventDefault();select(PRODUCTS.length-1,true)}});
-{let sx=0,sy=0,on=false;stage.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY},{passive:true});
- stage.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)select(sel+(dx<0?1:-1))});
- stage.addEventListener('pointercancel',()=>on=false)}
-const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-st="${p.id}"]`),s=pStatus(p);el.className='st '+s.k;el.querySelector('span').textContent=s.t});
+$('caseGrid').innerHTML=PRODUCTS.map(p=>`<article class="tile t-${p.id}" aria-labelledby="tn-${p.id}" style="--w:${p.t.w};--x:${p.t.x};--y:${p.t.y};--r:${p.t.r}">
+  <p class="tst" data-st="${p.id}"><i aria-hidden="true"></i><span></span></p>
+  <h3 id="tn-${p.id}">${p.name}</h3>
+  <p class="tdesc">${p.desc}</p>
+  <p class="tin">${p.inside}</p>
+  <img src="${p.src}" width="${p.w}" height="${p.h}" alt="${p.alt}" loading="lazy" draggable="false">
+</article>`).join('');
+/* the treat leans toward the pointer */
+if(!RM)$$('.tile').forEach(t=>{const im=t.querySelector('img');
+  t.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=t.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;im.style.setProperty('--mx',(dx*22).toFixed(1)+'px');im.style.setProperty('--my',(dy*18).toFixed(1)+'px');im.style.setProperty('--mr',(dx*4).toFixed(2)+'deg')});
+  t.addEventListener('pointerleave',()=>{im.style.setProperty('--mx','0px');im.style.setProperty('--my','0px');im.style.setProperty('--mr','0deg')})});
+const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-st="${p.id}"]`),s=pStatus(p);el.className='tst '+s.k;el.querySelector('span').textContent=s.t});
 
 /* ---------- menu ---------- */
 const ART={cinnamon:'assets/img/cinnamon.webp',slice:'assets/img/slice.webp',chewies:'assets/img/chewies.webp',biscuit:'assets/img/biscuit.webp'};
