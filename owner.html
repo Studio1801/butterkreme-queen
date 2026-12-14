@@ -780,20 +780,28 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .pvs .pvh i{font-style:normal;display:inline-flex;align-items:center;gap:6px;font:12px Figtree,sans-serif;color:#2f7d57;font-weight:700}
 .pvs .pvh i::before{content:"";width:8px;height:8px;border-radius:50%;background:#2f7d57;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
-.devs{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:end}
-.brw{border-radius:16px;background:#2e1a1f;padding:0 0 0;overflow:hidden}
-.brw .bar{display:flex;align-items:center;gap:6px;padding:10px 12px}
-.brw .bar i{width:10px;height:10px;border-radius:50%;background:#5a3a42}
-.brw .bar span{flex:1;margin-left:8px;background:#46282f;color:#e9d3cf;border-radius:99px;font-size:11.5px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvh .pvt{display:inline-flex;gap:2px;padding:4px;border-radius:14px;background:#efe6e1}
+.pvt button{border:0;background:transparent;border-radius:10px;padding:8px 14px;font:600 13.5px/1 Figtree,sans-serif;color:var(--soft);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.pvt button:hover{color:var(--ink)}
+.pvt button[aria-checked=true]{background:#fffdfc;color:var(--ink);box-shadow:0 1px 2px rgba(58,29,36,.12),0 4px 10px -6px rgba(58,29,36,.3)}
+.pvh span i{margin-left:8px}
+.pvstage{display:grid;place-items:start center;padding:20px;border-radius:22px;background:#f3ece8;min-height:420px}
+.pvdev{width:100%;overflow:hidden;background:#2e1a1f;border-radius:14px;box-shadow:0 2px 4px rgba(58,29,36,.12),0 30px 50px -30px rgba(58,29,36,.55);transition:width .55s cubic-bezier(.22,1,.36,1),padding .55s cubic-bezier(.22,1,.36,1),border-radius .55s}
+.pvdev .bar{display:flex;align-items:center;gap:6px;padding:10px 12px}
+.pvdev .bar i{width:10px;height:10px;border-radius:50%;background:#5a3a42}
+.pvdev .bar span{flex:1;margin-left:8px;background:#46282f;color:#e9d3cf;border-radius:99px;font-size:11.5px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvdev .bar a{color:#e9d3cf;text-decoration:none;font-size:14px;padding:0 4px}
 .vp{position:relative;overflow:hidden;background:#fbefe0}
-.vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#2e1a1f}
-.brw .vp{aspect-ratio:1280/800}
-.iph{border-radius:34px;background:#1d1013;padding:9px;position:relative}
-.iph::before{content:"";position:absolute;z-index:2;left:50%;top:15px;width:70px;height:18px;margin-left:-35px;border-radius:99px;background:#1d1013}
-.iph .vp{aspect-ratio:390/844;border-radius:26px}
+.vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fcf7f5}
+.pvdev .vp{aspect-ratio:1280/800}
+.pvdev[data-dev=tab]{width:min(100%,520px);padding:14px;border-radius:32px;background:#1d1013}
+.pvdev[data-dev=tab] .bar,.pvdev[data-dev=ph] .bar{display:none}
+.pvdev[data-dev=tab] .vp{aspect-ratio:820/1180;border-radius:18px}
+.pvdev[data-dev=ph]{position:relative;width:min(100%,300px);padding:10px;border-radius:42px;background:#1d1013}
+.pvdev[data-dev=ph] .vp{aspect-ratio:390/844;border-radius:32px}
 .pvnote{font-size:12.5px;color:var(--soft);margin:10px 0 0}
 @media(max-width:1180px){.sgrid{grid-template-columns:1fr}.pvs{position:static}}
-@media(max-width:700px){.devs{grid-template-columns:1fr}.brw{display:none}.iph{max-width:260px;margin:0 auto}.snum{grid-template-columns:1fr 1fr}.snum div:last-child{grid-column:1/-1}}
+@media(max-width:700px){.pvstage{padding:12px}.pvh{flex-wrap:wrap;gap:10px}.snum{grid-template-columns:1fr 1fr}.snum div:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1693,18 +1701,22 @@ const sSet=o=>{try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}docume
 const CASE=[['cinnamon','Cinnamon buns','Every day'],['slices','Cake slices','Every day'],['chewies','Chewies','Every day'],['brownies','Brownies','Every day'],['cookies','Cookies','Every day'],['pound','Pound cakes','Every day'],['pudding','Bread pudding','Every day'],['cheesecake','Cheesecakes','Every day'],['focaccia','Focaccia','Fridays'],['sticky','Sticky buns','Saturdays'],['biscuits','Bacon jalapeño cheddar biscuits','Saturdays']];
 const SAYS=['Fresh cake slices just went in','Focaccia Friday','Sticky buns and biscuits today','Running low, come soon','Holiday menu is up'];
 const sBadge=()=>{const n=Object.values(sGet().sold).filter(Boolean).length,b=$('soldNb');if(b){b.hidden=!n;b.textContent=n+' out'}};
-const sScale=()=>{document.querySelectorAll('#v-site .vp').forEach(v=>{const f=v.querySelector('iframe'),W=+f.dataset.w,H=+f.dataset.h,k=v.clientWidth/W;f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${k})`})};
+const DEV={pc:[1280,800],tab:[820,1180],ph:[390,844]};
+const pvDev=()=>{try{return localStorage.getItem('bkq-pvdev')||'pc'}catch(e){return'pc'}};
+const sScale=()=>{document.querySelectorAll('#v-site .vp').forEach(v=>{const f=v.querySelector('iframe'),d=v.closest('.pvdev'),[W,H]=DEV[d?d.dataset.dev:'pc'],k=v.clientWidth/W;f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${k})`})};
+const setDev=k=>{try{localStorage.setItem('bkq-pvdev',k)}catch(e){}const d=$('pvdev');if(!d)return;d.dataset.dev=k;document.querySelectorAll('[data-dev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.dev===k));
+  const t0=performance.now(),loop=()=>{sScale();if(performance.now()-t0<700)requestAnimationFrame(loop)};loop()};
 const renderSite=()=>{const v=$('v-site');if(!v)return;const S=sGet(),out=CASE.filter(([id])=>S.sold[id]).length;
   if(!v.dataset.built){v.dataset.built=1;
     v.innerHTML=`<div class="vhead"><div><p class="sk2" id="sdate"></p><h1>Website</h1><p class="sub">What customers see on your website today. Change it here and the site updates right away.</p></div><div class="ctl"><a class="btn" href="/" target="_blank" rel="noopener">Open your website &#8599;</a></div></div>
     <div class="snum" id="snum"></div>
     <div class="sgrid"><div id="sed"></div>
-      <div class="pvs"><div class="pvh"><span>What customers see right now</span><i>Live</i></div>
-        <div class="devs"><div class="brw"><div class="bar"><i></i><i></i><i></i><span>butterkremequeen.com</span></div><div class="vp"><iframe title="Website on a computer" src="/#menu" data-w="1280" data-h="800" loading="lazy" tabindex="-1"></iframe></div></div>
-        <div class="iph"><div class="vp"><iframe title="Website on a phone" src="/" data-w="390" data-h="844" loading="lazy" tabindex="-1"></iframe></div></div></div>
+      <div class="pvs"><div class="pvh"><span>Preview <i>Live</i></span>
+          <div class="pvt" role="radiogroup" aria-label="Preview size">${[['pc','Computer'],['tab','Tablet'],['ph','Phone']].map(([k,n])=>`<button type="button" role="radio" data-dev="${k}" aria-checked="${pvDev()===k}">${n}</button>`).join('')}</div></div>
+        <div class="pvstage"><div class="pvdev" id="pvdev" data-dev="${pvDev()}"><div class="bar"><i></i><i></i><i></i><span>butterkremequeen.com</span><a href="/" target="_blank" rel="noopener" aria-label="Open the website in a new tab">&#8599;</a></div><div class="vp"><iframe title="Your website preview" src="/" loading="lazy" tabindex="-1"></iframe></div></div></div>
         <p class="pvnote">Mark something sold out and watch the menu and the treat's sticker change. In this demo the changes stay in this browser.</p></div></div>`;
     addEventListener('resize',sScale);
-    v.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const S=sGet();
+    v.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.dev){setDev(t.dataset.dev);return}const S=sGet();
       if(t.dataset.sold){const id=t.dataset.sold,was=!!S.sold[id];S.sold[id]=!was;sSet(S);renderSite();const n=CASE.find(c=>c[0]===id)[1];try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}
         toast(was?`${n} back in the case on your website.`:`${n} marked sold out. Customers see it now.`,()=>{const T=sGet();T.sold[id]=was;sSet(T);renderSite()});return}
       if(t.id==='sclosed'){S.closed=!S.closed;sSet(S);renderSite();toast(S.closed?'Website now says you are closed today.':'Website back to your usual hours.');return}
