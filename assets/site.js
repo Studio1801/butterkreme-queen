@@ -53,10 +53,6 @@ const tick=t=>{const dt=Math.min(3,(t-(lastT||t))/16.67)||1;lastT=t;
 const center=()=>{const r=tt.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const angAt=(x,y,c)=>Math.atan2(y-c[1],x-c[0])*180/Math.PI;
 const hideHint=()=>{};
-/* the dial: 120 ticks, longer every 15 and 30 degrees */
-{let h='<circle cx="50" cy="50" r="49.2"/>';for(let i=0;i<120;i++){const a=i*3*Math.PI/180,k=i%10===0?'t30':i%5===0?'t5':'t',r0=k==='t30'?45.6:k==='t5'?46.8:47.6,r1=49.2;
-  h+=`<line class="${k}" x1="${(50+r0*Math.sin(a)).toFixed(2)}" y1="${(50-r0*Math.cos(a)).toFixed(2)}" x2="${(50+r1*Math.sin(a)).toFixed(2)}" y2="${(50-r1*Math.cos(a)).toFixed(2)}"/>`}
-  $('ttDial').innerHTML=h;if(RM)$('ttDial').classList.add('on')}
 /* the pointer: the cake tilts toward it, its shine and shadow shift, and the name's shadow follows like a light */
 const wrap=$('ttWrap'),tilt=$('ttTilt'),chip=$('ttChip'),wm=document.querySelector('.wordmark'),heroEl=$('hero');
 let pt={x:0,y:0},cur={x:0,y:0},chipOn=false;
