@@ -72,7 +72,7 @@ else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,ne
 
 /* ---------- in the case ---------- */
 const PRODUCTS=[
- {id:'slices',k:'slice',name:'Cake slices',src:'assets/img/slice.webp',w:640,h:820,alt:'Tall slice of red velvet layer cake with cream cheese frosting',
+ {id:'slices',k:'slice',name:'Cake slices',src:'assets/img/slice.webp',w:690,h:820,alt:'Tall slice of red velvet layer cake with cream cheese frosting',
   desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today's.",parts:['Four layers, scratch-made sponge','Cream cheese frosting','Red velvet crumbs on top','Boxed by the slice']},
  {id:'cinnamon',k:'cinnamon',name:'Cinnamon buns',src:'assets/img/cinnamon.webp',w:820,h:749,alt:'Cinnamon bun covered in thick white icing',
   desc:'Soft dough rolled up with cinnamon sugar and butter, then iced while warm. Some days they are gone by noon.',parts:['Thick icing, all over','Cinnamon sugar and butter swirl','Soft, pillowy dough','Big enough to share']},
