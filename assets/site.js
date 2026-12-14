@@ -171,7 +171,7 @@ $('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$(
   const b=$('qsend');b.disabled=true;b.innerHTML='<span class="spinner" aria-hidden="true"></span>Sending';
   setTimeout(()=>{const g=+gr.value,dt=fmt(new Date(qd.value+'T12:00')),ev=$('qv').value.trim();
     const body=encodeURIComponent(`Hi Jackie,\n\nI'd like a catering quote for ${g} people on ${dt}${ev?' ('+ev+')':''}.\n\nThanks,\n${n.value.trim()}`);
-    $('quote').hidden=true;const dn=$('qdone');dn.hidden=false;
+    $('toast').classList.remove('on');$('quote').hidden=true;const dn=$('qdone');dn.hidden=false;
     dn.innerHTML=`<h3>Request ready.</h3><p>Catering for ${g} people on ${dt}${ev?', '+esc(ev):''}. Jackie replies within 48 business hours.</p>
       <div class="acts"><a class="btn" href="mailto:butterkremequeen@gmail.com?subject=${encodeURIComponent('Catering quote, '+dt)}&body=${body}">Send it by email now</a><button type="button" class="tlink" id="again" style="background:none;border:0;cursor:pointer;padding:0">Plan another event</button></div>`;
     dn.querySelector('h3').setAttribute('tabindex','-1');dn.querySelector('h3').focus();
