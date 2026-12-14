@@ -17,7 +17,7 @@
 <!-- opening act -->
 <div class="curtain" id="curtain" aria-hidden="true">
   <svg class="ca" viewBox="0 0 1000 500"><path d="M0 500A500 500 0 0 1 1000 500Z" fill="#e8b4b8"/></svg>
-  <div class="cplates"><canvas class="cp" data-c="1"></canvas><canvas class="cp" data-c="0"></canvas><canvas class="cp" data-c="2"></canvas></div>
+  <div class="cplates"><img class="cp" data-c="1" src="assets/img/cake-birthday.webp" alt="" width="720" height="720"><img class="cp" data-c="0" src="assets/img/cake-custom.webp" alt="" width="720" height="720"><img class="cp" data-c="2" src="assets/img/cake-celebration.webp" alt="" width="720" height="720"></div>
   <div class="cw" id="cw">ButterKreme Queen</div><span class="cskip">TAP TO SKIP</span>
 </div>
 
@@ -47,13 +47,12 @@
         <svg class="arch" viewBox="0 0 1000 520" aria-hidden="true"><defs><path id="at0" d="M 62 520 A 438 438 0 0 1 938 520"/></defs>
           <path d="M0 520A500 500 0 0 1 1000 520Z" fill="#fbefe0"/><path d="M 26 520 A 474 474 0 0 1 974 520" fill="none" stroke="#9e3b4d" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
           <text><textPath href="#at0" startOffset="50%" text-anchor="middle">CAKES ✦ COOKIES ✦ CINNAMON BUNS ✦ SAVORIES ✦ CHEWIES ✦ FOCACCIA ✦ CHEESECAKE</textPath></text></svg>
-        <button type="button" class="plate p-l" data-plate="1" data-go="1"><canvas></canvas><span class="pn">Birthday cakes</span></button>
-        <button type="button" class="plate p-c" data-plate="0"><canvas></canvas><span class="pn">Custom cakes</span></button>
-        <button type="button" class="plate p-r" data-plate="2" data-go="2"><canvas></canvas><span class="pn">Celebration cakes</span></button>
+        <button type="button" class="plate p-l" data-plate="1"><img src="assets/img/cake-birthday.webp" alt="Chocolate birthday cake with white buttercream shells, cherries and Happy Bday piped on top" width="720" height="720"><span class="pn">Birthday cakes</span></button>
+        <button type="button" class="plate p-c" data-plate="0"><img src="assets/img/cake-custom.webp" alt="Blush pink buttercream custom cake with fresh peonies, macarons and gold leaf" width="720" height="720" fetchpriority="high"><span class="pn">Custom cakes</span></button>
+        <button type="button" class="plate p-r" data-plate="2"><img src="assets/img/cake-celebration.webp" alt="Red velvet celebration cake with cream cheese frosting and red velvet crumbs" width="720" height="720"><span class="pn">Celebration cakes</span></button>
         <span class="stk stk-pill" id="todayPill">Made from scratch daily</span>
         <span class="stk stk-star"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="burst" fill="#e0b04a"/></svg><b id="liveHrs">Open Wed to Sat</b></span>
-        <span class="stk stk-tap">Tap a cake to pipe it</span>
-        <p class="smp">Cakes drawn for the demo. Jackie's own photos go here.</p>
+        <p class="smp">AI-generated photos in Jackie's style for the demo. Her own photos go here at launch.</p>
       </article>
     </div>
     <button type="button" class="sarr prev" id="sprev" aria-label="Previous">&#8249;</button>
@@ -82,7 +81,7 @@
   </div>
   <div class="mlist" id="mlist" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
   <div class="peek" id="peek" aria-hidden="true"></div>
-  <p class="mnote">No prices are listed online yet. Everyday prices are at the counter. Drawings stand in for Jackie's photos until launch.</p>
+  <p class="mnote">No prices are listed online yet. Everyday prices are at the counter. Photos are AI-generated in Jackie's style until her own go in.</p>
 </section>
 
 <!-- CUSTOM CAKES -->
@@ -160,7 +159,7 @@
     <div><b>Find us</b><p>7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</p></div>
     <div><b>Hours</b><p>Wed to Fri 11am to 6pm<br>Saturday 10am to 5pm</p></div>
     <div><b>Talk to us</b><p><a href="tel:+18038620037">(803) 862-0037</a><br><a href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
-    <div><b>Follow</b><p><a href="https://www.instagram.com/butterkremequeen/" target="_blank" rel="noopener">Instagram @butterkremequeen</a><br><a href="/order">Order a cake</a></p></div>
+    <div><b>Follow</b><p><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram @butterkremequeen_bakes_bakery</a><br><a href="/order">Order a cake</a></p></div>
   </div>
   <div class="fbot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery.</span><span><a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="#top">Back to top</a></span></div>
 </footer>
@@ -169,7 +168,6 @@
 <!-- dish reveal sheet (phones) -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/cakes.js"></script>
 <script src="assets/art.js"></script>
 <script src="assets/site.js"></script>
 </body>

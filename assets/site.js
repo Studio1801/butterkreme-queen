@@ -21,10 +21,10 @@ const todayMsg=()=>{if(S.special)return S.special;const{d}=now();if(S.closed)ret
 
 /* ---------- products ---------- */
 const PRODUCTS=[
- {id:'slices',k:'slice',name:'Cake slices',ink:'Sold by the slice',verb:'Cut a slice',bg:'#f6cfd6',arch:'#d98c9c',curve:'CAKE SLICES ✦ FLAVORS CHANGE ✦ CHECK INSTAGRAM ✦ CAKE SLICES ✦',desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavors change, so check Instagram for today's.",parts:['Buttercream rosettes','Buttercream frosting','Sponge, from scratch','Filling of the day','Second sponge layer','Boxed by the slice']},
- {id:'cinnamon',k:'cinnamon',name:'Cinnamon buns',ink:'Gone by noon, some days',verb:'Pull it apart',bg:'#f0c48f',arch:'#c27a3c',curve:'CINNAMON BUNS ✦ ICED ✦ EVERY DAY WE OPEN ✦ CINNAMON BUNS ✦',desc:'Soft dough rolled up with cinnamon sugar and butter, then iced on top. Come early for these.',parts:['Icing on top','Cinnamon swirl','Cinnamon sugar','Butter','Soft dough','Paper liner, ready to go']},
- {id:'chewies',k:'chewies',name:'Chewies and brownies',ink:'Grab a few for the car',verb:'Unstack it',bg:'#e7cfae',arch:'#8a5a3a',curve:'CHEWIES ✦ COOKIES ✦ BROWNIES ✦ CHEWIES ✦ COOKIES ✦',desc:'Chewies, cookies and brownies, baked in small batches. Mix a box for the office.',parts:['Chewie','Cookie','Brownie','Cookie of the day','Parchment for the box']},
- {id:'biscuits',k:'biscuit',name:'Saturday biscuits',ink:'Saturdays only',verb:'Split it open',bg:'#d6dca8',arch:'#8f9a4e',curve:'SATURDAYS ONLY ✦ BACON ✦ JALAPENO ✦ CHEDDAR ✦ STICKY BUNS ✦',desc:'Bacon jalapeño cheddar biscuits and sticky buns, Saturdays only. Sometimes another special takes their place, so check social media.',parts:['Flaky biscuit top','Cheddar','Bacon','Jalapeño','Biscuit base','Saturdays only'],sat:true}];
+ {id:'slices',k:'slice',name:'Cake slices',ink:'Sold by the slice',verb:'See the layers',bg:'#f6cfd6',arch:'#d98c9c',curve:'CAKE SLICES ✦ FLAVORS CHANGE ✦ CHECK INSTAGRAM ✦ CAKE SLICES ✦',desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavors change, so check Instagram for today's.",parts:['Red velvet crumbs on top','Cream cheese frosting','Four layers tall','Scratch-made sponge','Flavor changes daily','Boxed by the slice'],zoom:'50% 60%',zs:1.08},
+ {id:'cinnamon',k:'cinnamon',name:'Cinnamon buns',ink:'Gone by noon, some days',verb:'See the swirl',bg:'#f0c48f',arch:'#c27a3c',curve:'CINNAMON BUNS ✦ ICED ✦ EVERY DAY WE OPEN ✦ CINNAMON BUNS ✦',desc:'Soft dough rolled up with cinnamon sugar and butter, then iced on top. Come early for these.',parts:['Thick icing, all over','Cinnamon swirl','Cinnamon sugar and butter','Soft, pillowy dough','Big enough to share'],zoom:'45% 62%',zs:1.22},
+ {id:'chewies',k:'chewies',name:'Chewies and brownies',ink:'Grab a few for the car',verb:'See the stack',bg:'#e7cfae',arch:'#8a5a3a',curve:'CHEWIES ✦ COOKIES ✦ BROWNIES ✦ CHEWIES ✦ COOKIES ✦',desc:'Chewies, cookies and brownies, baked in small batches. Mix a box for the office.',parts:['Red velvet chewie','Charleston chewie','Fudgy brownie','Chocolate chunk cookie','Mix a box for the office'],zoom:'50% 50%',zs:1.14},
+ {id:'biscuits',k:'biscuit',name:'Saturday biscuits',ink:'Saturdays only',verb:'Split it open',bg:'#d6dca8',arch:'#8f9a4e',curve:'SATURDAYS ONLY ✦ BACON ✦ JALAPENO ✦ CHEDDAR ✦ STICKY BUNS ✦',desc:'Bacon jalapeño cheddar biscuits and sticky buns, Saturdays only. Sometimes another special takes their place, so check social media.',parts:['Golden, craggy top','Sharp cheddar','Crispy bacon','Jalapeño','Flaky layers inside','Saturdays only'],sat:true,zoom:'38% 62%',zs:1.22}];
 const pStatus=p=>{const{d}=now();if(S.sold[p.id])return{t:'Sold out today',out:true};if(S.closed||!HRS(d))return{t:'Back '+(S.closed?'soon':'Wed'),out:false};if(p.sat)return d===6?{t:'Out now, Saturday',out:false}:{t:'Next one Saturday',out:false};return{t:'In the case today',out:false}};
 
 const burst=(r1=48,r2=39,n=24)=>[...Array(n)].map((_,i)=>{const a=i*Math.PI/(n/2),r=i%2?r2:r1;return(50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1)}).join(' ');
@@ -36,7 +36,7 @@ PRODUCTS.forEach((p,n)=>{const i=n+1,a=document.createElement('article');a.class
   a.innerHTML=`<svg class="parch" viewBox="0 0 1000 520" aria-hidden="true"><defs><path id="pa${i}" d="M 60 520 A 440 440 0 0 1 940 520"/></defs><path d="M0 520A500 500 0 0 1 1000 520Z" fill="${p.arch}"/><text><textPath href="#pa${i}" startOffset="50%" text-anchor="middle">${p.curve}</textPath></text></svg>
   <div class="ptxt"><h2>${p.name}</h2><span class="ink">${p.ink}</span><p class="pdesc">${p.desc}</p><button type="button" class="btn verb" data-verb="${i}">${p.verb}</button></div>
   <span class="stk pstar" data-ps="${p.id}"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${burst()}" fill="#e0b04a"/></svg><b></b></span>
-  <div class="objw" style="--mid:${(p.parts.length-1)/2}">${BKQArt.svg(p.k,p.name+', drawing')}</div>
+  <div class="objw" style="--zo:${p.zoom||'50% 50%'};--zs:${p.zs||1.2}">${BKQArt.img(p.k)}</div>
   <ol class="callouts" aria-label="What's inside">${p.parts.map((t,j)=>`<li style="--i:${j}"><i>${String(j+1).padStart(2,'0')}</i><span></span><b>${t}</b></li>`).join('')}</ol>`;
   track.appendChild(a);split(a.querySelector('h2'))});
 const paintStatus=()=>{$$('[data-ps]').forEach(el=>{const p=PRODUCTS.find(x=>x.id===el.dataset.ps),s=pStatus(p);el.querySelector('b').textContent=s.t;el.classList.toggle('out',s.out)});
@@ -63,31 +63,13 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',e=>{}));
 /* signature: open the treat into its layers */
 track.addEventListener('click',e=>{const v=e.target.closest('[data-verb]');if(!v)return;const p=v.closest('.pan');const o=p.classList.toggle('open');hero.classList.toggle('opened',o);buzz();const P=PRODUCTS[+v.dataset.verb-1];v.textContent=o?'Put it back':P.verb});
 
-/* ---------- hero cakes, piped live (same drawings as the order page) ---------- */
-const heartPts=n=>[...Array(n)].map((_,i)=>{const a=i/(n-1)*Math.PI*2,x=16*Math.sin(a)**3,y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));return[+(.5+x/16*.3).toFixed(3),+(.52+y/17*.3).toFixed(3)]});
-const circ=(n,r)=>[...Array(n)].map((_,i)=>{const a=i/(n-1)*Math.PI*2-Math.PI/2;return[+(.5+r*Math.cos(a)).toFixed(3),+(.5+r*Math.sin(a)).toFixed(3)]});
-const PIPES=[['#ffffff','#e0b04a','#9e3b4d'],['#fff4e0','#f3c2cd','#e0b04a'],['#e98aa3','#ffffff','#9e3b4d']];
-const CAKES=[
- {shape:'Heart',base:'#f2b8c4',text:'',pipe:heartPts(70),pw:.032,st:[{k:'crown',x:.5,y:.22,s:.16,c:'#cfa63b'},{k:'bow',x:.29,y:.6,s:.11,c:'#ffffff'},{k:'bow',x:.71,y:.6,s:.11,c:'#ffffff'},{k:'pearl',x:.4,y:.72,s:.07,c:'#cfa63b'},{k:'pearl',x:.5,y:.76,s:.07,c:'#cfa63b'},{k:'pearl',x:.6,y:.72,s:.07,c:'#cfa63b'}]},
- {shape:'Round',base:'#6a3f28',text:'Happy Bday',pipe:circ(64,.34),pw:.04,st:[{k:'cherry',x:.5,y:.2,s:.1},{k:'cherry',x:.8,y:.5,s:.1},{k:'cherry',x:.5,y:.8,s:.1},{k:'cherry',x:.2,y:.5,s:.1}]},
- {shape:'Round',base:'#f6df9a',text:'Congrats!',pipe:circ(64,.34),pw:.04,st:[{k:'bow',x:.5,y:.26,s:.12,c:'#e98aa3'},{k:'pearl',x:.3,y:.72,s:.07,c:'#ffffff'},{k:'pearl',x:.5,y:.76,s:.07,c:'#ffffff'},{k:'pearl',x:.7,y:.72,s:.07,c:'#ffffff'}]}];
-const back=t=>{t=Math.min(1,Math.max(0,t));const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-const cv=[0,1,2].map(n=>$$(`.plate[data-plate="${n}"] canvas`)[0]),st=CAKES.map(()=>({t0:null,ci:0}));
-const drawCake=(c,i,el)=>{const r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dp);if(!W)return true;if(c.width!==W){c.width=W;c.height=W}
-  const p=CAKES[i],k=Math.max(2,Math.ceil(p.pipe.length*Math.min(1,el/900))),ops=[{t:'pipe',c:PIPES[i][st[i].ci%3],s:p.pw,p:p.pipe.slice(0,k)}];
-  p.st.forEach((o,j)=>{const t=(el-900-j*140)/420;if(t<=0)return;ops.push({t:'stamp',...o,s:o.s*back(t),y:o.k==='crown'?o.y-(1-Math.min(1,t*1.4))*.25:o.y})});
-  BKQCakes.draw(c.getContext('2d'),W,{shape:p.shape,base:p.base,ops},el>800?p.text:'');return el>=900+p.st.length*140+420};
-let raf=0;const loop=t=>{let done=true;cv.forEach((c,i)=>{const s=st[i];if(!drawCake(c,i,s.t0==null?1e9:t-s.t0))done=false});raf=done?0:requestAnimationFrame(loop)};
-const pipe=(i,delay=0)=>{st[i].t0=RM?-1e9:performance.now()+delay;if(!raf)raf=requestAnimationFrame(loop)};
-$$('.plate').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.plate;st[i].ci++;pipe(i);buzz()}));
-addEventListener('resize',()=>cv.forEach((c,i)=>drawCake(c,i,1e9)));
-/* curtain plates */
-$$('.cp').forEach(c=>{const i=+c.dataset.c,r=c.getBoundingClientRect(),W=Math.round(r.width*Math.min(2,devicePixelRatio||1))||200;c.width=c.height=W;const p=CAKES[i];BKQCakes.draw(c.getContext('2d'),W,{shape:p.shape,base:p.base,ops:[{t:'pipe',c:PIPES[i][0],s:p.pw,p:p.pipe},...p.st.map(o=>({t:'stamp',...o}))]},p.text)});
+/* ---------- hero cakes (photos) ---------- */
+$$('.plate').forEach(b=>b.addEventListener('click',()=>{b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');buzz()}));
 
 /* ---------- opening act ---------- */
 split($('wm'));const cw=$('cw');cw.innerHTML=[...cw.textContent].map((c,j)=>c===' '?' ':`<span style="--i:${j}">${c}</span>`).join('');
 const hero=$('hero'),cur2=$('curtain');let started=false;
-const start=()=>{if(started)return;started=true;hero.classList.add('go');go(0,'init');cv.forEach((_,i)=>pipe(i,RM?0:600+i*120))};
+const start=()=>{if(started)return;started=true;hero.classList.add('go');go(0,'init')};
 const lift=()=>{if(!cur2.isConnected)return;cur2.classList.add('lift');setTimeout(start,380);setTimeout(()=>cur2.remove(),1300)};
 const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
 if(RM||inFrame||scrollY>40||(location.hash&&location.hash!=='#top')||sessionStorage.getItem('bkq-seen')){cur2.remove();requestAnimationFrame(()=>requestAnimationFrame(start))}

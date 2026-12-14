@@ -209,8 +209,10 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 .arch text{font:17px "Paytone One",sans-serif;letter-spacing:.14em;fill:#9e3b4d}
 .plate{position:absolute;bottom:0;pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;
   transform:translateY(70%) rotate(-120deg) scale(.6);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.5,1),opacity .4s}
-.plate canvas{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.plate:hover canvas{transform:rotate(14deg)}.plate:active canvas{transform:rotate(14deg) scale(.95)}
+.plate img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(46,26,31,.28)) drop-shadow(0 3px 3px rgba(46,26,31,.16));transition:transform .5s cubic-bezier(.3,1.6,.5,1);-webkit-user-drag:none;user-select:none}
+.plate:hover img{transform:rotate(10deg) scale(1.02)}.plate:active img{transform:rotate(10deg) scale(.96)}
+.plate.spin img{animation:plateSpin .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes plateSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 .p-c{width:min(40vw,47vh);height:min(40vw,47vh);left:50%;margin-left:calc(min(40vw,47vh)/-2);bottom:max(2vh,10px);transition-delay:.5s;z-index:3}
 .p-l,.p-r{width:min(29vw,34vh);height:min(29vw,34vh);bottom:max(1vh,6px);z-index:2}
 .p-l{left:-3vw;transition-delay:.62s}.p-r{right:-3vw;transition-delay:.72s}
@@ -223,12 +225,11 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 .hst-star svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 30s linear infinite}
 .hst-star b{position:relative;width:84px;text-align:center;font:15px/1.05 "Paytone One",sans-serif;color:#2e1a1f}
 .go .hst{transform:rotate(var(--r)) scale(1)}
-.hst-pipe{left:calc(50% + min(40vw,47vh)*.30);bottom:calc(max(2vh,10px) + min(40vw,47vh)*.12);background:#fbefe0;color:#2e1a1f;font:14px/1 "Paytone One",sans-serif;padding:10px 14px;border-radius:99px;transition-delay:2s;--r:6deg}
 .gobtn{position:absolute;z-index:6;left:22px;bottom:22px;display:inline-flex;align-items:center;gap:10px;background:#2e1a1f;color:#fbefe0;text-decoration:none;font:15px/1 "Paytone One",sans-serif;letter-spacing:.02em;padding:15px 20px;border-radius:99px;box-shadow:4px 5px 0 #9e3b4d;opacity:0;transform:translateY(14px);transition:opacity .5s 2s,transform .6s cubic-bezier(.22,1,.36,1) 2s,box-shadow .15s}
 .gobtn i{font-style:normal;display:inline-block;animation:nudge 1.6s cubic-bezier(.22,1,.36,1) infinite}
 .go .gobtn{opacity:1;transform:none}
 .gobtn:hover{transform:translateY(-2px) rotate(-2deg)}.gobtn:active{transform:translate(3px,4px) scale(.97);box-shadow:1px 1px 0 #9e3b4d}
-.smp{position:absolute;z-index:6;right:22px;bottom:24px;margin:0;font-size:12px;color:#5a2430;opacity:.8}
+.smp{position:absolute;z-index:6;top:calc(86px + min(8.4vw,17vh)*1.02 + 34px);left:max(4vw,calc(50% - min(8.4vw,17vh)*4.6));max-width:230px;margin:0;font-size:12px;line-height:1.35;color:#5a2430;opacity:.85}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .intro{background:#f6e4e3}.intro .hin{padding-top:46px}.intro h2{margin:0;font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:clamp(34px,5.2vw,64px);line-height:.95;letter-spacing:-.03em;max-width:900px;text-wrap:balance}
@@ -254,7 +255,6 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
   .p-l,.p-r{width:44vw;height:44vw;bottom:11vh}.p-l{left:-20vw}.p-r{right:-20vw}
   .hst-pill{left:auto;right:4vw;bottom:calc(19vh + 74vw*.9);font-size:13px;padding:10px 13px}
   .hst-star{left:3vw;bottom:calc(19vh + 74vw*.72);width:96px;height:96px}.hst-star b{font-size:13px;width:70px}
-  .hst-pipe{left:auto;right:6vw;bottom:calc(19vh + 2vw);font-size:12.5px}
   .gobtn{left:50%;transform:translate(-50%,14px);bottom:96px;white-space:nowrap}.go .gobtn{transform:translateX(-50%)}
   .gobtn:hover{transform:translateX(-50%)}.gobtn:active{transform:translate(calc(-50% + 3px),4px)}
   .smp{right:auto;left:8vw;bottom:auto;top:calc(84px + 15.2vw*1.78 + 28px);font-size:11px;max-width:70vw}
@@ -275,15 +275,14 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
       <path d="M0 520A500 500 0 0 1 1000 520Z" fill="#fbefe0"/>
       <path d="M 26 520 A 474 474 0 0 1 974 520" fill="none" stroke="#9e3b4d" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
       <text><textPath href="#archTxt" startOffset="50%" text-anchor="middle">CAKES ✦ COOKIES ✦ CINNAMON ROLLS ✦ SAVORIES ✦ CHEWIES ✦ POUND CAKE ✦ CHEESECAKE</textPath></text></svg>
-    <button type="button" class="plate p-l" data-plate="1" aria-label="Pipe the birthday cake"><canvas></canvas><span class="hpn">Birthday cakes</span></button>
-    <button type="button" class="plate p-c" data-plate="0" aria-label="Pipe the custom crown cake"><canvas></canvas><span class="hpn">Custom cakes</span></button>
-    <button type="button" class="plate p-r" data-plate="2" aria-label="Pipe the celebration cake"><canvas></canvas><span class="hpn">Celebration cakes</span></button>
+    <button type="button" class="plate p-l" data-plate="1"><img src="assets/img/cake-birthday.webp" alt="Chocolate birthday cake with white buttercream shells, cherries and Happy Bday piped on top" width="720" height="720"><span class="hpn">Birthday cakes</span></button>
+    <button type="button" class="plate p-c" data-plate="0"><img src="assets/img/cake-custom.webp" alt="Blush pink buttercream custom cake with fresh peonies, macarons and gold leaf" width="720" height="720" fetchpriority="high"><span class="hpn">Custom cakes</span></button>
+    <button type="button" class="plate p-r" data-plate="2"><img src="assets/img/cake-celebration.webp" alt="Red velvet celebration cake with cream cheese frosting and red velvet crumbs" width="720" height="720"><span class="hpn">Celebration cakes</span></button>
     <span class="hst hst-pill">Custom cakes: book 2 weeks ahead</span>
     <span class="hst hst-star"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#e0b04a" points="98.0,50.0 87.7,60.1 91.6,74.0 77.6,77.6 74.0,91.6 60.1,87.7 50.0,98.0 39.9,87.7 26.0,91.6 22.4,77.6 8.4,74.0 12.3,60.1 2.0,50.0 12.3,39.9 8.4,26.0 22.4,22.4 26.0,8.4 39.9,12.3 50.0,2.0 60.1,12.3 74.0,8.4 77.6,22.4 91.6,26.0 87.7,39.9"/></svg><b id="liveHrs">Open Wed to Sat</b></span>
-    <span class="hst hst-pipe">Tap a cake to pipe it</span>
   </div>
   <a class="gobtn" href="#wrap">Start your order <i>&darr;</i></a>
-  <p class="smp">Sample cakes drawn for the demo. Jackie's own photos go here at launch.</p>
+  <p class="smp">AI-generated photos in Jackie's style for the demo. Her own photos go here at launch.</p>
 </header></div>
 <section class="hero intro" id="pickup"><div class="hin">
   <h2>Tell us about the party. <em>We'll make the cake.</em></h2>
@@ -544,28 +543,10 @@ if(/[?&#]demo/.test(location.search+location.hash)){
 document.body.classList.add('first');setTimeout(()=>document.body.classList.remove('first'),1400);
 render();
 document.fonts&&document.fonts.ready.then(redraw);
-/* ---------- hero: cakes on the table, piped live ---------- */
+/* ---------- hero: cakes on the table (photos) ---------- */
 (()=>{const hero=$('hero');if(!hero)return;
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const heartPts=n=>[...Array(n)].map((_,i)=>{const a=i/(n-1)*Math.PI*2,x=16*Math.sin(a)**3,y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));return[+(.5+x/16*.3).toFixed(3),+(.52+y/17*.3).toFixed(3)]});
-  const circ=(n,r,cx=.5,cy=.5)=>[...Array(n)].map((_,i)=>{const a=i/(n-1)*Math.PI*2-Math.PI/2;return[+(cx+r*Math.cos(a)).toFixed(3),+(cy+r*Math.sin(a)).toFixed(3)]});
-  const PIPES=[['#ffffff','#e0b04a','#9e3b4d'],['#fff4e0','#f3c2cd','#e0b04a'],['#e98aa3','#ffffff','#9e3b4d']];
-  const P=[
-    {shape:'Heart',base:'#f2b8c4',text:'',pipe:()=>heartPts(70),pw:.032,st:[{k:'crown',x:.5,y:.22,s:.16,c:'#cfa63b'},{k:'bow',x:.29,y:.6,s:.11,c:'#ffffff'},{k:'bow',x:.71,y:.6,s:.11,c:'#ffffff'},{k:'pearl',x:.4,y:.72,s:.07,c:'#cfa63b'},{k:'pearl',x:.5,y:.76,s:.07,c:'#cfa63b'},{k:'pearl',x:.6,y:.72,s:.07,c:'#cfa63b'}]},
-    {shape:'Round',base:'#6a3f28',text:'Happy Bday',pipe:()=>circ(64,.34),pw:.04,st:[{k:'cherry',x:.5,y:.2,s:.1},{k:'cherry',x:.8,y:.5,s:.1},{k:'cherry',x:.5,y:.8,s:.1},{k:'cherry',x:.2,y:.5,s:.1}]},
-    {shape:'Round',base:'#f6df9a',text:'Congrats!',pipe:()=>circ(64,.34),pw:.04,st:[{k:'bow',x:.5,y:.26,s:.12,c:'#e98aa3'},{k:'pearl',x:.3,y:.72,s:.07,c:'#ffffff'},{k:'pearl',x:.5,y:.76,s:.07,c:'#ffffff'},{k:'pearl',x:.7,y:.72,s:.07,c:'#ffffff'}]}];
-  const els=[0,1,2].map(n=>hero.querySelector(`.plate[data-plate="${n}"]`)),cv=els.map(e=>e.querySelector('canvas')),state=P.map(()=>({t0:null,ci:0}));
-  const back=t=>{t=Math.min(1,Math.max(0,t));const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-  const draw=(i,now)=>{const c=cv[i],r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dp);if(!W)return true;if(c.width!==W){c.width=W;c.height=W}
-    const p=P[i],s=state[i],el=s.t0==null?1e9:now-s.t0,pt=p.pipe(),k=Math.max(2,Math.ceil(pt.length*Math.min(1,el/900)));
-    const ops=[{t:'pipe',c:PIPES[i][s.ci%3],s:p.pw,p:pt.slice(0,k)}];
-    p.st.forEach((o,j)=>{const t=(el-900-j*140)/420;if(t<=0)return;const b=back(t);ops.push({t:'stamp',...o,s:o.s*b,y:o.k==='crown'?o.y-(1-Math.min(1,t*1.4))*.25:o.y})});
-    const ka=O.art,kt=O.text;O.art={shape:p.shape,base:p.base,ops};O.text=el>800?p.text:'';try{drawAll(c.getContext('2d'),W,-1)}finally{O.art=ka;O.text=kt}
-    return el>=900+p.st.length*140+420};
-  let raf=0;const loop=now=>{let done=true;P.forEach((_,i)=>{if(!draw(i,now))done=false});raf=done?0:requestAnimationFrame(loop)};
-  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-  const pipe=(i,delay=0)=>{state[i].t0=RM?-1e9:performance.now()+delay;kick()};
-  els.forEach((e,i)=>e.addEventListener('click',()=>{state[i].ci++;pipe(i);navigator.vibrate&&navigator.vibrate(8)}));
-  addEventListener('resize',()=>P.forEach((_,i)=>draw(i,performance.now())));
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  hero.querySelectorAll('.plate').forEach(e=>e.addEventListener('click',()=>{e.classList.remove('spin');void e.offsetWidth;e.classList.add('spin');navigator.vibrate&&navigator.vibrate(8)}));
   /* live hours, Irmo time */
   const live=()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>f.find(x=>x.type===t).value;
     const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d=dn.indexOf(g('weekday')),h=+g('hour')+(+g('minute'))/60;
@@ -580,7 +561,7 @@ document.fonts&&document.fonts.ready.then(redraw);
   const cw=$('cw');cw.innerHTML=[...cw.textContent].map((c,j)=>c===' '?' ':`<span style="--i:${j}">${c}</span>`).join('');
   /* opening act */
   const cur=$('curtain');let started=false;
-  const start=()=>{if(started)return;started=true;hero.classList.add('go');P.forEach((_,i)=>pipe(i,RM?0:600+i*120))};
+  const start=()=>{if(started)return;started=true;hero.classList.add('go')};
   const lift=()=>{if(!cur.isConnected)return;cur.classList.add('lift');setTimeout(start,350);setTimeout(()=>cur.remove(),1200)};
   const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
   if(RM||inFrame||scrollY>40||location.hash){cur.remove();requestAnimationFrame(()=>requestAnimationFrame(start))}

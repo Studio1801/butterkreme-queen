@@ -36,7 +36,7 @@ button{cursor:pointer}
 .curtain.lift{transform:translateY(-104%);border-radius:0 0 50% 50%/0 0 16vh 16vh}
 .ca{position:absolute;left:50%;bottom:0;width:min(820px,140vw);transform:translate(-50%,100%);animation:archUp 1s var(--settle) .1s forwards}
 .cplates{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2vw}
-.cp{width:min(15vw,130px);height:min(15vw,130px);opacity:0;transform:translateY(60vh) rotate(-120deg);animation:plateIn .9s var(--spring) forwards}
+.cp{width:min(15vw,130px);height:min(15vw,130px);object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));opacity:0;transform:translateY(60vh) rotate(-120deg);animation:plateIn .9s var(--spring) forwards}
 .cp[data-c="0"]{width:min(22vw,190px);height:min(22vw,190px);animation-delay:.5s}.cp[data-c="1"]{animation-delay:.62s}.cp[data-c="2"]{animation-delay:.72s}
 .cw{position:absolute;top:30%;left:0;right:0;text-align:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-size:min(10vw,96px);line-height:.9;color:var(--butter);letter-spacing:-.03em;text-shadow:.045em .05em 0 var(--rose)}
 .cw span{display:inline-block;opacity:0;transform:translateY(50%);animation:rise .6s var(--settle) forwards;animation-delay:calc(.9s + var(--i)*40ms)}
@@ -97,8 +97,10 @@ button{cursor:pointer}
 .go .arch{transform:translate(-50%,0)}
 .arch text{font:17px "Paytone One",sans-serif;letter-spacing:.14em;fill:var(--rose)}
 .plate{position:absolute;bottom:0;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;transform:translateY(70%) rotate(-120deg) scale(.6);opacity:0;transition:transform .9s var(--spring),opacity .4s}
-.plate canvas{display:block;width:100%;height:100%;transition:transform .5s var(--spring)}
-.plate:hover canvas{transform:rotate(14deg)}.plate:active canvas{transform:rotate(14deg) scale(.95)}
+.plate img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(46,26,31,.28)) drop-shadow(0 3px 3px rgba(46,26,31,.16));transition:transform .5s var(--spring);-webkit-user-drag:none;user-select:none}
+.plate:hover img{transform:rotate(10deg) scale(1.02)}.plate:active img{transform:rotate(10deg) scale(.96)}
+.plate.spin img{animation:plateSpin .9s var(--spring)}
+@keyframes plateSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 .p-c{--s:min(38vw,45vh);width:var(--s);height:var(--s);left:50%;margin-left:calc(var(--s)/-2);bottom:max(3vh,12px);transition-delay:.5s;z-index:3}
 .p-l,.p-r{--s:min(27vw,32vh);width:var(--s);height:var(--s);bottom:max(1vh,6px);z-index:2}
 .p-l{left:-3%;transition-delay:.62s}.p-r{right:-3%;transition-delay:.72s}
@@ -111,7 +113,6 @@ button{cursor:pointer}
 .stk-star{--r:12deg;left:calc(50% - min(38vw,45vh)*.64);bottom:calc(max(3vh,12px) + min(38vw,45vh)*.6);width:122px;height:122px;display:grid;place-items:center;transition-delay:1.35s}
 .stk-star svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 30s linear infinite}
 .stk-star b{position:relative;width:86px;text-align:center;font:15px/1.05 "Paytone One",sans-serif}
-.stk-tap{--r:6deg;left:calc(50% + min(38vw,45vh)*.3);bottom:calc(max(3vh,12px) + min(38vw,45vh)*.1);background:var(--butter);font:14px/1 "Paytone One",sans-serif;padding:10px 14px;border-radius:99px;transition-delay:2s}
 .smp{position:absolute;z-index:6;left:max(5%,calc(50% - min(8.2vw,16.5vh)*4.5));top:calc(90px + min(8.2vw,16.5vh)*1.02 + 34px);margin:0;font-size:12px;color:#5a2430;max-width:220px;line-height:1.35}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -135,11 +136,11 @@ button{cursor:pointer}
 .pp .pstar svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 30s linear infinite}
 .pp .pstar b{position:relative;width:96px;text-align:center;font:15px/1.05 "Paytone One",sans-serif}
 .pp .pstar.out polygon{fill:var(--cocoa)}.pp .pstar.out b{color:var(--butter)}
-.objw{position:absolute;z-index:3;right:calc(-6% + min(980px,78%,118vh)*.6);bottom:9%;width:min(380px,32%,46vh);transform:translateX(50%);transition:transform .9s var(--spring) .45s}
+.objw{position:absolute;z-index:3;right:calc(-6% + min(980px,78%,118vh)*.6);bottom:7%;width:min(440px,34%,52vh);transform:translateX(50%);transition:transform .9s var(--spring) .45s}
 .pp:not(.on) .objw{transform:translateX(50%) translateY(30%) rotate(-30deg)}
-.obj{width:100%;height:auto;overflow:visible}
-.obj .ly{transition:transform .8s var(--spring);transition-delay:calc(var(--i)*70ms)}
-.open .obj .ly{transform:translateY(calc((var(--i) - var(--mid)) * 26px))}
+.obj{display:block;width:100%;height:auto;transform-origin:var(--zo,50% 50%);filter:drop-shadow(0 24px 22px rgba(46,26,31,.3)) drop-shadow(0 5px 5px rgba(46,26,31,.2));transition:transform .9s var(--spring);-webkit-user-drag:none;user-select:none}
+.open .objw{transform:translateX(44%);transition-delay:0s}
+.open .obj{transform:scale(var(--zs,1.2))}
 .callouts{position:absolute;z-index:6;right:clamp(16px,3vw,48px);bottom:9%;margin:0;padding:0;list-style:none;display:grid;gap:6px;pointer-events:none}
 .callouts li{display:flex;align-items:center;gap:10px;font:15px/1.2 "Paytone One",sans-serif;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .5s var(--settle);transition-delay:calc(.35s + var(--i)*80ms)}
 .callouts li span{display:inline-block;width:0;height:1px;background:var(--cocoa);transition:width .45s var(--settle);transition-delay:calc(.25s + var(--i)*80ms)}
@@ -187,7 +188,7 @@ button{cursor:pointer}
 @keyframes shim{to{background-position:-200% 0}}
 .peek{position:fixed;z-index:90;width:190px;height:190px;border-radius:50%;background:var(--butter);pointer-events:none;opacity:0;transform:scale(.6) rotate(-8deg);transition:opacity .2s,transform .35s var(--spring);display:grid;place-items:center;padding:16px}
 .peek.on{opacity:1;transform:scale(1) rotate(-4deg)}
-.peek svg{width:100%;height:100%}
+.peek img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(46,26,31,.25))}
 .mnote{margin:22px 0 0;font-size:14px;color:#5a3e45}
 
 /* ---------- custom cakes ---------- */
@@ -293,7 +294,6 @@ button{cursor:pointer}
   .p-c{--s:72vw;bottom:19vh}.p-l,.p-r{--s:42vw;bottom:11vh}.p-l{left:-20vw}.p-r{right:-20vw}
   .stk-pill{left:auto;right:4%;bottom:calc(19vh + 72vw*.9);font-size:13px;padding:10px 13px}
   .stk-star{left:3%;bottom:calc(19vh + 72vw*.7);width:98px;height:98px}.stk-star b{font-size:13px;width:70px}
-  .stk-tap{left:auto;right:6%;bottom:calc(19vh + 2vw);font-size:12.5px}
   .pp .ptxt{top:84px;left:22px;right:22px;max-width:none}
   .pp h2{font-size:12.5vw}
   .pp .pdesc{font-size:16px;margin:14px 0 16px}
@@ -304,6 +304,7 @@ button{cursor:pointer}
   .callouts{left:0;right:0;bottom:0;padding:16px 22px 70px 26px!important;grid-template-columns:1fr 1fr;gap:6px;background:linear-gradient(transparent,rgba(46,26,31,.0))}
   .callouts li b{white-space:normal;font-size:12.5px;padding:6px 9px}.callouts li span{display:none}
   .open .objw{transform:translateX(50%) translateY(-34%) scale(.82)}
+  .open .obj{transform:scale(1.18)}
   .open .callouts{background:var(--butter);border-radius:24px 24px 0 0;pointer-events:auto}
   .open .callouts::before{content:"";grid-column:1/-1;justify-self:center;width:44px;height:5px;border-radius:9px;background:rgba(46,26,31,.25);margin-bottom:6px}
   .fr{grid-template-columns:1fr}
