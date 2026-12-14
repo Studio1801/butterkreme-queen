@@ -1,10 +1,10 @@
 /* ButterKreme Queen, website
    Idea: the cake turntable. A real photograph you can turn, then the case, the menu and the counter.
    Colour: her wall pink, sugar white, ganache ink, a little raspberry for live states, gold from the cake boards.
-   Type: Gloock for anything you'd read across the room, Figtree for everything you read up close.
+   Type: Bodoni Moda for anything you'd read across the room, Figtree for everything you read up close.
    Scale (perfect fourth, 17px body): 13 / 15 / 17 / 19 / 23 / 30 / 40 / 53 / 71 / 94 / 125+ */
 
-@font-face{font-family:"Gloock";src:url(fonts/gloock.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-italic.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
 
@@ -14,7 +14,7 @@
   --ganache:#3a1d24;--ganache-2:#57303a;--ink-2:#6b4c53;--ink-3:#97787e;
   --rasp:#a3304b;--gold:#b38a45;--ok:#3f6e45;
   --line:rgba(58,29,36,.14);--line-2:rgba(58,29,36,.24);
-  --serif:"Gloock",Georgia,"Times New Roman",serif;
+  --serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut:clamp(20px,4.4vw,72px);
   --ez:cubic-bezier(.22,1,.36,1);--ez-io:cubic-bezier(.65,0,.35,1);
@@ -35,7 +35,7 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--rasp);outline-offset:3px;border-radius:6px}
 
 /* ---------- shared pieces ---------- */
-.h-xl{font-family:var(--serif);font-size:clamp(48px,6.2vw,104px);line-height:.94;letter-spacing:-.022em}
+.h-xl{font-family:var(--serif);font-weight:500;font-size:clamp(48px,6.2vw,104px);line-height:.94;letter-spacing:-.01em}
 .intro{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:44ch}
 .fine{font-size:14px;line-height:1.5;color:var(--ink-3);max-width:62ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--ganache);color:var(--sugar);font:600 16px/1 var(--sans);letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .25s var(--ez),transform .2s var(--ez)}
@@ -51,7 +51,7 @@ p{margin:0}
 .top.solid{height:64px;background:rgba(252,247,245,.86);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 1px 0 var(--line)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:36px;height:36px;border-radius:50%}
-.brand span{font:21px/1 var(--serif);letter-spacing:-.01em}
+.brand span{font:21px/1 var(--serif);letter-spacing:-.005em}
 .nav{display:flex;justify-content:center;gap:clamp(18px,2.2vw,34px)}
 .nav a{font-size:15px;font-weight:500;text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ez)}
 .nav a:hover,.nav a.on{background-size:100% 1px}
@@ -71,7 +71,7 @@ p{margin:0}
 
 /* ---------- hero: the turntable ---------- */
 .hero{position:relative;background:var(--rose);min-height:max(720px,100svh);padding:124px var(--gut) 44px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
-.wordmark{grid-column:1/-1;grid-row:1;position:relative;z-index:1;font-family:var(--serif);font-size:clamp(64px,9.4vw,172px);line-height:.86;letter-spacing:-.03em;pointer-events:none}
+.wordmark{grid-column:1/-1;grid-row:1;position:relative;z-index:1;font-family:var(--serif);font-size:clamp(60px,8.6vw,160px);line-height:.9;font-weight:500;letter-spacing:-.012em;pointer-events:none}
 .wordmark .ln{display:block;overflow:hidden;padding:.02em 0 .16em;margin-bottom:-.16em}
 .wordmark .ln>span{display:inline-block}
 .wordmark .ln:last-child{padding-left:.04em}
@@ -124,7 +124,7 @@ p{margin:0}
 .case-list{display:flex;flex-direction:column;justify-content:center}
 .ci:last-child{border-bottom:1px solid var(--line)}
 .ci{position:relative;display:grid;gap:6px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:26px 0 24px;cursor:pointer}
-.ci .nm{font:clamp(30px,3.1vw,50px)/1 var(--serif);letter-spacing:-.02em;color:rgba(58,29,36,.34);transition:color .45s var(--ez),transform .6s var(--ez)}
+.ci .nm{font:clamp(30px,3.1vw,50px)/1 var(--serif);letter-spacing:-.005em;color:rgba(58,29,36,.34);transition:color .45s var(--ez),transform .6s var(--ez)}
 .ci .st{font-size:15px;color:var(--ink-3);display:flex;align-items:center;gap:9px;transition:color .45s}
 .ci .st i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
 .ci .st.in i{background:var(--ok);box-shadow:none}
@@ -162,7 +162,7 @@ p{margin:0}
 .mg+.mg{margin-top:56px}
 .mg h3{font-size:15px;font-weight:600;color:var(--rose);padding-bottom:14px}
 .mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 0 20px;border-top:1px solid rgba(252,247,245,.14);transition:opacity .5s var(--ez)}
-.mi h4{margin:0;font:400 25px/1.15 var(--serif);letter-spacing:-.01em}
+.mi h4{margin:0;font:400 25px/1.15 var(--serif);letter-spacing:-.005em}
 .mi h4 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:rgba(252,247,245,.35)}
 .mi h4 a:hover{text-decoration-color:var(--sugar)}
 .mi .ms{font-size:14px;font-weight:600;color:var(--rose);white-space:nowrap;padding-top:5px}
@@ -186,9 +186,9 @@ p{margin:0}
 .cakes-body .intro{margin-top:28px}
 .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:20px clamp(32px,4vw,64px);margin:56px 0 0;border-top:1px solid var(--line);padding-top:24px}
 .facts dt{font-size:14px;color:var(--ink-3)}
-.facts dd{margin:6px 0 0;white-space:nowrap;font:clamp(28px,2.6vw,40px)/1.05 var(--serif);letter-spacing:-.015em}
+.facts dd{margin:6px 0 0;white-space:nowrap;font:clamp(28px,2.6vw,40px)/1.05 var(--serif);letter-spacing:-.005em}
 .check{margin-top:64px;padding:32px;border-radius:var(--r-lg);background:var(--rose-2)}
-.check label{display:block;font:30px/1.1 var(--serif);letter-spacing:-.01em}
+.check label{display:block;font:30px/1.1 var(--serif);letter-spacing:-.005em}
 .check-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .check-row input{flex:1 1 200px;height:54px;padding:0 18px;border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--white);font-size:16px;font-weight:500}
 .check-out{margin-top:16px;font-size:16px;line-height:1.5;color:var(--ink-2);min-height:3em}
@@ -211,7 +211,7 @@ p{margin:0}
 .quote{display:grid;gap:36px}
 .count{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px 24px}
 .count label{grid-column:1/-1;font-size:16px;font-weight:600}
-.count output{font:clamp(84px,9vw,136px)/.85 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2.2ch}
+.count output{font:clamp(84px,9vw,136px)/.85 var(--serif);letter-spacing:-.005em;font-weight:500;font-variant-numeric:tabular-nums;min-width:2.2ch}
 .est{font-size:16px;line-height:1.5;color:var(--ink-2);padding-bottom:6px;max-width:36ch}
 .est b{color:var(--ganache);font-weight:600}
 .count input[type=range]{grid-column:1/-1;margin-top:18px}
@@ -235,7 +235,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(-
 .quote .btn{justify-self:start}
 .quote .fine{margin-top:-18px}
 .quote-done{align-self:center}
-.quote-done h3{font:clamp(40px,4vw,56px)/1 var(--serif);letter-spacing:-.02em}
+.quote-done h3{font:clamp(40px,4vw,56px)/1 var(--serif);letter-spacing:-.005em}
 .quote-done p{margin-top:16px;font-size:18px;color:var(--ink-2);max-width:42ch}
 .quote-done .acts{margin-top:28px}
 .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(252,247,245,.35);border-top-color:var(--sugar);animation:spin .7s linear infinite}
@@ -244,12 +244,12 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(-
 /* ---------- words ---------- */
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 4vw;padding:clamp(88px,9vw,150px) var(--gut) clamp(56px,6vw,96px)}
 .words figure{margin:0;padding-top:28px;border-top:1px solid var(--ganache)}
-.words blockquote{margin:0;font:clamp(24px,2.2vw,33px)/1.18 var(--serif);letter-spacing:-.012em;text-wrap:pretty}
+.words blockquote{margin:0;font:clamp(24px,2.2vw,33px)/1.18 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
 .words .fine{grid-column:1/-1}
 
 /* ---------- visit ---------- */
 .visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px 4vw;padding:clamp(56px,6vw,96px) var(--gut) clamp(96px,10vw,168px);align-items:start}
-.addr{font:normal clamp(28px,2.6vw,40px)/1.15 var(--serif);letter-spacing:-.015em;margin-top:36px}
+.addr{font:normal clamp(28px,2.6vw,40px)/1.15 var(--serif);letter-spacing:-.005em;margin-top:36px}
 .contact{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px;font-size:17px;font-weight:500}
 .contact a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:var(--line-2)}
 .contact a:hover{text-decoration-color:currentColor}
@@ -266,7 +266,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(-
 
 /* ---------- footer ---------- */
 .foot{background:var(--ganache);color:var(--sugar);padding:clamp(56px,6vw,96px) var(--gut) 32px;overflow:hidden}
-.foot .foot-mark{font:calc((100vw - 2*var(--gut))/7.4)/.84 var(--serif);letter-spacing:-.035em;color:var(--rose);white-space:nowrap;margin:0 0 clamp(48px,6vw,88px) -.04em}
+.foot .foot-mark{font:calc((100vw - 2*var(--gut))/7.4)/.84 var(--serif);letter-spacing:-.005em;font-weight:500;color:var(--rose);white-space:nowrap;margin:0 0 clamp(48px,6vw,88px) -.04em}
 .foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 4vw}
 .foot h3{font-size:14px;font-weight:600;color:var(--rose);margin-bottom:10px}
 .foot p{font-size:16px;line-height:1.6;color:rgba(252,247,245,.82)}

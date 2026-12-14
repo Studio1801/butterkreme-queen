@@ -17,7 +17,7 @@ Pages: `/` website, `/order` cake order form, `/owner` Jackie's dashboard (Websi
 
 ## Design notes (December 2026 redesign)
 
-- Type: Gloock (display) and Figtree (text), self-hosted in `assets/fonts` under the SIL Open Font License. Caveat is used only for the words on the cake in the order sketch.
+- Type: Bodoni Moda (display) and Figtree (text), self-hosted in `assets/fonts` under the SIL Open Font License. Caveat is used only for the words on the cake in the order sketch.
 - Colour: her wall pink `#e8b6b9`, sugar `#fcf7f5`, ganache `#3a1d24`, raspberry `#a3304b` for live states, gold `#b38a45`.
 - Signature: the hero cake sits on a turntable. Drag it, use the arrow keys, or scroll to turn it. Pick between the three cakes below it.
 - The date check under Custom cakes links to `/order?item=custom&day=YYYY-MM-DD`, which preselects the cake and pickup day.
