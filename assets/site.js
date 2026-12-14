@@ -28,6 +28,7 @@ const special=()=>{const{d}=now();if(S.special)return S.special;if(S.closed)retu
 const bar=$('top-bar');
 const paintStatus=()=>{const o=openState();$$('.status').forEach(el=>{el.classList.toggle('open',o.open);el.querySelector('span').textContent=o.short});
   const live=$('caseLive');if(live){live.textContent=o.line;live.classList.toggle('open',o.open)}
+  const hn=$('heroNow');if(hn){hn.textContent=o.short;$('heroDot').classList.toggle('open',o.open)}
   const sp=special(),tn=$('todayNote');if(tn){tn.hidden=!sp;tn.textContent=sp}};
 const sheet=$('sheet'),mb=$('menuBtn');
 const setSheet=on=>{mb.setAttribute('aria-expanded',on);mb.querySelector('.sr').textContent=on?'Close navigation':'Open navigation';
@@ -48,14 +49,33 @@ const render=()=>{const a=ang+scrollAng,s=`rotate(${a.toFixed(2)}deg) scale(${sc
 const tick=t=>{const dt=Math.min(3,(t-(lastT||t))/16.67)||1;lastT=t;
   if(intro){const p=Math.min(1,(t-intro.t0)/intro.dur),e=1-Math.pow(1-p,4);ang=intro.a0*(1-e);scale=.9+.1*e;if(p>=1)intro=null}
   else if(!drag&&Math.abs(vel)>.01){ang+=vel*dt;vel*=Math.pow(.955,dt)}else if(!drag)vel=0;
-  render();requestAnimationFrame(tick)};
+  render();if(!RM)lean();requestAnimationFrame(tick)};
 const center=()=>{const r=tt.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const angAt=(x,y,c)=>Math.atan2(y-c[1],x-c[0])*180/Math.PI;
-const hint=$('ttHint');const hideHint=()=>hint&&hint.classList.add('gone');
-tt.addEventListener('pointerdown',e=>{if(e.button)return;intro=null;const c=center();drag={c,a:angAt(e.clientX,e.clientY,c),id:e.pointerId,t:performance.now()};vel=0;tt.classList.add('grab');try{tt.setPointerCapture(e.pointerId)}catch(_){}});
+const hideHint=()=>{};
+/* the dial: 120 ticks, longer every 15 and 30 degrees */
+{let h='<circle cx="50" cy="50" r="49.2"/>';for(let i=0;i<120;i++){const a=i*3*Math.PI/180,k=i%10===0?'t30':i%5===0?'t5':'t',r0=k==='t30'?45.6:k==='t5'?46.8:47.6,r1=49.2;
+  h+=`<line class="${k}" x1="${(50+r0*Math.sin(a)).toFixed(2)}" y1="${(50-r0*Math.cos(a)).toFixed(2)}" x2="${(50+r1*Math.sin(a)).toFixed(2)}" y2="${(50-r1*Math.cos(a)).toFixed(2)}"/>`}
+  $('ttDial').innerHTML=h;if(RM)$('ttDial').classList.add('on')}
+/* the pointer: the cake tilts toward it, its shine and shadow shift, and the name's shadow follows like a light */
+const wrap=$('ttWrap'),tilt=$('ttTilt'),chip=$('ttChip'),wm=document.querySelector('.wordmark'),heroEl=$('hero');
+let pt={x:0,y:0},cur={x:0,y:0},chipOn=false;
+if(!RM&&matchMedia('(hover:hover)').matches){
+  heroEl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=heroEl.getBoundingClientRect();pt.x=(e.clientX-r.left)/r.width-.5;pt.y=(e.clientY-r.top)/r.height-.5;
+    const w=wrap.getBoundingClientRect();chip.style.setProperty('--cx',(e.clientX-w.left+18)+'px');chip.style.setProperty('--cy',(e.clientY-w.top+14)+'px')});
+  heroEl.addEventListener('pointerleave',()=>{pt.x=0;pt.y=0});
+  tt.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')chip.classList.add('on')});
+  tt.addEventListener('pointerleave',()=>{if(!drag)chip.classList.remove('on')});
+}
+const lean=()=>{cur.x+=(pt.x-cur.x)*.07;cur.y+=(pt.y-cur.y)*.07;
+  tilt.style.setProperty('--ty',(cur.x*9).toFixed(2)+'deg');tilt.style.setProperty('--tx',(-cur.y*9).toFixed(2)+'deg');
+  tt.style.setProperty('--lx',(-cur.x*26).toFixed(1)+'px');tt.style.setProperty('--ly',(-cur.y*20).toFixed(1)+'px');
+  tt.style.setProperty('--hx',(28+cur.x*30).toFixed(1)+'%');tt.style.setProperty('--hy',(22+cur.y*30).toFixed(1)+'%');
+  if(wm&&document.body.classList.contains('ready')){wm.style.setProperty('--shx',(.055-cur.x*.04).toFixed(4)+'em');wm.style.setProperty('--shy',(.055-cur.y*.04).toFixed(4)+'em')}};
+tt.addEventListener('pointerdown',e=>{if(e.button)return;intro=null;const c=center();drag={c,a:angAt(e.clientX,e.clientY,c),id:e.pointerId,t:performance.now()};vel=0;tt.classList.add('grab');chip.classList.add('grab');chip.textContent='Turning';try{tt.setPointerCapture(e.pointerId)}catch(_){}});
 tt.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const a=angAt(e.clientX,e.clientY,drag.c);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;
   const t=performance.now(),dtm=Math.max(1,t-drag.t)/16.67;ang+=d;vel=vel*.4+(d/dtm)*.6;drag.a=a;drag.t=t;if(Math.abs(d)>.5)hideHint()});
-const endDrag=e=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math.max(-24,Math.min(24,vel));drag=null;tt.classList.remove('grab')};
+const endDrag=e=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math.max(-24,Math.min(24,vel));drag=null;tt.classList.remove('grab');chip.classList.remove('grab');chip.textContent='Drag to turn';if(e&&e.type!=='lostpointercapture'&&!tt.matches(':hover'))chip.classList.remove('on')};
 tt.addEventListener('pointerup',endDrag);tt.addEventListener('pointercancel',endDrag);tt.addEventListener('lostpointercapture',endDrag);
 tt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?3.2:-3.2;hideHint()}});
 const pick=k=>{$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>b.setAttribute('aria-checked',b.dataset.cake===k));

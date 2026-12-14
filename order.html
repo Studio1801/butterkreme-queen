@@ -44,6 +44,7 @@ body{background:var(--bg);color:var(--ink)}
 .chip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 .chip:active{transform:scale(.96)}
+.chip.sz{display:grid;gap:1px;text-align:left;border-radius:14px;padding:10px 16px;line-height:1.2}.chip.sz b{font-size:15px}.chip.sz span{font-size:12.5px;font-weight:500;opacity:.75}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .item{position:relative;text-align:left;border:0;border-radius:14px;padding:18px 44px 18px 20px;min-height:84px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair2);cursor:pointer;display:grid;align-content:center;gap:2px;transition:box-shadow .3s var(--ez),transform .18s var(--ez)}
 .item:hover{box-shadow:inset 0 0 0 1px var(--ink),0 12px 24px -18px rgba(58,29,36,.55);transform:translateY(-2px)}
@@ -184,7 +185,7 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 <body>
 <a class="skip" href="#wrap">Skip to the order form</a>
 <header class="top" id="top-bar">
-  <a class="brand" href="/" aria-label="ButterKreme Queen home"><img src="logo.png" alt="" width="36" height="36"><span>ButterKreme Queen</span></a>
+  <a class="brand" href="/" aria-label="ButterKreme Queen home"><img src="assets/img/logo-crown.webp" alt="" width="380" height="355"></a>
   <nav class="nav" aria-label="Main"><a href="/#case">In the case</a><a href="/#menu">Menu</a><a href="/#cakes">Custom cakes</a><a href="/#catering">Catering</a><a href="/#visit">Visit</a></nav>
   <p class="status" id="status"><i aria-hidden="true"></i><span>Open Wednesday to Saturday</span></p>
   <a class="btn btn-sm" href="tel:+18038620037">Call (803) 862-0037</a>
@@ -197,10 +198,10 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 <section class="ohero" id="top" data-tone="232,182,185">
   <div class="ohero-copy">
     <h1 class="h-xl">Order a cake</h1>
-    <p class="intro">Tell Jackie about the party and add a few photos. She calls or texts you back with the price, usually the same day.</p>
+    <p class="intro">Order a custom cake, or pre-order a classic for pickup. Tell Jackie about the party and add a few photos. She calls or texts you back with the price, usually the same day.</p>
     <dl class="ofacts"><div><dt>Custom cakes</dt><dd>From $150</dd></div><div><dt>Notice</dt><dd>2 weeks</dd></div><div><dt>Pickup</dt><dd>Wed to Sat, Irmo</dd></div></dl>
   </div>
-  <figure class="ocake" aria-hidden="true"><div class="tt-shadow"></div><img id="ocakeImg" src="assets/img/cake-custom.webp" alt="" width="987" height="987" fetchpriority="high"><figcaption>AI-generated stand-in until Jackie’s photos go in</figcaption></figure>
+  <figure class="ocake" aria-hidden="true"><div class="tt-shadow"></div><img id="ocakeImg" src="assets/img/cake-custom.webp" alt="" width="987" height="987" fetchpriority="high"></figure>
 </section>
 <div class="wrap" id="wrap"><main id="app"></main><aside class="slip" id="slip" aria-label="Your order slip"></aside></div>
 <div class="bar" id="bar"><div class="in2"><p id="sum"></p><button type="button" class="send" data-send="1">Send request</button></div></div>
@@ -243,6 +244,9 @@ const ITEMS=[['custom','Custom celebration cake','From $150, book 2 weeks ahead'
 const SIZEMAP=[[10,'mini','a 6 inch cake'],[20,'classic','an 8 inch cake'],[35,'twelve','a 10 inch round'],[50,'tier','a 2 tier cake'],[1e9,'sheet','a half sheet cake']];
 const sizeFor=n=>{const r=SIZEMAP.find(x=>n<=x[0]);return{k:r[1],n:r[2]}};
 const BASE={mini:150,classic:165,twelve:185,tier:240,sheet:210};
+const SIZES=[['mini','6 inch round','up to 10'],['classic','8 inch round','about 20'],['twelve','10 inch round','about 35'],['tier','2 tier','about 50'],['sheet','Half sheet','50 or more']];
+const szK=()=>O.size||sizeFor(O.guests).k,szName=k=>SIZES.find(x=>x[0]===k)[1];
+const DIET=['Nut-free','Gluten-free','Dairy-free','Egg-free','Vegan','Less sweet'];
 const FLAV=['Butter pecan','Vanilla','Chocolate','Marble','Strawberry','Red velvet','Lemon','Salted caramel'];
 const FILL=['Salted caramel','Strawberries and cream','Lemon curd','Cream cheese','Chocolate ganache'];
 const BASES=[['#f5b3c6','pink'],['#fffaf3','white'],['#c9e0f2','baby blue'],['#d8c7ec','lavender'],['#f6e3a8','butter yellow'],['#6a3f28','chocolate']];
@@ -254,13 +258,13 @@ const D=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D(s);d.setDate(d.getDate(
 const hrs=d=>D(d).getDay()===6?['10:00','17:00']:['11:00','18:00'];
 const WK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const t12=s=>{let[h,m]=s.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+ap};
-const blank=()=>({occ:'',item:'',guests:20,qty:1,flavor:'Butter pecan',filling:'Salted caramel',idea:'',colors:'',text:'',day:'',time:'',name:'',phone:'',email:'',reach:'Text',ig:'',allergies:'',sketch:false,art:{shape:'Heart',base:'#f5b3c6',ops:[]}});
+const blank=()=>({occ:'',item:'',guests:20,qty:1,flavor:'Butter pecan',filling:'Salted caramel',idea:'',colors:'',text:'',day:'',time:'',name:'',phone:'',email:'',reach:'Text',ig:'',allergies:'',diet:[],size:'',sketch:false,art:{shape:'Heart',base:'#f5b3c6',ops:[]}});
 let O=blank(),photos=[],errs={},sent=null;
 try{const d=JSON.parse(localStorage.getItem('bkq-req-draft'));if(d)O={...O,...d,art:{...O.art,...(d.art||{})}}}catch(e){}
 const keep=()=>{try{localStorage.setItem('bkq-req-draft',JSON.stringify(O))}catch(e){}};
 const ST={tool:'pipe',col:'#ffffff',sz:1,hist:[],sel:-1,drag:null,cur:null};
 const isCustom=()=>O.item==='custom',isDoz=()=>['cup','cups'].includes(O.item),paints=()=>['custom','tres','choc'].includes(O.item);
-const price=()=>{if(!O.item)return null;if(isCustom())return BASE[sizeFor(O.guests).k];const it=ITEMS.find(i=>i[0]===O.item);return it[3]*(isDoz()?O.qty:1)};
+const price=()=>{if(!O.item)return null;if(isCustom())return BASE[szK()];const it=ITEMS.find(i=>i[0]===O.item);return it[3]*(isDoz()?O.qty:1)};
 const days=()=>[...Array(30)].map((_,i)=>add(TODAY,i+2));
 /* coming from the website's date check: /order?item=custom&day=YYYY-MM-DD */
 try{const q=new URLSearchParams(location.search);if(q.get('item')&&ITEMS.some(i=>i[0]===q.get('item')))O.item=q.get('item');const qd=q.get('day');if(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)&&days().includes(qd))O.day=qd}catch(e){}
@@ -323,9 +327,9 @@ const render=()=>{NOW=new Set();
   $('app').innerHTML=`
   <section class="sec" id="s-occ">${head(1,'What are you celebrating?','So we can plan the design and the size.')}
     <div class="body"><div class="chips">${OCC.map(o=>`<button type="button" class="chip" data-occ="${esc(o)}" aria-pressed="${O.occ===o}">${esc(o)}</button>`).join('')}</div>${E('occ')}</div></section>
-  <section class="sec" id="s-item">${head(2,'What would you like?','Custom cakes are priced by guests and theme. Our classics have a set price.')}
+  <section class="sec" id="s-item">${head(2,'What would you like?','Custom cakes are priced by size and design. Classics have a set price, and you can pre-order them up to a month ahead.')}
     <div class="body"><div class="items">${ITEMS.map(([k,n,d,p])=>`<button type="button" class="item" data-item="${k}" aria-pressed="${O.item===k}"><b>${n}</b><span>${d}</span>${p?`<em>$${p}${['cup','cups'].includes(k)?'/doz':''}</em>`:''}</button>`).join('')}</div>${E('item')}
-    ${isCustom()?`<div class="gw${G('g')}"><label class="f">How many guests?</label><div class="guests"><button type="button" data-g="-5" aria-label="Fewer guests">&minus;</button><output id="gout">${O.guests}</output><button type="button" data-g="5" aria-label="More guests">+</button></div><p class="hint" id="ghint">${hintG()}</p></div>`:''}
+    ${isCustom()?`<div class="gw${G('g')}"><label class="f">How many guests?</label><div class="guests"><button type="button" data-g="-5" aria-label="Fewer guests">&minus;</button><output id="gout">${O.guests}</output><button type="button" data-g="5" aria-label="More guests">+</button></div><p class="hint" id="ghint">${hintG()}</p><label class="f">Cake size<small>pick one, or keep our suggestion</small></label><div class="chips sizes-pick" id="sizes" style="margin-top:8px">${sizeChips()}</div></div>`:''}
     ${isDoz()?`<label class="f${G('q'+O.item)}" for="qty">How many dozen?<select class="in" id="qty" data-k="qty">${[1,2,3,4,5,6,8,10].map(n=>`<option${+O.qty===n?' selected':''}>${n}</option>`).join('')}</select></label>`:''}
     ${['custom','cup'].includes(O.item)?`<div class="row2${G('fl'+O.item)}"><label class="f" for="flav">Cake flavor<select class="in" id="flav" data-k="flavor">${FLAV.map(f=>`<option${O.flavor===f?' selected':''}>${f}</option>`).join('')}</select></label>
     ${isCustom()?`<label class="f" for="fill">Filling<select class="in" id="fill" data-k="filling"><option value="">No filling</option>${FILL.map(f=>`<option${O.filling===f?' selected':''}>${f}</option>`).join('')}</select></label>`:''}</div>`:''}</div></section>
@@ -337,7 +341,7 @@ const render=()=>{NOW=new Set();
     <div class="pics" id="pics">${photoHTML()}</div>
     ${pt?`<div class="sketch"><button type="button" class="chip" id="sk" aria-expanded="${O.sketch}" style="margin-top:22px">${O.sketch?'Hide the sketch':'Want to sketch it instead? Open the cake drawing'}</button>${O.sketch?`<div class="${G('sk').trim()}">${studio()}</div>`:''}</div>`:''}</div></section>
   <section class="sec" id="s-day">${head(4,'When do you need it?','Pickup at the bakery, Wednesday to Saturday.')}
-    <div class="body"><div class="days">${days().map(d=>{const x=D(d),mon=![3,4,5,6].includes(x.getDay());return `<button type="button" class="day" data-day="${d}" aria-pressed="${O.day===d}"${mon?' disabled':''}><small>${WK[x.getDay()]}</small><b>${x.getDate()}</b><small>${mon?'Closed':x.toLocaleDateString('en-US',{month:'short'})}</small></button>`}).join('')}</div>${E('day')}
+    <div class="body"><div class="days">${days().map((d,i)=>{const x=D(d),mon=![3,4,5,6].includes(x.getDay()),soon=!mon&&isCustom()&&i<12;return `<button type="button" class="day" data-day="${d}" aria-pressed="${O.day===d}"${mon||soon?' disabled':''}><small>${WK[x.getDay()]}</small><b>${x.getDate()}</b><small>${mon?'Closed':soon?'Call':x.toLocaleDateString('en-US',{month:'short'})}</small></button>`}).join('')}</div>${E('day')}${isCustom()?'<p class="hint">Custom cakes need two weeks. For anything sooner, call <a href="tel:+18038620037">(803) 862-0037</a> and Jackie will tell you if she can fit it in.</p>':''}
     ${O.day?`<label class="f${G('time')}" for="time">Pickup time<small>optional, open ${t12(hrs(O.day)[0])} to ${t12(hrs(O.day)[1])}</small><input class="in" id="time" type="time" step="900" min="${hrs(O.day)[0]}" max="${hrs(O.day)[1]}" data-k="time" value="${esc(O.time)}"></label>`:''}</div></section>
   <section class="sec" id="s-you">${head(5,'How do we reach you?','Jackie will call or text you with the price.')}
     <div class="body"><div class="row2"><label class="f" for="nm" style="margin-top:0">Your name<input class="in" id="nm" data-k="name" value="${esc(O.name)}" autocomplete="name"></label>
@@ -345,10 +349,13 @@ const render=()=>{NOW=new Set();
     <label class="f">Best way to reach you</label><div class="chips" style="margin-top:8px">${['Call','Text','WhatsApp','Instagram'].map(r=>`<button type="button" class="chip" data-reach="${r}" aria-pressed="${O.reach===r}">${r}</button>`).join('')}</div>
     ${O.reach==='Instagram'?`<label class="f${G('ig')}" for="ig">Instagram username<input class="in" id="ig" data-k="ig" value="${esc(O.ig)}" placeholder="@"></label>`:''}
     <div class="row2"><label class="f" for="em">Email<small>optional</small><input class="in" id="em" type="email" data-k="email" value="${esc(O.email)}" autocomplete="email"></label>
-    <label class="f" for="al">Allergies<small>optional</small><input class="in" id="al" data-k="allergies" value="${esc(O.allergies)}" placeholder="None"></label></div></div></section>`;
+    <label class="f" for="al">Allergies or notes<small>optional</small><input class="in" id="al" data-k="allergies" value="${esc(O.allergies)}" placeholder="Peanut allergy, no food dye"></label></div>
+    <label class="f">Dietary needs<small>optional, choose any</small></label><div class="chips" style="margin-top:8px">${DIET.map(d=>`<button type="button" class="chip" data-diet="${d}" aria-pressed="${O.diet.includes(d)}">${d}</button>`).join('')}</div>
+    <p class="hint">Jackie confirms what she can make. Her kitchen uses nuts, dairy, eggs and wheat, so tell her about any allergy.</p></div></section>`;
   if(pt&&O.sketch)bindPaint();tbar();mark();bindDrop();summary();SHOWN=NOW};
 let SHOWN=new Set(),NOW=new Set();const G=k=>{NOW.add(k);return SHOWN.has(k)?'':' grow'};
 const hintG=()=>`Good for about <b>${O.guests} guests</b>. We suggest ${sizeFor(O.guests).n}, starting at $${BASE[sizeFor(O.guests).k]}.`;
+const sizeChips=()=>{const sug=sizeFor(O.guests).k,k=szK();return SIZES.map(([id,n,sv])=>`<button type="button" class="chip sz" data-size="${id}" aria-pressed="${k===id}"><b>${n}</b><span>${sv}${id===sug?', suggested':''}</span></button>`).join('')};
 
 /* ---------- the slip ---------- */
 const fmtDay=d=>D(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
@@ -358,7 +365,7 @@ let PREV={},PTOT='';const summary=()=>{const p=price(),it=ITEMS.find(i=>i[0]===O
   $('slip').innerHTML=`<div class="st"><b>Your order slip</b><span>${new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span></div>
     <div class="art">${photos.length&&!hasArt?`<img src="${photos[0].url}" alt="Your first inspiration photo" style="width:100%;height:100%;object-fit:cover">`:hasArt?'<canvas id="slipc" aria-label="Your cake sketch"></canvas>':'<p>Your photos or sketch will show up here</p>'}</div>
     ${O.text&&!hasArt?`<p class="wr">${esc(O.text)}</p>`:''}
-    <dl>${row('Occasion',O.occ)}${row('Order',it?it[1]+(isDoz()?`, ${O.qty} dozen`:''):'')}${isCustom()?row('Guests',String(O.guests)):''}${['custom','cup'].includes(O.item)?row('Flavor',O.flavor+(isCustom()&&O.filling?' with '+O.filling.toLowerCase():'')):''}${row('Pickup',O.day?fmtDay(O.day)+(O.time?', '+t12(O.time):''):'')}${row('Photos',photos.length?String(photos.length):'')}${row('Name',O.name.trim())}</dl>
+    <dl>${row('Occasion',O.occ)}${row('Order',it?it[1]+(isDoz()?`, ${O.qty} dozen`:''):'')}${isCustom()?row('Guests',String(O.guests))+row('Size',szName(szK())):''}${['custom','cup'].includes(O.item)?row('Flavor',O.flavor+(isCustom()&&O.filling?' with '+O.filling.toLowerCase():'')):''}${row('Pickup',O.day?fmtDay(O.day)+(O.time?', '+t12(O.time):''):'')}${row('Photos',photos.length?String(photos.length):'')}${O.diet.length?row('Dietary',O.diet.join(', ')):''}${row('Name',O.name.trim())}</dl>
     <div class="tot"><b id="totb">${p?(isCustom()?'From $'+p:'$'+p):'$0'}</b><span>${isCustom()?'Final price by '+(O.reach==='Call'?'phone':'text')+' from Jackie':'Pay at the bakery'}</span></div>
     <button type="button" class="send" data-send="1">Send my request</button><small class="fine">No payment now. Nothing is booked until Jackie confirms.</small>`;
   const tv=$('totb').textContent;if(PTOT&&tv!==PTOT)$('totb').classList.add('bump');PTOT=tv;
@@ -376,8 +383,10 @@ document.addEventListener('input',e=>{const pn=e.target.dataset.pnote;if(pn!=nul
 document.addEventListener('change',e=>{if(e.target.id==='file'){addFiles(e.target.files);e.target.value=''}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const kv=Object.entries(b.dataset)[0];if(kv&&kv[0]!=='send'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>{const el=document.querySelector(`[data-${kv[0]}="${CSS.escape(kv[1])}"]`);if(el){el.classList.remove('just');void el.offsetWidth;el.classList.add('just');el.addEventListener('animationend',()=>el.classList.remove('just'),{once:true})}},0);
   if(b.dataset.occ){O.occ=b.dataset.occ;delete errs.occ;keep();press('occ',O.occ);mark();summary();return}
-  if(b.dataset.item){O.item=b.dataset.item;delete errs.item;keep();render();return}
-  if(b.dataset.g){O.guests=Math.max(5,Math.min(150,O.guests+ +b.dataset.g));$('gout').textContent=O.guests;$('ghint').innerHTML=hintG();keep();summary();return}
+  if(b.dataset.item){O.item=b.dataset.item;delete errs.item;if(isCustom()&&O.day&&days().indexOf(O.day)<12)O.day='';keep();render();return}
+  if(b.dataset.g){O.guests=Math.max(5,Math.min(150,O.guests+ +b.dataset.g));$('gout').textContent=O.guests;$('ghint').innerHTML=hintG();if(!O.size&&$('sizes'))$('sizes').innerHTML=sizeChips();keep();summary();return}
+  if(b.dataset.size){O.size=b.dataset.size===sizeFor(O.guests).k?'':b.dataset.size;keep();$('sizes').innerHTML=sizeChips();summary();return}
+  if(b.dataset.diet){const d=b.dataset.diet;O.diet=O.diet.includes(d)?O.diet.filter(x=>x!==d):[...O.diet,d];keep();b.setAttribute('aria-pressed',O.diet.includes(d));summary();return}
   if(b.id==='sk'){O.sketch=!O.sketch;keep();render();if(O.sketch)$('s-look').querySelector('.studio')?.scrollIntoView({block:'center',behavior:'smooth'});return}
   if(b.dataset.shape){hist();O.art.shape=b.dataset.shape;keep();press('shape',O.art.shape);redraw();return}
   if(b.dataset.base){O.art.base=b.dataset.base;keep();press('base',O.art.base);redraw();return}
@@ -400,13 +409,13 @@ const submit=()=>{errs={};
   if(!O.day)errs.day='Pick a pickup day.';if(!O.name.trim())errs.name='Add your name.';if(!O.phone.trim())errs.phone='Add a phone number so we can reach you.';
   const f=['occ','item','look','day','name','phone'].find(k=>errs[k]);
   if(f){render();const s=$({occ:'s-occ',item:'s-item',look:'s-look',day:'s-day',name:'s-you',phone:'s-you'}[f]);s.scrollIntoView({block:'start'});setTimeout(()=>{s.classList.add('shake');s.addEventListener('animationend',()=>s.classList.remove('shake'),{once:true})},350);return}
-  const id=String(Date.now()),sk=isCustom()?sizeFor(O.guests).k:{tres:'baby',cheese:'taste',choc:'classic',cup:'cup',cups:'floral'}[O.item];
+  const id=String(Date.now()),sk=isCustom()?szK():{tres:'baby',cheese:'taste',choc:'classic',cup:'cup',cups:'floral'}[O.item];
   const hasArt=paints()&&O.art.ops.length>0;
   const pn=photos.map((p,i)=>p.note?`Photo ${i+1}: ${p.note}`:'').filter(Boolean);
   const o={id:'w'+id,name:O.name.trim(),phone:O.phone.trim(),email:O.email.trim(),pickup:O.day,time:O.time,size:sk,qty:isDoz()?+O.qty:1,
     shape:hasArt&&sk!=='sheet'?O.art.shape:(isDoz()||O.item==='cheese'?'':'Round'),flavor:O.item==='tres'?'Butter pecan':O.item==='choc'?'Chocolate':O.item==='cheese'?'':O.item==='cups'?'Butter pecan':O.flavor,
     filling:isCustom()?O.filling:'',frosting:'',colors:O.colors.split(/,| and /).map(s=>s.trim().toLowerCase()).filter(Boolean).slice(0,6),text:O.text.trim(),addons:[],
-    placed:TODAY,status:'new',invoicedOn:'',picker:{type:'me'},forWho:O.occ+(isCustom()?`, about ${O.guests} guests`:''),allergies:O.allergies.trim()||'None',
+    placed:TODAY,status:'new',invoicedOn:'',picker:{type:'me'},forWho:O.occ+(isCustom()?`, about ${O.guests} guests`:''),allergies:[...O.diet,O.allergies.trim()].filter(Boolean).join('. ')||'None',
     notes:[O.idea.trim(),...pn,`Reach by ${O.reach}${O.reach==='Instagram'&&O.ig?' ('+O.ig.trim()+')':''}.`].filter(Boolean).join('\n'),
     no:'DV-'+id.slice(-5),photo:photos.length>0,photoN:photos.length,photoNames:photos.map(p=>p.name),photos:photos.map(({name,url,w,h})=>({name,url,w,h})),hon:'',bday:O.occ==='Birthday',via:'web',
     art:hasArt?snap(360,.85):'',artFull:hasArt?snap(1200,.88):'',artN:hasArt?O.art.ops.length:0,reach:O.reach};
