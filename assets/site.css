@@ -5,7 +5,7 @@
    Scale (perfect fourth, 17px body): 13 / 15 / 17 / 19 / 23 / 30 / 40 / 53 / 71 / 94 / 125+ */
 
 @font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-italic.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
 
@@ -15,7 +15,7 @@
   --ganache:#3a1d24;--ganache-2:#57303a;--ink-2:#6b4c53;--ink-3:#97787e;
   --rasp:#a3304b;--gold:#b38a45;--ok:#3f6e45;
   --line:rgba(58,29,36,.14);--line-2:rgba(58,29,36,.24);
-  --display:"Anton",Impact,"Arial Narrow",sans-serif;--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
+  --display:"Fraunces",Georgia,serif;--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut:clamp(20px,4.4vw,72px);
   --ez:cubic-bezier(.22,1,.36,1);--ez-io:cubic-bezier(.65,0,.35,1);
@@ -320,9 +320,14 @@ body.leaving{opacity:0}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 
-/* headlines: condensed, uppercase */
-.h-xl,.wordmark,.foot .foot-mark,.sh h2,.check label,.quote-done h3,.done h1{font-family:var(--display)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.005em!important;line-height:.92!important}
-.h-xl{font-size:clamp(52px,6.6vw,112px)}
-.wordmark{font-size:clamp(64px,9.6vw,176px)}
-.sh h2{font-size:clamp(28px,2.6vw,38px)!important;line-height:1!important}
+/* headlines: Fraunces Black, soft and wonky, with a hard raspberry shadow */
+.h-xl,.wordmark,.foot .foot-mark,.sh h2,.check label,.quote-done h3,.done h1,.tile h3{font-family:var(--display)!important;font-weight:900!important;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;text-transform:none;letter-spacing:-.01em!important;line-height:.92!important}
+.h-xl,.wordmark,.sh h2,.check label,.quote-done h3,.done h1{text-shadow:.055em .055em 0 #8e3a4c}
+.h-xl{font-size:clamp(50px,6.2vw,104px)}
+.wordmark{font-size:clamp(60px,9.2vw,168px);padding-bottom:.08em}
+.wordmark .ln{padding-bottom:.22em;margin-bottom:-.2em}
+.sh h2{font-size:clamp(28px,2.6vw,38px)!important;line-height:1.02!important;text-shadow:.05em .05em 0 rgba(142,58,76,.85)}
 .check label{font-size:30px}
+.menu .h-xl,.foot .foot-mark{text-shadow:.055em .055em 0 #8e3a4c}
+.foot .foot-mark{color:var(--rose)}
+.tile h3{font-size:clamp(48px,5.2vw,88px);text-shadow:.05em .05em 0 rgba(40,14,20,.28)}
