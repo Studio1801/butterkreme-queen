@@ -59,7 +59,7 @@ const endDrag=e=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math.
 tt.addEventListener('pointerup',endDrag);tt.addEventListener('pointercancel',endDrag);tt.addEventListener('lostpointercapture',endDrag);
 tt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?3.2:-3.2;hideHint()}});
 const pick=k=>{$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>b.setAttribute('aria-checked',b.dataset.cake===k));
-  const c=CAKES[k];$('ttCap').innerHTML=`<b>${c.name}</b><span>${c.sub}</span>`;tt.setAttribute('aria-label',c.label+' Drag, or use the arrow keys, to turn it.');if(!RM)vel+=7};
+  const c=CAKES[k],cap=$('ttCap');cap.innerHTML=`<b>${c.name}</b><span>${c.sub}</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap')}tt.setAttribute('aria-label',c.label+' Drag, or use the arrow keys, to turn it.');if(!RM)vel+=7};
 $$('[data-cake]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.cake)));
 $$('.tt-pick').forEach(g=>g.addEventListener('keydown',e=>{if(!/Arrow(Right|Left|Up|Down)/.test(e.key))return;e.preventDefault();const bs=$$('[data-cake]',g),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true'),n=bs[(i+(/Right|Down/.test(e.key)?1:-1)+bs.length)%bs.length];n.focus();pick(n.dataset.cake)}));
 // radio group: only the checked one is tabbable
@@ -73,7 +73,7 @@ else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,ne
 /* ---------- in the case: four poster panels ---------- */
 const PRODUCTS=[
  {id:'slices',name:'Cake slices',src:'assets/img/slice.webp',w:690,h:820,alt:'Slice of red velvet layer cake with cream cheese frosting',
-  desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today's.",inside:'Four layers, cream cheese frosting, red velvet crumbs',t:{w:'33%',x:'9%',y:'9%',r:'-4deg'}},
+  desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today’s.",inside:'Four layers, cream cheese frosting, red velvet crumbs',t:{w:'33%',x:'9%',y:'9%',r:'-4deg'}},
  {id:'cinnamon',name:'Cinnamon buns',src:'assets/img/cinnamon.webp',w:820,h:749,alt:'Cinnamon bun covered in thick white icing',
   desc:'Soft dough rolled up with cinnamon sugar and butter, then iced while warm. Some days they are gone by noon.',inside:'Thick icing, cinnamon sugar swirl, big enough to share',t:{w:'92%',x:'-18%',y:'-14%',r:'9deg'}},
  {id:'chewies',name:'Chewies and brownies',src:'assets/img/chewies.webp',w:731,h:820,alt:'Stack of a red velvet chewie, a Charleston chewie, a brownie and a chocolate chunk cookie',
@@ -89,6 +89,10 @@ $('caseGrid').innerHTML=PRODUCTS.map(p=>`<article class="tile t-${p.id}" aria-la
   <p class="tin">${p.inside}</p>
   <img src="${p.src}" width="${p.w}" height="${p.h}" alt="${p.alt}" loading="lazy" draggable="false">
 </article>`).join('');
+/* the treats settle into their panels the first time each one scrolls into view */
+if(!RM&&'IntersectionObserver' in window){$('caseGrid').classList.add('reveal');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.28});
+  $$('.tile').forEach(t=>io.observe(t))}
 /* the treat leans toward the pointer */
 if(!RM)$$('.tile').forEach(t=>{const im=t.querySelector('img');
   t.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=t.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;im.style.setProperty('--mx',(dx*22).toFixed(1)+'px');im.style.setProperty('--my',(dy*18).toFixed(1)+'px');im.style.setProperty('--mr',(dx*4).toFixed(2)+'deg')});
@@ -113,7 +117,7 @@ const MENU=[
  {id:'doughnuts',n:'Doughnuts',c:'Now and then',d:'About twice a quarter, announced on Facebook, Instagram and TikTok.',dough:1},
  {id:'custom',n:'Custom cakes',c:'Cakes and catering',d:'Two weeks notice. No character cakes.',price:'from $150',href:'/order',art:'slice',ahead:1},
  {id:'catering',n:'Catering trays',c:'Cakes and catering',d:'Selections and rates by email.',price:'from $500',href:'#catering',ahead:1},
- {id:'holiday',n:'Holiday menus',c:'Cakes and catering',d:"Posted at least two weeks before Mother's Day, Father's Day, Thanksgiving and Christmas.",ahead:1}];
+ {id:'holiday',n:'Holiday menus',c:'Cakes and catering',d:"Posted at least two weeks before Mother’s Day, Father’s Day, Thanksgiving and Christmas.",ahead:1}];
 const CATS=['All','Every day','Fridays','Saturdays','Now and then','Cakes and catering'];let cat='All',q='';
 const mStatus=m=>{const{d}=now(),open=!S.closed&&HRS(d);if(m.price)return{t:m.price,k:'price'};if(open&&S.sold[m.id])return{t:'Sold out today',k:'out'};
   if(m.dough)return S.doughnut&&open?{t:'Today',k:''}:{t:'Watch socials',k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};
@@ -126,7 +130,15 @@ const drawMenu=()=>{const T=target(),o=openState();$('mtoday').textContent=o.lin
   $('mlist').innerHTML=list.length?groups.map(g=>`<h3 class="mgrp">${g}</h3>`+list.filter(m=>m.c===g).map(m=>{const s=mStatus(m),inn=avail(m);
     return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${m.n}</a>`:m.n}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}${inn&&s.k!=='price'?' ok':''}">${s.t}</span><p>${m.d}</p></div>`}).join('')).join('')
     :`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`};
-$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;$$('[data-cat]').forEach(x=>x.setAttribute('aria-selected',x===b));drawMenu()});
+/* a sliding ink pill marks the chosen section */
+const cats=$('cats'),ind=document.createElement('i');ind.className='ind still';ind.setAttribute('aria-hidden','true');cats.prepend(ind);cats.classList.add('has-ind');
+const moveInd=(scroll)=>{const b=cats.querySelector('[aria-selected=true]');if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+  if(scroll&&cats.scrollWidth>cats.clientWidth){const gut=parseFloat(getComputedStyle(cats).paddingLeft)||0;cats.scrollTo({left:Math.max(0,b.offsetLeft-gut-(cats.clientWidth-b.offsetWidth)/2+gut),behavior:RM?'auto':'smooth'})}};
+moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.remove('still')));
+addEventListener('resize',()=>{ind.classList.add('still');moveInd();requestAnimationFrame(()=>ind.classList.remove('still'))});
+document.fonts&&document.fonts.ready.then(()=>{ind.classList.add('still');moveInd();requestAnimationFrame(()=>ind.classList.remove('still'))});
+const swapList=()=>{if(RM)return;const l=$('mlist');l.classList.remove('swap');$$('.row,.mgrp',l).forEach((r,i)=>r.style.setProperty('--i',Math.min(i,12)));void l.offsetWidth;l.classList.add('swap')};
+cats.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b||b.dataset.cat===cat)return;cat=b.dataset.cat;$$('[data-cat]').forEach(x=>x.setAttribute('aria-selected',x===b));drawMenu();moveInd(true);swapList()});
 $('cats').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=$$('[data-cat]'),i=bs.findIndex(b=>b.dataset.cat===cat),n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();n.click()});
 $('msearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawMenu()});
 /* hover peek: the treat follows the pointer, eased */
@@ -146,12 +158,13 @@ const pd=$('partyDate'),out=$('checkOut'),cakeGo=$('cakeGo');pd.min=iso(now().da
 const checkDate=()=>{if(!pd.value){out.className='check-out';out.textContent='Pick a date to see if it works.';cakeGo.href='/order?item=custom';return}
   const day=new Date(pd.value+'T12:00'),today=now().date,diff=Math.round((day-today)/864e5);let pick=new Date(day);
   if(diff<0){out.className='check-out no';out.innerHTML='<b>That date has passed.</b> Pick a day that is still coming up.';cakeGo.href='/order?item=custom';return}
-  let msg='';if(!HRS(day.getDay())){while(!HRS(pick.getDay()))pick.setDate(pick.getDate()-1);msg=` The bakery is closed on ${DN[day.getDay()]}s, so you'd pick it up on ${fmt(pick)}.`}
+  let msg='';if(!HRS(day.getDay())){while(!HRS(pick.getDay()))pick.setDate(pick.getDate()-1);msg=` The bakery is closed on ${DN[day.getDay()]}s, so you’d pick it up on ${fmt(pick)}.`}
   const lead=Math.round((pick-today)/864e5);
-  if(lead<14){out.className='check-out no';out.innerHTML=`<b>That's less than two weeks away.</b>${msg} Call the bakery at <a href="tel:+18038620037">(803) 862-0037</a> to ask if Jackie can fit it in.`}
+  if(lead<14){out.className='check-out no';out.innerHTML=`<b>That’s less than two weeks away.</b>${msg} Call the bakery at <a href="tel:+18038620037">(803) 862-0037</a> to ask if Jackie can fit it in.`}
   else{out.className='check-out ok';out.innerHTML=`<b>That works.</b>${msg} Send your request soon, she only takes a few custom cakes a week.`}
   cakeGo.href='/order?item=custom&day='+iso(pick)};
-pd.addEventListener('input',checkDate);pd.addEventListener('change',checkDate);checkDate();
+const checkPop=()=>{checkDate();if(!RM){out.classList.remove('pop');void out.offsetWidth;out.classList.add('pop')}};
+pd.addEventListener('change',checkPop);pd.addEventListener('input',checkDate);checkDate();
 
 /* ---------- catering ---------- */
 const gr=$('guests');
@@ -167,12 +180,12 @@ $('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$(
   if(!qd.value)return bad(qd,'Pick the event date.');
   const b=$('qsend');b.disabled=true;b.innerHTML='<span class="spinner" aria-hidden="true"></span>Sending';
   setTimeout(()=>{const g=+gr.value,dt=fmt(new Date(qd.value+'T12:00')),ev=$('qv').value.trim();
-    const body=encodeURIComponent(`Hi Jackie,\n\nI'd like a catering quote for ${g} people on ${dt}${ev?' ('+ev+')':''}.\n\nThanks,\n${n.value.trim()}`);
+    const body=encodeURIComponent(`Hi Jackie,\n\nI’d like a catering quote for ${g} people on ${dt}${ev?' ('+ev+')':''}.\n\nThanks,\n${n.value.trim()}`);
     $('toast').classList.remove('on');$('quote').hidden=true;const dn=$('qdone');dn.hidden=false;
     dn.innerHTML=`<h3>Request ready.</h3><p>Catering for ${g} people on ${dt}${ev?', '+esc(ev):''}. Jackie replies within 48 business hours.</p>
-      <div class="acts"><a class="btn" href="mailto:butterkremequeen@gmail.com?subject=${encodeURIComponent('Catering quote, '+dt)}&body=${body}">Send it by email now</a><button type="button" class="tlink" id="again" style="background:none;border:0;cursor:pointer;padding:0">Plan another event</button></div>`;
+      <div class="acts"><a class="btn" href="mailto:butterkremequeen@gmail.com?subject=${encodeURIComponent('Catering quote, '+dt)}&body=${body}">Send it by email now</a><button type="button" class="tlink" id="again">Plan another event</button></div>`;window.bkqRoll&&dn.querySelectorAll('.btn').forEach(window.bkqRoll);
     dn.querySelector('h3').setAttribute('tabindex','-1');dn.querySelector('h3').focus();
-    $('again').onclick=()=>{dn.hidden=true;$('quote').hidden=false;b.disabled=false;b.textContent='Ask for a catering quote';n.focus()}},700)});
+    $('again').onclick=()=>{dn.hidden=true;$('quote').hidden=false;b.disabled=false;b.textContent='Ask for a catering quote';window.bkqRoll&&window.bkqRoll(b);n.focus()}},700)});
 
 /* ---------- visit: hours with today ---------- */
 const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
@@ -184,14 +197,6 @@ const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y
   let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
   if(!RM){scrollAng=Math.min(y,innerHeight*1.2)*.09;if(band){const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height)/(innerHeight+r.height);band.style.transform=`translate3d(0,${((p-.5)*14).toFixed(2)}%,0)`}}}};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
-
-/* footer wordmark fills the width exactly */
-const fm=document.querySelector('.foot-mark');const fit=()=>{if(!fm)return;fm.style.fontSize='';const k=fm.clientWidth/fm.scrollWidth;if(k<1||k>1.01)fm.style.fontSize=(parseFloat(getComputedStyle(fm).fontSize)*k*.995)+'px'};
-(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
-
-/* leave with a fade, never stuck faded on return */
-$$('a[href^="/"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||a.target||RM)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,260)}));
-addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
 
 /* ---------- live data from the owner panel ---------- */
 const refresh=()=>{S=store();paintStatus();paintCase();drawMenu();paintHours()};
