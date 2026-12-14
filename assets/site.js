@@ -1,163 +1,204 @@
-/* ButterKreme Queen website behaviour. Shares a small data store with the owner panel (/owner):
+/* ButterKreme Queen website behaviour.
+   Shares a small data store with the owner panel (/owner):
    localStorage "bkq-site" = {sold:{id:true}, special:"", doughnut:false, closed:false} */
 (()=>{
 const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone=()=>innerWidth<=700;
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-const toast=(t)=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3200)};
 const KEY='bkq-site';
-const store=()=>{try{return Object.assign({sold:{},special:'',doughnut:false,closed:false},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return{sold:{},special:'',doughnut:false,closed:false}}};
+const store=()=>{const d={sold:{},special:'',doughnut:false,closed:false};try{return Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return d}};
 let S=store();
 
 /* ---------- time in Irmo ---------- */
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const HRS=d=>d===6?[10,17]:d>=3&&d<=5?[11,18]:null;
-const now=()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',year:'numeric',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>+f.find(x=>x.type===t).value||f.find(x=>x.type===t).value;
-  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));return{d,h:g('hour')+g('minute')/60,date:new Date(g('year'),g('month')-1,g('day'))}};
-const ap=n=>(n>12?n-12:n)+(n>=12?' PM':' AM');
-const openState=()=>{const{d,h}=now(),t=HRS(d);if(S.closed)return{open:false,txt:'Closed today'};if(t&&h>=t[0]&&h<t[1])return{open:true,txt:'Open till '+(t[1]-12)};if(t&&h<t[0])return{open:false,txt:'Opens '+ap(t[0])};let n=d;for(let k=1;k<8;k++){n=(d+k)%7;if(HRS(n))break}return{open:false,txt:'Opens '+DN[n].slice(0,3)+' '+ap(HRS(n)[0])}};
-const todayMsg=()=>{if(S.special)return S.special;const{d}=now();if(S.closed)return'Closed today. See you soon.';if(S.doughnut)return'Doughnut day!';if(d===5)return'Focaccia Friday';if(d===6)return'Sticky buns and biscuits today';if(HRS(d))return'Made from scratch daily';return'Back Wednesday at 11';};
+const now=()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',year:'numeric',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=t=>f.find(x=>x.type===t).value;
+  return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:+g('hour')+(+g('minute'))/60,date:new Date(+g('year'),+g('month')-1,+g('day'))}};
+const t12=n=>(n%12||12)+(n>=12?' pm':' am');
+const nextOpen=d=>{for(let k=1;k<8;k++){const n=(d+k)%7;if(HRS(n))return n}return 3};
+const openState=()=>{const{d,h}=now(),t=HRS(d);
+  if(S.closed){const n=nextOpen(d);return{open:false,short:'Closed today',line:`Closed today. Back ${DN[n]} at ${t12(HRS(n)[0])}.`}}
+  if(t&&h>=t[0]&&h<t[1])return{open:true,short:`Open until ${t12(t[1])}`,line:`Open now, until ${t12(t[1])}.`};
+  if(t&&h<t[0])return{open:false,short:`Opens at ${t12(t[0])}`,line:`Opens today at ${t12(t[0])}.`};
+  const n=nextOpen(d);return{open:false,short:`Opens ${DN[n]} ${t12(HRS(n)[0])}`,line:`Closed now. Back ${DN[n]} at ${t12(HRS(n)[0])}.`}};
+const special=()=>{const{d}=now();if(S.special)return S.special;if(S.closed)return'';if(S.doughnut)return'Doughnut day. Get here early.';if(d===5)return'Focaccia Friday. Toppings change every week.';if(d===6)return'Saturday: sticky buns and bacon jalapeño cheddar biscuits.';return''};
 
-/* ---------- products ---------- */
+/* ---------- header ---------- */
+const bar=$('top-bar');
+const paintStatus=()=>{const o=openState();$$('.status').forEach(el=>{el.classList.toggle('open',o.open);el.querySelector('span').textContent=o.short});
+  const live=$('caseLive');if(live){live.textContent=o.line;live.classList.toggle('open',o.open)}
+  const sp=special(),tn=$('todayNote');if(tn){tn.hidden=!sp;tn.textContent=sp}};
+const sheet=$('sheet'),mb=$('menuBtn');
+const setSheet=on=>{mb.setAttribute('aria-expanded',on);mb.querySelector('.sr').textContent=on?'Close navigation':'Open navigation';
+  if(on){sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add('on'));document.body.style.overflow='hidden'}
+  else{sheet.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!sheet.classList.contains('on'))sheet.hidden=true},RM?0:600)}};
+mb.addEventListener('click',()=>setSheet(mb.getAttribute('aria-expanded')!=='true'));
+sheet.addEventListener('click',e=>{if(e.target.closest('a'))setSheet(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){setSheet(false);mb.focus()}});
+
+/* ---------- hero: the turntable ---------- */
+const CAKES={
+  custom:{name:'Custom cake',sub:'Blush buttercream, peonies, gold leaf',label:'Custom cake in blush pink buttercream with fresh peonies, macarons and gold leaf.'},
+  birthday:{name:'Birthday cake',sub:'Chocolate, cherries, piped shells',label:'Chocolate birthday cake with white buttercream shells, cherries and Happy Bday piped on top.'},
+  celebration:{name:'Red velvet cake',sub:'Cream cheese frosting, red velvet crumbs',label:'Red velvet cake with cream cheese frosting and red velvet crumbs.'}};
+const tt=$('tt'),spin=$('ttSpin');
+let ang=0,vel=0,scrollAng=0,scale=1,drag=null,lastT=0,intro=null,shown='';
+const render=()=>{const a=ang+scrollAng,s=`rotate(${a.toFixed(2)}deg) scale(${scale.toFixed(4)})`;if(s!==shown){spin.style.transform=s;shown=s}};
+const tick=t=>{const dt=Math.min(3,(t-(lastT||t))/16.67)||1;lastT=t;
+  if(intro){const p=Math.min(1,(t-intro.t0)/intro.dur),e=1-Math.pow(1-p,4);ang=intro.a0*(1-e);scale=.9+.1*e;if(p>=1)intro=null}
+  else if(!drag&&Math.abs(vel)>.01){ang+=vel*dt;vel*=Math.pow(.955,dt)}else if(!drag)vel=0;
+  render();requestAnimationFrame(tick)};
+const center=()=>{const r=tt.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+const angAt=(x,y,c)=>Math.atan2(y-c[1],x-c[0])*180/Math.PI;
+const hint=$('ttHint');const hideHint=()=>hint&&hint.classList.add('gone');
+tt.addEventListener('pointerdown',e=>{if(e.button)return;intro=null;const c=center();drag={c,a:angAt(e.clientX,e.clientY,c),id:e.pointerId,t:performance.now()};vel=0;tt.classList.add('grab');try{tt.setPointerCapture(e.pointerId)}catch(_){}});
+tt.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const a=angAt(e.clientX,e.clientY,drag.c);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;
+  const t=performance.now(),dtm=Math.max(1,t-drag.t)/16.67;ang+=d;vel=vel*.4+(d/dtm)*.6;drag.a=a;drag.t=t;if(Math.abs(d)>.5)hideHint()});
+const endDrag=e=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math.max(-24,Math.min(24,vel));drag=null;tt.classList.remove('grab')};
+tt.addEventListener('pointerup',endDrag);tt.addEventListener('pointercancel',endDrag);tt.addEventListener('lostpointercapture',endDrag);
+tt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?3.2:-3.2;hideHint()}});
+const pick=k=>{$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>b.setAttribute('aria-checked',b.dataset.cake===k));
+  const c=CAKES[k];$('ttCap').innerHTML=`<b>${c.name}</b><span>${c.sub}</span>`;tt.setAttribute('aria-label',c.label+' Drag, or use the arrow keys, to turn it.');if(!RM)vel+=7};
+$$('[data-cake]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.cake)));
+$$('.tt-pick').forEach(g=>g.addEventListener('keydown',e=>{if(!/Arrow(Right|Left|Up|Down)/.test(e.key))return;e.preventDefault();const bs=$$('[data-cake]',g),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true'),n=bs[(i+(/Right|Down/.test(e.key)?1:-1)+bs.length)%bs.length];n.focus();pick(n.dataset.cake)}));
+// radio group: only the checked one is tabbable
+const rov=()=>$$('[data-cake]').forEach(b=>b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1);rov();$$('[data-cake]').forEach(b=>b.addEventListener('click',rov));
+
+/* first load: words rise, the cake turns into place */
+const go=()=>{document.body.classList.add('ready');if(!RM)intro={t0:performance.now()+120,dur:1700,a0:-150};requestAnimationFrame(tick)};
+if(RM){document.body.classList.add('ready');document.documentElement.classList.remove('js');render()}
+else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
+
+/* ---------- in the case ---------- */
 const PRODUCTS=[
- {id:'slices',k:'slice',name:'Cake slices',ink:'Sold by the slice',verb:'See the layers',bg:'#f6cfd6',arch:'#d98c9c',curve:'CAKE SLICES ✦ FLAVORS CHANGE ✦ CHECK INSTAGRAM ✦ CAKE SLICES ✦',desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavors change, so check Instagram for today's.",parts:['Red velvet crumbs on top','Cream cheese frosting','Four layers tall','Scratch-made sponge','Flavor changes daily','Boxed by the slice'],zoom:'50% 60%',zs:1.08},
- {id:'cinnamon',k:'cinnamon',name:'Cinnamon buns',ink:'Gone by noon, some days',verb:'See the swirl',bg:'#f0c48f',arch:'#c27a3c',curve:'CINNAMON BUNS ✦ ICED ✦ EVERY DAY WE OPEN ✦ CINNAMON BUNS ✦',desc:'Soft dough rolled up with cinnamon sugar and butter, then iced on top. Come early for these.',parts:['Thick icing, all over','Cinnamon swirl','Cinnamon sugar and butter','Soft, pillowy dough','Big enough to share'],zoom:'45% 62%',zs:1.22},
- {id:'chewies',k:'chewies',name:'Chewies and brownies',ink:'Grab a few for the car',verb:'See the stack',bg:'#e7cfae',arch:'#8a5a3a',curve:'CHEWIES ✦ COOKIES ✦ BROWNIES ✦ CHEWIES ✦ COOKIES ✦',desc:'Chewies, cookies and brownies, baked in small batches. Mix a box for the office.',parts:['Red velvet chewie','Charleston chewie','Fudgy brownie','Chocolate chunk cookie','Mix a box for the office'],zoom:'50% 50%',zs:1.14},
- {id:'biscuits',k:'biscuit',name:'Saturday biscuits',ink:'Saturdays only',verb:'Split it open',bg:'#d6dca8',arch:'#8f9a4e',curve:'SATURDAYS ONLY ✦ BACON ✦ JALAPENO ✦ CHEDDAR ✦ STICKY BUNS ✦',desc:'Bacon jalapeño cheddar biscuits and sticky buns, Saturdays only. Sometimes another special takes their place, so check social media.',parts:['Golden, craggy top','Sharp cheddar','Crispy bacon','Jalapeño','Flaky layers inside','Saturdays only'],sat:true,zoom:'38% 62%',zs:1.22}];
-const pStatus=p=>{const{d}=now();if(S.sold[p.id])return{t:'Sold out today',out:true};if(S.closed||!HRS(d))return{t:'Back '+(S.closed?'soon':'Wed'),out:false};if(p.sat)return d===6?{t:'Out now, Saturday',out:false}:{t:'Next one Saturday',out:false};return{t:'In the case today',out:false}};
-
-const burst=(r1=48,r2=39,n=24)=>[...Array(n)].map((_,i)=>{const a=i*Math.PI/(n/2),r=i%2?r2:r1;return(50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1)}).join(' ');
-$$('polygon.burst').forEach(p=>p.setAttribute('points',burst()));
-const split=(el,cls='ch')=>{let i=0;el.innerHTML=el.textContent.split(/(\s+)/).map(w=>/\s/.test(w)?w:`<span class="wd">${[...w].map(c=>`<span class="${cls}" style="--i:${i++}" aria-hidden="true">${c}</span>`).join('')}</span>`).join('')};
-
-const track=$('track');
-PRODUCTS.forEach((p,n)=>{const i=n+1,a=document.createElement('article');a.className='pan pp';a.dataset.i=i;a.style.setProperty('--bg',p.bg);a.style.setProperty('--arch',p.arch);a.setAttribute('aria-label',p.name);
-  a.innerHTML=`<svg class="parch" viewBox="0 0 1000 520" aria-hidden="true"><defs><path id="pa${i}" d="M 60 520 A 440 440 0 0 1 940 520"/></defs><path d="M0 520A500 500 0 0 1 1000 520Z" fill="${p.arch}"/><text><textPath href="#pa${i}" startOffset="50%" text-anchor="middle">${p.curve}</textPath></text></svg>
-  <div class="ptxt"><h2>${p.name}</h2><span class="ink">${p.ink}</span><p class="pdesc">${p.desc}</p><button type="button" class="btn verb" data-verb="${i}">${p.verb}</button></div>
-  <span class="stk pstar" data-ps="${p.id}"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${burst()}" fill="#e0b04a"/></svg><b></b></span>
-  <div class="objw" style="--zo:${p.zoom||'50% 50%'};--zs:${p.zs||1.2}">${BKQArt.img(p.k)}</div>
-  <ol class="callouts" aria-label="What's inside">${p.parts.map((t,j)=>`<li style="--i:${j}"><i>${String(j+1).padStart(2,'0')}</i><span></span><b>${t}</b></li>`).join('')}</ol>`;
-  track.appendChild(a);split(a.querySelector('h2'))});
-const paintStatus=()=>{$$('[data-ps]').forEach(el=>{const p=PRODUCTS.find(x=>x.id===el.dataset.ps),s=pStatus(p);el.querySelector('b').textContent=s.t;el.classList.toggle('out',s.out)});
-  $('liveHrs').textContent=openState().txt;$('todayPill').textContent=todayMsg()};
-
-/* ---------- strip: swipe, keys, dots, arrows; never hijacks vertical scroll ---------- */
-const pans=$$('.pan',track),dots=$('dots');let cur=0;
-pans.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',p.getAttribute('aria-label'));b.onclick=()=>go(i);dots.appendChild(b)});
-const step=()=>pans[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap||10);
-const go=(i,from)=>{cur=Math.max(0,Math.min(pans.length-1,i));track.style.transform=`translateX(${-cur*step()}px)`;pans.forEach((p,j)=>{p.classList.toggle('on',j===cur);if(j!==cur)p.classList.remove('open')});hero.classList.remove('opened');$$('[data-verb]').forEach((v,k)=>v.textContent=PRODUCTS[k].verb);
-  $$('button',dots).forEach((b,j)=>b.setAttribute('aria-selected',j===cur));$('sprev').disabled=cur===0;$('snext').disabled=cur===pans.length-1;if(from!=='init')buzz()};
-$('sprev').onclick=()=>go(cur-1);$('snext').onclick=()=>go(cur+1);
-pans.forEach((p,i)=>p.addEventListener('click',e=>{if(i!==cur){e.preventDefault();go(i)}},true));
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const r=$('hero').getBoundingClientRect();if(r.bottom<100||r.top>innerHeight/2)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-let sx=0,sy=0,lock=null,dx=0,down=false;const strip=$('strip');
-strip.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;down=true;sx=e.clientX;sy=e.clientY;lock=null;dx=0},{passive:true});
-strip.addEventListener('pointermove',e=>{if(!down)return;const x=e.clientX-sx,y=e.clientY-sy;if(!lock&&Math.hypot(x,y)>8)lock=Math.abs(x)>Math.abs(y)?'x':'y';if(lock!=='x')return;dx=x;const edge=(cur===0&&x>0)||(cur===pans.length-1&&x<0);track.classList.add('drag');track.style.transform=`translateX(${-cur*step()+(edge?x*.3:x)}px)`},{passive:true});
-const end=()=>{if(!down)return;down=false;track.classList.remove('drag');if(lock==='x'&&Math.abs(dx)>50)go(cur+(dx<0?1:-1));else go(cur,'init');lock=null};
-strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);
-let wl=0;strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||Math.abs(e.deltaX)<12)return;e.preventDefault();const t=Date.now();if(t-wl<700)return;wl=t;go(cur+(e.deltaX>0?1:-1))},{passive:false});
-addEventListener('resize',()=>go(cur,'init'));
-$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{}));
-
-/* signature: open the treat into its layers */
-track.addEventListener('click',e=>{const v=e.target.closest('[data-verb]');if(!v)return;const p=v.closest('.pan');const o=p.classList.toggle('open');hero.classList.toggle('opened',o);buzz();const P=PRODUCTS[+v.dataset.verb-1];v.textContent=o?'Put it back':P.verb});
-
-/* ---------- hero cakes (photos) ---------- */
-$$('.plate').forEach(b=>b.addEventListener('click',()=>{b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');buzz()}));
-
-/* ---------- opening act ---------- */
-split($('wm'));const cw=$('cw');cw.innerHTML=[...cw.textContent].map((c,j)=>c===' '?' ':`<span style="--i:${j}">${c}</span>`).join('');
-const hero=$('hero'),cur2=$('curtain');let started=false;
-const start=()=>{if(started)return;started=true;hero.classList.add('go');go(0,'init')};
-const lift=()=>{if(!cur2.isConnected)return;cur2.classList.add('lift');setTimeout(start,380);setTimeout(()=>cur2.remove(),1300)};
-const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
-if(RM||inFrame||scrollY>40||(location.hash&&location.hash!=='#top')||sessionStorage.getItem('bkq-seen')){cur2.remove();requestAnimationFrame(()=>requestAnimationFrame(start))}
-else{try{sessionStorage.setItem('bkq-seen','1')}catch(e){}cur2.addEventListener('click',lift);addEventListener('keydown',lift,{once:true});addEventListener('scroll',lift,{once:true,passive:true});setTimeout(lift,2900)}
-go(0,'init');
-
-/* ---------- belt ---------- */
-const BW=['Cinnamon buns','Chewies','Cake slices','Brownies','Focaccia Fridays','Saturday biscuits','Sticky buns','Cheesecake','Pound cake','Bread pudding','Doughnut days'];
-$('belt').innerHTML=[...BW,...BW].map((w,i)=>`<span>${w}</span><span><em>✦</em></span>`).join('');
+ {id:'slices',k:'slice',name:'Cake slices',src:'assets/img/slice.webp',w:640,h:820,alt:'Tall slice of red velvet layer cake with cream cheese frosting',
+  desc:"No whole cakes sit in the case. Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today's.",parts:['Four layers, scratch-made sponge','Cream cheese frosting','Red velvet crumbs on top','Boxed by the slice']},
+ {id:'cinnamon',k:'cinnamon',name:'Cinnamon buns',src:'assets/img/cinnamon.webp',w:820,h:749,alt:'Cinnamon bun covered in thick white icing',
+  desc:'Soft dough rolled up with cinnamon sugar and butter, then iced while warm. Some days they are gone by noon.',parts:['Thick icing, all over','Cinnamon sugar and butter swirl','Soft, pillowy dough','Big enough to share']},
+ {id:'chewies',k:'chewies',name:'Chewies and brownies',src:'assets/img/chewies.webp',w:731,h:820,alt:'Stack of a red velvet chewie, a Charleston chewie, a brownie and a chocolate chunk cookie',
+  desc:'Charleston chewies, red velvet chewies, fudgy brownies and cookies, baked in small batches. Mix a box for the office.',parts:['Charleston chewie','Red velvet chewie','Fudgy brownie','Chocolate chunk cookie']},
+ {id:'biscuits',k:'biscuit',name:'Saturday biscuits',src:'assets/img/biscuit.webp',w:820,h:682,alt:'Square bacon jalapeño cheddar biscuits, one pulled open',sat:true,
+  desc:'Square, craggy biscuits with bacon, jalapeño and sharp cheddar baked right in. Saturdays only, alongside the sticky buns.',parts:['Crispy bacon','Jalapeño','Sharp cheddar','Flaky layers inside']}];
+const pStatus=p=>{const{d}=now();if(S.sold[p.id])return{t:'Sold out today',k:'out'};if(S.closed||!HRS(d))return{t:p.sat?'Saturdays only':'Back '+DN[nextOpen(d)],k:''};
+  if(p.sat)return d===6?{t:'In the case today',k:'in'}:{t:'Saturdays only',k:''};return{t:'In the case today',k:'in'}};
+const list=$('caseList'),stage=$('caseStage');let sel=0;
+list.innerHTML=PRODUCTS.map((p,i)=>`<button type="button" class="ci" role="tab" id="ct-${p.id}" aria-controls="caseStage" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-i="${i}"><span class="nm">${p.name}</span><span class="st" data-st="${p.id}"><i aria-hidden="true"></i><span></span></span></button>`).join('');
+stage.setAttribute('role','tabpanel');
+stage.innerHTML=`<div class="shots">${PRODUCTS.map((p,i)=>`<div class="shot${i===0?' on':''}" data-i="${i}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${i===0?p.alt:''}" loading="${i===0?'eager':'lazy'}" draggable="false"></div>`).join('')}</div>
+  <div class="about" id="about"><p class="fade" id="aboutP"></p><ul class="fade" id="aboutL" aria-label="What's in it"></ul></div>`;
+const fillAbout=p=>{$('aboutP').textContent=p.desc;$('aboutL').innerHTML=p.parts.map(t=>`<li>${t}</li>`).join('');stage.setAttribute('aria-labelledby','ct-'+p.id)};
+fillAbout(PRODUCTS[0]);
+const select=(i,focus)=>{i=(i+PRODUCTS.length)%PRODUCTS.length;if(i===sel){if(focus)$$('.ci')[i].focus();return}const prev=sel;sel=i;
+  $$('.ci').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(focus)$$('.ci')[i].focus();
+  if(matchMedia('(max-width:860px)').matches)$$('.ci')[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest',inline:'center'});
+  $$('.shot').forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('was',j===prev);const im=s.querySelector('img');im.alt=j===i?PRODUCTS[j].alt:''});
+  const ab=$('about');ab.classList.add('swap');clearTimeout(ab._t);ab._t=setTimeout(()=>{fillAbout(PRODUCTS[i]);ab.classList.remove('swap')},RM?0:220)};
+list.addEventListener('click',e=>{const b=e.target.closest('.ci');if(b)select(+b.dataset.i)});
+list.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.ci');if(b)select(+b.dataset.i)});
+list.addEventListener('keydown',e=>{const k=e.key;if(/Arrow(Down|Right)/.test(k)){e.preventDefault();select(sel+1,true)}else if(/Arrow(Up|Left)/.test(k)){e.preventDefault();select(sel-1,true)}else if(k==='Home'){e.preventDefault();select(0,true)}else if(k==='End'){e.preventDefault();select(PRODUCTS.length-1,true)}});
+{let sx=0,sy=0,on=false;stage.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY},{passive:true});
+ stage.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)select(sel+(dx<0?1:-1))});
+ stage.addEventListener('pointercancel',()=>on=false)}
+const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-st="${p.id}"]`),s=pStatus(p);el.className='st '+s.k;el.querySelector('span').textContent=s.t});
 
 /* ---------- menu ---------- */
+const ART={cinnamon:'assets/img/cinnamon.webp',slice:'assets/img/slice.webp',chewies:'assets/img/chewies.webp',biscuit:'assets/img/biscuit.webp'};
 const MENU=[
- {id:'cinnamon',n:'Cinnamon buns',c:'Every day',d:'Iced, soft, gone early.',art:'cinnamon'},
- {id:'slices',n:'Cake slices',c:'Every day',d:'Layer cakes sold by the slice. Flavors change, check Instagram.',art:'slice'},
- {id:'chewies',n:'Chewies',c:'Every day',d:'Chewy, golden, a regulars favorite.',art:'chewies'},
+ {id:'cinnamon',n:'Cinnamon buns',c:'Every day',d:'Iced, soft and gone early.',art:'cinnamon'},
+ {id:'slices',n:'Cake slices',c:'Every day',d:'Layer cakes sold by the slice. The flavor changes, so check Instagram.',art:'slice'},
+ {id:'chewies',n:'Chewies',c:'Every day',d:'Charleston and red velvet. Chewy, golden, a regulars favorite.',art:'chewies'},
  {id:'brownies',n:'Brownies',c:'Every day',d:'Fudgy squares from small batches.',art:'chewies'},
- {id:'cookies',n:'Cookies',c:'Every day',d:'Flavors rotate.',art:'chewies'},
+ {id:'cookies',n:'Cookies',c:'Every day',d:'Flavors rotate through the week.',art:'chewies'},
  {id:'pound',n:'Pound cakes',c:'Every day',d:'Classic and buttery.'},
  {id:'pudding',n:'Bread pudding',c:'Every day',d:'Warm, rich comfort.'},
  {id:'cheesecake',n:'Cheesecakes',c:'Every day',d:'Creamy, by the slice or whole.'},
  {id:'focaccia',n:'Focaccia',c:'Fridays',d:'Fridays and some Saturdays. Toppings change weekly.',day:5},
- {id:'lunch',n:'Sandwiches and lunch specials',c:'Fridays',d:'Made to order and changing weekly, so expect a short wait. Daily menu on social media.',lunch:1},
+ {id:'lunch',n:'Sandwiches and lunch specials',c:'Fridays',d:'Made to order and changing weekly, so expect a short wait. The daily menu goes up on social media.',day:5,lunch:1},
  {id:'sticky',n:'Sticky buns',c:'Saturdays',d:'Saturdays only, unless a special takes their place.',day:6,art:'cinnamon'},
- {id:'biscuits',n:'Bacon jalapeño cheddar biscuits',c:'Saturdays',d:'Saturdays only. Bacon, jalapeño and cheddar.',day:6,art:'biscuit'},
+ {id:'biscuits',n:'Bacon jalapeño cheddar biscuits',c:'Saturdays',d:'Saturdays only. Square, craggy and full of cheddar.',day:6,art:'biscuit'},
  {id:'doughnuts',n:'Doughnuts',c:'Now and then',d:'About twice a quarter, announced on Facebook, Instagram and TikTok.',dough:1},
- {id:'custom',n:'Custom cakes',c:'Cakes and catering',d:'Two weeks notice, no character cakes.',price:'from $150',href:'/order',art:'slice'},
- {id:'catering',n:'Catering trays',c:'Cakes and catering',d:'Selections and rates by email.',price:'from $500',href:'#catering'},
- {id:'holiday',n:'Holiday preset menus',c:'Cakes and catering',d:"Posted at least two weeks before Mother's Day, Father's Day, Thanksgiving and Christmas."}];
-const CATS=['All','Every day','Fridays','Saturdays','Now and then','Cakes and catering'];let cat='All',q='';
-const mStatus=m=>{const{d}=now();if(m.price)return{t:m.price,k:'price'};if(S.sold[m.id])return{t:'Sold out today',k:'out'};if(m.dough)return S.doughnut?{t:'Doughnut day!',k:'ok'}:{t:'Watch socials',k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};
-  if(S.closed||!HRS(d))return{t:'Wed to Sat',k:''};if(m.day)return d===m.day?{t:'Today',k:'ok'}:{t:m.day===5?'Fridays':'Saturdays',k:''};if(m.lunch)return{t:'Changes weekly',k:''};return{t:'In the case',k:'ok'}};
-$('cats').innerHTML=CATS.map(c=>`<button type="button" role="tab" aria-selected="${c===cat}" data-cat="${c}">${c}</button>`).join('');
-const drawMenu=()=>{const list=MENU.filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d).toLowerCase().includes(q)));
-  const groups=[...new Set(list.map(m=>m.c))];
-  $('mlist').innerHTML=list.length?groups.map(g=>`<p class="mgrp">${g.toUpperCase()}</p>`+list.filter(m=>m.c===g).map(m=>{const s=mStatus(m);return`<div class="row" data-m="${m.id}"><h3>${m.href?`<a href="${m.href}">${m.n}</a>`:m.n}</h3><span class="lead2"></span><span class="st ${s.k}">${s.t}</span><p>${m.d}</p></div>`}).join('')).join(''):`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`};
-$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;$$('[data-cat]').forEach(x=>x.setAttribute('aria-selected',x===b));drawMenu();buzz()});
-$('msearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawMenu()});
-setTimeout(drawMenu,RM?0:450);
-const peek=$('peek');
-$('mlist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=e.target.closest('.row');const m=r&&MENU.find(x=>x.id===r.dataset.m);if(!m||!m.art){peek.classList.remove('on');return}
-  if(peek.dataset.k!==m.art){peek.innerHTML=BKQArt.svg(m.art,'');peek.dataset.k=m.art}peek.style.left=(e.clientX+24)+'px';peek.style.top=(e.clientY-95)+'px';peek.classList.add('on')});
-$('mlist').addEventListener('pointerleave',()=>peek.classList.remove('on'));
-split($('menuWord'));
+ {id:'custom',n:'Custom cakes',c:'Cakes and catering',d:'Two weeks notice. No character cakes.',price:'from $150',href:'/order',art:'slice',ahead:1},
+ {id:'catering',n:'Catering trays',c:'Cakes and catering',d:'Selections and rates by email.',price:'from $500',href:'#catering',ahead:1},
+ {id:'holiday',n:'Holiday menus',c:'Cakes and catering',d:"Posted at least two weeks before Mother's Day, Father's Day, Thanksgiving and Christmas.",ahead:1}];
+const COLS=[['Every day'],['Fridays','Saturdays'],['Now and then','Cakes and catering']];
+const mStatus=m=>{const{d}=now(),open=!S.closed&&HRS(d);if(m.price)return{t:m.price,k:'price'};if(open&&S.sold[m.id])return{t:'Sold out today',k:'out'};
+  if(m.dough)return S.doughnut&&open?{t:'Today',k:''}:{t:'Watch socials',k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};
+  if(!open)return{t:m.day?(m.day===5?'Fridays':'Saturdays'):'Wed to Sat',k:''};if(m.day)return d===m.day?{t:'Today',k:''}:{t:m.day===5?'Fridays':'Saturdays',k:''};return{t:'Today',k:''}};
+const target=()=>{const{d}=now();return !S.closed&&HRS(d)?{d,today:true}:{d:nextOpen(d),today:false}};
+const avail=m=>{const T=target();if(m.ahead)return false;if(T.today&&S.sold[m.id])return false;if(m.dough)return T.today&&S.doughnut;if(m.day)return T.d===m.day;return true};
+const onlyT=$('onlyToday');
+const drawMenu=()=>{const T=target(),only=onlyT.checked;$('onlyLabel').textContent=T.today?"Only what's in today":`Only what's in on ${DN[T.d]}`;
+  $('menuCols').innerHTML=COLS.map(cs=>`<div>${cs.map(c=>`<div class="mg"><h3>${c}</h3>${MENU.filter(m=>m.c===c).map(m=>{const s=mStatus(m);
+    return`<div class="mi${s.k==='out'?' sold':''}${only&&!avail(m)?' dim':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${m.n}</a>`:m.n}</h4><span class="ms ${s.k}">${s.t}</span><p>${m.d}</p></div>`}).join('')}</div>`).join('')}</div>`).join('')};
+onlyT.addEventListener('change',drawMenu);
+/* hover peek: the treat follows the pointer, eased */
+const peek=$('peek');let px=0,py=0,tx=0,ty=0,pk='',pRun=false;
+const pLoop=()=>{px+=(tx-px)*.18;py+=(ty-py)*.18;peek.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${((tx-px)*.04).toFixed(2)}deg)`;if(peek.classList.contains('on')||Math.abs(tx-px)>.5)requestAnimationFrame(pLoop);else pRun=false};
+$('menuCols').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=e.target.closest('.mi'),m=r&&MENU.find(x=>x.id===r.dataset.m);
+  if(!m||!m.art||r.classList.contains('dim')){peek.classList.remove('on');return}
+  if(pk!==m.art){peek.innerHTML=`<img src="${ART[m.art]}" alt="">`;pk=m.art}tx=e.clientX+28;ty=e.clientY-110;if(!peek.classList.contains('on')){px=tx;py=ty}peek.classList.add('on');if(!pRun&&!RM){pRun=true;requestAnimationFrame(pLoop)}else if(RM){peek.style.transform=`translate3d(${tx}px,${ty}px,0)`}});
+$('menuCols').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 
-/* ---------- custom cakes: earliest pickup ---------- */
-const earliest=()=>{const{date}=now();const d=new Date(date);d.setDate(d.getDate()+14);while(!HRS(d.getDay()))d.setDate(d.getDate()+1);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
-$('earliest').textContent=earliest();
+/* ---------- custom cakes ---------- */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const earliestDate=()=>{const d=new Date(now().date);d.setDate(d.getDate()+14);while(!HRS(d.getDay()))d.setDate(d.getDate()+1);return d};
+$('earliest').textContent=fmt(earliestDate());
+const pd=$('partyDate'),out=$('checkOut'),cakeGo=$('cakeGo');pd.min=iso(now().date);
+const checkDate=()=>{if(!pd.value){out.className='check-out';out.textContent='Pick a date to see if it works.';cakeGo.href='/order?item=custom';return}
+  const day=new Date(pd.value+'T12:00'),today=now().date,diff=Math.round((day-today)/864e5);let pick=new Date(day);
+  if(diff<0){out.className='check-out no';out.innerHTML='<b>That date has passed.</b> Pick a day that is still coming up.';cakeGo.href='/order?item=custom';return}
+  let msg='';if(!HRS(day.getDay())){while(!HRS(pick.getDay()))pick.setDate(pick.getDate()-1);msg=` The bakery is closed on ${DN[day.getDay()]}s, so you'd pick it up on ${fmt(pick)}.`}
+  const lead=Math.round((pick-today)/864e5);
+  if(lead<14){out.className='check-out no';out.innerHTML=`<b>That's less than two weeks away.</b>${msg} Call the bakery at <a href="tel:+18038620037">(803) 862-0037</a> to ask if Jackie can fit it in.`}
+  else{out.className='check-out ok';out.innerHTML=`<b>That works.</b>${msg} Send your request soon, she only takes a few custom cakes a week.`}
+  cakeGo.href='/order?item=custom&day='+iso(pick)};
+pd.addEventListener('input',checkDate);pd.addEventListener('change',checkDate);checkDate();
 
 /* ---------- catering ---------- */
-let guests=30;const paintMath=()=>{$('gn').value=guests;$('gn').textContent=guests;const doz=Math.ceil(guests*2/12);$$('#hc button').forEach(b=>b.classList.toggle('on',+b.dataset.n===guests));
-  $('math').innerHTML=`<b>${doz} doz</b><span>About two treats a person, so roughly ${doz*12} pieces for ${guests} people.</span><b>$500</b><span>Catering minimum. Jackie confirms the final price by email.</span>`};
-$('hc').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;guests=+b.dataset.n;paintMath();buzz()});
-$('gm').onclick=()=>{guests=Math.max(10,guests-5);paintMath();buzz()};$('gp').onclick=()=>{guests=Math.min(400,guests+5);paintMath();buzz()};paintMath();
-const cd=$('cd');{const d=new Date();d.setDate(d.getDate()+14);cd.min=d.toISOString().slice(0,10)}
+const gr=$('guests');
+const paintCount=()=>{const g=+gr.value,doz=Math.ceil(g*2/12);$('gOut').textContent=g;gr.style.setProperty('--p',((g-gr.min)/(gr.max-gr.min)*100)+'%');gr.setAttribute('aria-valuetext',g+' people');
+  $('est').innerHTML=`About <b>${doz} dozen pieces</b>, two a person. Catering starts at $500, and Jackie confirms the price by email.`};
+gr.addEventListener('input',paintCount);paintCount();
+const qd=$('qd');{const d=new Date(now().date);d.setDate(d.getDate()+7);qd.min=iso(d)}
 const bad=(el,msg)=>{el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');el.focus();toast(msg)};
-$('cform').addEventListener('submit',e=>{e.preventDefault();const n=$('cn'),m=$('ce');
+$$('.fields input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')));
+$('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$('qe');
   if(!n.value.trim())return bad(n,'Add your name so Jackie knows who to reply to.');
   if(!/^\S+@\S+\.\S+$/.test(m.value))return bad(m,'That email looks off. Check it and try again.');
-  if(!cd.value)return bad(cd,'Pick the event date.');
-  const b=$('csend');b.disabled=true;b.innerHTML='<span class="spin" aria-hidden="true"></span>Sending';buzz();
-  setTimeout(()=>{const dt=new Date(cd.value+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),ev=$('cv').value.trim();
-    const body=encodeURIComponent(`Hi Jackie,\n\nI'd like a catering quote for ${guests} people on ${dt}${ev?' ('+ev+')':''}.\n\nThanks,\n${n.value.trim()}`);
-    $('cform').hidden=true;const dn=$('cdone');dn.hidden=false;
-    dn.innerHTML=`<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#cfe3a0"/><path class="tk" d="M25 43 37 55 60 30" fill="none" stroke="#2e1a1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h3>Request ready.</h3><p>Catering for ${guests} people on ${dt}${ev?', '+ev.replace(/[<>&]/g,''):''}. Jackie replies within 48 business hours.</p>
-      <p><a class="btn" href="mailto:butterkremequeen@gmail.com?subject=${encodeURIComponent('Catering quote, '+dt)}&body=${body}">Send it by email now</a></p><button type="button" class="btn" id="again" style="background:#9e3b4d">Plan another</button>`;
-    $('again').onclick=()=>{dn.hidden=true;$('cform').hidden=false;b.disabled=false;b.textContent='Ask Jackie for a quote'}},650)});
+  if(!qd.value)return bad(qd,'Pick the event date.');
+  const b=$('qsend');b.disabled=true;b.innerHTML='<span class="spinner" aria-hidden="true"></span>Sending';
+  setTimeout(()=>{const g=+gr.value,dt=fmt(new Date(qd.value+'T12:00')),ev=$('qv').value.trim();
+    const body=encodeURIComponent(`Hi Jackie,\n\nI'd like a catering quote for ${g} people on ${dt}${ev?' ('+ev+')':''}.\n\nThanks,\n${n.value.trim()}`);
+    $('quote').hidden=true;const dn=$('qdone');dn.hidden=false;
+    dn.innerHTML=`<h3>Request ready.</h3><p>Catering for ${g} people on ${dt}${ev?', '+esc(ev):''}. Jackie replies within 48 business hours.</p>
+      <div class="acts"><a class="btn" href="mailto:butterkremequeen@gmail.com?subject=${encodeURIComponent('Catering quote, '+dt)}&body=${body}">Send it by email now</a><button type="button" class="tlink" id="again" style="background:none;border:0;cursor:pointer;padding:0">Plan another event</button></div>`;
+    dn.querySelector('h3').setAttribute('tabindex','-1');dn.querySelector('h3').focus();
+    $('again').onclick=()=>{dn.hidden=true;$('quote').hidden=false;b.disabled=false;b.textContent='Ask for a catering quote';n.focus()}},700)});
 
 /* ---------- visit: hours with today ---------- */
-const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<li class="${i===d?'tday':''} ${t?'':'off'}"><span>${DN[i]}${i===d?'<span class="tag">Today</span>':''}</span><span>${t?ap(t[0]).replace(' ','').toLowerCase()+' to '+ap(t[1]).replace(' ','').toLowerCase():'Closed'}</span></li>`}).join('')};
-paintHours();
-const paintToday=()=>{const{d}=now(),o=openState();$('todayLine').textContent=(o.open?'Open now':'Closed now')+'. '+todayMsg()+'.';};
+const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
 
-/* ---------- reveal, giant word, sections, mini header ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-$$('.rv,#menuWord').forEach(el=>io.observe(el));
-const secs=['menu','cakes','catering','visit'].map(id=>$(id));let lastY=scrollY;
-const onScroll=()=>{const y=scrollY,heroB=hero.getBoundingClientRect().bottom;const mini=$('mini');mini.classList.toggle('show',heroB<0&&y<lastY);lastY=y;
-  let on='top';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on))};
-addEventListener('scroll',onScroll,{passive:true});
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>buzz()));
-/* fade out on leave, never stuck faded on return */
-$$('a[href^="/"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||a.target)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,260)}));
+/* ---------- scroll: header, active section, cake turns, catering photo drifts ---------- */
+const secs=['case','menu','cakes','catering','visit'].map(id=>$(id));
+const band=document.querySelector('.cater-band img');let ticking=false;
+const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y>24);
+  let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
+  if(!RM){scrollAng=Math.min(y,innerHeight*1.2)*.09;if(band){const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height)/(innerHeight+r.height);band.style.transform=`translate3d(0,${((p-.5)*14).toFixed(2)}%,0)`}}}};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* footer wordmark fills the width exactly */
+const fm=document.querySelector('.foot-mark');const fit=()=>{if(!fm)return;fm.style.fontSize='';const k=fm.clientWidth/fm.scrollWidth;if(k<1||k>1.01)fm.style.fontSize=(parseFloat(getComputedStyle(fm).fontSize)*k*.995)+'px'};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
+
+/* leave with a fade, never stuck faded on return */
+$$('a[href^="/"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||a.target||RM)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,260)}));
 addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
 
 /* ---------- live data from the owner panel ---------- */
-const refresh=()=>{S=store();paintStatus();paintToday();drawMenu();paintHours()};
-addEventListener('storage',e=>{if(e.key===KEY){refresh();$$('.row').forEach(r=>r.classList.add('flash'))}});
+const refresh=()=>{S=store();paintStatus();paintCase();drawMenu();paintHours()};
+addEventListener('storage',e=>{if(e.key===KEY){refresh();$$('.mi').forEach(r=>r.classList.add('flash'))}});
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.bkq==='refresh')refresh()});
-refresh();setInterval(()=>{paintStatus();paintToday()},60000);
+refresh();setInterval(paintStatus,60000);
 })();

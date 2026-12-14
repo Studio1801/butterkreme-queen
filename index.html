@@ -3,172 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2e1a1f">
-<title>ButterKreme Queen Bakery, Irmo SC: sweet treats made from scratch daily</title>
-<meta name="description" content="ButterKreme Queen Bakery on St. Andrews Rd in Irmo, SC. Cake slices, cinnamon buns, chewies, cookies, Saturday biscuits and custom cakes. Open Wednesday to Saturday.">
+<meta name="theme-color" content="#e8b6b9">
+<title>ButterKreme Queen Bakery, Irmo SC: cakes, cinnamon buns and chewies made from scratch</title>
+<meta name="description" content="ButterKreme Queen Bakery on St. Andrews Rd in Irmo, SC. Cake slices, cinnamon buns, chewies, Saturday biscuits, custom cakes and catering. Open Wednesday to Saturday.">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..900,100,1;1,9..144,500,100,1&family=Hanken+Grotesk:wght@400;500;600;700&family=Paytone+One&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/cake-custom.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js");setTimeout(function(){document.body&&document.body.classList.add("ready")},2600)}</script>
 </head>
-<body>
-<a class="skip" href="#menu">Skip to the menu</a>
+<body class="home">
+<a class="skip" href="#case">Skip to what's in the case</a>
 
-<!-- opening act -->
-<div class="curtain" id="curtain" aria-hidden="true">
-  <svg class="ca" viewBox="0 0 1000 500"><path d="M0 500A500 500 0 0 1 1000 500Z" fill="#e8b4b8"/></svg>
-  <div class="cplates"><img class="cp" data-c="1" src="assets/img/cake-birthday.webp" alt="" width="720" height="720"><img class="cp" data-c="0" src="assets/img/cake-custom.webp" alt="" width="720" height="720"><img class="cp" data-c="2" src="assets/img/cake-celebration.webp" alt="" width="720" height="720"></div>
-  <div class="cw" id="cw">ButterKreme Queen</div><span class="cskip">TAP TO SKIP</span>
-</div>
-
-<!-- sticky mini header (shows when scrolling back up) -->
-<header class="mini" id="mini" aria-label="Quick links">
-  <a class="mlogo" href="#top"><img src="logo.png" alt="" width="34" height="34"><b>ButterKreme Queen</b></a>
-  <nav class="mnav"><a href="#menu" data-sec="menu">Menu</a><a href="#cakes" data-sec="cakes">Custom cakes</a><a href="#catering" data-sec="catering">Catering</a><a href="#visit" data-sec="visit">Visit</a></nav>
-  <a class="mcta" href="/order">Order a cake</a>
+<header class="top" id="top-bar">
+  <a class="brand" href="#hero" aria-label="ButterKreme Queen, back to the top"><img src="logo.png" alt="" width="36" height="36"><span>ButterKreme Queen</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#case" data-sec="case">In the case</a>
+    <a href="#menu" data-sec="menu">Menu</a>
+    <a href="#cakes" data-sec="cakes">Custom cakes</a>
+    <a href="#catering" data-sec="catering">Catering</a>
+    <a href="#visit" data-sec="visit">Visit</a>
+  </nav>
+  <p class="status" id="status"><i aria-hidden="true"></i><span>Open Wednesday to Saturday</span></p>
+  <a class="btn btn-sm" href="/order">Order a cake</a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet"><span class="sr">Open navigation</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
 </header>
 
-<div class="frame" id="top">
-
-<!-- HERO STRIP -->
-<section class="hero" id="hero" aria-roledescription="carousel" aria-label="ButterKreme Queen favourites">
-  <nav class="hnav" aria-label="Main">
-    <a class="hb" href="#top"><img src="logo.png" alt="ButterKreme Queen logo" width="52" height="52"></a>
-    <div class="hl"><a class="on" href="#top" data-sec="top">Home</a><a href="#menu" data-sec="menu">Menu</a><a href="#cakes" data-sec="cakes">Custom cakes</a><a href="#catering" data-sec="catering">Catering</a><a href="#visit" data-sec="visit">Visit</a></div>
-    <a class="hcta" href="/order">Order a cake</a>
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Mobile">
+    <a href="#case">In the case</a><a href="#menu">Menu</a><a href="#cakes">Custom cakes</a><a href="#catering">Catering</a><a href="#visit">Visit</a>
   </nav>
-  <div class="strip" id="strip">
-    <div class="track" id="track">
-      <!-- panel 0: the cake table -->
-      <article class="pan pan0" data-i="0" aria-label="Welcome">
-        <h1 class="wm" id="wm" aria-label="ButterKreme Queen"><span>ButterKreme</span> <span class="wq">Queen</span></h1>
-        <span class="loc">IRMO, SC</span>
-        <p class="tagl">Making the ordinary extraordinary.</p>
-        <svg class="arch" viewBox="0 0 1000 520" aria-hidden="true"><defs><path id="at0" d="M 62 520 A 438 438 0 0 1 938 520"/></defs>
-          <path d="M0 520A500 500 0 0 1 1000 520Z" fill="#fbefe0"/><path d="M 26 520 A 474 474 0 0 1 974 520" fill="none" stroke="#9e3b4d" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
-          <text><textPath href="#at0" startOffset="50%" text-anchor="middle">CAKES ✦ COOKIES ✦ CINNAMON BUNS ✦ SAVORIES ✦ CHEWIES ✦ FOCACCIA ✦ CHEESECAKE</textPath></text></svg>
-        <button type="button" class="plate p-l" data-plate="1"><img src="assets/img/cake-birthday.webp" alt="Chocolate birthday cake with white buttercream shells, cherries and Happy Bday piped on top" width="720" height="720"><span class="pn">Birthday cakes</span></button>
-        <button type="button" class="plate p-c" data-plate="0"><img src="assets/img/cake-custom.webp" alt="Blush pink buttercream custom cake with fresh peonies, macarons and gold leaf" width="720" height="720" fetchpriority="high"><span class="pn">Custom cakes</span></button>
-        <button type="button" class="plate p-r" data-plate="2"><img src="assets/img/cake-celebration.webp" alt="Red velvet celebration cake with cream cheese frosting and red velvet crumbs" width="720" height="720"><span class="pn">Celebration cakes</span></button>
-        <span class="stk stk-pill" id="todayPill">Made from scratch daily</span>
-        <span class="stk stk-star"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="burst" fill="#e0b04a"/></svg><b id="liveHrs">Open Wed to Sat</b></span>
-        <p class="smp">AI-generated photos in Jackie's style for the demo. Her own photos go here at launch.</p>
-      </article>
+  <div class="sheet-foot"><p class="status" data-status><i aria-hidden="true"></i><span></span></p><a class="btn" href="/order">Order a cake</a></div>
+</div>
+
+<main>
+<!-- HERO: the turntable -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <h1 id="h1" class="wordmark"><span class="ln"><span>ButterKreme</span></span><span class="ln"><span>Queen</span></span></h1>
+
+  <div class="hero-copy">
+    <p class="lede">A from-scratch bakery on St. Andrews Road in Irmo. Layer cakes by the slice, iced cinnamon buns, chewies and custom cakes, baked in small batches that sell out.</p>
+    <div class="acts"><a class="btn" href="/order">Order a custom cake</a><a class="tlink" href="#case">See what's in the case</a></div>
+    <p class="today" id="todayNote" hidden></p>
+  </div>
+
+  <div class="tt-wrap">
+    <div class="tt" id="tt" tabindex="0" role="img" aria-roledescription="turntable" aria-label="Custom cake in blush pink buttercream with fresh peonies, macarons and gold leaf. Drag, or use the arrow keys, to turn it.">
+      <div class="tt-shadow" aria-hidden="true"></div>
+      <div class="tt-spin" id="ttSpin">
+        <img class="tt-cake on" data-k="custom" src="assets/img/cake-custom.webp" alt="" width="987" height="987" draggable="false" fetchpriority="high">
+        <img class="tt-cake" data-k="birthday" src="assets/img/cake-birthday.webp" alt="" width="1000" height="1000" draggable="false" loading="lazy">
+        <img class="tt-cake" data-k="celebration" src="assets/img/cake-celebration.webp" alt="" width="951" height="951" draggable="false" loading="lazy">
+      </div>
+      <div class="tt-light" aria-hidden="true"></div>
     </div>
-    <button type="button" class="sarr prev" id="sprev" aria-label="Previous">&#8249;</button>
-    <button type="button" class="sarr next" id="snext" aria-label="Next">&#8250;</button>
-    <div class="dots" id="dots" role="tablist" aria-label="Choose a treat"></div>
-    <p class="hint" id="hint">Swipe for the favourites <i>&rarr;</i></p>
+    <div class="tt-ui">
+      <div class="tt-pick" role="radiogroup" aria-label="Choose a cake">
+        <button type="button" role="radio" aria-checked="true" data-cake="custom"><img src="assets/img/cake-custom.webp" alt="" width="44" height="44"><span class="sr">Custom cake</span></button>
+        <button type="button" role="radio" aria-checked="false" data-cake="birthday"><img src="assets/img/cake-birthday.webp" alt="" width="44" height="44" loading="lazy"><span class="sr">Birthday cake</span></button>
+        <button type="button" role="radio" aria-checked="false" data-cake="celebration"><img src="assets/img/cake-celebration.webp" alt="" width="44" height="44" loading="lazy"><span class="sr">Red velvet cake</span></button>
+      </div>
+      <p class="tt-cap"><span id="ttCap" aria-live="polite"><b>Custom cake</b><span>Blush buttercream, peonies, gold leaf</span></span><small>AI-generated stand-in until Jackie's photos go in</small></p>
+    </div>
+    <p class="tt-hint" id="ttHint" aria-hidden="true">Drag the cake to turn it</p>
   </div>
 </section>
 
-<!-- belt -->
-<div class="belt" aria-hidden="true"><div class="belt-in" id="belt"></div></div>
-
-<!-- MENU -->
-<section class="sec menu" id="menu">
-  <div class="mhead">
-    <h2 class="giant" id="menuWord" aria-label="Menu">Menu</h2>
-    <div class="mintro rv">
-      <p class="kick">What's in the case</p>
-      <p>Small batch, baked to sell out every day. Sometimes things run out while you're in line, so come early. Today's flavors go up on Instagram.</p>
-      <p class="today" id="todayLine"></p>
+<!-- IN THE CASE -->
+<section class="case" id="case" aria-labelledby="case-h">
+  <div class="case-head">
+    <h2 id="case-h" class="h-xl">In the case</h2>
+    <div>
+      <p class="intro">Everything is baked in small batches, and when it's gone, it's gone. Flavors change through the week, and Jackie posts today's on Instagram.</p>
+      <p class="live" id="caseLive"></p>
     </div>
   </div>
-  <div class="mtools rv">
-    <div class="cats" id="cats" role="tablist" aria-label="Menu sections"></div>
-    <label class="search"><span>Search</span><input id="msearch" type="search" placeholder="Try biscuit, brownie, focaccia" autocomplete="off"></label>
+  <div class="case-body">
+    <div class="case-list" role="tablist" aria-label="Favourites" id="caseList"></div>
+    <div class="case-stage" id="caseStage" aria-live="polite"></div>
   </div>
-  <div class="mlist" id="mlist" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="menu-head">
+    <h2 id="menu-h" class="h-xl">The menu</h2>
+    <div class="menu-side">
+      <p class="intro">Everyday prices are at the counter. Things can sell out while you're in line, so come early.</p>
+      <label class="toggle"><input type="checkbox" id="onlyToday"><span class="sw" aria-hidden="true"></span><span id="onlyLabel">Only what's in today</span></label>
+    </div>
+  </div>
+  <div class="menu-cols" id="menuCols"></div>
   <div class="peek" id="peek" aria-hidden="true"></div>
-  <p class="mnote">No prices are listed online yet. Everyday prices are at the counter. Photos are AI-generated in Jackie's style until her own go in.</p>
 </section>
 
 <!-- CUSTOM CAKES -->
-<section class="sec cakes" id="cakes">
-  <div class="cleft rv">
-    <p class="kick">Custom cakes</p>
-    <h2 class="big">Your party. <em>Her buttercream.</em></h2>
-    <p class="lead">Birthdays, showers, weddings, the big ones. Jackie only takes a few custom cakes a week, so they book up.</p>
-    <div class="facts">
-      <div class="fact"><b class="anton">$150</b><span>custom cakes start here</span></div>
-      <div class="fact"><b class="anton">2 wks</b><span>notice, at least</span></div>
-      <div class="fact live"><b id="earliest">Sat, Dec 26</b><span>earliest pickup if you ask today</span></div>
+<section class="cakes" id="cakes" aria-labelledby="cakes-h">
+  <figure class="cakes-photo">
+    <img src="assets/img/custom-cake-photo.webp" srcset="assets/img/custom-cake-photo-800.webp 800w, assets/img/custom-cake-photo.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Two-tier blush pink buttercream cake with peonies, a ranunculus, a macaron and gold leaf on a gold scalloped board" width="1024" height="1536" loading="lazy">
+  </figure>
+  <div class="cakes-body">
+    <h2 id="cakes-h" class="h-xl">Custom cakes</h2>
+    <p class="intro">Birthdays, showers, weddings and the big ones. Jackie only takes a few custom cakes a week, so they book up.</p>
+    <dl class="facts">
+      <div><dt>Starting at</dt><dd>$150</dd></div>
+      <div><dt>Notice</dt><dd>2 weeks</dd></div>
+      <div><dt>Earliest pickup</dt><dd id="earliest">Wed, Dec 30</dd></div>
+    </dl>
+
+    <div class="check">
+      <label for="partyDate">When's the party?</label>
+      <div class="check-row"><input type="date" id="partyDate"><a class="btn" id="cakeGo" href="/order">Start a cake request</a></div>
+      <p class="check-out" id="checkOut" aria-live="polite">Pick a date to see if it works.</p>
     </div>
-    <ul class="rules"><li>No character or cartoon cakes</li><li>Requests by form or email, not voicemail</li><li>Holiday menus post 2 weeks ahead</li></ul>
-  </div>
-  <div class="cright">
+
     <ol class="steps">
-      <li class="rv"><span class="n">01</span><div><b>Tell her about the party</b><p>Date, guests, colors, words on the cake. Drop in photos or sketch it.</p></div></li>
-      <li class="rv"><span class="n">02</span><div><b>Jackie replies with the price</b><p>Allow up to 48 business hours. Your date is held once it's confirmed.</p></div></li>
-      <li class="rv"><span class="n">03</span><div><b>Pick it up in Irmo</b><p>At the counter on St. Andrews Rd, Wednesday to Saturday.</p></div></li>
+      <li><b>Tell her about the party.</b> Date, guests, colors and the words on the cake. Add photos or sketch it.</li>
+      <li><b>She replies with the price.</b> Usually the same day, always within 48 business hours. Your date is held once it's confirmed.</li>
+      <li><b>Pick it up in Irmo.</b> At the counter on St. Andrews Rd, Wednesday to Saturday.</li>
     </ol>
-    <a class="btn big rv" href="/order">Start a cake request</a>
+    <p class="fine">No character or cartoon cakes. Requests by the form or email, not voicemail. Holiday menus go up two weeks ahead.</p>
   </div>
 </section>
 
 <!-- CATERING -->
-<section class="sec cater" id="catering">
-  <div class="kl rv">
-    <p class="kick">Catering</p>
-    <h2 class="big">Feeding a crowd? <em>Bring the case with you.</em></h2>
-    <p class="lead">Trays of chewies, brownies, cookies and cinnamon buns for offices, churches, showers and reunions. Catering starts at $500, and Jackie emails this season's selections and rates.</p>
-  </div>
-  <form class="cform rv" id="cform" novalidate>
-    <p class="flab">How many people?</p>
-    <div class="hc" id="hc"><button type="button" data-n="12">12</button><button type="button" data-n="30" class="on">30</button><button type="button" data-n="60">60</button><button type="button" data-n="90">90</button></div>
-    <div class="step"><button type="button" id="gm" aria-label="Fewer people">&minus;</button><output id="gn">30</output><span>people</span><button type="button" id="gp" aria-label="More people">+</button></div>
-    <div class="math" id="math"></div>
-    <div class="fr"><label>Your name<input id="cn" autocomplete="name"></label><label>Email<input id="ce" type="email" autocomplete="email"></label></div>
-    <div class="fr"><label>Event date<input id="cd" type="date"></label><label>What's the event?<input id="cv" placeholder="Office party, shower, reunion"></label></div>
-    <button class="btn big send" id="csend" type="submit">Ask Jackie for a quote</button>
-    <p class="demo">Demo: nothing is sent yet. At launch this goes straight to Jackie's inbox.</p>
-  </form>
-  <div class="done" id="cdone" hidden></div>
-</section>
-
-<!-- VISIT -->
-<section class="sec visit" id="visit">
-  <div class="mapwrap rv">
-    <div class="maparch"><iframe title="Map to ButterKreme Queen Bakery" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=7703+St.+Andrews+Rd+Suite+D+Irmo+SC+29063&amp;output=embed"></iframe></div>
-    <a class="mapstk" href="https://maps.google.com/?q=ButterKreme+Queen+Bakery+7703+St.+Andrews+Rd+Irmo+SC" target="_blank" rel="noopener">Open in Maps</a>
-  </div>
-  <div class="vtxt">
-    <p class="kick rv">Come say hi</p>
-    <h2 class="big rv">7703 St. Andrews Rd, <em>Suite D.</em></h2>
-    <p class="lead rv">Irmo, SC 29063. <a href="tel:+18038620037">(803) 862-0037</a></p>
-    <ul class="hours rv" id="hours"></ul>
-    <p class="small rv">Picking up for someone else? Bring the name of the person who placed and paid for the order. Lines can't be skipped, even for pickups.</p>
+<section class="cater" id="catering" aria-labelledby="cater-h">
+  <div class="cater-band"><img src="assets/img/catering-photo.webp" srcset="assets/img/catering-photo-800.webp 800w, assets/img/catering-photo.webp 1536w" sizes="100vw" alt="Two sheet trays of Charleston chewies, brownies, red velvet chewies, iced cinnamon buns and chocolate chunk cookies" width="1536" height="1024" loading="lazy"></div>
+  <div class="cater-body">
+    <div class="cater-copy">
+      <h2 id="cater-h" class="h-xl">Catering</h2>
+      <p class="intro">Trays of chewies, brownies, cookies and cinnamon buns for offices, churches, showers and reunions. Catering starts at $500, and Jackie emails this season's selections and rates.</p>
+    </div>
+    <form class="quote" id="quote" novalidate>
+      <div class="count">
+        <label for="guests">How many people?</label>
+        <output id="gOut" for="guests">30</output>
+        <input type="range" id="guests" min="10" max="200" step="5" value="30">
+        <p class="est" id="est"></p>
+      </div>
+      <div class="fields">
+        <label>Your name<input id="qn" autocomplete="name"></label>
+        <label>Email<input id="qe" type="email" autocomplete="email"></label>
+        <label>Event date<input id="qd" type="date"></label>
+        <label>What's the event?<input id="qv" placeholder="Office party, shower, reunion"></label>
+      </div>
+      <button class="btn" id="qsend" type="submit">Ask for a catering quote</button>
+      <p class="fine">Demo: nothing is sent yet. At launch this goes straight to Jackie's inbox.</p>
+    </form>
+    <div class="quote-done" id="qdone" hidden></div>
   </div>
 </section>
 
 <!-- WORDS -->
-<section class="sec words" id="words">
-  <h2 class="big rv">Why people <em>line up.</em></h2>
-  <div class="cards">
-    <figure class="card rv" style="--r:-3deg;--c:#f6cfd6"><blockquote>The cinnamon buns are gone by noon on a Saturday, and now I know why.</blockquote><figcaption>Sample review, swap in a real one</figcaption></figure>
-    <figure class="card rv" style="--r:2deg;--c:#f0c48f"><blockquote>Ordered a birthday cake two weeks out. It looked exactly like the photo I sent.</blockquote><figcaption>Sample review, swap in a real one</figcaption></figure>
-    <figure class="card rv" style="--r:-1.5deg;--c:#d6dca8"><blockquote>Those Saturday biscuits. Bacon, jalapeño and cheddar. Get there early.</blockquote><figcaption>Sample review, swap in a real one</figcaption></figure>
-  </div>
+<section class="words" aria-labelledby="words-h">
+  <h2 id="words-h" class="sr">What people say</h2>
+  <figure><blockquote>The cinnamon buns are gone by noon on a Saturday, and now I know why.</blockquote></figure>
+  <figure><blockquote>Ordered a birthday cake two weeks out. It looked exactly like the photo I sent.</blockquote></figure>
+  <figure><blockquote>Those Saturday biscuits. Bacon, jalapeño and cheddar. Get there early.</blockquote></figure>
+  <p class="fine">Sample reviews for the demo. Real ones from Google go here at launch.</p>
 </section>
 
-<!-- FOOTER -->
-<footer class="foot">
-  <p class="fwm" aria-hidden="true">ButterKreme Queen</p>
-  <div class="fcols">
-    <div><b>Find us</b><p>7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</p></div>
-    <div><b>Hours</b><p>Wed to Fri 11am to 6pm<br>Saturday 10am to 5pm</p></div>
-    <div><b>Talk to us</b><p><a href="tel:+18038620037">(803) 862-0037</a><br><a href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
-    <div><b>Follow</b><p><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram @butterkremequeen_bakes_bakery</a><br><a href="/order">Order a cake</a></p></div>
+<!-- VISIT -->
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="visit-body">
+    <h2 id="visit-h" class="h-xl">Visit</h2>
+    <address class="addr">7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</address>
+    <p class="contact"><a href="tel:+18038620037">(803) 862-0037</a><a href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p>
+    <table class="hours" id="hours" aria-label="Opening hours"></table>
+    <p class="fine">Picking up for someone else? Bring the name of the person who placed and paid for the order. Lines can't be skipped, even for pickups.</p>
   </div>
-  <div class="fbot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery.</span><span><a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="#top">Back to top</a></span></div>
+  <div class="map">
+    <iframe title="Map to ButterKreme Queen Bakery" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=7703+St.+Andrews+Rd+Suite+D+Irmo+SC+29063&amp;output=embed"></iframe>
+    <a class="tlink" href="https://maps.google.com/?q=ButterKreme+Queen+Bakery+7703+St.+Andrews+Rd+Irmo+SC" target="_blank" rel="noopener">Get directions in Google Maps</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">ButterKreme Queen</p>
+  <div class="foot-cols">
+    <div><h3>Find us</h3><p>7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</p></div>
+    <div><h3>Hours</h3><p>Wednesday to Friday, 11am to 6pm<br>Saturday, 10am to 5pm</p></div>
+    <div><h3>Talk to us</h3><p><a href="tel:+18038620037">(803) 862-0037</a><br><a href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
+    <div><h3>Follow</h3><p><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br><a href="/order">Order a cake</a></p></div>
+  </div>
+  <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery. Photos are AI-generated stand-ins.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
-</div>
 
-<!-- dish reveal sheet (phones) -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/art.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
