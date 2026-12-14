@@ -51,7 +51,7 @@
       <h1 id="h1" class="wordmark" aria-label="ButterKreme Queen"><span class="ln" aria-hidden="true"><span>ButterKreme</span></span><span class="ln" aria-hidden="true"><span>Queen</span></span></h1>
       <div class="hero-copy">
         <p class="lede">A from-scratch bakery on St. Andrews Road in Irmo. Layer cakes by the slice, iced cinnamon buns, chewies and custom cakes, baked in small batches that sell out.</p>
-        <div class="acts"><a class="btn" href="/order">Order a custom cake</a><a class="tlink" href="#case">See what’s in the case</a></div>
+        <div class="acts"><a class="btn" id="heroOrder" href="/order?item=custom">Order this cake</a><a class="tlink" href="#case">See what’s in the case</a></div>
         <p class="today" id="todayNote" hidden></p>
       </div>
     </div>
@@ -61,6 +61,8 @@
           <div class="tt-shadow" aria-hidden="true"></div>
           <div class="tt-spin" id="ttSpin">
                         <img class="tt-cake on" data-k="custom" src="assets/img/cake-custom.webp" alt="" width="987" height="987" draggable="false" fetchpriority="high">
+            <div class="tt-frost" id="ttFrost" aria-hidden="true"></div>
+            <svg class="tt-pipe" id="ttPipe" viewBox="0 0 100 100" aria-hidden="true"><path id="pipeArc" d="M 37.5 82 A 33 33 0 0 0 84 47" fill="none"/><text><textPath href="#pipeArc" startOffset="50%" text-anchor="middle" id="pipeText">Happy 30th, Jess</textPath></text></svg>
             <img class="tt-cake" data-k="birthday" src="assets/img/cake-birthday.webp" alt="" width="1000" height="1000" draggable="false" loading="lazy">
             <img class="tt-cake" data-k="celebration" src="assets/img/cake-celebration.webp" alt="" width="951" height="951" draggable="false" loading="lazy">
           </div>
@@ -68,6 +70,19 @@
                   </div>
       </div>
       <p class="tt-chip" id="ttChip" aria-hidden="true">Drag to turn</p>
+      <div class="studio" id="studio">
+        <p class="studio-h">Make it yours</p>
+        <div class="swatches" role="radiogroup" aria-label="Buttercream colour">
+          <button type="button" role="radio" aria-checked="true" data-frost="" data-name="Blush pink" style="--c:#efc2c6"><span class="sr">Blush pink</span></button>
+          <button type="button" role="radio" aria-checked="false" data-frost="#b48fe0" data-name="Lavender" style="--c:#c9b2e8"><span class="sr">Lavender</span></button>
+          <button type="button" role="radio" aria-checked="false" data-frost="#86cfa8" data-name="Mint" style="--c:#b5e0c6"><span class="sr">Mint</span></button>
+          <button type="button" role="radio" aria-checked="false" data-frost="#f2cf5b" data-name="Butter yellow" style="--c:#f6e3a1"><span class="sr">Butter yellow</span></button>
+          <button type="button" role="radio" aria-checked="false" data-frost="#86b8f0" data-name="Sky blue" style="--c:#bcd6f3"><span class="sr">Sky blue</span></button>
+          <button type="button" role="radio" aria-checked="false" data-frost="#f2eee8" data-name="Vanilla white" style="--c:#f7f3ec"><span class="sr">Vanilla white</span></button>
+        </div>
+        <label class="pipe-in"><span>Words on the cake</span><input id="pipeIn" type="text" maxlength="22" value="Happy 30th, Jess" autocomplete="off" spellcheck="false"></label>
+        <p class="studio-out" id="studioOut">Blush pink buttercream. Jackie pipes it by hand.</p>
+      </div>
     </div>
   </div>
   <div class="hero-foot">

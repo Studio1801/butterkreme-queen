@@ -18,17 +18,29 @@
 *{min-width:0}
 body{background:var(--bg);color:var(--ink)}
 /* intro */
-.ohero{position:relative;background:var(--rose);padding:150px var(--gut) 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 4vw;overflow:hidden}
-.ohero-copy{padding-bottom:clamp(56px,6vw,88px);align-self:end}
+.ohero{position:relative;background:var(--rose);padding:136px var(--gut) clamp(56px,6vw,88px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 5vw;align-items:center;overflow:hidden;isolation:isolate}
+.ohero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .1 0 0 0 0 .14 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ohero-copy{max-width:640px}
+.ostart{margin-top:40px}
+.ostart-h{font:650 22px/1.2 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}
+.ostart-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
+.ostart-row button{border:0;border-radius:999px;padding:14px 20px;background:rgba(252,247,245,.72);color:var(--ink);font:600 16px/1 Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(58,29,36,.1),0 8px 16px -14px rgba(58,29,36,.6);transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s,color .3s,box-shadow .35s}
+.ostart-row button:hover{background:#fffdfc;transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(58,29,36,.16),0 14px 22px -14px rgba(58,29,36,.6)}
+.ostart-row button:active{transform:scale(.96)}
+.ostart-row button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.oarch{position:relative;margin:0;justify-self:center;width:min(30vw,420px);aspect-ratio:3/4}
+.oarch-win{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--paper);box-shadow:0 2px 4px rgba(58,29,36,.1),0 40px 60px -34px rgba(58,29,36,.7)}
+.oarch-win img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;object-position:50% 38%;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.otag{position:absolute;z-index:2;padding:10px 16px;border-radius:999px;background:#fffdfc;color:var(--ink);font:650 17px/1 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;white-space:nowrap;box-shadow:0 2px 3px rgba(58,29,36,.08),0 16px 26px -16px rgba(58,29,36,.6);transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.otag.t1{left:-16%;top:22%;--r:-4deg}
+.otag.t2{right:-12%;top:48%;--r:3deg;background:var(--ink);color:var(--paper)}
+.otag.t3{left:-8%;bottom:12%;--r:-2deg;background:#f8e7a8}
+.ocard{position:absolute;z-index:3;right:-10%;bottom:-6%;display:grid;gap:2px;padding:14px 18px;border-radius:16px;background:#fffdfc;box-shadow:0 20px 34px -18px rgba(58,29,36,.65);transform:rotate(2deg);max-width:240px}
+.ocard small{font-size:12px;color:var(--soft)}
+.ocard b{font:700 26px/1.05 Caveat,cursive}
+.ocard span{font-size:13.5px;color:var(--ink-2,#6b4c53)}
+@media (hover:hover){.otag:hover{--r:0deg}}
 .ohero .intro{margin-top:26px;color:#4e2e35}
-.ofacts{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,56px);margin:40px 0 0}
-.ofacts dt{font-size:14px;color:#6e4850}
-.ofacts dd{margin:4px 0 0;font:650 clamp(22px,2vw,28px)/1.1 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;letter-spacing:-.01em}
-.ocake{position:relative;margin:0;align-self:end;justify-self:end;width:min(38vw,520px);aspect-ratio:1;margin-bottom:-14%}
-.ocake img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
-.ocake .tt-shadow{inset:7% 5% 1% 7%}
-.ocake figcaption{position:absolute;left:-2%;top:2%;font-size:12px;color:#6e4850;max-width:160px;line-height:1.4}
-.ohero .acts{margin-top:36px}
 /* layout */
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(56px,6vw,88px) var(--gut) 150px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
 .sec{padding:34px 0;border-top:1px solid var(--hair2)}
@@ -178,7 +190,7 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(176,31,78,.5)}70%{box-shadow:0 0 0 16px rgba(176,31,78,0)}100%{box-shadow:0 0 0 0 rgba(176,31,78,0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-@media(max-width:860px){.ohero{grid-template-columns:1fr;padding-top:110px}.ohero-copy{padding-bottom:0}.ocake{justify-self:center;width:min(86vw,440px);margin-bottom:-22%}.ocake figcaption{left:auto;right:0;top:-34px;text-align:right}}
+@media(max-width:860px){.ohero{grid-template-columns:1fr;padding-top:104px}.oarch{width:min(68vw,340px);margin:24px auto 12px}.otag{font-size:15px}.otag.t1{left:-12%}.otag.t2{right:-8%}.ocard{right:-6%}}
 @media(max-width:700px){.body{padding-left:0}.sh{grid-template-columns:40px 1fr}.sh .n{font-size:28px}}
 </style>
 </head>
@@ -198,10 +210,22 @@ body.first .slip{animation:slipin .9s var(--ez) .15s both}
 <section class="ohero" id="top" data-tone="232,182,185">
   <div class="ohero-copy">
     <h1 class="h-xl">Order a cake</h1>
-    <p class="intro">Order a custom cake, or pre-order a classic for pickup. Tell Jackie about the party and add a few photos. She calls or texts you back with the price, usually the same day.</p>
-    <dl class="ofacts"><div><dt>Custom cakes</dt><dd>From $150</dd></div><div><dt>Notice</dt><dd>2 weeks</dd></div><div><dt>Pickup</dt><dd>Wed to Sat, Irmo</dd></div></dl>
+    <p class="intro">Custom cakes made to order, and classics you can pre-order for pickup in Irmo. Jackie replies with the price, usually the same day.</p>
+    <div class="ostart">
+      <p class="ostart-h" id="ostartH">What’s it for?</p>
+      <div class="ostart-row" role="group" aria-labelledby="ostartH">
+        <button type="button" data-start="Birthday">Birthday</button><button type="button" data-start="Wedding">Wedding</button><button type="button" data-start="Baby shower">Baby shower</button><button type="button" data-start="Graduation">Graduation</button><button type="button" data-start="Anniversary">Anniversary</button><button type="button" data-start="Other">Something else</button>
+      </div>
+      <a class="tlink" href="#s-item" id="preLink">Pre-order a classic instead</a>
+    </div>
   </div>
-  <figure class="ocake" aria-hidden="true"><div class="tt-shadow"></div><img id="ocakeImg" src="assets/img/cake-custom.webp" alt="" width="987" height="987" fetchpriority="high"></figure>
+  <figure class="oarch" id="oarch" aria-hidden="true">
+    <div class="oarch-win"><img src="assets/img/custom-cake-photo.webp" srcset="assets/img/custom-cake-photo-800.webp 800w, assets/img/custom-cake-photo.webp 1024w" sizes="(max-width:860px) 80vw, 420px" alt="" width="1024" height="1536" fetchpriority="high"></div>
+    <span class="otag t1" data-depth="1.4">From $150</span>
+    <span class="otag t2" data-depth="-1">Two weeks ahead</span>
+    <span class="otag t3" data-depth=".8">Pickup Wed to Sat</span>
+    <span class="ocard" id="ocard" hidden><small>Your cake from the homepage</small><b id="ocardT"></b><span id="ocardC"></span></span>
+  </figure>
 </section>
 <div class="wrap" id="wrap"><main id="app"></main><aside class="slip" id="slip" aria-label="Your order slip"></aside></div>
 <div class="bar" id="bar"><div class="in2"><p id="sum"></p><button type="button" class="send" data-send="1">Send request</button></div></div>
@@ -274,7 +298,7 @@ const dayInfo=d=>{const w=D(d).getDay();if(!BOOK)return [3,4,5,6].includes(w)?''
   if(BOOK.closed.includes(d))return 'Closed';if(!BOOK.days.includes(w)&&!BOOK.extra.includes(d))return 'Closed';
   if((BOOK.n[d]||0)>=(BOOK.capd[d]||BOOK.cap))return 'Full';return ''};
 /* coming from the website's date check: /order?item=custom&day=YYYY-MM-DD */
-try{const q=new URLSearchParams(location.search);if(q.get('item')&&ITEMS.some(i=>i[0]===q.get('item')))O.item=q.get('item');const qd=q.get('day');if(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)&&days().includes(qd))O.day=qd}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.get('item')&&ITEMS.some(i=>i[0]===q.get('item')))O.item=q.get('item');const qt=q.get('text'),qc=q.get('colors');if(qt&&!O.text)O.text=qt.slice(0,40);if(qc&&!O.colors)O.colors=qc.slice(0,60);const qd=q.get('day');if(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)&&days().includes(qd))O.day=qd}catch(e){}
 if(O.day&&dayInfo(O.day))O.day='';
 const E=k=>errs[k]?`<p class="err">${esc(errs[k])}</p>`:'';
 const head=(n,h,p)=>`<div class="sh"><span class="n">${n}</span><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`;
@@ -487,8 +511,19 @@ document.fonts&&document.fonts.ready.then(redraw);
     const o=!S.closed&&t&&h>=t[0]&&h<t[1];const txt=S.closed?'Closed today':o?`Open until ${t12(t[1])}`:t&&h<t[0]?`Opens at ${t12(t[0])}`:`Opens ${DN[n]} ${t12(HR(n)[0])}`;
     document.querySelectorAll('.status').forEach(el=>{el.classList.toggle('open',!!o);el.querySelector('span').textContent=txt})};
   try{st();setInterval(st,60000)}catch(e){}
-  const bar=$('top-bar'),img=$('ocakeImg');let tk=false;
-  const sc=()=>{tk=false;bar.classList.toggle('solid',scrollY>24);if(!RM&&img)img.style.transform=`rotate(${(Math.min(scrollY,1200)*.09).toFixed(2)}deg)`};
+  const bar=$('top-bar');let tk=false;
+  const arch=$('oarch'),aimg=arch&&arch.querySelector('img');
+  const sc=()=>{tk=false;bar.classList.toggle('solid',scrollY>24);if(!RM&&aimg)aimg.style.setProperty('--py',Math.max(-arch.offsetHeight*.065,-scrollY*.08).toFixed(1)+'px')};
+  /* the tags drift a little with the pointer */
+  if(!RM&&arch&&matchMedia('(hover:hover)').matches){const hero=$('top');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    arch.querySelectorAll('.otag').forEach(t=>{const k=+t.dataset.depth*14;t.style.setProperty('--tx',(x*k).toFixed(1)+'px');t.style.setProperty('--ty',(y*k).toFixed(1)+'px')})});
+    hero.addEventListener('pointerleave',()=>arch.querySelectorAll('.otag').forEach(t=>{t.style.setProperty('--tx','0px');t.style.setProperty('--ty','0px')}))}
+  /* what's it for: picks the occasion in step 1 and moves on to step 2 */
+  document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-start]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const f=document.querySelector(`#s-occ [data-occ="${b.dataset.start}"]`);if(f)f.click();
+    setTimeout(()=>{const t=document.getElementById('s-item');if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},120)}));
+  /* a design started on the homepage */
+  try{const q=new URLSearchParams(location.search),qt=q.get('text'),qc=q.get('colors');if(qt||qc){$('ocardT').textContent=qt||'No writing yet';$('ocardC').textContent=(qc||'Blush pink')+' buttercream';$('ocard').hidden=false}}catch(e){}
   addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(sc)}},{passive:true});sc();
   const sh=$('sheet'),mb=$('menuBtn');const set=on=>{mb.setAttribute('aria-expanded',on);mb.querySelector('.sr').textContent=on?'Close navigation':'Open navigation';
     if(on){sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'));document.body.style.overflow='hidden'}else{sh.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!sh.classList.contains('on'))sh.hidden=true},RM?0:600)}};

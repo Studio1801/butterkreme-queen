@@ -74,11 +74,26 @@ tt.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;con
 const endDrag=e=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math.max(-24,Math.min(24,vel));drag=null;tt.classList.remove('grab');chip.classList.remove('grab');chip.textContent='Drag to turn';if(e&&e.type!=='lostpointercapture'&&!tt.matches(':hover'))chip.classList.remove('on')};
 tt.addEventListener('pointerup',endDrag);tt.addEventListener('pointercancel',endDrag);tt.addEventListener('lostpointercapture',endDrag);
 tt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?3.2:-3.2;hideHint()}});
-const pick=k=>{$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>b.setAttribute('aria-checked',b.dataset.cake===k));
+const pick=k=>{tt.dataset.k=k;$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>b.setAttribute('aria-checked',b.dataset.cake===k));
   const c=CAKES[k],cap=$('ttCap');cap.innerHTML=`<b>${c.name}</b><span>${c.sub}</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap')}tt.setAttribute('aria-label',c.label+' Drag, or use the arrow keys, to turn it.');if(!RM)vel+=7};
 $$('[data-cake]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.cake)));
 $$('.tt-pick').forEach(g=>g.addEventListener('keydown',e=>{if(!/Arrow(Right|Left|Up|Down)/.test(e.key))return;e.preventDefault();const bs=$$('[data-cake]',g),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true'),n=bs[(i+(/Right|Down/.test(e.key)?1:-1)+bs.length)%bs.length];n.focus();pick(n.dataset.cake)}));
 // radio group: only the checked one is tabbable
+/* make it yours: buttercream colour and words piped on in icing, carried into the order form */
+tt.dataset.k='custom';
+const frost=$('ttFrost'),pipe=$('ttPipe'),ptxt=$('pipeText'),pin=$('pipeIn'),hero0=$('heroOrder'),sout=$('studioOut');
+let fName='Blush pink',pT;
+const clean=v=>v.replace(/[<>]/g,'').replace(/\s+/g,' ').slice(0,22);
+const orderLink=()=>{const q=new URLSearchParams({item:'custom'});if(fName!=='Blush pink')q.set('colors',fName);const t=clean(pin.value).trim();if(t)q.set('text',t);hero0.href='/order?'+q.toString()};
+const drawPipe=()=>{ptxt.textContent=clean(pin.value).trim();if(RM){pipe.classList.add('draw');return}pipe.classList.remove('draw');void pipe.getBoundingClientRect();pipe.classList.add('draw')};
+pin.addEventListener('input',()=>{orderLink();clearTimeout(pT);if(tt.dataset.k!=='custom')pick('custom');pT=setTimeout(drawPipe,380)});
+$$('[data-frost]').forEach(b=>b.addEventListener('click',()=>{if(tt.dataset.k!=='custom')pick('custom');
+  $$('[data-frost]').forEach(x=>x.setAttribute('aria-checked',x===b));fName=b.dataset.name;
+  if(b.dataset.frost){frost.style.setProperty('--frost',b.dataset.frost);frost.classList.add('on')}else frost.classList.remove('on');
+  sout.textContent=`${fName} buttercream. Jackie pipes it by hand.`;orderLink()}));
+$('studio').querySelector('.swatches').addEventListener('keydown',e=>{if(!/Arrow(Right|Left)/.test(e.key))return;e.preventDefault();const bs=$$('[data-frost]'),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true'),n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.click();n.focus()});
+{const sw=()=>$$('[data-frost]').forEach(b=>b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1);sw();$$('[data-frost]').forEach(b=>b.addEventListener('click',sw))}
+orderLink();setTimeout(drawPipe,RM?0:1700);
 const rov=()=>$$('[data-cake]').forEach(b=>b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1);rov();$$('[data-cake]').forEach(b=>b.addEventListener('click',rov));
 
 /* first load: words rise, the cake turns into place */
