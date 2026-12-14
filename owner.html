@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ButterKreme Queen Orders</title>
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..900,100,1&family=Paytone+One&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Caveat";src:url(assets/fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* VOICE everyday work tool for one busy bakery owner: sweet, light, calm
    IDEA her Notes-app week turned into a pink order book with a tab for each job she does by hand today
    PICTURE the week board: Wed to Sat rails of white order slips, cake writing in hand lettering
    COLOUR white ground, her blush #fadadd band, burgundy ink, cherry only for things that need her
-   TYPE Young Serif display + "Hanken Grotesk" text, Caveat only for the writing on cakes
+   TYPE Young Serif display + Figtree text, Caveat only for the writing on cakes
    LAYOUT blush header with tabs; each tab opens on its working thing; phone stacks title, list, details */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 :root{--bg:#fbf7f2;--band:#fbf7f2;--rail:#ffffff;--rail2:#f4ebe8;--paper:#ffffff;--ink:#24161a;--soft:#6f5a5f;--line:#ece2e4;--cherry:#9e3b4d;--mute:#bfaeb2;--c-new:#9e3b4d;--c-inv:#c27a00;--c-paid:#2f7d57;--c-done:#b49aa1}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--cherry);outline-offset:2px}
 .band{background:var(--band)}
 .in{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
 .brand{display:flex;align-items:center;gap:10px;padding:16px 0 6px}
-.brand b{font:20px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}
+.brand b{font:20px/1.1 Figtree,system-ui,sans-serif;font-weight:400}
 .brand span{color:var(--soft);font-size:14px}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs a{flex:none;padding:12px 14px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
@@ -35,7 +36,7 @@ button{cursor:pointer}
 .tabs a:hover{color:var(--ink)}
 .view{padding-top:24px;padding-bottom:32px}
 .vhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
-h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;margin:0}
+h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;margin:0}
 .sub{margin:6px 0 0;color:var(--soft)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .nav{display:flex;gap:4px}
@@ -50,15 +51,15 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .day{background:var(--rail);border-radius:18px;padding:12px 10px 14px;min-height:440px;display:flex;flex-direction:column;gap:10px}
 .day.shut{background:#f7f1f2}
 .dh{padding:0 4px}
-.dh h3{font:22px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0}
+.dh h3{font:22px/1.1 Figtree,system-ui,sans-serif;font-weight:400;margin:0}
 .dh p{margin:2px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;color:var(--soft);font-size:14px}
 .lk{background:none;border:0;padding:0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:28px}
 .note{margin:4px;color:var(--soft);font-size:14px}
 .slip{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;border:0;border-radius:14px;padding:12px;background:var(--paper);box-shadow:0 1px 2px rgba(61,33,38,.08),0 8px 18px -14px rgba(61,33,38,.45);transition:transform .15s}
 .slip:hover{transform:translateY(-2px)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tm{font:19px/1.1 "Hanken Grotesk",system-ui,sans-serif;white-space:nowrap}
-.tm.no{font:13px/1.4 "Hanken Grotesk",sans-serif;color:var(--soft)}
+.tm{font:19px/1.1 Figtree,system-ui,sans-serif;white-space:nowrap}
+.tm.no{font:13px/1.4 Figtree,sans-serif;color:var(--soft)}
 .amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nm{font-weight:600;font-size:15px;margin-top:4px}
 .sp{font-size:14px;color:var(--soft)}
@@ -73,7 +74,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 16px}
 .fs{position:relative;background:var(--rail);border:0;border-radius:14px;padding:10px 14px;text-align:left;display:grid;gap:1px;min-height:44px;--sc:var(--c-new)}
 .fs.s-invoiced{--sc:var(--c-inv)}.fs.s-paid{--sc:var(--c-paid)}.fs.s-done{--sc:var(--c-done)}
-.fs b{font:28px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;color:var(--sc)}
+.fs b{font:28px/1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--sc)}
 .fs span{font-weight:600;font-size:15px}.fs small{color:var(--soft);font-size:13px}
 .fs:not(:last-child)::after{content:"\203A";position:absolute;right:-12px;top:50%;transform:translateY(-52%);color:var(--mute);font-size:24px;line-height:1}
 .fs[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--sc)}
@@ -91,8 +92,8 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .land{animation:land .7s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes land{from{transform:translateY(-40px) scale(.96);opacity:0}}
 .panel{background:var(--rail);border-radius:18px;padding:16px}
-.panel h2,h2.h{font:20px/1.15 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0 0 10px}
-.panel h2 small,h2.h small{font:14px "Hanken Grotesk",sans-serif;color:var(--soft);margin-left:6px}
+.panel h2,h2.h{font:20px/1.15 Figtree,system-ui,sans-serif;font-weight:400;margin:0 0 10px}
+.panel h2 small,h2.h small{font:14px Figtree,sans-serif;color:var(--soft);margin-left:6px}
 .ng{margin-top:12px;background:#fff;border-radius:14px;padding:4px 12px}
 .ng h3{font-size:13px;font-weight:700;color:var(--sc);margin:8px 0 0}
 .nr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ng h3+.nr{border-top:0}
@@ -119,7 +120,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .mr{display:flex;justify-content:space-between;font-size:15px;padding:2px 0}
 .mr b{font-variant-numeric:tabular-nums}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px 24px;margin-bottom:24px}
-.fig b{display:block;font:clamp(28px,3.4vw,38px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;white-space:nowrap}
+.fig b{display:block;font:clamp(28px,3.4vw,38px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;white-space:nowrap}
 .fig span{color:var(--soft);font-size:14px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .cal .wd{font-size:13px;color:var(--mute);padding:0 4px 2px;font-weight:600}.cal .wd.wdp{color:var(--soft)}
@@ -127,7 +128,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .cell:hover{transform:translateY(-2px)}
 .cell.out{visibility:hidden}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:4px}
-.ch b{font:18px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;display:inline-grid;place-items:center;min-width:30px;height:30px;margin:-4px 0 0 -4px;border-radius:50%}
+.ch b{font:18px/1 Figtree,system-ui,sans-serif;font-weight:400;display:inline-grid;place-items:center;min-width:30px;height:30px;margin:-4px 0 0 -4px;border-radius:50%}
 .ch em{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell.today .ch b{background:var(--cherry);color:#fff}
 .cell.open{background:#fff;box-shadow:0 1px 2px rgba(61,33,38,.06),0 10px 22px -18px rgba(61,33,38,.55)}
@@ -149,7 +150,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:7px}
 .lg-open{background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.25)}.lg-full{background:var(--band)}.lg-shut{background:repeating-linear-gradient(135deg,#ecd6db 0 3px,#fcf7f4 3px 6px)}.legend i.lg-dot{width:9px;height:9px;border-radius:50%;background:var(--c-paid);vertical-align:0}
 .mfig{display:flex;flex-wrap:wrap;gap:8px 40px;margin:-4px 0 22px}
-.mfig b{display:block;font:30px/1.05 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.mfig span{font-size:13px;color:var(--soft)}
+.mfig b{display:block;font:30px/1.05 Figtree,system-ui,sans-serif;font-weight:400}.mfig span{font-size:13px;color:var(--soft)}
 .cside{display:grid;gap:14px}
 .mini{font-size:13px;font-weight:700;color:var(--soft);margin:18px 0 6px}
 #pwrap{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
@@ -157,7 +158,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 .pop{position:relative;width:min(480px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:26px;padding:24px;box-shadow:0 40px 90px -30px rgba(61,33,38,.6)}
 .ptop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .pk2{margin:0;font-size:14px;font-weight:600;color:var(--soft)}
-.ptop h2{font:34px/1.05 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:2px 0 6px}
+.ptop h2{font:34px/1.05 Figtree,system-ui,sans-serif;font-weight:400;margin:2px 0 6px}
 .pst{margin:0;font-size:14px;font-weight:600;color:var(--soft)}.pst-open{color:var(--c-paid)}.pst-full{color:var(--ink)}.pst-closed,.pst-hol{color:var(--cherry)}
 .pg2{background:var(--rail);border-radius:18px;padding:2px 16px;margin-top:14px}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0}.prow+.prow{border-top:1px solid var(--line)}
@@ -175,7 +176,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 "Hanken Grotesk",system-ui,sans-serif;font-wei
 @media(max-width:700px){.cell{min-height:72px;padding:6px;gap:4px}.cns,.cnote,.ch em{display:none}.ch b{font-size:15px;min-width:24px;height:24px}.dots i{width:7px;height:7px}.cal{gap:4px}.prow:not(.col){flex-wrap:wrap}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
 .step{display:flex;align-items:center;gap:10px}
-.step b{font:28px "Hanken Grotesk",system-ui,sans-serif;font-weight:400;min-width:1.2em;text-align:center}
+.step b{font:28px Figtree,system-ui,sans-serif;font-weight:400;min-width:1.2em;text-align:center}
 .filters{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0}
 .filters button{background:none;border:0;padding:6px 0;min-height:40px;color:var(--soft);font-weight:600;border-bottom:2px solid transparent}
 .filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
@@ -190,7 +191,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .t td.nw{white-space:nowrap}
 .hi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
 .hitem{background:var(--rail);border-radius:18px;padding:18px}
-.hitem b{display:block;font:44px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}
+.hitem b{display:block;font:44px/1 Figtree,system-ui,sans-serif;font-weight:400}
 .hitem h3{margin:8px 0 2px;font-size:17px}
 .hitem p{margin:0;color:var(--soft);font-size:14px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
@@ -202,17 +203,17 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .err{color:var(--cherry);font-weight:600}
 .fwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
 .fhead{background:var(--band);border-radius:20px;padding:22px;margin-bottom:18px}
-.fhead h2{font:30px/1.05 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0 0 8px}
+.fhead h2{font:30px/1.05 Figtree,system-ui,sans-serif;font-weight:400;margin:0 0 8px}
 .fhead ul{margin:0;padding-left:18px;font-size:15px}
 #oform fieldset{border:0;padding:0;margin:0 0 22px}
-#oform legend{font:20px "Hanken Grotesk",system-ui,sans-serif;padding:0;margin-bottom:10px}
+#oform legend{font:20px Figtree,system-ui,sans-serif;padding:0;margin-bottom:10px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .opt{display:flex;align-items:center;gap:10px;background:var(--rail);border-radius:12px;padding:10px 12px;min-height:48px;font-size:15px;cursor:pointer}
 .opt:has(input:checked){background:var(--ink);color:#fff}
 .opt input{accent-color:var(--ink);width:18px;height:18px;flex:none}
 .opt small{margin-left:auto;white-space:nowrap;opacity:.8}
 .sum{position:sticky;top:16px;background:var(--rail);border-radius:20px;padding:20px}
-.sum h3{font:22px "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0 0 8px}
+.sum h3{font:22px Figtree,system-ui,sans-serif;font-weight:400;margin:0 0 8px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
 .foot button{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px}
 #scrim{position:fixed;inset:0;background:rgba(61,33,38,.25);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -220,10 +221,10 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 #drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;overflow-y:auto;padding:20px 22px 32px;transform:translateX(105%);transition:transform .25s ease;box-shadow:-10px 0 30px -12px rgba(61,33,38,.4)}
 #drawer.on{transform:none}
 .dtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.dtop h2{font:30px/1.05 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0}
+.dtop h2{font:30px/1.05 Figtree,system-ui,sans-serif;font-weight:400;margin:0}
 .x{width:44px;height:44px;border:0;border-radius:50%;background:var(--rail2);font-size:22px;flex:none}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-#drawer h4{font:18px "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:22px 0 6px}
+#drawer h4{font:18px Figtree,system-ui,sans-serif;font-weight:400;margin:22px 0 6px}
 .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
 .kv>span:first-child{color:var(--soft);flex:none}
 .kv>span:last-child{text-align:right;font-weight:500}
@@ -240,7 +241,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .price td{padding:5px 0;border-top:1px solid var(--line)}
 .price td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .price tr.tt td{font-weight:700;font-size:17px}
-#cbx{width:100%;min-height:200px;margin-top:12px;font:14px/1.5 "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+#cbx{width:100%;min-height:200px;margin-top:12px;font:14px/1.5 Figtree,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
 .back{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;min-height:44px;padding:0;margin-top:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;max-width:min(92vw,480px);font-size:15px;transition:transform .25s,visibility 0s .25s;visibility:hidden;z-index:70}
 #toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .25s}
@@ -267,7 +268,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .dzh{font-size:13px;font-weight:700;color:var(--soft);margin:2px 0 8px 4px}.dzh~.dzh{margin-top:18px}
 .tk{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:18px;background:#fff;border-radius:18px;padding:18px 20px;margin-bottom:10px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 10px 24px -20px rgba(61,33,38,.5)}
 .tk.s-done{opacity:.55}
-.tk-t b{display:block;font:26px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}
+.tk-t b{display:block;font:26px/1 Figtree,system-ui,sans-serif;font-weight:400}
 .tk-t small{display:block;color:var(--soft);font-size:13px;margin-top:8px;line-height:1.3}
 .tset span{display:block;font-size:13px;color:var(--cherry);font-weight:600;margin-bottom:4px}
 .tset select{width:100%;font-size:15px;border:0;border-radius:10px;background:var(--rail);padding:8px 6px;min-height:40px;font-weight:600}
@@ -296,16 +297,16 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .xt .al{color:var(--cherry);font-weight:600}.xt .mu,.mu{color:var(--mute)}
 .xt tfoot td{position:sticky;bottom:0;background:var(--rail);border-bottom:0;font-size:14px}
 .hhero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:end;background:var(--band);border-radius:28px;padding:28px 30px;margin:8px 0 18px}
-.hhero h1{font:clamp(34px,4.4vw,54px)/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:4px 0 8px}
+.hhero h1{font:clamp(34px,4.4vw,54px)/1 Figtree,system-ui,sans-serif;font-weight:400;margin:4px 0 8px}
 .hhero .sub{margin:0 0 18px}.hk{margin:0;font-weight:700;font-size:14px;color:var(--cherry)}
 .hmoney{background:#fff;border-radius:20px;padding:18px 20px}
-.hm b{font:40px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.hm span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.hm b{font:40px/1 Figtree,system-ui,sans-serif;font-weight:400}.hm span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
 .pbar{height:10px;border-radius:5px;background:#f6dfe3;margin:14px 0 10px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--c-paid);border-radius:5px}
 .hm2{display:grid;gap:2px;font-size:14px}
 .hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
 .hcard{background:var(--hb);border-radius:24px;padding:22px;display:flex;flex-direction:column}
-.hct{display:flex;align-items:baseline;gap:8px}.hct b{font:58px/.9 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;color:var(--hc)}.hct span{color:var(--soft);font-weight:600}
-.hcard h3{font:22px/1.15 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:14px 0 4px}
+.hct{display:flex;align-items:baseline;gap:8px}.hct b{font:58px/.9 Figtree,system-ui,sans-serif;font-weight:400;color:var(--hc)}.hct span{color:var(--soft);font-weight:600}
+.hcard h3{font:22px/1.15 Figtree,system-ui,sans-serif;font-weight:400;margin:14px 0 4px}
 .hcard .hd{margin:0 0 16px;font-size:14px;color:var(--soft)}
 .hbars{display:grid;gap:8px;margin-top:auto}.hbars div{display:grid;grid-template-columns:3em minmax(0,1fr) 1.6em;align-items:center;gap:10px;font-size:14px}
 .hbars i{height:10px;border-radius:5px;background:rgba(255,255,255,.8);overflow:hidden}.hbars em{display:block;height:100%;background:var(--hc);border-radius:5px}
@@ -325,19 +326,19 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .hpi{display:flex;align-items:center;gap:12px}.hpi i{width:12px;height:12px;border-radius:50%;flex:none}
 .step button:disabled{opacity:.35;cursor:default}
 .pfoot{position:sticky;bottom:-24px;display:flex;align-items:center;gap:14px;background:#fff;margin:14px -24px -24px;padding:14px 24px 20px;border-top:1px solid var(--line)}
-.pfoot>div{flex:1}.pfoot span{display:block;font-size:13px;color:var(--soft)}.pfoot b{font:26px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}
+.pfoot>div{flex:1}.pfoot span{display:block;font-size:13px;color:var(--soft)}.pfoot b{font:26px/1 Figtree,system-ui,sans-serif;font-weight:400}
 .cfm{margin:14px 0 0;font-size:15px}
 .pbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 .btn.danger{background:var(--cherry)}
-.dk{color:var(--soft);font-size:14px}.dv{text-align:right;font-weight:600}.dv.big{font:24px "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.dv s{color:var(--mute);font-size:16px}
+.dk{color:var(--soft);font-size:14px}.dv{text-align:right;font-weight:600}.dv.big{font:24px Figtree,system-ui,sans-serif;font-weight:400}.dv s{color:var(--mute);font-size:16px}
 @media(max-width:900px){.hhero{grid-template-columns:minmax(0,1fr)}.hcards{grid-template-columns:minmax(0,1fr)}.hrow{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px}.hits{grid-column:2/-1;grid-row:2}.ht{grid-row:1;grid-column:3}.hs{grid-column:3;grid-row:2}}
 .chero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;background:var(--band);border-radius:28px;padding:26px 32px;margin:8px 0 26px}
-.chero h1{font:clamp(26px,3.2vw,40px)/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:4px 0 8px}.chero .sub{margin:0}
-.ringw{position:relative;width:150px;height:150px}.ringw b{position:absolute;inset:0;display:grid;place-items:center;font:34px "Hanken Grotesk",system-ui,sans-serif;font-weight:400}
+.chero h1{font:clamp(26px,3.2vw,40px)/1.1 Figtree,system-ui,sans-serif;font-weight:400;margin:4px 0 8px}.chero .sub{margin:0}
+.ringw{position:relative;width:150px;height:150px}.ringw b{position:absolute;inset:0;display:grid;place-items:center;font:34px Figtree,system-ui,sans-serif;font-weight:400}
 .ringa{animation:ring 1.2s cubic-bezier(.22,1,.36,1)}@keyframes ring{from{stroke-dasharray:0 400}}
 .ews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 30px}
 .ew{background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 14px 30px -24px rgba(61,33,38,.6)}
-.ew-h{display:flex;align-items:baseline;gap:10px}.ew-h b{font:40px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;color:var(--ec)}.ew-h h3{margin:0;font-size:17px}
+.ew-h{display:flex;align-items:baseline;gap:10px}.ew-h b{font:40px/1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--ec)}.ew-h h3{margin:0;font-size:17px}
 .ew>p{margin:6px 0 10px;font-size:14px;color:var(--soft)}
 .ew-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .ew-r b{display:block;font-size:15px;font-weight:600}.ew-r small{font-size:13px;color:var(--soft)}
@@ -345,30 +346,30 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 30px}
 .pod{position:relative;display:grid;justify-items:center;text-align:center;gap:4px;border:0;border-radius:24px;padding:26px 18px 22px;background:var(--rail);transition:transform .2s cubic-bezier(.22,1,.36,1)}
 .pod:hover{transform:translateY(-3px)}.pod.p1{background:var(--band)}
-.pr{position:absolute;top:14px;left:18px;font:28px "Hanken Grotesk",system-ui,sans-serif;color:var(--cherry)}
+.pr{position:absolute;top:14px;left:18px;font:28px Figtree,system-ui,sans-serif;color:var(--cherry)}
 .av.big{width:64px;height:64px;font-size:20px;background:#fff;box-shadow:0 6px 16px -8px rgba(61,33,38,.4)}
 .pod b{font-size:18px;font-weight:600;margin-top:6px}.pod .tr{font-size:13px;font-weight:700}.pod .ps{font-size:14px;color:var(--soft)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .cc{display:grid;gap:12px;text-align:left;border:0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 10px 24px -22px rgba(61,33,38,.6);transition:transform .18s cubic-bezier(.22,1,.36,1)}
 .cc:hover{transform:translateY(-2px)}
 .cct{display:flex;align-items:center;gap:12px}.cct b{display:block;font-weight:600}.cct small{font-size:13px;font-weight:700}
-.ccs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--soft)}.ccs b{display:block;font:20px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;color:var(--ink)}
+.ccs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--soft)}.ccs b{display:block;font:20px/1.1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--ink)}
 .ccp i{display:block;height:8px;border-radius:4px;background:var(--rail2);overflow:hidden}.ccp em{display:block;height:100%;background:var(--cherry);border-radius:4px}
 .ccp small{display:block;font-size:12.5px;color:var(--soft);margin-top:5px}.rdy{color:var(--c-paid);font-weight:700}
 .ccn{font-size:13px;color:var(--soft)}
 .av{display:inline-flex!important;align-items:center;justify-content:center;flex:none;text-align:center}.pop .av.big{background:var(--band);box-shadow:none}.prow a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
 .hlh .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.hlh .ctl .search{width:220px}
 .cpt{display:flex;align-items:center;gap:14px}.cpt h2{margin:0 0 2px!important}
-.cpst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}.cpst div{background:var(--rail);border-radius:16px;padding:12px 14px}.cpst b{display:block;font:24px "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.cpst span{font-size:13px;color:var(--soft)}
+.cpst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}.cpst div{background:var(--rail);border-radius:16px;padding:12px 14px}.cpst b{display:block;font:24px Figtree,system-ui,sans-serif;font-weight:400}.cpst span{font-size:13px;color:var(--soft)}
 .ps2{font-weight:600;font-variant-numeric:tabular-nums}
-.hlh .h small{font:14px "Hanken Grotesk",sans-serif;color:var(--soft)}
+.hlh .h small{font:14px Figtree,sans-serif;color:var(--soft)}
 @media(max-width:900px){.ews,.pods{grid-template-columns:minmax(0,1fr)}.chero{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .fhero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin:8px 0 16px}
 .fh-l{position:relative;background:var(--ink);color:#fff;border-radius:28px;padding:24px 30px 20px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(61,33,38,.9)}
 .fh-l .hk{color:#f6b7c6;margin-top:18px}.fh-l .sub{color:#f3d3da;margin:4px 0 0}
 .mtabs{display:flex;flex-wrap:wrap;gap:4px}.mtabs button{border:0;background:rgba(255,255,255,.1);color:#f9dbe2;border-radius:999px;padding:6px 14px;min-height:36px;font-weight:600;font-size:14px;transition:background .15s}
 .mtabs button:hover{background:rgba(255,255,255,.2)}.mtabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.fbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}.fbig b{font:clamp(54px,7vw,92px)/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}.fbig b{font:clamp(54px,7vw,92px)/1 Figtree,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .dlt{font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px}.dlt.up{background:#d8f0e3;color:#1f6b45}.dlt.dn{background:#fde2e6;color:#a3102f}
 .spark{position:relative;z-index:1;display:flex;align-items:flex-end;gap:8px;height:84px;margin-top:18px}
 .spark button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;border:0;background:none;padding:0;color:#f3c2cd;font-size:12px;font-weight:600}
@@ -376,25 +377,25 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .spark button.on i{background:#fff}.spark button.on{color:#fff}
 .goal{background:#fff;border-radius:28px;padding:22px 24px;box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -40px rgba(61,33,38,.5);display:flex;flex-direction:column}
 .gring{position:relative;width:150px;height:150px;margin:6px auto 4px}.gring svg{width:150px;height:150px}.gring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.gring b{font:34px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.gring span{font-size:12px;color:var(--soft)}
+.gring b{font:34px/1 Figtree,system-ui,sans-serif;font-weight:400}.gring span{font-size:12px;color:var(--soft)}
 .gmsg{text-align:center;font-size:14px;color:var(--soft);margin:8px 0 12px}.gmsg b{color:var(--ink)}
 .gstats{display:grid;gap:2px;margin:0 0 14px}.gstats div{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}.gstats span{color:var(--soft)}
 .gset{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:14px}.gset button{width:36px;height:36px;border:0;border-radius:50%;background:var(--rail2);font-size:18px}
 .ftiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:26px}
 .ft{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 14px 28px -24px rgba(61,33,38,.6);transition:transform .2s cubic-bezier(.22,1,.36,1)}.ft:hover{transform:translateY(-2px)}
 .ft span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--soft)}.ft span i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
-.ft b{display:block;font:28px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:6px 0 2px;font-variant-numeric:tabular-nums}.ft small{font-size:12.5px;color:var(--soft)}
+.ft b{display:block;font:28px/1.1 Figtree,system-ui,sans-serif;font-weight:400;margin:6px 0 2px;font-variant-numeric:tabular-nums}.ft small{font-size:12.5px;color:var(--soft)}
 .fchart{background:#fff;border-radius:28px;padding:22px 24px;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:16px}
 .fch-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;margin-bottom:10px}.fch-h .h{margin:0}.fch-h .sub{margin:2px 0 0;font-size:14px}
 .lgd{display:flex;gap:16px;font-size:13px;color:var(--soft)}.lgd i,.ftip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 .fch-b{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
 .svgw{position:relative}.wsvg{width:100%;height:auto;display:block;overflow:visible}
-.wsvg .gl{stroke:var(--line);stroke-width:1}.wsvg .ax{font:12px "Hanken Grotesk",sans-serif;fill:var(--soft)}.wsvg .vl{font:600 13px "Hanken Grotesk",sans-serif;fill:var(--ink)}
+.wsvg .gl{stroke:var(--line);stroke-width:1}.wsvg .ax{font:12px Figtree,sans-serif;fill:var(--soft)}.wsvg .vl{font:600 13px Figtree,sans-serif;fill:var(--ink)}
 .wsvg path.bp{fill:var(--ink)}.wsvg path.bu{fill:#f2bfca}.wsvg .wk{transition:opacity .2s}.wsvg .wk.dim{opacity:.32}.wsvg .wk:hover{opacity:1}
 .wsvg .wk.sel path.bp{fill:var(--cherry)}.wsvg [data-wk]{cursor:pointer;outline:none}.wsvg .wk.sel text.ax{fill:var(--ink);font-weight:700}
 .ftip{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;display:grid;gap:2px;pointer-events:none;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}.ftip small{color:#f3c2cd}.ftip i.bp{background:#fff}
-.wkd{background:var(--rail);border-radius:20px;padding:16px;max-height:330px;overflow:auto}.wkd .hk{margin:0}.wkt{display:block;font:32px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}
+.wkd{background:var(--rail);border-radius:20px;padding:16px;max-height:330px;overflow:auto}.wkd .hk{margin:0}.wkt{display:block;font:32px/1.1 Figtree,system-ui,sans-serif;font-weight:400}
 .wko{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:#fff;border-radius:12px;padding:8px 10px;margin-top:6px}.wko b{display:block;font-size:14px;font-weight:600}.wko small{font-size:12px;color:var(--soft)}.wko .stl{font-size:13px}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .fcard{background:#fff;border-radius:28px;padding:22px 24px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -405,25 +406,25 @@ i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 .dws{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:120px;align-items:end}
 .dws div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;color:var(--soft)}.dws i{width:70%;border-radius:8px 8px 3px 3px;background:var(--cherry)}.dws b{color:var(--ink);font-size:14px}
 .wif{background:#fff}
-.wifr{display:grid;gap:10px;margin:16px 0}.wifr span{font-size:15px}.wifr b{font:24px "Hanken Grotesk",system-ui,sans-serif;font-weight:400;color:var(--cherry)}
+.wifr{display:grid;gap:10px;margin:16px 0}.wifr span{font-size:15px}.wifr b{font:24px Figtree,system-ui,sans-serif;font-weight:400;color:var(--cherry)}
 .wifr input{width:100%;accent-color:var(--cherry);height:28px}
-.wifo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wifo div{background:#fff;border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px var(--line)}.wifo b{display:block;font:30px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;color:var(--c-paid)}.wifo span{font-size:13px;color:var(--soft)}
+.wifo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wifo div{background:#fff;border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px var(--line)}.wifo b{display:block;font:30px/1.1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--c-paid)}.wifo span{font-size:13px;color:var(--soft)}
 @media(max-width:1100px){.ftiles{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.fhero,.fch-b{grid-template-columns:minmax(0,1fr)}.ftiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pace{position:relative;margin-top:18px}.psvg{width:100%;height:auto;display:block;overflow:visible}
 .parea{fill:rgba(255,255,255,.07)}.pline{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.pl1{stroke:#fff}.pl2{stroke:#f2a3b6;stroke-width:2.5}
-.pgoal{stroke:#f6d36b;stroke-width:1.5;stroke-dasharray:6 6}.pgl{font:600 13px "Hanken Grotesk",sans-serif;fill:#f6d36b}
-.ptoday{stroke:rgba(255,255,255,.35);stroke-width:1}.ptl{font:600 12px "Hanken Grotesk",sans-serif;fill:#f3c2cd}
+.pgoal{stroke:#f6d36b;stroke-width:1.5;stroke-dasharray:6 6}.pgl{font:600 13px Figtree,sans-serif;fill:#f6d36b}
+.ptoday{stroke:rgba(255,255,255,.35);stroke-width:1}.ptl{font:600 12px Figtree,sans-serif;fill:#f3c2cd}
 .pdot1{fill:#fff;stroke:var(--ink);stroke-width:2}.pdot2{fill:#f2a3b6;stroke:var(--ink);stroke-width:2}
-.pv1{font:400 20px "Hanken Grotesk",system-ui,sans-serif;fill:#fff}.pv2{font:600 13px "Hanken Grotesk",sans-serif;fill:#f2a3b6}
-.pax{font:12px "Hanken Grotesk",sans-serif;fill:#e3a9b6}.pcross{stroke:rgba(255,255,255,.5);stroke-width:1}.phit{cursor:crosshair}
+.pv1{font:400 20px Figtree,system-ui,sans-serif;fill:#fff}.pv2{font:600 13px Figtree,sans-serif;fill:#f2a3b6}
+.pax{font:12px Figtree,sans-serif;fill:#e3a9b6}.pcross{stroke:rgba(255,255,255,.5);stroke-width:1}.phit{cursor:crosshair}
 .ptip{position:absolute;top:4px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:12px;padding:9px 12px;font-size:13px;display:grid;gap:1px;pointer-events:none;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}.ptip small{color:var(--soft)}
 .plg{display:flex;gap:18px;font-size:13px;color:#f3c2cd;margin-top:6px}.plg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:3px}.plg i.w{background:#fff}.plg i.p{background:#f2a3b6}.plg i.g{background:#f6d36b}
 .wsvg .wk path{transform-box:fill-box;transform-origin:50% 100%}
 .club{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;margin:8px 0 26px;align-items:stretch}.club .chero{margin:0}
-.ladder{background:#fff;border-radius:28px;padding:24px;box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -40px rgba(61,33,38,.5)}.ladder h2{font:24px "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0}.ladder .sub{margin:4px 0 8px;font-size:14px}
+.ladder{background:#fff;border-radius:28px;padding:24px;box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -40px rgba(61,33,38,.5)}.ladder h2{font:24px Figtree,system-ui,sans-serif;font-weight:400;margin:0}.ladder .sub{margin:4px 0 8px;font-size:14px}
 .lv{margin-top:8px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--lc) 7%,#fff)}
-.lvh{display:flex;align-items:baseline;gap:10px}.lvh b{color:var(--lc);font-weight:700}.lvh small{color:var(--soft);font-size:13px}.lvh em{margin-left:auto;font:22px "Hanken Grotesk",system-ui,sans-serif;font-style:normal;color:var(--lc)}
+.lvh{display:flex;align-items:baseline;gap:10px}.lvh b{color:var(--lc);font-weight:700}.lvh small{color:var(--soft);font-size:13px}.lvh em{margin-left:auto;font:22px Figtree,system-ui,sans-serif;font-style:normal;color:var(--lc)}
 .stack{display:flex;align-items:center;margin-top:8px;padding-left:6px}
 .av.sm{width:34px;height:34px;font-size:12px;border:0;margin-left:-6px;background:color-mix(in srgb,var(--lc) 18%,#fff);color:var(--lc);box-shadow:0 0 0 2px #fff;transition:transform .15s}.av.sm:hover{transform:translateY(-3px);z-index:1}
 .stack .more{margin-left:8px;font-size:13px;color:var(--soft);font-weight:600}
@@ -434,7 +435,7 @@ i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 .btabs{display:flex;flex-wrap:wrap;gap:4px;padding:10px;background:var(--rail);border-bottom:1px solid var(--line)}
 .btabs button{border:0;background:none;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px;color:var(--soft);white-space:nowrap;min-height:38px}.btabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(61,33,38,.12)}
 .bbody{padding:4px 18px 18px;overflow:auto;flex:1}
-.bsh{font:19px "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:20px 0 2px}.bnote{margin:0 0 8px;font-size:13px;color:var(--soft)}
+.bsh{font:19px Figtree,system-ui,sans-serif;font-weight:400;margin:20px 0 2px}.bnote{margin:0 0 8px;font-size:13px;color:var(--soft)}
 .br{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.br:first-of-type{border-top:0}
 .br.off .bln,.br.off .bi{opacity:.45}.br .bln{flex:1;font-size:15px;font-weight:600}.br .bln small{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
 .br.lock .bln{font-weight:500}.lockt{font-size:12px;font-weight:700;color:var(--soft);background:var(--rail);border-radius:999px;padding:3px 10px}
@@ -467,13 +468,13 @@ i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 .rq{color:var(--cherry);font-size:15px;top:0;margin-left:2px}.fpv .f{display:block}.fpv .f>input,.fpv .f>select,.fpv .f>textarea{display:block;margin-top:5px}.fpv .f>span{margin-left:6px;font-size:13px}.ql{margin:12px 0 8px;font-size:14px;color:var(--soft)}
 .rushw{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fdf0e1;color:#8a5200;font-size:14px;font-weight:600}
 .dep{font-size:14px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff}
-.paused{text-align:center;padding:60px 20px}.paused h2{font:30px "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0 0 8px}.paused p{color:var(--soft);max-width:34ch;margin:0 auto}
+.paused{text-align:center;padding:60px 20px}.paused h2{font:30px Figtree,system-ui,sans-serif;font-weight:400;margin:0 0 8px}.paused p{color:var(--soft);max-width:34ch;margin:0 auto}
 @media(max-width:1000px){.fbw{grid-template-columns:minmax(0,1fr)}.fb{position:static;max-height:none}.fbw.view .fpv{grid-template-columns:minmax(0,1fr)}}
 .dbar{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:10px;background:#fff6e5;border-radius:18px;padding:12px 14px 12px 18px;margin:0 0 14px;box-shadow:0 0 0 1px #f2d9a6,0 16px 30px -22px rgba(138,82,0,.6)}
 .dbar>div{flex:1}.dbar b{display:block;color:#8a5200}.dbar span{font-size:13.5px;color:#8a6a3a}
 .pvst.draft{color:#b5741c}
 .bstats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.bstats div{padding:12px 14px;border-left:1px solid var(--line)}.bstats div:first-child{border-left:0}
-.bstats b{display:block;font:22px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.bstats span{font-size:12px;color:var(--soft)}
+.bstats b{display:block;font:22px/1.1 Figtree,system-ui,sans-serif;font-weight:400}.bstats span{font-size:12px;color:var(--soft)}
 .hv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.hv b{display:block;font-size:14.5px}.hv small{font-size:12.5px;color:var(--soft)}.hv.cur{border-top:0}
 .qh{display:block;font-size:13px;color:var(--soft);font-weight:400;margin-top:2px}
 .chl{max-height:240px;overflow:auto}.chl .prow{padding:10px 0;font-size:14.5px}
@@ -517,7 +518,7 @@ i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 /* tally */
 .tally{margin:22px 0 6px;background:var(--rail);border-radius:22px;padding:0}
 .tally summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}.tally summary::-webkit-details-marker{display:none}
-.tsum{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.tsum b{font:19px "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.tsum span{color:var(--soft);font-size:14px}
+.tsum{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.tsum b{font:19px Figtree,system-ui,sans-serif;font-weight:400}.tsum span{color:var(--soft);font-size:14px}
 .chev{width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .35s cubic-bezier(.22,1,.36,1)}.tally[open] .chev{transform:rotate(-135deg)}
 .tbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;padding:0 14px 14px}
 .tcol{background:#fff;border-radius:18px;padding:14px 16px}
@@ -526,7 +527,7 @@ i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:2px}.tl li{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}.tl li:last-child{border-bottom:0}.tl b{font-variant-numeric:tabular-nums;font-weight:700}
 .tcols{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;margin-top:6px}.tcols span{display:inline-flex;align-items:center;gap:5px}.tcols small{color:var(--soft);font-weight:700}
 .tfoot{margin:12px 0 0;font-size:13px;color:var(--soft)}.tfoot b{color:#8a5a00}
-.tnote{display:flex;flex-direction:column}.tnote label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.tnote label b{font:17px "Hanken Grotesk",system-ui,sans-serif;font-weight:400}.tnote label span{font-size:12px;color:var(--soft)}
+.tnote{display:flex;flex-direction:column}.tnote label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.tnote label b{font:17px Figtree,system-ui,sans-serif;font-weight:400}.tnote label span{font-size:12px;color:var(--soft)}
 #prepn{flex:1;min-height:200px;width:100%;border:0;border-radius:14px;background:var(--rail);padding:12px 14px;font:15px/1.55 inherit;color:var(--ink);resize:vertical}
 #prepn:focus{outline:2px solid var(--ink);outline-offset:1px;background:#fff}
 @media(max-width:760px){.tbody{grid-template-columns:1fr}}
@@ -552,12 +553,12 @@ i.bp{background:var(--ink)}i.bu{background:#f2bfca}
 .bl-s{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .bl-b{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .bl-b li{display:flex;align-items:center;gap:14px;background:var(--rail);border-radius:14px;padding:10px 14px}
-.bl-b b{font:30px/1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;color:var(--cherry);min-width:.8em;text-align:center}
+.bl-b b{font:30px/1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--cherry);min-width:.8em;text-align:center}
 .bl-b span{font-weight:600;font-size:15px;line-height:1.3}.bl-b small{display:block;font-weight:400;color:var(--soft);font-size:14px;text-transform:lowercase}
 .bl-r{list-style:none;margin:0;padding:0}.bl-r li{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}.bl-r em,.bl-c em{font-style:normal;color:var(--soft);font-size:13px}
 .bl-c{display:flex;flex-wrap:wrap;gap:12px 18px}.bl-c span{display:flex;align-items:center;gap:8px;font-size:15px}
 .bl-c i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(61,33,38,.15),0 2px 6px -2px rgba(61,33,38,.35)}
-.dz-r h2{font:24px/1.1 "Hanken Grotesk",system-ui,sans-serif;font-weight:400;margin:0}
+.dz-r h2{font:24px/1.1 Figtree,system-ui,sans-serif;font-weight:400;margin:0}
 .dz-r .pg{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
 .prog{height:6px;border-radius:3px;background:var(--line);margin:8px 0 2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--c-paid);transition:width .35s}
 .ck h3{font-size:13px;font-weight:700;color:var(--soft);margin:16px 0 2px}
@@ -652,9 +653,10 @@ h1,h2,h3{font-weight:700!important;letter-spacing:-.025em}
 .band{background:var(--bg);border-bottom:1px solid var(--hair);position:relative;padding-top:10px}
 .band::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:radial-gradient(circle at 7px 3px,var(--pink) 7px,transparent 7.5px) 0 0/14px 10px repeat-x;opacity:.95}
 .brand{padding:20px 0 14px!important;gap:14px!important}
-.brand b{font:700 26px/1.05 "Hanken Grotesk",system-ui,sans-serif!important;color:var(--ink);letter-spacing:-.01em}
+.brand b{font:700 26px/1.05 Figtree,system-ui,sans-serif!important;color:var(--ink);letter-spacing:-.01em}
 .brand span{font-size:13px!important;letter-spacing:.01em}
-.brand img,.brandrow .mark{border:0!important;box-shadow:0 0 0 1px var(--gold),0 0 0 4px var(--bg),0 0 0 5px var(--hair)!important}
+.brandrow .mark{border:0!important;box-shadow:0 0 0 1px var(--gold),0 0 0 4px var(--bg),0 0 0 5px var(--hair)!important}
+.brand img{border:0!important;box-shadow:none!important;border-radius:0!important}
 /* tabs: quiet text, one thin raspberry line that slides */
 .tabs{gap:26px!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important;width:auto!important;border-radius:0!important}
 .tabs a{padding:12px 0 14px!important;border:0!important;border-radius:0!important;font-size:14px!important;font-weight:500!important;letter-spacing:.012em;color:#8a777b!important;transition:color .4s var(--ease)}
@@ -718,20 +720,20 @@ button:not(:disabled):active,.btn:active{transform:scale(.965)}
 
 /* ---------- Studio 1801 standard pass: her brand, espresso sidebar, cream workspace ----------
    cocoa #2e1a1f sidebar / butter #fbefe0 current tab and cards / rose #9e3b4d shadows and action / gold #e0b04a live badges
-   Fraunces 900 soft for names and titles, Paytone One for nav and pills, Anton for big numbers */
+   Fraunces 900 soft for names and titles, Paytone One for nav and pills, Fraunces for big numbers */
 :root{--cocoa:#2e1a1f;--butter:#fbefe0;--rose:#9e3b4d;--gold:#e0b04a}
 h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.03em!important}
-.fs b{font-family:Anton,Impact,sans-serif!important;letter-spacing:.01em}
+.fs b{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-variation-settings:"opsz" 144,"SOFT" 100;letter-spacing:.01em}
 .band{background:var(--cocoa)!important;color:var(--butter)}
 .brand b{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--butter);text-shadow:.045em .05em 0 var(--rose);font-size:22px!important;line-height:1!important}
 .brand span{color:#c9a3ab!important}
-.tabs a{color:#e9d3cf!important;font-family:"Paytone One",sans-serif;font-weight:400!important;letter-spacing:.01em}
+.tabs a{color:#e9d3cf!important;font-family:Figtree,sans-serif;font-weight:400!important;letter-spacing:.01em;font-weight:700}
 .tabs a[aria-current=page]{color:var(--butter)!important}
 .band::before{display:none}
 .tabs a:active{transform:scale(.95)}
 .tabind{background:var(--butter)!important}
 .tgl{display:none}
-.nb{font-style:normal;font:11px/1 "Paytone One",sans-serif;background:var(--gold);color:var(--cocoa);padding:4px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.nb{font-style:normal;font:11px/1 Figtree,sans-serif;background:var(--gold);color:var(--cocoa);padding:4px 7px;border-radius:99px;margin-left:6px;vertical-align:2px;font-weight:700}
 .sbl{display:none}
 @media(min-width:1000px){
   body{padding-left:250px}
@@ -744,17 +746,17 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
   .tabs a:hover{background:rgba(251,239,224,.08)}
   .tabs a[aria-current=page]{background:var(--butter);color:var(--cocoa)!important}
   .tabind{display:none}
-  .tgl{display:block;font:11px/1 "Paytone One",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a98088;margin:20px 16px 8px}
+  .tgl{display:block;font:11px/1 Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a98088;margin:20px 16px 8px;font-weight:700}
   .sbl{display:grid;gap:6px;margin-top:auto;padding-top:24px}
-  .sbl a{color:var(--butter);text-decoration:none;font:14px "Paytone One",sans-serif;padding:12px 16px;border-radius:99px;background:rgba(251,239,224,.08);transition:background .3s}
+  .sbl a{color:var(--butter);text-decoration:none;font:14px Figtree,sans-serif;padding:12px 16px;border-radius:99px;background:rgba(251,239,224,.08);transition:background .3s;font-weight:700}
   .sbl a:hover{background:rgba(251,239,224,.16)}
   #drawer{z-index:60}
 }
 /* ---------- Website tab ---------- */
-.sk2{font:13px "Paytone One",sans-serif;letter-spacing:.04em;color:var(--rose);margin:0 0 6px}
+.sk2{font:13px Figtree,sans-serif;letter-spacing:.04em;color:var(--rose);margin:0 0 6px;font-weight:700}
 .snum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .snum div{background:#fff;border-radius:20px;padding:16px 18px;border:1px solid var(--line)}
-.snum b{display:block;font:34px/1 Anton,sans-serif;color:var(--cocoa);margin-bottom:6px}
+.snum b{display:block;font:900 34px/1 Fraunces,Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 100;color:var(--cocoa);margin-bottom:6px}
 .snum b.t{font:900 22px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100}
 .snum span{font-size:13.5px;color:var(--soft)}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
@@ -764,7 +766,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .srw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-top:1px dashed var(--line)}
 .srw:first-of-type{border-top:0}
 .srw b{font-weight:600}.srw small{display:block;color:var(--soft);font-size:12.5px}
-.tg2{flex:none;border:0;border-radius:99px;padding:9px 14px;font:13px/1 "Paytone One",sans-serif;background:#cfe3a0;color:var(--cocoa);min-width:118px;transition:background .25s,color .25s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.tg2{flex:none;border:0;border-radius:99px;padding:9px 14px;font:13px/1 Figtree,sans-serif;background:#cfe3a0;color:var(--cocoa);min-width:118px;transition:background .25s,color .25s,transform .2s cubic-bezier(.3,1.6,.5,1);font-weight:700}
 .tg2.out{background:var(--cocoa);color:var(--butter)}.tg2:active{transform:scale(.94)}
 .tg2.closed{background:var(--rose);color:var(--butter)}
 .say{display:flex;gap:8px}.say input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;background:#fffdfb}
@@ -775,7 +777,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .newday{width:100%;margin-top:8px}
 .pvs{position:sticky;top:18px}
 .pvs .pvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13.5px;color:var(--soft)}
-.pvs .pvh i{font-style:normal;display:inline-flex;align-items:center;gap:6px;font:12px "Paytone One",sans-serif;color:#2f7d57}
+.pvs .pvh i{font-style:normal;display:inline-flex;align-items:center;gap:6px;font:12px Figtree,sans-serif;color:#2f7d57;font-weight:700}
 .pvs .pvh i::before{content:"";width:8px;height:8px;border-radius:50%;background:#2f7d57;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
 .devs{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:end}
@@ -798,7 +800,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 <header class="band">
   <div class="in">
     <div class="brand">
-      <img src="logo.png" alt="ButterKreme Queen logo" width="56" height="56" style="border-radius:50%;flex:none">
+      <img src="assets/img/logo-crown.webp" alt="ButterKreme Queen logo" width="380" height="355" style="height:60px;width:auto;flex:none">
       <div><b>ButterKreme Queen</b><br><span>Jackie's order book</span></div>
     </div>
     <nav class="tabs" aria-label="Sections">
@@ -847,7 +849,11 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 
 <script>
 {
-const TODAY='2026-11-30';
+/* the demo runs on the real date in Irmo. Sample orders were written for the week of Nov 30, 2026,
+   so they move forward by whole weeks (same weekdays) to stay current. Real orders are never moved. */
+const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+const WSH=(()=>{const a=new Date('2026-11-30T12:00:00'),t=new Date(TODAY+'T12:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7));return Math.max(0,Math.round((t-a)/864e5/7))*7})();
+const T=s=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+WSH);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const HOL={};
 const SIZES={mini:{n:'6" cake',p:150,k:'cake'},classic:{n:'8" cake',p:165,k:'cake'},twelve:{n:'10" round',p:185,k:'cake'},tier:{n:'2 tier cake',p:240,k:'cake'},sheet:{n:'Half sheet cake',p:210,k:'cake'},cup:{n:'Cinnamon buns',p:25,doz:1,k:'cup'},floral:{n:'Cookie and brownie tray',p:96,doz:1,k:'cup'},minicup:{n:'Chewies',p:18,doz:1,k:'cup'},taste:{n:'Whole cheesecake',p:60,k:'taste'},baby:{n:'Whole pound cake',p:60,k:'cake'}};
 const ADD={'Wafer butterflies':10,'Crown topper':15,'Fondant numbers':5,'Cherries':5,'Bows':5,'Gold pearls':5,'Silver pearls':5,'White pearls':5,'Fresh flowers':15,'Edible photo print':15,'Acrylic topper':10,'Shimmer':5,'Gold leaf':10,'Little buttercream hearts':5};
@@ -857,8 +863,8 @@ const FILL=['Salted caramel','Strawberries and cream','Lemon curd','Cream cheese
 const SW={pink:'#f2a1b4',red:'#c41e3a',white:'#ffffff',sage:'#a9b89b','butter yellow':'#f2df95',gold:'#cfa63b',black:'#1b1416',silver:'#bfc1c6',blue:'#8db4de',cream:'#f4e6cc',peach:'#f6bf9f',lavender:'#c8b4e2','chocolate brown':'#6a3f28'};
 const HMENU=[{k:'crisp',n:'Bread pudding',p:35,c:'#c98a2b',bg:'#fcf1e1',d:'Warm and buttery, serves 8 to 10'},{k:'pump',n:'Whole pound cake',p:45,c:'#d46a8a',bg:'#fdeaf0',d:'Classic butter pound cake, serves 12'},{k:'tart',n:'Cheesecake',p:40,c:'#7a4a2a',bg:'#f6ece4',d:'Rich and creamy, serves 12'}];
 const HDAYS=['2026-12-23','2026-12-24'];
-const WEEKS=Array.from({length:9},(_,i)=>{const d=new Date('2026-12-02T12:00:00');d.setDate(d.getDate()+7*i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
-const CM=['2026-11-01','2026-12-01','2027-01-01'];
+const WEEKS=Array.from({length:9},(_,i)=>{const d=new Date(T('2026-12-02')+'T12:00:00');d.setDate(d.getDate()+7*i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
+const CM=[0,1,2].map(i=>{const d=new Date(TODAY.slice(0,7)+'-01T12:00:00');d.setMonth(d.getMonth()+i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'});
 
 const D=s=>new Date(s+'T12:00:00');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -877,19 +883,19 @@ const $=id=>document.getElementById(id);
 
 const mk=p=>({time:'',size:'classic',shape:'Round',flavor:'Vanilla',filling:'',frosting:'Vanilla',colors:[],text:'',addons:[],status:'done',invoicedOn:'',picker:{type:'me'},forWho:'',allergies:'None',notes:'',photo:false,qty:1,hon:'',bday:false,phone:'(803) 555-01'+String(10+(p.name.length*7)%89).padStart(2,'0'),email:p.name.toLowerCase().replace(/[^a-z]+/g,'.')+'@gmail.com',...p});
 const SEED=[
-mk({id:'a1',via:'ig',name:'Jessica Moreno',pickup:'2026-12-03',size:'classic',shape:'Heart',flavor:'Strawberry',filling:'Strawberries and cream',colors:['pink','red'],text:'Happy 30th Jess',addons:['Cherries','Bows'],status:'paid',placed:'2026-11-17',invoicedOn:'2026-11-18',picker:{type:'me'},forWho:'Herself',notes:'Pink heart with red cherries all around the edge. Bows on top please.',photo:true,bday:true,hon:'Jess'}),
-mk({id:'a2',name:'Priya Shah',pickup:'2026-12-03',time:'12:00',size:'taste',shape:'',flavor:'',frosting:'',status:'paid',placed:'2026-11-19',invoicedOn:'2026-11-19',forWho:'Me and my fiance, for our wedding',notes:'For a family dinner. Can you write Merry Christmas on top?'}),
-mk({id:'a3',via:'phone',name:'Marisol Ortiz',pickup:'2026-12-02',size:'tier',filling:'Salted caramel',colors:['white','sage','butter yellow','gold'],text:'Sofia 1',addons:['Fondant numbers','Wafer butterflies','Gold pearls'],status:'invoiced',placed:'2026-11-21',invoicedOn:'2026-11-28',forWho:'My daughter',notes:'Garden theme for her first birthday, like the butterfly cake on your Instagram. Fondant 1 on the top tier.',photo:true,bday:true,hon:'Sofia'}),
-mk({id:'a4',via:'wa',name:'Daniela Rivera',pickup:'2026-12-02',size:'cup',qty:2,shape:'',flavor:'Chocolate',frosting:'Chocolate',colors:['chocolate brown'],addons:['Gold pearls'],status:'new',placed:'2026-11-27',picker:{type:'other',name:'Karla Rivera',phone:'(803) 555-0177'},forWho:'Office party at St. Luke\'s',allergies:'One coworker is gluten free',notes:'Gold pearls on half of them if that works.'}),
-mk({id:'a5',via:'fb',name:'Brianna Torres',pickup:'2026-12-04',size:'mini',shape:'Heart',colors:['black','silver'],text:'Finally 21',addons:['Crown topper','Shimmer'],status:'new',placed:'2026-11-26',forWho:'My roommate',notes:'Black and silver, very sparkly.',photo:true,bday:true,hon:'Maddie'}),
-mk({id:'a6',via:'walk',name:'Tyler Nguyen',pickup:'2026-12-05',size:'sheet',shape:'Sheet',flavor:'Marble',filling:'Cream cheese',colors:['blue','white'],text:'Congrats Maya',addons:['Edible photo print'],status:'paid',placed:'2026-11-22',invoicedOn:'2026-11-23',picker:{type:'me'},forWho:'My sister, graduation',notes:'Photo of her in her cap and gown attached for the print.',photo:true}),
-mk({id:'a7',name:'Amanda Ruiz',pickup:'2026-12-09',flavor:'Butter pecan',filling:'Cream cheese',colors:['cream','peach'],text:'Happy Birthday Mom',addons:['Cherries'],status:'paid',placed:'2026-11-25',invoicedOn:'2026-11-25',forWho:'My mom',bday:true,hon:'Mom'}),
-mk({id:'a8',name:'Lauren Peña',pickup:'2026-12-10',size:'twelve',flavor:'Vanilla',filling:'Strawberries and cream',colors:['pink','red','white','lavender'],text:'Happy Bday Ava',addons:['Cherries','Little buttercream hearts'],status:'invoiced',placed:'2026-11-28',invoicedOn:'2026-11-29',forWho:'My daughter Ava',allergies:'Ava has a nut allergy, no pecans please',notes:'Lots of little hearts.',photo:true,bday:true,hon:'Ava'}),
-mk({id:'a9',name:'Hannah Lee',pickup:'2026-12-11',size:'floral',shape:'',colors:['pink','peach','sage'],status:'paid',placed:'2026-11-27',invoicedOn:'2026-11-28',picker:{type:'other',name:'Grace Lee',phone:'(610) 555-0184'},forWho:'Baby shower',notes:'Soft spring colors.'}),
-mk({id:'b1',name:'Sarah Mitchell',pickup:'2025-12-11',flavor:'Chocolate',filling:'Salted caramel',colors:['blue','white'],text:'Happy 3rd Leo',placed:'2025-11-27',invoicedOn:'2025-11-28',forWho:'My son Leo',bday:true,hon:'Leo'}),
-mk({id:'b2',name:'Kayla Johnson',pickup:'2025-12-18',shape:'Heart',flavor:'Strawberry',colors:['pink','white'],text:'Mia is 5',addons:['Cherries'],placed:'2025-12-05',invoicedOn:'2025-12-05',forWho:'My daughter Mia',bday:true,hon:'Mia'}),
-mk({id:'b3',name:'Megan Torres',pickup:'2025-12-25',size:'sheet',shape:'Sheet',flavor:'Marble',colors:['red','white'],text:'Happy 40th Noah',placed:'2025-12-09',invoicedOn:'2025-12-10',forWho:'My husband Noah',bday:true,hon:'Noah'}),
-mk({id:'b4',name:'Chris Bauer',pickup:'2026-01-15',size:'mini',flavor:'Vanilla',colors:['lavender'],text:'Ellie 1',placed:'2025-12-27',invoicedOn:'2025-12-28',forWho:'My daughter Ellie',bday:true,hon:'Ellie'})];
+mk({id:'a1',via:'ig',name:'Jessica Moreno',pickup:T('2026-12-03'),size:'classic',shape:'Heart',flavor:'Strawberry',filling:'Strawberries and cream',colors:['pink','red'],text:'Happy 30th Jess',addons:['Cherries','Bows'],status:'paid',placed:T('2026-11-17'),invoicedOn:T('2026-11-18'),picker:{type:'me'},forWho:'Herself',notes:'Pink heart with red cherries all around the edge. Bows on top please.',photo:true,bday:true,hon:'Jess'}),
+mk({id:'a2',name:'Priya Shah',pickup:T('2026-12-03'),time:'12:00',size:'taste',shape:'',flavor:'',frosting:'',status:'paid',placed:T('2026-11-19'),invoicedOn:T('2026-11-19'),forWho:'Me and my fiance, for our wedding',notes:'For a family dinner. Can you write Merry Christmas on top?'}),
+mk({id:'a3',via:'phone',name:'Marisol Ortiz',pickup:T('2026-12-02'),size:'tier',filling:'Salted caramel',colors:['white','sage','butter yellow','gold'],text:'Sofia 1',addons:['Fondant numbers','Wafer butterflies','Gold pearls'],status:'invoiced',placed:T('2026-11-21'),invoicedOn:T('2026-11-28'),forWho:'My daughter',notes:'Garden theme for her first birthday, like the butterfly cake on your Instagram. Fondant 1 on the top tier.',photo:true,bday:true,hon:'Sofia'}),
+mk({id:'a4',via:'wa',name:'Daniela Rivera',pickup:T('2026-12-02'),size:'cup',qty:2,shape:'',flavor:'Chocolate',frosting:'Chocolate',colors:['chocolate brown'],addons:['Gold pearls'],status:'new',placed:T('2026-11-27'),picker:{type:'other',name:'Karla Rivera',phone:'(803) 555-0177'},forWho:'Office party at St. Luke\'s',allergies:'One coworker is gluten free',notes:'Gold pearls on half of them if that works.'}),
+mk({id:'a5',via:'fb',name:'Brianna Torres',pickup:T('2026-12-04'),size:'mini',shape:'Heart',colors:['black','silver'],text:'Finally 21',addons:['Crown topper','Shimmer'],status:'new',placed:T('2026-11-26'),forWho:'My roommate',notes:'Black and silver, very sparkly.',photo:true,bday:true,hon:'Maddie'}),
+mk({id:'a6',via:'walk',name:'Tyler Nguyen',pickup:T('2026-12-05'),size:'sheet',shape:'Sheet',flavor:'Marble',filling:'Cream cheese',colors:['blue','white'],text:'Congrats Maya',addons:['Edible photo print'],status:'paid',placed:T('2026-11-22'),invoicedOn:T('2026-11-23'),picker:{type:'me'},forWho:'My sister, graduation',notes:'Photo of her in her cap and gown attached for the print.',photo:true}),
+mk({id:'a7',name:'Amanda Ruiz',pickup:T('2026-12-09'),flavor:'Butter pecan',filling:'Cream cheese',colors:['cream','peach'],text:'Happy Birthday Mom',addons:['Cherries'],status:'paid',placed:T('2026-11-25'),invoicedOn:T('2026-11-25'),forWho:'My mom',bday:true,hon:'Mom'}),
+mk({id:'a8',name:'Lauren Peña',pickup:T('2026-12-10'),size:'twelve',flavor:'Vanilla',filling:'Strawberries and cream',colors:['pink','red','white','lavender'],text:'Happy Bday Ava',addons:['Cherries','Little buttercream hearts'],status:'invoiced',placed:T('2026-11-28'),invoicedOn:T('2026-11-29'),forWho:'My daughter Ava',allergies:'Ava has a nut allergy, no pecans please',notes:'Lots of little hearts.',photo:true,bday:true,hon:'Ava'}),
+mk({id:'a9',name:'Hannah Lee',pickup:T('2026-12-11'),size:'floral',shape:'',colors:['pink','peach','sage'],status:'paid',placed:T('2026-11-27'),invoicedOn:T('2026-11-28'),picker:{type:'other',name:'Grace Lee',phone:'(610) 555-0184'},forWho:'Baby shower',notes:'Soft spring colors.'}),
+mk({id:'b1',name:'Sarah Mitchell',pickup:T('2025-12-11'),flavor:'Chocolate',filling:'Salted caramel',colors:['blue','white'],text:'Happy 3rd Leo',placed:T('2025-11-27'),invoicedOn:T('2025-11-28'),forWho:'My son Leo',bday:true,hon:'Leo'}),
+mk({id:'b2',name:'Kayla Johnson',pickup:T('2025-12-18'),shape:'Heart',flavor:'Strawberry',colors:['pink','white'],text:'Mia is 5',addons:['Cherries'],placed:T('2025-12-05'),invoicedOn:T('2025-12-05'),forWho:'My daughter Mia',bday:true,hon:'Mia'}),
+mk({id:'b3',name:'Megan Torres',pickup:T('2025-12-25'),size:'sheet',shape:'Sheet',flavor:'Marble',colors:['red','white'],text:'Happy 40th Noah',placed:T('2025-12-09'),invoicedOn:T('2025-12-10'),forWho:'My husband Noah',bday:true,hon:'Noah'}),
+mk({id:'b4',name:'Chris Bauer',pickup:T('2026-01-15'),size:'mini',flavor:'Vanilla',colors:['lavender'],text:'Ellie 1',placed:T('2025-12-27'),invoicedOn:T('2025-12-28'),forWho:'My daughter Ellie',bday:true,hon:'Ellie'})];
 {let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
  const POOL=['Sarah Mitchell','Jess Moreno','Marisol Ortiz','Tyler Nguyen','Amanda Ruiz','Lauren Park','Kayla Johnson','Megan Torres','Chris Bauer','Alyssa Grant','Nicole Chavez','Hailey Brooks','Danielle Fox','Jordan Price','Emily Sandoval','Rachel Kim','Sam Ortega','Brianna Cole','Tess Hall','Mia Rivera','Grace Chen','Lily Adams','Ashley Moore','Erin Walsh','Monica Diaz','Kelsey Ward','Vanessa Lopez','Jade Turner','Olivia Grant','Nina Patel','Courtney Bell','Sofia Reyes','Rebecca Long','Andrea Silva','Holly Mason','Taylor Reed','Caitlin Ross','Jasmine Ford','Leah Cooper','Maria Santos','Bailey Scott','Kristen Hayes'];
  const HON=['Leo','Mia','Ava','Noah','Ellie','Jack','Zoe','Liam','Nora','Owen'],CL=Object.keys(SW).filter(c=>c!=='chocolate brown'),AK=Object.keys(ADD).slice(0,12);
@@ -917,9 +923,11 @@ const VIA={web:'Order form',phone:'Phone call',text:'Text',wa:'WhatsApp',ig:'Ins
 const spec=o=>{const s=SIZES[o.size];if(o.size==='taste')return'Whole cheesecake';return(s.doz?`${o.qty} dozen ${s.n.toLowerCase()}`:s.n+(o.shape==='Heart'?' heart':''))+', '+String(o.flavor).toLowerCase()};
 
 const KEY='bkq-book-v4';
-const fresh=()=>({friClr:1,orders:JSON.parse(JSON.stringify(SEED)),hol:JSON.parse(JSON.stringify(HSEED)),closed:[],cap:5,red:{},sent:[]});
+const fresh=()=>({sh:WSH,friClr:1,orders:JSON.parse(JSON.stringify(SEED)),hol:JSON.parse(JSON.stringify(HSEED)),closed:[],cap:5,red:{},sent:[]});
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.orders)||!Array.isArray(S.hol))S=fresh();
+{const was=S.sh||0;if(was!==WSH){const dd=WSH-was,mv=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?(()=>{const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+dd);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})():Array.isArray(v)?v.map(mv):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,mv(x)])):v;
+  S.orders=S.orders.map(o=>/^[abh]\d+$/.test(o.id)?mv(o):o);S.sh=WSH}}
 S.chk=S.chk||{};if(!S.friClr){S.friClr=1;S.orders=S.orders.filter(o=>o.via==='web'||o.pickup!=='2026-12-04')}if(!S.hkFri){S.hkFri=1;S.orders.forEach(o=>{if(o.via==='web'&&o.name==='Handsome Kevin')o.pickup='2026-12-04'})}if(!S.mailSeed){S.mailSeed=1;const nw=S.orders.filter(o=>o.status==='new');if(nw[0]){const o=nw[0],d0=new Date(Date.now()-26*3600e3).toISOString(),d1=new Date(Date.now()-20*3600e3).toISOString();o.mail=[{id:'ms1',at:d0,dir:'out',k:'ask',subj:'Quick question about your cake order',body:`Hi ${String(o.name).split(' ')[0]},\n\nThank you for your order! Quick question before I confirm: did you want the writing in white or in a darker color so it pops?\n\nThank you!\nJackie`,st:'Replied'},{id:'ms2',at:d1,dir:'in',subj:'Re: Quick question about your cake order',body:'Hi Jackie! A darker color please, like a deep red. Thank you so much!',st:'New'}];o.rv='replied'}S.orders.filter(o=>o.status!=='new').forEach(o=>{o.rv='ok'})}S.capd=S.capd||{};S.extra=S.extra||[];S.hrs=S.hrs||{};S.note=S.note||{};S.msgd=S.msgd||{};
 const FC0=()=>({live:true,title:'Cake order form',intro:'Pickup at the bakery, 7703 St. Andrews Rd.\nOrder treats at least 2 days ahead. Custom cakes need 2 weeks.\nJackie emails your invoice. Pay within 2 days to hold your date.',
   thanks:'Thank you! Your order is in. Jackie will email your invoice within a day.',accent:'#24161a',showPrices:true,showTotal:true,
@@ -931,6 +939,7 @@ const FC0=()=>({live:true,title:'Cake order form',intro:'Pickup at the bakery, 7
   notes:{"hello": "Hi! I'm Jackie, the ButterKreme Queen. Please read these before you order, so your cake comes out exactly how you picture it.", "sign": "Thank you! xo, Jackie", "heroKick": "making the ordinary extraordinary", "heroTitle": "Let's make your cake.", "heroLede": "Tell me what you're dreaming up. Pick your size, flavor and colors, and watch it come together as you go.", "groups": [{"id": "g1", "ic": "pin", "t": "Pickup", "on": true, "body": "At the bakery, | 7703 St. Andrews Rd, Suite D, Irmo.\nWednesday to Friday, 11am to 6pm. | Saturday, 10am to 5pm. Closed Sunday to Tuesday.\nSomeone else picking up? | They need the name of the person who placed and paid for the order.\nPickup time | I text you the day before to set an exact time."}, {"id": "g2", "ic": "car", "t": "Getting it home", "on": true, "body": "Keep it cool. | Buttercream and cheesecakes stay in the fridge until party time.\nCarry it flat. | Flat spot in the car, AC on, no long drives in the heat.\nOnce it leaves the bakery, | I can't fix damage on the way."}, {"id": "g3", "ic": "clock", "t": "Booking", "on": true, "body": "Custom cakes need 2 weeks. | I only take a few each week, so reach out early.\nEveryday treats need 2 days. | Cinnamon buns, cookies, brownies, pound cakes and cheesecakes.\nDate not showing? | That day is full."}, {"id": "g4", "ic": "mail", "t": "Ordering and payment", "on": true, "body": "Put everything on the form. | Flavors, fillings, colors and design all go here.\nCustom cakes start at $150. | I'll confirm your final price by email.\nNo character or cartoon cakes, | but I'm happy to match your colors and theme.\nPay at the bakery | with cash, credit or debit."}, {"id": "g5", "ic": "gift", "t": "Catering", "on": true, "body": "Feeding a crowd? | Catering starts at $500.\nEmail me | at butterkremequeen@gmail.com for this season's menu and rates."}]},
   custom:[]});
 if(S.fc&&S.fc.ver!==3){S.fc=null;S.fcd=null;S.fch=[];setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},0)}S.fc=Object.assign(FC0(),S.fc||{});S.fc.ver=3;if(S.fcd)S.fcd.ver=3;if(!S.fc.notes)S.fc.notes=FC0().notes;if(!S.fc.cut)S.fc.cut=FC0().cut;[S.fc,S.fcd].forEach(x=>{if(x&&x.q&&!x.q.heard)x.q.heard=FC0().q.heard});if(S.fcd&&!S.fcd.cut)S.fcd.cut=FC0().cut;S.fch=S.fch||[];S.goal=S.goal||3000;S.cnote=S.cnote||{};S.auto=S.auto||{inv:true,pay:true,rem:true,pick:true,thx:true};
+S.auto=S.auto||{inv:true,pay:true,rem:true,pick:true,thx:true};if(S.auto.got===undefined)S.auto.got=true;if(S.auto.rcpt===undefined)S.auto.rcpt=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
 /* media store: big images live in IndexedDB so localStorage never overflows */
 const MDB=()=>new Promise((r,j)=>{try{const q=indexedDB.open('bkq-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}catch(e){j(e)}});
@@ -1610,7 +1619,7 @@ const closeD=()=>{mc=null;openId=null;$('drawer').classList.remove('on');$('draw
 
 
 let popD=null;
-const AU=[['inv','Send the price when you confirm','As soon as you confirm an order, send them the price breakdown.'],['rem','Payment reminder after 1 day','A friendly nudge if they have not paid yet.'],['pick','Pickup reminder the day before','A text at 9am with their pickup time.'],['thx','Thank you after pickup','A short note with a link to leave a Google review.']];
+const AU=[['got','Confirm every request right away','As soon as someone sends the form, they get a note that you have it and will reply within a day.'],['inv','Send the price when you confirm','As soon as you confirm an order, send them the price breakdown.'],['rem','Payment reminder after 1 day','A friendly nudge if they have not paid yet.'],['rcpt','Receipt when you mark it paid','Tells them the payment is in and their order is on the bake list.'],['pick','Pickup reminder the day before','A text at 9am with their pickup time.'],['thx','Thank you after pickup','A short note with a link to leave a Google review.']];
 const renderAuto=()=>{const n=AU.filter(a=>S.auto[a[0]]).length;$('pop').innerHTML=`<div class="ptop"><div><p class="pk2">Runs for you</p><h2 id="ptitle">Automatic messages</h2><p class="pst pst-open">${n} of ${AU.length} on</p></div><button type="button" class="x" id="pclose" aria-label="Close">&times;</button></div>
   <div class="pg2">${AU.map(([k,t,d])=>`<div class="prow"><div><b>${t}</b><small>${d}</small></div><button type="button" class="tg" role="switch" aria-checked="${!!S.auto[k]}" aria-label="${t}" data-au="${k}"></button></div>`).join('')}</div>
   <p class="hint" style="margin-top:14px">Every message still shows on the order, so you can always see what went out.</p>`};
@@ -1743,11 +1752,11 @@ const showBox=t=>{const b=$('cbx');if(!b)return false;b.hidden=false;b.value=t;b
 const invoiceText=o=>`Hi ${first(o)}! Here's your order with ButterKreme Queen:\n\n${lines(o).map(l=>`${l[0]}: $${l[1]}`).join('\n')}\nTotal: $${total(o)}\n\nPickup: ${wds(o.pickup)} at the bakery. I'll message you the day before with a time.\nYou can pay at the bakery with cash, credit or debit, or call us at (803) 862-0037 to pay by card.\n\nThank you!\nJackie`;
 const pickupText=o=>`Hi ${first(o)}! Your order is ready for pickup ${o.pickup===add(TODAY,1)?'tomorrow, ':'on '}${wds(o.pickup)}. ${o.time?`Does ${t12(o.time)} work for you?`:`What time works for you between ${hrsOf(o.pickup).map(t12).join(' and ')}?`}${o.picker.type==='other'&&o.picker.name?` I have ${o.picker.name} down for pickup.`:''} Thank you!`;
 const logM=(o,m)=>{o.log=o.log&&o.log.length?o.log:[];o.log.push({d:TODAY,m})};
-const setSt=(o,st,msg)=>{const prev={status:o.status,invoicedOn:o.invoicedOn,log:o.log?o.log.slice():o.log,remindedOn:o.remindedOn,ptSent:o.ptSent};o.status=st;if(st==='invoiced')o.invoicedOn=TODAY;save();render();pulse(o.id);toast(msg,()=>{Object.assign(o,prev);save();render()})};
+const setSt=(o,st,msg)=>{const prev={status:o.status,invoicedOn:o.invoicedOn,log:o.log?o.log.slice():o.log,remindedOn:o.remindedOn,ptSent:o.ptSent};o.status=st;if(st==='invoiced')o.invoicedOn=TODAY;if(st==='paid'&&prev.status!=='paid'&&S.auto.rcpt)logM(o,'Payment receipt emailed');save();render();pulse(o.id);toast(msg,()=>{Object.assign(o,prev);save();render()})};
 const PREV={invoiced:'new',paid:'invoiced',done:'paid'};
 const autoRun=o=>{return;setTimeout(()=>{if(o.status!=='new')return;logM(o,'Invoice emailed automatically');o.status='invoiced';o.invoicedOn=TODAY;save();render();toast(`Invoice emailed to ${first(o)} automatically.`);
   if(false)setTimeout(()=>{if(o.status!=='invoiced')return;logM(o,`Paid ${money(total(o))} through the payment link`);o.status='paid';save();render();toast(`${first(o)} paid ${money(total(o))}. Now Paid, baking.`)},3800)},1600)};
-const land=o=>{S.orders.push(o);last=o.id;zd=null;save();autoRun(o);wk=Math.max(0,WEEKS.findIndex(w=>o.pickup>=w&&o.pickup<=add(w,5)));
+const land=o=>{if(o.via==='web'&&S.auto.got)logM(o,'Request received, confirmation emailed');S.orders.push(o);last=o.id;zd=null;save();autoRun(o);wk=Math.max(0,WEEKS.findIndex(w=>o.pickup>=w&&o.pickup<=add(w,5)));
   if(cur!=='week')location.hash='week';else render();setTimeout(()=>{last=null},900);setTimeout(()=>document.querySelector(`[data-open="${o.id}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),60)};
 
 document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.lfld;if(!f||!lg)return;lg[f]=f==='qty'?+e.target.value:e.target.value;const tt=$('lptot');if(tt)tt.textContent=money(total(lgO()))});
@@ -1852,7 +1861,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('a[href^="tel"],
   if(t.dataset.tsc){S.tscope=t.dataset.tsc;if(t.dataset.tday)tday=t.dataset.tday;save();renderTally();return}
   if(t.dataset.tcopy){copy(tallyText()).then(ok=>toast(ok?'Bake list copied. Paste it into Notes.':'Could not copy on this browser.'));return}
   if(t.dataset.shut){const d=t.dataset.shut,was=S.closed.includes(d);S.closed=was?S.closed.filter(x=>x!==d):[...S.closed,d];save();render();toast(was?`${wds(d)} is open again on your form.`:`${wds(d)} is closed and hidden on your form.`);return}
-  if(t.id==='reset'){S=fresh();S.chk={};S.capd={};S.extra=[];S.hrs={};S.note={};S.msgd={};S.cnote={};S.goal=3000;S.fc=FC0();S.fcd=null;S.fch=[];S.auto={inv:true,pay:true,rem:true,pick:true,thx:true};save();wk=0;zd=null;cm=0;closeD();render();toast('Demo reset.');return}
+  if(t.id==='reset'){S=fresh();S.chk={};S.capd={};S.extra=[];S.hrs={};S.note={};S.msgd={};S.cnote={};S.goal=3000;S.fc=FC0();S.fcd=null;S.fch=[];S.auto={got:true,inv:true,pay:true,rem:true,rcpt:true,pick:true,thx:true};save();wk=0;zd=null;cm=0;closeD();render();toast('Demo reset.');return}
   if(t.id==='sim'){const nx=INCOMING.find(x=>!S.orders.some(o=>o.id===x.id));if(!nx){toast('That was the last sample. Try the Order form tab, or reset the demo.');return}
     const o=JSON.parse(JSON.stringify(nx));land(o);toast(`New order from ${first(o)}. It went straight to ${wds(o.pickup)}.`);return}
   if(t.dataset.hpaid){const h=S.hol.find(x=>x.id===t.dataset.hpaid);h.paid=!h.paid;save();render();return}
