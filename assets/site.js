@@ -68,7 +68,7 @@ const go=()=>{document.body.classList.add('ready');if(!RM)intro={t0:performance.
 if(RM){document.body.classList.add('ready');document.documentElement.classList.remove('js');render()}
 else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
 
-/* ---------- in the case: four poster panels ---------- */
+/* ---------- what we bake: four poster panels ---------- */
 const PRODUCTS=[
  {id:'slices',name:'Cake slices',src:'assets/img/slice.webp',w:690,h:820,alt:'Slice of red velvet layer cake with cream cheese frosting',
   desc:"Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today’s. Want a whole one? Pre-order a mini cake.",inside:'Four layers, cream cheese frosting, red velvet crumbs',t:{w:'33%',x:'9%',y:'9%',r:'-4deg'}},
@@ -79,8 +79,8 @@ const PRODUCTS=[
  {id:'biscuits',name:'Saturday biscuits',src:'assets/img/biscuit.webp',w:820,h:682,alt:'Square bacon jalapeño cheddar biscuits, one pulled open',sat:true,
   desc:'Square, craggy biscuits with bacon, jalapeño and sharp cheddar baked right in. Saturdays only, next to the sticky buns.',inside:'Bacon, jalapeño, sharp cheddar, flaky layers',t:{w:'60%',x:'-5%',y:'-12%',r:'5deg'}}];
 const pStatus=p=>{const wd=BKQ.day(S.date).getDay();if(S.sold[p.id])return{t:isToday()?'Sold out today':'Sold out '+DN[wd],k:'out'};
-  if(p.sat)return isToday()&&wd===6?{t:'In the case today',k:'in'}:{t:'Saturdays only',k:''};
-  return isToday()?{t:'In the case today',k:'in'}:{t:'Back '+back().day,k:''}};
+  if(p.sat)return isToday()&&wd===6?{t:'Available today',k:'in'}:{t:'Saturdays only',k:''};
+  return isToday()?{t:'Available today',k:'in'}:{t:'Wednesday to Saturday',k:''}};
 $('caseGrid').innerHTML=PRODUCTS.map(p=>`<article class="tile t-${p.id}" aria-labelledby="tn-${p.id}" style="--w:${p.t.w};--x:${p.t.x};--y:${p.t.y};--r:${p.t.r}">
   <p class="tst" data-st="${p.id}"><i aria-hidden="true"></i><span></span></p>
   <h3 id="tn-${p.id}">${p.name}</h3>
@@ -160,7 +160,7 @@ $('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$(
 const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
 
 /* ---------- scroll: header, active section, catering photo drifts ---------- */
-const secs=['case','menu','mini','catering','visit'].map(id=>$(id));
+const secs=['bakes','menu','mini','catering','visit'].map(id=>$(id));
 const band=document.querySelector('.cater-band img');let ticking=false;
 const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y>24);
   let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
