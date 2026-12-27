@@ -32,37 +32,65 @@ mb.addEventListener('click',()=>setSheet(mb.getAttribute('aria-expanded')!=='tru
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setSheet(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){setSheet(false);mb.focus()}});
 
-/* ---------- hero: fill your own box ---------- */
+/* ---------- hero: a mini cake on the turntable ---------- */
+const CAKES={redvelvet:'mini-redvelvet',carrot:'mini-carrot',german:'mini-german',vanilla:'mini-vanilla'};
+const tt=$('tt'),spin=$('ttSpin');
+let ang=0,vel=0,scrollAng=0,scale=1,drag=null,lastT=0,intro=null,shown='';
+const render=()=>{const a=ang+scrollAng,s=`rotate(${a.toFixed(2)}deg) scale(${scale.toFixed(4)})`;if(s!==shown){spin.style.transform=s;shown=s}};
+const tick=t=>{const dt=Math.min(3,(t-(lastT||t))/16.67)||1;lastT=t;
+  if(intro){const p=Math.min(1,(t-intro.t0)/intro.dur),e=1-Math.pow(1-p,4);ang=intro.a0*(1-e);scale=.9+.1*e;if(p>=1)intro=null}
+  else if(!drag&&Math.abs(vel)>.01){ang+=vel*dt;vel*=Math.pow(.955,dt)}else if(!drag)vel=0;
+  render();if(!RM)lean();requestAnimationFrame(tick)};
+const center=()=>{const r=tt.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+const angAt=(x,y,c)=>Math.atan2(y-c[1],x-c[0])*180/Math.PI;
+/* the cake tilts toward the pointer, and the name's shadow follows like a light */
+const tilt=$('ttTilt'),wm=document.querySelector('.wordmark'),heroEl=$('hero');let pt={x:0,y:0},cur={x:0,y:0};
+if(!RM&&matchMedia('(hover:hover)').matches){
+  heroEl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=heroEl.getBoundingClientRect();pt.x=(e.clientX-r.left)/r.width-.5;pt.y=(e.clientY-r.top)/r.height-.5});
+  heroEl.addEventListener('pointerleave',()=>{pt.x=0;pt.y=0})}
+const lean=()=>{cur.x+=(pt.x-cur.x)*.07;cur.y+=(pt.y-cur.y)*.07;
+  tilt.style.setProperty('--ty',(cur.x*9).toFixed(2)+'deg');tilt.style.setProperty('--tx',(-cur.y*9).toFixed(2)+'deg');
+  tt.style.setProperty('--lx',(-cur.x*26).toFixed(1)+'px');tt.style.setProperty('--ly',(-cur.y*20).toFixed(1)+'px');
+  tt.style.setProperty('--hx',(28+cur.x*30).toFixed(1)+'%');tt.style.setProperty('--hy',(22+cur.y*30).toFixed(1)+'%');
+  if(wm&&document.body.classList.contains('ready')){wm.style.setProperty('--shx',(.055-cur.x*.04).toFixed(4)+'em');wm.style.setProperty('--shy',(.055-cur.y*.04).toFixed(4)+'em')}};
+tt.addEventListener('pointerdown',e=>{if(e.button)return;intro=null;const c=center();drag={c,a:angAt(e.clientX,e.clientY,c),id:e.pointerId,t:performance.now()};vel=0;tt.classList.add('grab');try{tt.setPointerCapture(e.pointerId)}catch(_){}});
+tt.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const a=angAt(e.clientX,e.clientY,drag.c);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;
+  const t=performance.now(),dtm=Math.max(1,t-drag.t)/16.67;ang+=d;vel=vel*.4+(d/dtm)*.6;drag.a=a;drag.t=t});
+const endDrag=()=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math.max(-24,Math.min(24,vel));drag=null;tt.classList.remove('grab')};
+['pointerup','pointercancel','lostpointercapture'].forEach(k=>tt.addEventListener(k,endDrag));
+tt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?3.2:-3.2}});
+const pickCake=k=>{const m=BKQ.item(CAKES[k])||BKQ.DEF.find(x=>x.id===CAKES[k]);$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>{const on=b.dataset.cake===k;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  const cap=$('ttCap');cap.innerHTML=`<b>${esc(m.n)}</b><span>Mini cake</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');vel+=7}tt.setAttribute('aria-label',BKQ.name(m,1)+'. Drag, or use the arrow keys, to turn it.')};
+$$('[data-cake]').forEach((b,i)=>{b.tabIndex=i?-1:0;b.addEventListener('click',()=>pickCake(b.dataset.cake))});
+document.querySelector('.tt-pick').addEventListener('keydown',e=>{if(!/Arrow(Right|Left|Up|Down)/.test(e.key))return;e.preventDefault();const bs=$$('[data-cake]'),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true'),n=bs[(i+(/Right|Down/.test(e.key)?1:-1)+bs.length)%bs.length];n.focus();pickCake(n.dataset.cake)});
+/* first load: the name rises, the cake turns into place */
+const go=()=>{document.body.classList.add('ready');if(!RM)intro={t0:performance.now()+120,dur:1700,a0:-150};requestAnimationFrame(tick)};
+if(RM){document.body.classList.add('ready');document.documentElement.classList.remove('js');render()}
+else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
+
+/* ---------- fill your box ---------- */
 const TRAY=['cinnamon','chewies','brownies','cookies','mini-redvelvet','mini-carrot','mini-german','mini-vanilla'];
-const box=BKQBox($('heroBox'),{onTake:id=>{box.take(id);paintBox()}});
+const box=BKQBox($('fillBox'),{onTake:id=>{box.take(id);paintBox()}});
 const tray=()=>TRAY.map(BKQ.item).filter(m=>m&&m.pre&&!m.h);
 const drawTray=()=>{$('trayList').innerHTML=tray().map(m=>`<button type="button" data-add="${m.id}"><img src="${BKQ.src(m)}" alt="" width="56" height="56" draggable="false"><span><b>${esc(m.n)}</b>${m.c==='Mini cakes'?'<small>Mini cake</small>':''}</span><i aria-hidden="true"></i></button>`).join('')};
 const paintBox=()=>{const c=box.counts(),n=Object.values(c).reduce((a,b)=>a+b,0),d=n?BKQ.first(c):null;
   $$('[data-add]').forEach(b=>{const q=c[b.dataset.add]||0,i=b.querySelector('i');i.textContent=q||'';b.classList.toggle('has',!!q);b.setAttribute('aria-label',`Add ${BKQ.low(BKQ.name(BKQ.item(b.dataset.add),1))} to the box${q?', '+q+' in it now':''}`)});
-  $('heroGo').href='/order'+(n?'?box='+BKQ.toLink(c):'');const lab=n?'Pre-order this box':'Start a pre-order';$$('.bl span',$('heroGo')).forEach(x=>x.textContent=lab);if(!$('heroGo').querySelector('.bl'))$('heroGo').textContent=lab;
-  $('boxEmpty').hidden=!n;$('heroBox').classList.toggle('empty',!n);
-  $('boxLine').innerHTML=n?(d?`<b>Ready as soon as ${fmt(d)}.</b> Tap a treat to take it out.`:'Some of this is sold out. Swap something to see a day.'):'Tap a treat to drop it in.'};
+  $('boxGo').href='/order'+(n?'?box='+BKQ.toLink(c):'');const lab=n?'Pre-order this box':'Start a pre-order';$$('.bl span',$('boxGo')).forEach(x=>x.textContent=lab);if(!$('boxGo').querySelector('.bl'))$('boxGo').textContent=lab;
+  $('boxEmpty').hidden=!n;$('fillBox').classList.toggle('empty',!n);
+  $('boxLine').innerHTML=n?(d?`<b>Ready as soon as ${fmt(d)}.</b> Tap a treat to take it out.`:'Some of this is sold out. Swap something to see a day.'):'Your box is empty.'};
 $('trayList').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;
   if(!box.fits(id)){toast(BKQ.item(id).big?'A mini cake needs more room. Take a few treats out first.':'This box is full. You can add more on the next page.');return}
   box.drop(id,b.querySelector('img'));paintBox()});
 $('boxEmpty').addEventListener('click',()=>{box.clear();paintBox()});
-/* the box leans a little toward the pointer, and the name's shadow follows like a light */
-const wm=document.querySelector('.wordmark'),heroEl=$('hero'),tilt=$('boxTilt');
-let pt={x:0,y:0},cur={x:0,y:0},leaning=false;
-const lean=()=>{cur.x+=(pt.x-cur.x)*.07;cur.y+=(pt.y-cur.y)*.07;tilt.style.setProperty('--ty',(cur.x*8).toFixed(2)+'deg');tilt.style.setProperty('--tx',(-cur.y*8).toFixed(2)+'deg');
-  tilt.style.setProperty('--sx',(-cur.x*30).toFixed(1)+'px');tilt.style.setProperty('--sy',(-cur.y*22).toFixed(1)+'px');
-  if(document.body.classList.contains('ready')){wm.style.setProperty('--shx',(.055-cur.x*.04).toFixed(4)+'em');wm.style.setProperty('--shy',(.055-cur.y*.04).toFixed(4)+'em')}
-  if(Math.abs(pt.x-cur.x)+Math.abs(pt.y-cur.y)>.002)requestAnimationFrame(lean);else leaning=false};
-const kick=()=>{if(!leaning){leaning=true;requestAnimationFrame(lean)}};
-if(!RM&&matchMedia('(hover:hover)').matches){
-  heroEl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=heroEl.getBoundingClientRect();pt.x=(e.clientX-r.left)/r.width-.5;pt.y=(e.clientY-r.top)/r.height-.5;kick()});
-  heroEl.addEventListener('pointerleave',()=>{pt.x=0;pt.y=0;kick()})}
-drawTray();
-/* first load: the name rises, the box slides in, and the treats drop into it one by one */
-const START=['mini-redvelvet','cinnamon','chewies','brownies','cinnamon','cinnamon','chewies'].filter(id=>tray().some(m=>m.id===id));
-const go=()=>{document.body.classList.add('ready');box.fill(START,110,650);paintBox()};
-if(RM){document.documentElement.classList.remove('js');go()}
-else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
+drawTray();paintBox();
+/* the first time the box comes into view, a few treats drop in to show how it works */
+const START=['mini-redvelvet','cinnamon','chewies','brownies','cinnamon','cinnamon','chewies'];
+const starter=()=>{if(box.used())return;box.fill(START.filter(id=>tray().some(m=>m.id===id)),110,150);paintBox()};
+if(RM||!('IntersectionObserver'in window))starter();
+else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();starter()}},{threshold:.35});io.observe($('fillBox'))}
+/* the box leans a little toward the pointer */
+if(!RM&&matchMedia('(hover:hover)').matches){const bt=$('boxTilt'),sec=$('box'),set=(x,y)=>{bt.style.setProperty('--ty',(x*7).toFixed(2)+'deg');bt.style.setProperty('--tx',(-y*7).toFixed(2)+'deg');bt.style.setProperty('--sx',(-x*26).toFixed(1)+'px');bt.style.setProperty('--sy',(-y*20).toFixed(1)+'px')};
+  sec.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=sec.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});sec.addEventListener('pointerleave',()=>set(0,0))}
 
 /* ---------- in the case: four poster panels ---------- */
 const PRODUCTS=[
@@ -156,11 +184,11 @@ $('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$(
 const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
 
 /* ---------- scroll: header, active section, catering photo drifts ---------- */
-const secs=['case','menu','mini','catering','visit'].map(id=>$(id));
+const secs=['case','box','menu','mini','catering','visit'].map(id=>$(id));
 const band=document.querySelector('.cater-band img');let ticking=false;
 const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y>24);
   let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
-  if(!RM){if(band){const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height)/(innerHeight+r.height);band.style.transform=`translate3d(0,${((p-.5)*14).toFixed(2)}%,0)`}}}};
+  if(!RM){scrollAng=Math.min(y,innerHeight*1.2)*.09;if(band){const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height)/(innerHeight+r.height);band.style.transform=`translate3d(0,${((p-.5)*14).toFixed(2)}%,0)`}}}};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from Jackie's dashboard ---------- */

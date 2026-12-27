@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/box.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/img/hero-redvelvet.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js");setTimeout(function(){document.body&&document.body.classList.add("ready")},2600)}</script>
 </head>
@@ -44,19 +44,30 @@
 </div>
 
 <main>
-<!-- HERO: fill your own box -->
+<!-- HERO -->
 <section class="hero" id="hero" data-tone="232,182,185" aria-labelledby="h1">
-  <h1 id="h1" class="wordmark" aria-label="ButterKreme Queen"><span class="ln" aria-hidden="true"><span>ButterKreme</span></span><span class="ln" aria-hidden="true"><span>Queen</span></span></h1>
   <div class="hero-main">
-    <div class="hero-copy">
-      <p class="lede">A from-scratch bakery on St. Andrews Road in Irmo. Fill a box, choose a day, and we’ll have it ready.</p>
-      <div class="acts"><a class="btn" id="heroGo" href="/order">Pre-order this box</a><a class="tlink" href="#menu">See the menu</a></div>
-      <p class="boxline" id="boxLine" aria-live="polite"></p>
+    <div class="hero-left">
+      <h1 id="h1" class="wordmark" aria-label="ButterKreme Queen"><span class="ln" aria-hidden="true"><span>ButterKreme</span></span><span class="ln" aria-hidden="true"><span>Queen</span></span></h1>
+      <div class="hero-copy">
+        <p class="lede">A from-scratch bakery on St. Andrews Road in Irmo. Iced cinnamon buns, chewies, cake by the slice and mini cakes, baked in small batches that sell out.</p>
+        <div class="acts"><a class="btn" href="/order">Start a pre-order</a><a class="tlink" href="#case">See what’s in the case</a></div>
+        <p class="today" id="todayNote" hidden></p>
+      </div>
     </div>
-    <div class="box-wrap" id="boxWrap"><div class="box-tilt" id="boxTilt"><div id="heroBox"></div></div></div>
-    <div class="tray" id="tray">
-      <div class="tray-h"><h2>Fill your box</h2><button type="button" class="tlink" id="boxEmpty">Empty it</button></div>
-      <div class="tray-list" id="trayList"></div>
+    <div class="tt-wrap">
+      <div class="tt-tilt" id="ttTilt">
+        <div class="tt" id="tt" tabindex="0" role="img" aria-roledescription="turntable" aria-label="Red velvet mini cake. Drag, or use the arrow keys, to turn it.">
+          <div class="tt-shadow" aria-hidden="true"></div>
+          <div class="tt-spin" id="ttSpin">
+            <img class="tt-cake on" data-k="redvelvet" src="assets/img/hero-redvelvet.webp" alt="" width="900" height="900" draggable="false" fetchpriority="high">
+            <img class="tt-cake" data-k="carrot" src="assets/img/hero-carrot.webp" alt="" width="900" height="900" draggable="false" loading="lazy">
+            <img class="tt-cake" data-k="german" src="assets/img/hero-german.webp" alt="" width="900" height="900" draggable="false" loading="lazy">
+            <img class="tt-cake" data-k="vanilla" src="assets/img/hero-vanilla.webp" alt="" width="900" height="900" draggable="false" loading="lazy">
+          </div>
+          <div class="tt-light" aria-hidden="true"></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="hero-foot">
@@ -65,7 +76,15 @@
       <div><dt>Find us</dt><dd>7703 St. Andrews Rd, Irmo</dd></div>
       <div><dt>Pickup</dt><dd>Wednesday to Saturday</dd></div>
     </dl>
-    <p class="today" id="todayNote" hidden></p>
+    <div class="tt-ui">
+      <p class="tt-cap"><span id="ttCap" aria-live="polite"><b>Red velvet</b><span>Mini cake</span></span></p>
+      <div class="tt-pick" role="radiogroup" aria-label="Choose a mini cake to look at">
+        <button type="button" role="radio" aria-checked="true" data-cake="redvelvet"><img src="assets/img/mini-redvelvet.webp" alt="" width="46" height="46"><span class="sr">Red velvet mini cake</span></button>
+        <button type="button" role="radio" aria-checked="false" data-cake="carrot"><img src="assets/img/mini-carrot.webp" alt="" width="46" height="46"><span class="sr">Carrot mini cake</span></button>
+        <button type="button" role="radio" aria-checked="false" data-cake="german"><img src="assets/img/mini-german.webp" alt="" width="46" height="46"><span class="sr">German chocolate mini cake</span></button>
+        <button type="button" role="radio" aria-checked="false" data-cake="vanilla"><img src="assets/img/mini-vanilla.webp" alt="" width="46" height="46"><span class="sr">Vanilla mini cake</span></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -79,6 +98,18 @@
     </div>
   </div>
   <div class="case-grid" id="caseGrid"></div>
+</section>
+
+<!-- FILL YOUR BOX -->
+<section class="fill" id="box" data-tone="232,182,185" aria-labelledby="box-h">
+  <div class="fill-copy">
+    <h2 id="box-h" class="h-xl">Fill your box</h2>
+    <p class="intro">Tap a treat to drop it in. Choose a day on the next page, and we’ll have it ready.</p>
+    <p class="boxline" id="boxLine" aria-live="polite"></p>
+    <div class="acts"><a class="btn" id="boxGo" href="/order">Pre-order this box</a><button type="button" class="tlink" id="boxEmpty">Empty it</button></div>
+  </div>
+  <div class="box-wrap"><div class="box-tilt" id="boxTilt"><div id="fillBox"></div></div></div>
+  <div class="tray-list" id="trayList" role="group" aria-label="Treats to add"></div>
 </section>
 
 <!-- MENU -->
