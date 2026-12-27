@@ -98,6 +98,9 @@ if(!RM)$$('.tile').forEach(t=>{const im=t.querySelector('img');
   t.addEventListener('pointerleave',()=>{im.style.setProperty('--mx','0px');im.style.setProperty('--my','0px');im.style.setProperty('--mr','0deg')})});
 const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-st="${p.id}"]`),s=pStatus(p);el.className='tst '+s.k;el.querySelector('span').textContent=s.t});
 
+/* ---------- pre-order now: a still picture of a full box ---------- */
+BKQBox($('nowBox')).set({'mini-redvelvet':1,cinnamon:3,chewies:2,brownies:1,cookies:2});
+
 /* ---------- menu ---------- */
 const CATS=['All',...SECS];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
@@ -160,7 +163,7 @@ $('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$(
 const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
 
 /* ---------- scroll: header, active section, catering photo drifts ---------- */
-const secs=['bakes','menu','mini','catering','visit'].map(id=>$(id));
+const secs=['bakes','preorder','menu','mini','catering','visit'].map(id=>$(id));
 const band=document.querySelector('.cater-band img');let ticking=false;
 const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y>24);
   let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
