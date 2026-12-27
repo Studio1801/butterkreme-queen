@@ -218,7 +218,9 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .rrow{display:flex;align-items:center;gap:10px;margin:18px 0 14px;font-size:15px}.rrow em{margin-left:auto;font-style:normal;color:var(--ink-2);text-align:right}
 .rt{font-size:17px;line-height:1.55;white-space:pre-line}
 .rt a{font-weight:600;color:var(--rasp);text-underline-offset:.2em}
-.rbtn{display:flex;margin:30px auto 0}
+.rwall{overflow:hidden}
+.rwall.shut{height:250px;-webkit-mask:linear-gradient(#000 48%,transparent);mask:linear-gradient(#000 48%,transparent)}
+.rbtn{display:flex;margin:30px auto 0}.rwall.shut+.rbtn{margin-top:8px}
 
 /* ---------- in the case ---------- */
 .case{padding:clamp(88px,9vw,144px) var(--gut)}

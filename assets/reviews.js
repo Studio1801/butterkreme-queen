@@ -1,6 +1,6 @@
 /* Real Google reviews only, word for word, spelling included. Typed from Kevin's screenshots, Dec 27, 2026.
    cut:1 means Google showed only the start: the card ends with "…" and links to the rest. To finish one, put
-   the whole review in t and take cut out. tag is the small label on the right. The first six show, the rest open. */
+   the whole review in t and take cut out. tag is the small label on the right. The first three show until the section is opened. */
 window.BKQ_REVIEWS=[
  {n:'Megan S.',s:5,tag:'Cinnamon rolls',t:'This bakery is a hidden gem in Irmo!! We have been by multiple times, getting a few items per trip, and have yet to try something that wasn’t next level delicious! You can absolutely tell that the goodies are baked with care. If you can only try one thing, make sure it’s the cinnamon rolls, they are to die for.\n\nOn top of that, the service has always been wonderful. We’re always greeted with a smile and a friendly face.\n\nWith all the chains popping up in town, now’s a great time to support local where the service and quality are top notch!'},
  {n:'Stacy J.',s:5,tag:'Pound cake',t:'OMG! I traveled to Columbia SC just to try these delicious sweet treats. When I say it was well worth the trip....believe me. The bakers were so so kind and polite. Very welcoming.\n\nI got a slice of the Lemon pound cake, Creamcheese pound cake and the Sticky bun. They all were moist and very flavorful.\n\nThe bakery is cute and danty looking. Very unique inviting atmosphere. A great place to meet up for a Sweet Treat!\n\nI highly recommend!'},

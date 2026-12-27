@@ -111,12 +111,16 @@ const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-
 /* ---------- google reviews: a wall of cards in staggered columns, six first, the rest one tap away ---------- */
 {const L=window.BKQ_REVIEWS||[],wall=$('rWall'),btn=$('rBtn'),G=document.querySelector('.rev-head .btn').href;let open=false;
   const card=(r,i)=>`<article class="rcard"><header><i class="t${i%4}" aria-hidden="true">${esc(r.n.charAt(0).toUpperCase())}</i><div><h3>${esc(r.n)}</h3><p>Google review</p></div></header><div class="rrow"><span class="stars" role="img" aria-label="${r.s} out of 5 stars" style="--s:${r.s}"></span><b aria-hidden="true">${r.s.toFixed(1)}</b>${r.tag?`<em>${esc(r.tag)}</em>`:''}</div><p class="rt">${esc(r.t)}${r.cut?` … <a href="${G}" target="_blank" rel="noopener" aria-label="Read the rest of ${esc(r.n)}’s review on Google">More</a>`:''}</p></article>`;
+  /* every card is always laid out the same way. Closed only shows the top half of the first row, fading out */
   const cols=()=>innerWidth>1000?3:innerWidth>640?2:1;let was=0;
-  const draw=()=>{const c=was=cols(),first=c===3?6:c===2?4:3,show=open?L:L.slice(0,first),C=Array.from({length:c},()=>({h:0,s:''}));
-    show.forEach((r,i)=>{const k=C.reduce((a,b)=>b.h<a.h?b:a);k.s+=card(r,i);k.h+=5+(r.t.split('\n').reduce((n,p)=>n+Math.max(1,Math.ceil(p.length/40)),0))});
-    wall.innerHTML=C.map(k=>`<div>${k.s}</div>`).join('');wall.hidden=!L.length;btn.hidden=L.length<=first;btn.setAttribute('aria-expanded',open);
-    const w=open?'Show fewer reviews':'Show more reviews';if(btn.querySelector('.bl'))btn.querySelectorAll('.bl span').forEach(x=>x.textContent=w);else btn.textContent=w};
-  btn.addEventListener('click',()=>{open=!open;draw();if(!open)$('reviews').scrollIntoView({behavior:RM?'auto':'smooth'})});addEventListener('resize',()=>{if(cols()!==was)draw()});draw()}
+  const draw=()=>{const c=was=cols(),C=Array.from({length:c},()=>({h:0,s:''}));
+    L.forEach((r,i)=>{const k=C.reduce((a,b)=>b.h<a.h?b:a);k.s+=card(r,i);k.h+=5+r.t.split('\n').reduce((n,p)=>n+Math.max(1,Math.ceil(p.length/40)),0)});
+    wall.innerHTML=C.map(k=>`<div>${k.s}</div>`).join('');wall.hidden=btn.hidden=!L.length};
+  const label=()=>{const w=open?'Show fewer reviews':'Show all reviews';btn.setAttribute('aria-expanded',open);if(btn.querySelector('.bl'))btn.querySelectorAll('.bl span').forEach(x=>x.textContent=w);else btn.textContent=w};
+  btn.addEventListener('click',()=>{const from=wall.offsetHeight;open=!open;label();wall.classList.toggle('shut',!open);wall.inert=!open;
+    if(open){if(!RM)wall.animate([{height:from+'px'},{height:wall.scrollHeight+'px'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'})}
+    else $('reviews').scrollIntoView({behavior:'auto'})});
+  wall.classList.add('shut');wall.inert=true;label();addEventListener('resize',()=>{if(cols()!==was)draw()});draw()}
 
 /* ---------- pre-order now: a still picture of a full box ---------- */
 BKQBox($('nowBox')).set({'mini-redvelvet':1,cinnamon:3,chewies:2,brownies:1,cookies:2});
