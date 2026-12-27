@@ -98,6 +98,16 @@ if(!RM)$$('.tile').forEach(t=>{const im=t.querySelector('img');
   t.addEventListener('pointerleave',()=>{im.style.setProperty('--mx','0px');im.style.setProperty('--my','0px');im.style.setProperty('--mr','0deg')})});
 const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-st="${p.id}"]`),s=pStatus(p);el.className='tst '+s.k;el.querySelector('span').textContent=s.t});
 
+/* ---------- videos: silent, play while on screen, tap one to pause it ---------- */
+{const tr=$('vTrack'),V=$$('video',tr),pv=$('vPrev'),nx=$('vNext'),held=new Set();
+  const play=v=>{const p=v.play();if(p)p.catch(()=>{})},mark=v=>v.parentElement.classList.toggle('paused',v.paused);
+  V.forEach(v=>{v.muted=true;mark(v);v.addEventListener('play',()=>mark(v));v.addEventListener('pause',()=>mark(v));
+    v.parentElement.addEventListener('click',()=>{if(v.paused){held.delete(v);v.dataset.on=1;play(v)}else{held.add(v);v.pause()}})});
+  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting)v.pause();else if(!held.has(v)&&(!RM||v.dataset.on))play(v)}),{threshold:.45});V.forEach(v=>io.observe(v))}
+  const ends=()=>{pv.disabled=tr.scrollLeft<8;nx.disabled=tr.scrollLeft>tr.scrollWidth-tr.clientWidth-8};
+  const step=d=>{const w=tr.children[1].offsetLeft-tr.children[0].offsetLeft;tr.scrollBy({left:d*w*Math.max(1,Math.floor(tr.clientWidth/w)-1),behavior:RM?'auto':'smooth'})};
+  pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));tr.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends()}
+
 /* ---------- google reviews: a wall of cards in staggered columns, six first, the rest one tap away ---------- */
 {const L=window.BKQ_REVIEWS||[],wall=$('rWall'),btn=$('rBtn'),G=document.querySelector('.rev-head .btn').href;let open=false;
   const card=(r,i)=>`<article class="rcard"><header><i class="t${i%4}" aria-hidden="true">${esc(r.n.charAt(0).toUpperCase())}</i><div><h3>${esc(r.n)}</h3><p>Google review</p></div></header><div class="rrow"><span class="stars" role="img" aria-label="${r.s} out of 5 stars" style="--s:${r.s}"></span><b aria-hidden="true">${r.s.toFixed(1)}</b>${r.tag?`<em>${esc(r.tag)}</em>`:''}</div><p class="rt">${esc(r.t)}${r.cut?` … <a href="${G}" target="_blank" rel="noopener" aria-label="Read the rest of ${esc(r.n)}’s review on Google">More</a>`:''}</p></article>`;

@@ -16,3 +16,5 @@ Every food photo is an AI-generated stand-in (GPT Image 2, Vercel AI Gateway), a
 Google reviews live in `assets/reviews.js`: real ones only, word for word. The rating and count in the heading are in `index.html` (read Dec 27, 2026).
 
 Type: Fraunces and Figtree, self-hosted in `assets/fonts` (SIL Open Font License).
+
+Videos in `assets/video/` are the bakery's own Instagram clips, supplied by Kevin on Dec 27, 2026. Sound is removed on purpose: music on Instagram is usually not licensed for use on a website. Each needs a 540 by 960 `.mp4` and a `.webp` cover with the same name.
