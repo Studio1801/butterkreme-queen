@@ -14,6 +14,6 @@ Before launch: a login for `/owner`, a database, Square, real photos, real revie
 
 The earlier version with custom cake orders is kept on the branch `custom-cakes-archive`.
 
-All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item: `/order?for=cinnamon`.
+All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item (`/order?for=cinnamon`) or put the mini cakes first (`/order?show=mini`).
 
 Preview link that never changes: https://butterkreme-queen-git-preorders-studio1801.vercel.app (always the newest push to `preorders`).

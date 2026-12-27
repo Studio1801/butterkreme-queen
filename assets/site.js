@@ -146,8 +146,8 @@ $('mlist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
 $('mlist').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 
 /* ---------- mini cakes ---------- */
-const paintMinis=()=>{$('minis').innerHTML=MENU.filter(m=>m.c==='Mini cakes').map(m=>{const d=BKQ.first({[m.id]:1});
-  return`<li><a href="/order?for=${m.id}"><img src="${BKQ.src(m)||'assets/img/mini-vanilla.webp'}" alt="" width="96" height="96" loading="lazy"><span><b>${esc(m.n)}${m.ok&&m.price?` <small>${BKQ.money(m.price)}</small>`:''}</b><span>${esc(m.d)}</span></span><em>${d?'Ready '+fmt(d):'Sold out for now'}</em></a></li>`}).join('')};
+const paintMinis=()=>{const l=MENU.filter(m=>m.c==='Mini cakes'&&m.pre).map(m=>BKQ.low(m.n));$('mini').hidden=!l.length;$$('[href="#mini"]').forEach(a=>a.hidden=!l.length);
+  $('miniNames').textContent=l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join('')};
 
 /* ---------- catering ---------- */
 const gr=$('guests');
