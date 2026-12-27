@@ -102,9 +102,9 @@ const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-
 BKQBox($('nowBox')).set({'mini-redvelvet':1,cinnamon:3,chewies:2,brownies:1,cookies:2});
 
 /* ---------- menu ---------- */
-const CATS=['All',...SECS];let cat='All',q='';
+const CATS=['All',...SECS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
-  if(m.id==='catering')return{t:'By quote',k:''};if(m.c==='Catering')return{t:'2 weeks ahead',k:''};if(m.c==='Mini cakes'||m.c==='Platters')return{t:'Pre-order',k:''};if(m.c==='Holiday specials')return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
+  if(m.low)return{t:'From '+BKQ.money(m.low),k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};if(m.c==='Mini cakes'||m.c==='Platters')return{t:'Pre-order',k:''};if(m.c==='Holiday specials')return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
   if(m.c==='Now and then')return S.doughnut&&open?{t:'Today',k:'ok'}:{t:'Watch socials',k:''};
   const only=m.c==='Fridays'?5:m.c==='Saturdays'?6:0;if(only&&!(open&&wd===only))return{t:m.c,k:''};
   return open?{t:'Today',k:'ok'}:{t:'Wed to Sat',k:''}};
@@ -115,7 +115,7 @@ const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!m.on)return out.push(m);if
   out.push(seen[m.on]={id:'on-'+m.on,n:BKQ.occasion(m.on),c:m.c,on:m.on,pre:1,go:'/order',names:[m.n]})});
   return out.map(x=>x.names?{...x,d:x.names.slice(0,-1).join(', ')+(x.names.length>1?' and ':'')+x.names[x.names.length-1]+'.'}:x)};
 const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
-  let list=MENU.filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.c).toLowerCase().includes(q)));if(cat==='All'&&!q)list=fold(list);const groups=SECS.filter(g=>list.some(m=>m.c===g));
+  let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(cat==='All'&&!q)list=fold(list);const groups=SECS.filter(g=>list.some(m=>m.c===g));
   const row=m=>{const s=mStatus(m);
     return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" aria-label="Pre-order ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}">${m.notice&&!m.on?`Pre-order<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:'Pre-order'}</a>`:''}</p></div>`};
   const head=g=>`<h3 class="mgrp">${g}</h3>`,its=g=>list.filter(m=>m.c===g);
@@ -149,26 +149,15 @@ $('mlist').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 const paintMinis=()=>{const l=MENU.filter(m=>m.c==='Mini cakes'&&m.pre).map(m=>BKQ.low(m.n));$('mini').hidden=!l.length;$$('[href="#mini"]').forEach(a=>a.hidden=!l.length);
   $('miniNames').textContent=l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join('')};
 
-/* ---------- catering ---------- */
-const gr=$('guests');
-const paintCount=()=>{const g=+gr.value,doz=Math.ceil(g*2/12);$('gOut').textContent=g;gr.style.setProperty('--p',((g-gr.min)/(gr.max-gr.min)*100)+'%');gr.setAttribute('aria-valuetext',g+' people');
-  $('est').innerHTML=`About <b>${doz} dozen pieces</b>, two a person. Catering starts at $500, and Jackie confirms the price by email.`};
-gr.addEventListener('input',paintCount);paintCount();
-const qd=$('qd');{const d=new Date(now().date);d.setDate(d.getDate()+7);qd.min=iso(d)}
-const bad=(el,msg)=>{el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');el.focus();toast(msg)};
-$$('.fields input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')));
-$('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$('qe');
-  if(!n.value.trim())return bad(n,'Add your name so Jackie knows who to reply to.');
-  if(!/^\S+@\S+\.\S+$/.test(m.value))return bad(m,'That email looks off. Check it and try again.');
-  if(!qd.value)return bad(qd,'Pick the event date.');
-  const b=$('qsend');b.disabled=true;b.innerHTML='<span class="spinner" aria-hidden="true"></span>Sending';
-  setTimeout(()=>{const g=+gr.value,dt=fmt(qd.value),ev=$('qv').value.trim();
-    const body=encodeURIComponent(`Hi Jackie,\n\nI’d like a catering quote for ${g} people on ${dt}${ev?' ('+ev+')':''}.\n\nThanks,\n${n.value.trim()}`);
-    $('toast').classList.remove('on');$('quote').hidden=true;const dn=$('qdone');dn.hidden=false;
-    dn.innerHTML=`<h3>Request ready.</h3><p>Catering for ${g} people on ${dt}${ev?', '+esc(ev):''}. Jackie replies within 48 business hours.</p>
-      <div class="acts"><a class="btn" href="mailto:butterkremequeen@gmail.com?subject=${encodeURIComponent('Catering quote, '+dt)}&body=${body}">Send it by email now</a><button type="button" class="tlink" id="again">Plan another event</button></div>`;window.bkqRoll&&dn.querySelectorAll('.btn').forEach(window.bkqRoll);
-    dn.querySelector('h3').setAttribute('tabindex','-1');dn.querySelector('h3').focus();
-    $('again').onclick=()=>{dn.hidden=true;$('quote').hidden=false;b.disabled=false;b.textContent='Ask for a catering quote';window.bkqRoll&&window.bkqRoll(b);n.focus()}},700)});
+/* ---------- catering: the bakery's printed catering menu, prices circled ---------- */
+const RING='<svg viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="true"><path d="M74 5C38 1 7 12 5 32 3 51 30 61 63 60 96 59 117 47 116 30 115 13 84 3 48 7"/></svg>';
+/* "48 cookies. The rest" shows how many first */
+const parts=d=>{const m=/^(\d[^.]*)\.\s*(.*)$/.exec(d);return m?[m[1],m[2]]:['',d]};
+const paintCater=()=>{const p=MENU.filter(m=>m.c==='Catering'),a=MENU.filter(m=>m.c==='Catering add-ons');
+  $('cPlat').innerHTML=p.map(m=>{const[n,d]=parts(m.d);return`<li><div><h3>${esc(m.n)}</h3>${n?`<b>${esc(n)}</b>`:''}${d?`<p>${esc(d)}</p>`:''}</div><span class="ring">${RING}${BKQ.money(m.price)}</span></li>`}).join('');
+  $('cAdd').innerHTML=a.map(m=>`<li><h4>${esc(m.n)}</h4><b>${BKQ.money(m.price)}</b><p>${esc(m.d)}</p></li>`).join('');$('cAddH').hidden=!a.length};
+/* on the full menu, catering is one row that points down to its own section */
+const caterRow=()=>{const p=MENU.filter(m=>m.c==='Catering');return p.length?[{id:'catering',n:'Catering platters',c:'Catering',d:'For meetings, showers and birthdays, with coffee and tableware to add.',href:'#catering',low:Math.min(...p.map(m=>m.price)),k:MENU.filter(BKQ.CAT).map(m=>m.n).join(' ')}]:[]};
 
 /* ---------- visit: hours with today ---------- */
 const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
@@ -182,7 +171,7 @@ const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from Jackie's dashboard ---------- */
-const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.live);paintStatus();paintCase();drawMenu();paintMinis();paintHours()};
+const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.live);paintStatus();paintCase();drawMenu();paintMinis();paintCater();paintHours()};
 BKQ.watch(()=>{refresh();$$('.row').forEach(r=>r.classList.add('flash'))});
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.bkq==='refresh')refresh()});
 refresh();setInterval(paintStatus,60000);

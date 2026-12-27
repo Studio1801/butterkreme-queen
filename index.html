@@ -146,26 +146,15 @@
   <div class="cater-body">
     <div class="cater-copy">
       <h2 id="cater-h" class="h-xl">Catering</h2>
-      <p class="intro">Trays of chewies, brownies, cookies and cinnamon buns for offices, churches, showers and reunions. Catering starts at $500, and Jackie emails this season’s selections and rates.</p>
+      <p class="intro">Small-batch sweets for meetings, showers, birthdays and celebrations.</p>
+      <a class="btn btn-lg" href="/order?show=catering">Order catering</a>
+      <p class="fine">Lead time is 2 to 7 business days. Order online a week ahead, or call <a href="tel:+18038620037">(803) 862-0037</a> if you need it sooner.</p>
     </div>
-    <form class="quote" id="quote" novalidate>
-      <div class="count">
-        <label for="guests">How many people?</label>
-        <output id="gOut" for="guests">30</output>
-        <input type="range" id="guests" min="10" max="200" step="5" value="30">
-        <p class="ends" aria-hidden="true"><span>10</span><span>200</span></p>
-        <p class="est" id="est"></p>
-      </div>
-      <div class="fields">
-        <label>Your name<input id="qn" autocomplete="name"></label>
-        <label>Email<input id="qe" type="email" autocomplete="email"></label>
-        <label>Event date<input id="qd" type="date"></label>
-        <label>What’s the event?<input id="qv" placeholder="Office party, shower, reunion"></label>
-      </div>
-      <button class="btn" id="qsend" type="submit">Ask for a catering quote</button>
-      <p class="fine">Demo: nothing is sent yet. At launch this goes straight to Jackie’s inbox.</p>
-    </form>
-    <div class="quote-done" id="qdone" hidden></div>
+    <div class="cmenu">
+      <ul class="cplat" id="cPlat"></ul>
+      <h3 class="cadd-h" id="cAddH">Add-ons</h3>
+      <ul class="cadd" id="cAdd"></ul>
+    </div>
   </div>
 </section>
 

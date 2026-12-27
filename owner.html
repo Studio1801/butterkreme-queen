@@ -164,7 +164,7 @@ const card=(o,showDay)=>`<article class="ord ${o.st==='off'?'offd':o.st}" data-o
   <p class="q">${o.items.map(i=>`<span><b>${i.q}</b> ${esc(nm(i,i.q))}</span>`).join('')}</p>
   <p class="ph"><a href="sms:${o.phone.replace(/[^\d+]/g,'')}">${esc(o.phone)}</a>, ${money(o.items.reduce((n,i)=>n+i.q*i.p,0))}${o.who?`. <b>${esc(o.who)} is picking up</b>`:''}</p></div>
   <div class="do">${o.st==='new'?'<button type="button" class="btn" data-st="ready">It’s ready</button><button type="button" class="lk" data-st="off">Cancel it</button>':o.st==='ready'?'<span class="st">Ready</span><button type="button" class="btn" data-st="done">Picked up</button>':o.st==='done'?'<span class="st">Picked up</span>':'<span class="st" style="color:var(--rasp)">Canceled</span><button type="button" class="lk" data-st="new">Put it back</button>'}</div></article>`;
-const Pickups=()=>{const live=BKQ.orders(),D=BKQ.days(10).map(x=>x.iso);if(!pday||!D.includes(pday))pday=BKQ.target();
+const Pickups=()=>{const live=BKQ.orders(),D=[...new Set([...BKQ.days(10).map(x=>x.iso),...live.filter(o=>o.day>BKQ.now().iso&&o.st!=='off').map(o=>o.day)])].sort();if(!pday||!D.includes(pday))pday=BKQ.target();
   const L=byDay(pday),act=L.filter(o=>o.st!=='off'),make={};act.forEach(o=>o.items.forEach(i=>{const k=make[i.id]=make[i.id]||{id:i.id,n:i.n,left:0,box:0};o.st==='new'?k.left+=i.q:k.box+=i.q}));
   const hit=find?live.filter(o=>(o.name+' '+o.who+' '+o.phone+' '+o.id).toLowerCase().includes(find)).sort((a,b)=>a.day<b.day?-1:1):null;
   return`<div class="top"><div><h1>Pickups</h1><p class="sub">Tap a day to see who’s coming and what to make.</p></div>
@@ -188,6 +188,7 @@ const form=m=>`<form class="ed" id="ed" novalidate>${m.isNew?NAME(m):''}
   <div class="two"><div class="fd"><label for="eP">Price</label><div class="pr"><input class="in" id="eP" inputmode="decimal" value="${m.price?m.price.toFixed(2).replace(/\.00$/,''):''}"></div></div>
     <div class="fd"><label for="eC">When do you make it?</label><select class="in" id="eC">${BKQ.SECS.map(s=>`<option${s===m.c?' selected':''}>${s}</option>`).join('')}</select></div></div>
   <div class="fd"><label for="eO">Only for one day?</label><input class="in" type="date" id="eO" value="${m.on||''}"><small>For holiday specials. It comes off your website by itself after that day. Leave it empty for everything else.</small></div>
+  ${m.opts?`<div class="fd"><label for="eF">Flavors they can choose</label><input class="in" id="eF" value="${esc(m.opts.join(', '))}"><small>Put a comma between each one.</small></div>`:''}
   ${m.isNew?'':NAME(m)}
   <div class="fd"><label for="eD">A short description</label><textarea class="in" id="eD" rows="2" maxlength="160">${esc(m.d)}</textarea></div>
   <div class="acts"><button type="submit" class="btn">Save</button><button type="button" class="lk" data-m="close">Close without saving</button>${m.isNew?'':`<button type="button" class="lk" data-m="hide">${m.h?'Show it on the website':'Hide it for now'}</button><button type="button" class="lk red" data-m="del">Remove it</button>`}</div></form>`;
@@ -195,12 +196,12 @@ const Menu=()=>{const L=BKQ.items(),T=BKQ.today(),d=tday();
   return`<div class="top"><div><h1>Menu</h1><p class="sub">Tap an item to change its price, notice or daily limit. Use the switch when something sells out ${d==='today'?'today':'on '+d}. It turns back on by itself the next day.</p></div><button type="button" class="btn" data-m="add">Add an item</button></div>
   ${editing==='new'?form(ED):''}
   ${BKQ.SECS.map(s=>{const g=L.filter(m=>m.c===s);return g.length?`<section class="sec"><h2>${s}</h2>${g.map(m=>`<div class="mi${m.h?' hid':''}" data-i="${m.id}"><div class="mr"><button type="button" class="mo" data-m="edit" aria-expanded="${editing===m.id}">${BKQ.src(m)?`<img src="${BKQ.src(m)}" alt="" width="64" height="64">`:'<i class="ni"></i>'}<span><b>${esc(m.n)}</b><span>${said(m)}</span></span></button>
-    ${m.h||m.c==='Catering'?'':`<button type="button" class="sw" role="switch" data-m="sold" aria-checked="${!T.sold[m.id]}" aria-label="${esc(m.n)} available ${d}"><span>${T.sold[m.id]?'Sold out':'Available'}</span><i></i></button>`}</div>${editing===m.id?form(ED):''}</div>`).join('')}</section>`:''}).join('')}`};
+    ${m.h||BKQ.CAT(m)||m.id==='holiday'?'':`<button type="button" class="sw" role="switch" data-m="sold" aria-checked="${!T.sold[m.id]}" aria-label="${esc(m.n)} available ${d}"><span>${T.sold[m.id]?'Sold out':'Available'}</span><i></i></button>`}</div>${editing===m.id?form(ED):''}</div>`).join('')}</section>`:''}).join('')}`};
 const saveItem=()=>{const v=id=>$(id).value.trim(),n=v('eN');if(!n){$('eN').classList.add('bad');$('eN').focus();toast('Give it a name first.');return}
   const p=parseFloat(v('eP').replace(/[^\d.]/g,''))||0,mx=parseInt(v('eM').replace(/\D/g,''),10)||0;
   if(v('eO')&&!BKQ.HRS(BKQ.day(v('eO')).getDay())){$('eO').classList.add('bad');$('eO').focus();toast(`You’re closed on ${wd(v('eO'))}s. Choose another day.`);return}
   if(ED.pre&&!p){$('eP').classList.add('bad');$('eP').focus();toast('Add a price so people can pre-order it.');return}
-  const L=BKQ.items(),x={id:ED.id,n,d:v('eD'),c:$('eC').value,price:p,max:mx,pre:ED.pre?1:0,notice:ED.notice,on:v('eO'),ok:1,h:ED.h?1:0},i=L.findIndex(m=>m.id===x.id);
+  const L=BKQ.items(),x={id:ED.id,n,d:v('eD'),c:$('eC').value,price:p,max:mx,pre:ED.pre?1:0,notice:ED.notice,on:v('eO'),...(ED.opts?{opts:v('eF').split(',').map(t=>t.trim().slice(0,40)).filter(Boolean)}:{}),ok:1,h:ED.h?1:0},i=L.findIndex(m=>m.id===x.id);
   if(i<0)L.push(x);else L[i]={...L[i],...x};BKQ.saveItems(L);editing=null;render();toast(`${n} saved. It’s on your website now.`)};
 
 /* ---------- website ---------- */
