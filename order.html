@@ -173,8 +173,8 @@ const $=id=>document.getElementById(id),esc=BKQ.esc,RM=matchMedia('(prefers-redu
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3600)};
 /* the day comes first. "for" is the item they tapped Pre-order on, added once they have a day it can be ready */
 const qs=new URLSearchParams(location.search),DK='bkq-day-v1';
-/* "show=mini" comes from the mini cakes section: same page, with the mini cakes first */
-const mini=qs.get('show')==='mini',cater=qs.get('show')==='catering',LIM=36;let nDays=12;
+/* "show=catering" comes from the catering section: same page, with the catering menu first */
+const cater=qs.get('show')==='catering',LIM=36;let nDays=12;
 let picking=false,want=BKQ.item(qs.get('for'));if(want&&(!want.pre||want.h||want.opts))want=null;
 let cart=BKQ.cart(),day='',slot=null;
 try{day=sessionStorage.getItem(DK)||''}catch(e){}
@@ -203,7 +203,7 @@ const pickDay=d=>{const was=day;day=d;if(!BKQ.slots(d).includes(slot))slot=null;
 const sun=x=>BKQ.plus(x,-BKQ.day(x).getDay());
 const firstCat=()=>{const d=menu().filter(m=>m.c==='Catering').map(m=>BKQ.first({[BKQ.variants(m)[0].id]:1})).filter(Boolean).sort();return d[0]||null};
 const paintDays=()=>{const W={},t0=sun(BKQ.now().iso);const far=BKQ.days(LIM).findIndex(x=>x.iso===day);if(far>=nDays)nDays=Math.ceil((far+1)/4)*4;BKQ.days(nDays).forEach(x=>(W[sun(x.iso)]=W[sun(x.iso)]||[]).push(x));
-  const nt=$('wantNote');nt.hidden=(!want&&!mini&&!cater)||!!day;if(cater&&!want&&!day){const f=firstCat();nt.textContent=f?`Catering can be ready from ${BKQ.fmt(f,1)}.`:'Catering can’t be ordered right now. Please call us.'}if(mini&&!want)nt.textContent='Then you’ll see the mini cakes we can make for that day.';if(want&&!day){const f=BKQ.first({[want.id]:1});nt.textContent=f?`${BKQ.name(want,2)} can be ready from ${BKQ.fmt(f,1)}.`:`${BKQ.name(want,2)} can’t be pre-ordered right now.`}
+  const nt=$('wantNote');nt.hidden=(!want&&!cater)||!!day;if(cater&&!want&&!day){const f=firstCat();nt.textContent=f?`Catering can be ready from ${BKQ.fmt(f,1)}.`:'Catering can’t be ordered right now. Please call us.'}if(want&&!day){const f=BKQ.first({[want.id]:1});nt.textContent=f?`${BKQ.name(want,2)} can be ready from ${BKQ.fmt(f,1)}.`:`${BKQ.name(want,2)} can’t be pre-ordered right now.`}
   $('days').innerHTML=Object.entries(W).map(([w,l])=>`<div class="wk"><p>${w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'long',day:'numeric'})}</p><div>${l.map(x=>{const d=BKQ.day(x.iso);return`<button type="button" class="day" style="grid-column:${d.getDay()-2}" data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${BKQ.fmt(x.iso,1)}${x.open?'':', closed'}"><b>${d.toLocaleDateString('en-US',{weekday:'short'})}</b><span>${x.open?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Closed'}</span></button>`}).join('')}</div></div>`).join('')+(nDays<LIM?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
 const READY=['Platters','Holiday specials','Mini cakes','Catering','Catering add-ons'];
 /* Add, or minus and plus once it is in the order */
@@ -217,10 +217,10 @@ const paintList=()=>{const M=menu(),yes=M.filter(m=>BKQ.check(m,day).ok),no=M.fi
   const plat=yes.filter(m=>m.c==='Platters'),hol=yes.filter(m=>m.c==='Holiday specials'),own=yes.filter(m=>!READY.includes(m.c)),minis=yes.filter(m=>m.c==='Mini cakes'),cards=(t,l)=>l.length?`<h3 class="big-h">${t}</h3>${l.some(m=>!m.ok)?'<p class="sub">Prices in this part are samples for now.</p>':''}<div class="cards">${l.map(m=>row(m,true)).join('')}</div>`:'';
   const M1=cards('Mini cakes',minis),P1=cards('Ready-made platters',plat)+[...new Set(hol.map(m=>m.on))].map(o=>cards(BKQ.occasion(o),hol.filter(m=>m.on===o))).join('');
   const C1=cards('Catering platters',yes.filter(m=>m.c==='Catering'))+cards('Catering add-ons',yes.filter(m=>m.c==='Catering add-ons')),fc=cater&&!C1?firstCat():null;
-  $('list').innerHTML=(fc?`<div class="clash">Catering can’t be ready that soon. <button type="button" data-go="${fc}">Choose ${BKQ.fmt(fc)}</button></div>`:'')+(cater?C1+P1+M1:mini?M1+P1:P1+M1)
+  $('list').innerHTML=(fc?`<div class="clash">Catering can’t be ready that soon. <button type="button" data-go="${fc}">Choose ${BKQ.fmt(fc)}</button></div>`:'')+(cater?C1+P1+M1:P1+M1)
     +(own.length?`<div class="own" id="own"><h3 class="big-h">Build your own platter</h3><p class="sub">Mix any treats you like, as many as you want.${own.some(m=>!m.ok)?' Prices in this part are samples for now.':''}</p>`+BKQ.SECS.filter(g=>own.some(m=>m.c===g)).map(g=>`<h4 class="grp">${g}</h4>`+own.filter(m=>m.c===g).map(row).join('')).join('')+'</div>':'')+(cater?'':C1)+(no.length?`<details class="later"${showLater?' open':''}><summary>Not available ${w} (${no.length})</summary>${no.map(row).join('')}</details>`:'');
   const dt=$('list').querySelector('details');if(dt)dt.addEventListener('toggle',()=>{showLater=dt.open});
-  $('boxH').textContent=`Available ${BKQ.fmt(day,1)}`;$('boxSub').innerHTML=cater&&C1?'Add the platters you’d like. Everything else we bake is below.':mini&&minis.length?'Add the mini cakes you’d like. Platters and everything else are below.':(plat.length||hol.length)&&own.length?'Pick a ready-made platter, or <a href="#own">build your own</a>.':'Add what you’d like.'};
+  $('boxH').textContent=`Available ${BKQ.fmt(day,1)}`;$('boxSub').innerHTML=cater&&C1?'Add the platters you’d like. Everything else we bake is below.':(plat.length||hol.length)&&own.length?'Pick a ready-made platter, or <a href="#own">build your own</a>.':'Add what you’d like.'};
 const paintSlots=()=>{$('slotLab').textContent=`What time on ${BKQ.DN[BKQ.day(day).getDay()]}?`;$('slots').innerHTML=BKQ.slots(day).map(t=>`<button type="button" data-slot="${t}" aria-pressed="${t===slot}">${BKQ.t12(t)}</button>`).join('')};
 const bad=()=>lines().filter(l=>!l.c.ok||l.q>l.c.left);
 const paint=()=>{paintDays();const fold=!!day&&!picking;$('days').hidden=fold;$('chosen').hidden=!fold;$('chDay').textContent=day?BKQ.fmt(day,1):'';$('rest').hidden=$('panel').hidden=!day;if(!day){$('mbTxt').innerHTML='';bar();return}
