@@ -4,13 +4,14 @@ Every food photo is an AI-generated stand-in (GPT Image 2, Vercel AI Gateway), a
 
 | File in `assets/img/` | What it needs |
 |---|---|
-| `mini-redvelvet`, `mini-carrot`, `mini-german`, `mini-vanilla` (.webp) | Mini cakes from straight above, cut out, square |
+| `mini-redvelvet`, `mini-carrot`, `mini-vanilla`, `mini-chocolate` (.webp) | 6-inch celebration cakes from straight above, cut out, square |
 | `plat-*` (.webp) | Each platter from straight above, cut out, square |
 | `top-*` (.webp) | Each treat from straight above, cut out, square |
-| `hero-redvelvet`, `hero-carrot`, `hero-german`, `hero-vanilla` (.webp) | The same mini cakes, larger (about 900px), for the top of the homepage |
+| `hero-redvelvet`, `hero-carrot`, `hero-vanilla`, `hero-chocolate` (.webp) | The same cakes, larger (about 900px), for the top of the homepage |
 | `box.webp` | An empty bakery box from straight above, cut out |
 | `slice`, `cinnamon`, `chewies`, `biscuit` (.webp) | The four "What we bake" photos, cut out |
-| `mini-cakes-photo` (.webp, plus `-800`) | A tall photo of the mini cakes |
+| `cakes-photo` (.webp, plus `-720`) | A red velvet and a carrot cake on a stand |
+| `half-pound` (.webp) | Half of the pound cake picture, for the half lemon pound cake |
 | `og.jpg` | 1200 by 630 picture shown when the link is shared |
 
 Google reviews live in `assets/reviews.js`: real ones only, word for word. The rating and count in the heading are in `index.html` (read Dec 27, 2026).

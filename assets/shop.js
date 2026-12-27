@@ -1,48 +1,50 @@
 /* ButterKreme Queen: the shop. One place for the menu, the pre-order rules, days off and orders.
    The website, the pre-order page and Jackie's dashboard all read and write through this file, so when Square is
    connected only this file changes. Until then everything is kept in this browser:
-     bkq-shop-v1    { items:[…], off:{ "2026-12-31":1 }, lead:7, far:60, week:[3,4,5,6], pick:{ "2027-01-05":1 }, stock:{ "2027-01-06":{ cinnamon:24 } }, today:{ date, sold:{id:1}, special, doughnut, closed } }
+     bkq-shop-v1    { items:[…], off:{ "2026-12-31":1 }, lead:7, far:60, slots:10, week:[3,4,5,6], pick:{ "2027-01-05":1 }, stock:{ "2027-01-06":{ cinnamon:24 } }, today:{ date, sold:{id:1}, special, doughnut, closed } }
      bkq-orders-v1  [ { id, day, name, phone, who, items:[{id,n,q,p}], st, at, via, note, log, sample } ]
                     st: "wait" (logged by hand, not paid) | "new" (paid, to bake) | "ready" | "done" (picked up) | "off" (canceled)
    "today" switches carry a date, so they clear themselves overnight. */
 window.BKQ=(()=>{
 const KS='bkq-shop-v1',KO='bkq-orders-v1';
-const SECS=['Platters','Holiday specials','Every day','Mini cakes','Fridays','Saturdays','Now and then','Catering','Catering add-ons'];
+/* PRE = Jackie's 2027 online preorder menu, in her order. SHOP = sold at the bakery, shown on the website only */
+const PRE=['6-inch celebration cakes','Pound cake','Salted chocolate chip cookies','OG cinnamon buns','Charleston chewies','Seasonal specials'],CAKES=PRE[0];
+const SECS=[...PRE,'Every day','Fridays','Saturdays','Now and then','Catering','Catering add-ons'];
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const HRS=d=>d===6?[10,17]:d>=3&&d<=5?[11,18]:null;
 
-/* notice = days ahead for this item, null = the usual (7 days, set in the dashboard). max = usual stock for a day (0 = no limit).
-   Only the cinnamon bun notice is from Jackie. The stock numbers and every price are samples until she sets them.
-   The New Year's Eve items keep 2 days, because with the usual 7 nobody could order them any more. */
+/* notice = days ahead for this item, null = the usual (7 days, her rule for every online order). max = usual stock for a day (0 = no limit). */
 const I=(id,n,c,d,price,notice,max,art,x)=>({id,n,c,d,price,notice,max,art,pre:1,...x});
-/* one = the name is written for a single one, on = sold for that one day only.
-   Platters and New Year's Eve items: names and prices are from Jackie's own Square store, read Dec 27, 2026. Their notice is a sample. */
+/* sn = the short name used under its section heading, pl = the name for more than one, k = pieces in a pack (for the box picture),
+   one = the name is written for a single one, ok = the price is real, so the website shows it */
 const DEF=[
- I('plat-chewie','Charleston chewie platter','Platters','16 Charleston chewie squares. Contains pecans.',32,null,0,'plat-chewie',{big:1,one:1,ok:1}),
- I('plat-redvelvet','Red velvet chewie platter','Platters','16 red velvet chewies. Buttermilk tang with a hint of cocoa.',40,null,0,'plat-redvelvet',{big:1,one:1,ok:1}),
- I('nye-macarons','Macaron 5-pack','Holiday specials','Five Italian macarons in Chocolate Espresso Martini and Champagne.',13.75,2,0,'top-macarons',{one:1,ok:1,on:'2026-12-31'}),
- I('nye-oxtail','Oxtail focaccia','Holiday specials','Slow-braised oxtail, melted mozzarella, fresh ricotta and a sweet and spicy chili drizzle.',16,2,0,'top-oxtail',{one:1,ok:1,on:'2026-12-31'}),
- I('nye-cheese','Cheese focaccia pizza','Holiday specials','Slightly sweet red sauce and melty mozzarella.',9,2,0,'top-cheesepizza',{one:1,ok:1,on:'2026-12-31'}),
- I('nye-pepperoni','Hot honey pepperoni focaccia pizza','Holiday specials','Red sauce, plenty of mozzarella and crisp pepperoni.',10,2,0,'top-pepperoni',{one:1,ok:1,on:'2026-12-31'}),
- I('nye-berry','Berry pink champagne mini cake','Holiday specials','Pink champagne cake layered with raspberry compote.',35,2,0,'mini-berry',{big:1,one:1,ok:1,on:'2026-12-31'}),
- I('nye-mousse','Chocolate mousse mini cake','Holiday specials','Rich chocolate cake with silky dark chocolate mousse.',35,2,0,'mini-mousse',{big:1,one:1,ok:1,on:'2026-12-31'}),
- I('cinnamon','Cinnamon buns','Every day','Iced, soft and gone early.',4.5,2,48,'top-bun'),
- I('chewies','Chewies','Every day','Charleston and red velvet. Chewy, golden, a regulars favorite.',3.5,null,36,'top-chewie'),
- I('brownies','Brownies','Every day','Fudgy squares from small batches.',3.5,null,36,'top-brownie'),
- I('cookies','Cookies','Every day','Flavors rotate through the week.',2.5,null,48,'top-cookie',{flv:1}),
- I('slices','Cake slices','Every day','Layer cakes sold by the slice. The flavor changes, so check Instagram.',7,0,0,'',{pre:0,flv:1}),
- I('pound','Pound cakes','Every day','Classic and buttery.',24,null,6,'top-pound',{big:1}),
- I('pudding','Bread pudding','Every day','Warm, rich comfort.',6,null,16,'top-pudding'),
- I('cheesecake','Cheesecakes','Every day','Creamy, whole or by the slice.',32,null,4,'top-cheesecake',{big:1}),
- I('mini-redvelvet','Red velvet','Mini cakes','Cream cheese frosting and red velvet crumbs.',28,null,6,'mini-redvelvet',{big:1}),
- I('mini-carrot','Carrot','Mini cakes','Cream cheese frosting, pecans and a little cinnamon.',28,null,6,'mini-carrot',{big:1}),
- I('mini-german','German chocolate','Mini cakes','Coconut pecan frosting with a chocolate border.',28,null,6,'mini-german',{big:1}),
- I('mini-vanilla','Vanilla','Mini cakes','Vanilla buttercream, inside and out.',28,null,6,'mini-vanilla',{big:1}),
- I('focaccia','Focaccia','Fridays','Fridays and some Saturdays. Toppings change weekly.',9,null,12,'top-focaccia'),
- I('lunch','Sandwiches and lunch specials','Fridays','Made to order and changing weekly, so expect a short wait. The daily menu goes up on social media.',12,0,0,'',{pre:0}),
- I('sticky','Sticky buns','Saturdays','Saturdays only, unless a special takes their place.',5,null,24,'top-sticky'),
- I('biscuits','Bacon jalapeño cheddar biscuits','Saturdays','Square, craggy and full of cheddar.',5,null,36,'top-biscuit'),
- I('doughnuts','Doughnuts','Now and then','About twice a quarter, announced on Facebook, Instagram and TikTok.',3,0,0,'',{pre:0}),
+ /* names, counts, prices and the 7 days are from Jackie's "2027 Online Preorder Menu", Dec 27, 2026. The stock numbers are samples until she sets them */
+ I('cake-redvelvet','Red velvet',CAKES,'Serves 6 to 8.',33,null,6,'mini-redvelvet',{big:1,ok:1}),
+ I('cake-carrot','Carrot',CAKES,'Serves 6 to 8.',33,null,6,'mini-carrot',{big:1,ok:1}),
+ I('cake-vanilla','Vanilla',CAKES,'Serves 6 to 8.',33,null,6,'mini-vanilla',{big:1,ok:1}),
+ I('cake-chocolate','Chocolate',CAKES,'Serves 6 to 8.',33,null,6,'mini-chocolate',{big:1,ok:1}),
+ I('lemon-pound','Half lemon pound cake','Pound cake','Half of a lemon pound cake.',35,null,6,'half-pound',{big:1,one:1,ok:1}),
+ I('cookies-6','Half dozen salted chocolate chip cookies','Salted chocolate chip cookies','6 cookies.',18,null,8,'top-cookie',{one:2,sn:'Half dozen',k:6,ok:1}),
+ I('cookies-12','Dozen salted chocolate chip cookies','Salted chocolate chip cookies','12 cookies.',36,null,6,'top-cookie',{one:2,sn:'Dozen',k:12,ok:1}),
+ I('buns-4','4-pack of OG cinnamon buns','OG cinnamon buns','4 buns, 8 oz. each.',24,null,8,'top-bun',{sn:'4-pack',pl:'4-packs of OG cinnamon buns',k:4,ok:1}),
+ I('buns-6','6-pack of OG cinnamon buns','OG cinnamon buns','6 buns, 8 oz. each.',36,null,6,'top-bun',{sn:'6-pack',pl:'6-packs of OG cinnamon buns',k:6,ok:1}),
+ I('chewies-4','4-pack of OG Charleston chewies','Charleston chewies','4 chewies. Contains pecans.',10,null,10,'top-chewie',{sn:'OG 4-pack',pl:'4-packs of OG Charleston chewies',k:4,ok:1}),
+ I('plat-chewie','OG Charleston chewie platter','Charleston chewies','16 chewies. Contains pecans.',40,null,4,'plat-chewie',{big:1,one:1,sn:'OG platter',ok:1}),
+ I('plat-redvelvet','Red velvet chewie platter','Charleston chewies','16 red velvet chewies.',48,null,4,'plat-redvelvet',{big:1,one:1,ok:1}),
+ /* sold at the counter. Her prices for these are not known, so none are shown until she adds them */
+ I('cinnamon','Cinnamon buns','Every day','Iced, soft and gone early.',0,0,0,'top-bun',{pre:0}),
+ I('chewies','Chewies','Every day','Charleston and red velvet. Chewy, golden, a regulars favorite.',0,0,0,'top-chewie',{pre:0}),
+ I('brownies','Brownies','Every day','Fudgy squares from small batches.',0,0,0,'top-brownie',{pre:0}),
+ I('cookies','Cookies','Every day','Flavors rotate through the week.',0,0,0,'top-cookie',{pre:0,flv:1}),
+ I('slices','Cake slices','Every day','Layer cakes sold by the slice. The flavor changes, so check Instagram.',0,0,0,'',{pre:0,flv:1}),
+ I('pound','Pound cakes','Every day','Classic and buttery.',0,0,0,'top-pound',{pre:0}),
+ I('pudding','Bread pudding','Every day','Warm, rich comfort.',0,0,0,'top-pudding',{pre:0}),
+ I('cheesecake','Cheesecakes','Every day','Creamy, whole or by the slice.',0,0,0,'top-cheesecake',{pre:0}),
+ I('focaccia','Focaccia','Fridays','Fridays and some Saturdays. Toppings change weekly.',0,0,0,'top-focaccia',{pre:0}),
+ I('lunch','Sandwiches and lunch specials','Fridays','Made to order and changing weekly, so expect a short wait. The daily menu goes up on social media.',0,0,0,'',{pre:0}),
+ I('sticky','Sticky buns','Saturdays','Saturdays only, unless a special takes their place.',0,0,0,'top-sticky',{pre:0}),
+ I('biscuits','Bacon jalapeño cheddar biscuits','Saturdays','Square, craggy and full of cheddar.',0,0,0,'top-biscuit',{pre:0}),
+ I('doughnuts','Doughnuts','Now and then','About twice a quarter, announced on Facebook, Instagram and TikTok.',0,0,0,'',{pre:0}),
  I('holiday','Holiday menus','Now and then','Posted at least two weeks before Mother’s Day, Father’s Day, Thanksgiving and Christmas.',0,0,0,'',{pre:0}),
  /* names, counts and prices are from the bakery's own catering menu. Shown on the homepage only: people call or text to order it */
  I('cat-cookie-l','Large cookie platter','Catering','48 cookies. Salted chocolate chip or rainbow sugar.',110,0,0,'',{one:1,ok:1}),
@@ -69,11 +71,9 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){re
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const raw=()=>read(KS,{});
 const num=(v,f)=>{const n=+v;return isFinite(n)&&n>=0?n:f};
-const VER=4,CAT=m=>/^Catering/.test(m.c);
-/* before 4, each item carried its own sample notice. Now they follow the usual one unless the starting menu says otherwise */
-const fresh=l=>l.map(x=>({...x,notice:(DEF.find(m=>m.id===x.id)||{}).notice??null}));
-/* a menu saved before platters (2) or the catering menu (3) existed gets them added once */
-const upgrade=(s,v)=>v>=3?fresh(s):fresh([...DEF.filter(x=>v<2&&(x.c==='Platters'||x.c==='Holiday specials')),...s.filter(x=>x&&x.id!=='catering').map(x=>x.id==='holiday'&&x.c==='Catering'?{...x,c:'Now and then'}:x),...DEF.filter(CAT)]);
+const VER=5,CAT=m=>/^Catering/.test(m.c);
+/* 5 = Jackie's 2027 preorder menu. A menu saved in a browser before that is replaced, keeping only the items added by hand */
+const upgrade=s=>[...DEF,...s.filter(x=>x&&/^x/.test(x.id||'')).map(x=>({...x,c:SECS.includes(x.c)?x.c:'Seasonal specials',pre:SECS.includes(x.c)&&!PRE.includes(x.c)?0:1}))];
 /* ---------- when people can pick up, and how much there is ---------- */
 const lead=()=>Math.min(60,Math.floor(num(raw().lead,7)));
 /* how far into the future people can order, in days */
@@ -97,11 +97,14 @@ const inSeason=(m,s)=>{if(m.on)return m.on===s;const w=m.when;if(!w)return true;
 const whenT=w=>{if(!w)return'All the time';if(w.m){const m=w.m,i=m.findIndex((x,k)=>k&&x!==m[k-1]+1),r=m[0]===1&&m[m.length-1]===12&&i>0?[...m.slice(i),...m.slice(0,i)]:m,run=r.every((x,k)=>!k||x===r[k-1]%12+1),n=r.map(x=>MN[x-1]);
     return n.length===1?n[0]:run&&n.length>2?`${n[0]} to ${n[n.length-1]}`:n.slice(0,-1).join(', ')+' and '+n[n.length-1]}
   const f=s=>day(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});return w.a===w.b?f(w.a):`${f(w.a)} to ${f(w.b)}`};
-const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s,raw().v||1)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
-  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),flv:b.flv,fl:b.flv?String(x.fl||'').trim().slice(0,120):'',when:season(x.when),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
+const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),flv:b.flv,fl:b.flv?String(x.fl||'').trim().slice(0,120):'',when:season(x.when),sn:x.n===b.n?b.sn:'',pl:x.n===b.n?b.pl:'',so:x.so?1:0,c:SECS.includes(x.c)?x.c:'Seasonal specials',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
 /* on the website: not hidden, and not a one-day special whose day has gone */
 const live=m=>!m.h&&!(m.on&&m.on<now().iso)&&!(m.when&&m.when.b&&!m.when.y&&m.when.b<now().iso);
-const item=id=>items().find(x=>x.id===id);
+/* "all orders" works like an item, so a day can have its own number of order slots the same way it has its own stock */
+const slots=()=>Math.floor(num(raw().slots,10));
+const ALLO=()=>({id:'_all',n:'Orders in total',c:'',d:'',max:slots(),pre:1});
+const item=id=>id==='_all'?ALLO():items().find(x=>x.id===id);
 const off=()=>raw().off||{};
 /* the day the bakery is getting ready for: today if it is open, otherwise the next open day */
 const isOpen=s=>!!HRS(day(s).getDay())&&!off()[s];
@@ -125,12 +128,16 @@ const orders=()=>read(KO,[]).filter(o=>o&&o.id&&o.day);
 const saveOrders=l=>write(KO,l);
 
 /* ---------- the rules ---------- */
-const booked=(id,s)=>orders().reduce((n,o)=>o.day===s&&o.st!=='off'?n+o.items.reduce((m,i)=>m+(i.id===id?i.q:0),0):n,0);
+const booked=(id,s)=>orders().reduce((n,o)=>o.day===s&&o.st!=='off'?n+(id==='_all'?1:0)+o.items.reduce((m,i)=>m+(i.id===id?i.q:0),0):n,0);
+/* every order slot for the day is taken */
+const full=s=>{const v=stockOf(ALLO(),s);return v!=null&&booked('_all',s)>=v};
 /* can this be picked up on this day, and if not, why? left = how many can still be ordered */
 const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:false,left:0,why});
   if(!m||!m.pre||m.h)return no('At the counter only');
   if(!canPick(s)||(t.closed&&t.date===s))return no('No pickup that day');
   if(!inMonth(m,s))return no('Not on the menu in '+mname(s));
+  if(m.so)return no('Sold out');
+  if(full(s))return no('Fully booked that day');
   if(m.on&&m.on!==s)return no(fmt(m.on,1).replace(/^\w+, /,'')+' only');
   if(!inSeason(m,s))return no('Only '+whenT(m.when));
   if(m.c==='Fridays'&&wd!==5)return no('Fridays only');
@@ -142,9 +149,9 @@ const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:fals
   if(s===n.iso&&n.h>PHRS(s)[1]-1)return no('Too late for today');
   const max=stockOf(m,s);if(max==null)return{ok:true,left:99};
   const left=max-booked(m.id,s);return left>0?{ok:true,left}:no('Sold out that day')};
-/* the days to choose from. open = pickup is on and at least one thing can be ordered for it, soon = pickup is on but it is too soon for everything */
+/* the days to choose from, starting at the first one that is far enough ahead. open = pickup is on and at least one thing can be ordered for it, soon = pickup is on but it is too soon for everything */
 const days=(n=12)=>{const out=[],t=today(),nw=now(),L=items().filter(m=>m.pre&&live(m));let d=nw.iso;for(let i=0,z=far();i<=z&&out.length<n;i++,d=plus(d,1)){if(!week().includes(day(d).getDay())&&!canPick(d))continue;
-  const p=canPick(d)&&!(t.closed&&t.date===d)&&!(d===nw.iso&&nw.h>PHRS(d)[1]-1),o=p&&L.some(m=>check(m,d).ok);out.push({iso:d,open:o,soon:p&&!o})}return out};
+  const p=canPick(d)&&!(t.closed&&t.date===d)&&!(d===nw.iso&&nw.h>PHRS(d)[1]-1),f=p&&full(d),o=p&&!f&&L.some(m=>check(m,d).ok);if(!out.length&&p&&!o&&!f)continue;out.push({iso:d,open:o,full:f,soon:p&&!o&&!f})}return out};
 /* first day everything in {id:qty} can be ready together */
 const first=box=>{const l=Object.entries(box||{}).filter(([,q])=>q>0).map(([id,q])=>[item(id),q]).filter(x=>x[0]);let d=now().iso;
   for(let i=0,z=far();i<=z;i++,d=plus(d,1)){if(!canPick(d))continue;if(l.length?l.every(([m,q])=>{const c=check(m,d);return c.ok&&c.left>=q}):days(1)[0]&&d>=days(1)[0].iso)return d}return null};
@@ -156,15 +163,15 @@ const place=o=>{const l=orders(),x={st:'new',...o,id:code(),at:Date.now()};l.pus
 const CK='bkq-cart-v1';
 const cart=()=>{let c={};try{c=JSON.parse(sessionStorage.getItem(CK))||{}}catch(e){}Object.keys(c).forEach(id=>{const m=item(id);if(!m||!m.pre||m.h||!(c[id]>0))delete c[id]});return c};
 const saveCart=c=>{try{sessionStorage.setItem(CK,JSON.stringify(c))}catch(e){}};
-/* a mini cake needs its flavor and "mini cake" when it is named away from its section */
 /* the heading for a one-day special */
-const occasion=on=>!on?'Holiday specials':on.slice(5)==='12-31'?'New Year’s Eve specials':'Specials for '+fmt(on,1);
-const name=(m,q)=>m.one?m.n+(q>1&&m.one===1?'s':''):m.c==='Mini cakes'?m.n+' mini cake'+(q>1?'s':''):q===1?m.n.replace(/ies$/,'ie').replace(/([^s])s$/,'$1'):m.n;
-const low=s=>s.toLowerCase().replace('german','German').replace('charleston','Charleston').replace('italian','Italian');
+const occasion=on=>!on?'Seasonal specials':on.slice(5)==='12-31'?'New Year’s Eve specials':'Specials for '+fmt(on,1);
+/* a cake needs "6-inch cake" when it is named away from its section */
+const name=(m,q)=>q>1&&m.pl?m.pl:m.pl||m.sn?m.n+(q>1&&m.one===1?'s':''):m.one?m.n+(q>1&&m.one===1?'s':''):m.c===CAKES?m.n+' 6-inch cake'+(q>1?'s':''):q===1?m.n.replace(/ies$/,'ie').replace(/([^s])s$/,'$1'):m.n;
+const low=s=>s.toLowerCase().replace('charleston','Charleston').replace('italian','Italian').replace(/\bog\b/,'OG');
 const src=m=>m.art?`assets/img/${m.art}.webp`:'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reset=()=>{[KS,KO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO)f(e)})};
 
-return{MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();

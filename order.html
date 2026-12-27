@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e8b6b9">
 <title>Pre-order for pickup, ButterKreme Queen Bakery</title>
-<meta name="description" content="Pre-order cinnamon buns, chewies and mini cakes from ButterKreme Queen Bakery in Irmo, SC. Choose what you want, pick a day and collect it at the bakery.">
+<meta name="description" content="Pre-order 6-inch celebration cakes, cinnamon buns, cookies and Charleston chewies from ButterKreme Queen Bakery in Irmo, SC. Choose what you want, pick a day and collect it at the bakery.">
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,6 +24,7 @@
 .sec>p.sub{margin-top:8px;color:var(--ink-2);max-width:60ch}
 /* pickup days */
 .weeks{display:grid;gap:22px;margin-top:24px;max-width:640px}
+.rules{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--ink-2)}.rules li{display:flex;align-items:center;gap:9px}.rules li::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
 .wk p{margin-bottom:8px;font-size:15px;font-weight:600;color:var(--ink-2)}
 .wk div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .day{border:0;border-radius:18px;padding:13px 6px 12px;background:var(--rose-2);cursor:pointer;display:grid;gap:2px;justify-items:center;transition:background .3s var(--ez),color .3s,transform .25s var(--ez)}
@@ -106,24 +107,24 @@
 <a class="skip" href="#main">Skip to the pre-order</a>
 <header class="top" id="top-bar">
   <a class="brand" href="/" aria-label="ButterKreme Queen home"><img src="assets/img/logo-crown.webp" alt="" width="380" height="355"></a>
-  <nav class="nav" aria-label="Main"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Mini cakes</a><a href="/#catering">Catering</a><a href="/#visit">Visit</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Cakes</a><a href="/#catering">Catering</a><a href="/#visit">Visit</a></nav>
   <p class="status" id="status"><i aria-hidden="true"></i><span>Open Wednesday to Saturday</span></p>
   <a class="btn btn-sm" href="tel:+18038620037">Call (803) 862-0037</a>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet"><span class="sr">Open navigation</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <nav aria-label="Mobile"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Mini cakes</a><a href="/#catering">Catering</a><a href="/#visit">Visit</a></nav>
+  <nav aria-label="Mobile"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Cakes</a><a href="/#catering">Catering</a><a href="/#visit">Visit</a></nav>
   <div class="sheet-foot"><p class="sheet-links"><a href="tel:+18038620037">(803) 862-0037</a><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a></p></div>
 </div>
 <main id="main">
   <section class="ohero" data-tone="232,182,185">
     <h1 class="h-xl">Pre-order</h1>
-    <p class="intro">Choose your day first, and we’ll show you what’s available.</p>
+    <p class="intro">Choose your day first, and we’ll show you what’s available. Orders need <span id="leadT">7 days</span>’ notice.</p>
   </section>
   <div class="wrap">
     <div>
       <section class="sec" aria-labelledby="h-day"><h2 id="h-day"><i>1</i>Choose your pickup day</h2><p class="sub" id="wantNote" hidden></p>
-        <div class="weeks" id="days"></div><p class="chosen" id="chosen" hidden><b id="chDay"></b><button type="button" class="btn btn-sm" id="chBtn">Change day</button></p></section>
+        <div class="weeks" id="days"></div><ul class="rules" id="rules"><li>Pickup only, at the bakery</li><li>Paid in full online</li><li>No customizations or substitutions</li></ul><p class="chosen" id="chosen" hidden><b id="chDay"></b><button type="button" class="btn btn-sm" id="chBtn">Change day</button></p></section>
       <div id="rest" hidden>
       <section class="sec" aria-labelledby="h-box"><h2 id="h-box" tabindex="-1"><i>2</i><span id="boxH"></span></h2><p class="sub" id="boxSub"></p>
         <div class="clash" id="clash" hidden></div><div id="list"></div></section>
@@ -145,7 +146,7 @@
       <div class="tot"><span>Total</span><b id="total">$0</b></div>
       <p class="when" id="when"></p>
       <button type="button" class="btn" id="place">Place practice order</button>
-      <p class="fine" id="payNote">Practice version. No money is taken. At launch you pay here by card or Apple Pay, through Square.</p>
+      <p class="fine" id="payNote">Practice version. No money is taken. At launch you pay in full here by card or Apple Pay, through Square.</p>
     </aside>
   </div>
 </main>
@@ -196,28 +197,27 @@ const pickDay=d=>{const was=day;day=d;picking=false;addWant();keep();box.set(car
   if(d!==was){const y=$('h-day').getBoundingClientRect().top+scrollY-92;scrollTo({top:y,behavior:RM?'auto':'smooth'})}};
 /* one row a week, Wednesday to Saturday */
 const sun=x=>BKQ.plus(x,-BKQ.day(x).getDay());
-const paintDays=()=>{const W={},t0=sun(BKQ.now().iso);const far=BKQ.days(LIM).findIndex(x=>x.iso===day);if(far>=nDays)nDays=Math.ceil((far+1)/4)*4;BKQ.days(nDays).forEach(x=>(W[sun(x.iso)]=W[sun(x.iso)]||[]).push(x));
+const paintDays=()=>{$('leadT').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';const W={},t0=sun(BKQ.now().iso);const far=BKQ.days(LIM).findIndex(x=>x.iso===day);if(far>=nDays)nDays=Math.ceil((far+1)/4)*4;BKQ.days(nDays).forEach(x=>(W[sun(x.iso)]=W[sun(x.iso)]||[]).push(x));
   const nt=$('wantNote');nt.hidden=!want||!!day;if(want&&!day){const f=BKQ.first({[want.id]:1});nt.textContent=f?`${BKQ.name(want,2)} can be ready from ${BKQ.fmt(f,1)}.`:`${BKQ.name(want,2)} can’t be pre-ordered right now.`}
-  $('days').innerHTML=Object.entries(W).map(([w,l])=>`<div class="wk"><p>${w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'long',day:'numeric'})}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.soon?'Too soon':'No pickup';return`<button type="button" class="day"${l.every(y=>BKQ.day(y.iso).getDay()>2)?` style="grid-column:${d.getDay()-2}"`:''} data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${BKQ.fmt(x.iso,1)}${no?', '+no.toLowerCase():''}"><b>${d.toLocaleDateString('en-US',{weekday:'short'})}</b><span>${x.open?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):no}</span></button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
-const READY=['Platters','Holiday specials','Mini cakes'];
+  $('days').innerHTML=Object.entries(W).map(([w,l])=>`<div class="wk"><p>${w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'long',day:'numeric'})}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.soon?'Too soon':'No pickup';return`<button type="button" class="day"${l.every(y=>BKQ.day(y.iso).getDay()>2)?` style="grid-column:${d.getDay()-2}"`:''} data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${BKQ.fmt(x.iso,1)}${no?', '+no.toLowerCase():''}"><b>${d.toLocaleDateString('en-US',{weekday:'short'})}</b><span>${x.open?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):no}</span></button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
 /* Add, or minus and plus once it is in the order */
-const ctl=(m,c)=>{const q=cart[m.id]||0,nm=esc(low(BKQ.name(m,1)));return q?`<div class="stp"><button type="button" data-by="-1" aria-label="One less ${nm}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${nm}"${q<c.left?'':' disabled'}>+</button></div>${!m.big&&!READY.includes(m.c)&&q<12&&c.left>=12?'<button type="button" class="dz" data-dz>Make it 12</button>':''}`:`<button type="button" class="addb" data-by="1" aria-label="Add ${nm}">Add</button>`};
+const ctl=(m,c)=>{const q=cart[m.id]||0,nm=esc(low(BKQ.name(m,1)));return q?`<div class="stp"><button type="button" data-by="-1" aria-label="One less ${nm}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${nm}"${q<c.left?'':' disabled'}>+</button></div>`:`<button type="button" class="addb" data-by="1" aria-label="Add ${nm}">Add</button>`};
 const row=(m,card)=>{const c=BKQ.check(m,day),q=cart[m.id]||0,next=c.ok?null:BKQ.first({[m.id]:1}),img=BKQ.src(m);card=card===true;
-  return`<div class="it${card?' card':''}${card&&!img?' plain':''}" data-id="${m.id}">${img?`<img src="${img}" alt="" width="84" height="84">`:card?'':'<span></span>'}<div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${m.fl?`<p class="fl">Right now: ${esc(m.fl)}</p>`:''}${c.ok?`<p class="meta">${BKQ.money(m.price)}${card?'':' each'}${c.left<=12?`<span class="few">${c.left-q>0?(c.left-q)+' left':'That’s all of them'}</span>`:''}</p>`:''}</div>
+  return`<div class="it${card?' card':''}${card&&!img?' plain':''}" data-id="${m.id}">${img?`<img src="${img}" alt="" width="84" height="84">`:card?'':'<span></span>'}<div><h3>${esc(card&&m.sn?m.sn:card?m.n:cap(BKQ.name(m,2)))}</h3><p>${esc(m.d)}</p>${m.fl?`<p class="fl">Right now: ${esc(m.fl)}</p>`:''}${c.ok?`<p class="meta">${BKQ.money(m.price)}${card?'':' each'}${c.left<=3?`<span class="few">${c.left-q>0?(c.left-q)+' left':'That’s all of them'}</span>`:''}</p>`:''}</div>
     ${c.ok?`<div class="act">${ctl(m,c)}</div>`
     :`<div class="why">${c.why}${next?`<button type="button" data-go="${next}">First day: ${BKQ.fmt(next)}</button>`:''}</div>`}</div>`};
+const cap=t=>t[0].toUpperCase()+t.slice(1);
 let showLater=false;
 const paintList=()=>{const M=menu(),yes=M.filter(m=>BKQ.check(m,day).ok),no=M.filter(m=>!yes.includes(m)),w=BKQ.DN[BKQ.day(day).getDay()];
-  const plat=yes.filter(m=>m.c==='Platters'),hol=yes.filter(m=>m.c==='Holiday specials'),own=yes.filter(m=>!READY.includes(m.c)),minis=yes.filter(m=>m.c==='Mini cakes'),cards=(t,l)=>l.length?`<h3 class="big-h">${t}</h3>${l.some(m=>!m.ok)?'<p class="sub">Prices in this part are samples for now.</p>':''}<div class="cards">${l.map(m=>row(m,true)).join('')}</div>`:'';
-  const M1=cards('Mini cakes',minis),P1=cards('Ready-made platters',plat)+[...new Set(hol.map(m=>m.on))].map(o=>cards(BKQ.occasion(o),hol.filter(m=>m.on===o))).join('');
-  $('list').innerHTML=P1+M1
-    +(own.length?`<div class="own" id="own"><h3 class="big-h">Build your own platter</h3><p class="sub">Mix any treats you like, as many as you want.${own.some(m=>!m.ok)?' Prices in this part are samples for now.':''}</p>`+BKQ.SECS.filter(g=>own.some(m=>m.c===g)).map(g=>`<h4 class="grp">${g}</h4>`+own.filter(m=>m.c===g).map(row).join('')).join('')+'</div>':'')+(no.length?`<details class="later"${showLater?' open':''}><summary>Not available ${w} (${no.length})</summary>${no.map(row).join('')}</details>`:'');
+  /* her menu, section by section. A one-day special gets its own heading */
+  const G=[];BKQ.PRE.forEach(c=>{const l=yes.filter(m=>m.c===c);[...new Set(l.map(m=>m.on||''))].forEach(o=>G.push([o?BKQ.occasion(o):c,l.filter(m=>(m.on||'')===o)]))});
+  $('list').innerHTML=G.map(([t,l])=>`<h3 class="big-h">${t}</h3><div class="cards">${l.map(m=>row(m,true)).join('')}</div>`).join('')+(no.length?`<details class="later"${showLater?' open':''}><summary>Not available ${w} (${no.length})</summary>${no.map(row).join('')}</details>`:'');
   const dt=$('list').querySelector('details');if(dt)dt.addEventListener('toggle',()=>{showLater=dt.open});
-  $('boxH').textContent=`Available ${BKQ.fmt(day,1)}`;$('boxSub').innerHTML=(plat.length||hol.length)&&own.length?'Pick a ready-made platter, or <a href="#own">build your own</a>.':'Add what you’d like.'};
+  $('boxH').textContent=`Available ${BKQ.fmt(day,1)}`;$('boxSub').textContent='Add what you’d like. Everything is made as described.'};
 /* no time to choose: they come by whenever the bakery is open that day */
 const hours=()=>{const h=BKQ.PHRS(day);return`any time between ${BKQ.t12(h[0])} and ${BKQ.t12(h[1])}`};
 const bad=()=>lines().filter(l=>!l.c.ok||l.q>l.c.left);
-const paint=()=>{paintDays();const fold=!!day&&!picking;$('days').hidden=fold;$('chosen').hidden=!fold;$('chDay').textContent=day?BKQ.fmt(day,1):'';$('rest').hidden=$('panel').hidden=!day;if(!day){$('mbTxt').innerHTML='';bar();return}
+const paint=()=>{paintDays();const fold=!!day&&!picking;$('days').hidden=$('rules').hidden=fold;$('chosen').hidden=!fold;$('chDay').textContent=day?BKQ.fmt(day,1):'';$('rest').hidden=$('panel').hidden=!day;if(!day){$('mbTxt').innerHTML='';bar();return}
   const L=lines(),b=bad(),n=count();paintList();$('openFor').textContent=`Come by ${hours()} on ${BKQ.DN[BKQ.day(day).getDay()]}.`;
   $('lines').innerHTML=L.map(l=>`<li class="${b.includes(l)?'bad':''}"><b>${l.q}</b><span>${esc(BKQ.name(l.m,l.q))}</span><span>${BKQ.money(l.q*l.m.price)}</span></li>`).join('');
   $('obox').hidden=!!L.length&&!L.some(l=>l.m.art);$('total').textContent=BKQ.money(total());$('when').textContent=`Pickup ${BKQ.fmt(day,1)}`;
@@ -229,7 +229,7 @@ if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isInte
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.day||t.dataset.go){pickDay(t.dataset.day||t.dataset.go);$('h-box').focus({preventScroll:true})}
-  else if(t.dataset.by||t.hasAttribute('data-dz')){const r=t.closest('[data-id]'),id=r.dataset.id,by=t.dataset.by;change(id,by?+by:12-(cart[id]||0));const f=document.querySelector(`[data-id="${id}"] [data-by="${by||1}"]`);f&&!f.disabled?f.focus({preventScroll:true}):document.querySelector(`[data-id="${id}"] button`)?.focus({preventScroll:true})}
+  else if(t.dataset.by){const r=t.closest('[data-id]'),id=r.dataset.id,by=t.dataset.by;change(id,+by);const f=document.querySelector(`[data-id="${id}"] [data-by="${by}"]`);f&&!f.disabled?f.focus({preventScroll:true}):document.querySelector(`[data-id="${id}"] button`)?.focus({preventScroll:true})}
   else if(t.id==='later'){const k=nDays;nDays=Math.min(LIM,nDays+12);paintDays();document.querySelectorAll('.day')[k]?.focus()}
   else if(t.id==='chBtn'){picking=true;paint();document.querySelector(`[data-day="${day}"]`)?.focus({preventScroll:true})}
   else if(t.hasAttribute('data-drop')){bad().forEach(l=>{const k=l.c.ok?l.c.left:0;if(k)cart[l.m.id]=k;else delete cart[l.m.id]});keep();box.set(cart);paint()}});

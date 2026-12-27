@@ -32,8 +32,8 @@ mb.addEventListener('click',()=>setSheet(mb.getAttribute('aria-expanded')!=='tru
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setSheet(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){setSheet(false);mb.focus()}});
 
-/* ---------- hero: a mini cake on the turntable ---------- */
-const CAKES={redvelvet:'mini-redvelvet',carrot:'mini-carrot',german:'mini-german',vanilla:'mini-vanilla'};
+/* ---------- hero: a celebration cake on the turntable ---------- */
+const CAKES={redvelvet:'cake-redvelvet',carrot:'cake-carrot',chocolate:'cake-chocolate',vanilla:'cake-vanilla'};
 const tt=$('tt'),spin=$('ttSpin');
 let ang=0,vel=0,scrollAng=0,scale=1,drag=null,lastT=0,intro=null,shown='';
 const render=()=>{const a=ang+scrollAng,s=`rotate(${a.toFixed(2)}deg) scale(${scale.toFixed(4)})`;if(s!==shown){spin.style.transform=s;shown=s}};
@@ -60,7 +60,7 @@ const endDrag=()=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math
 ['pointerup','pointercancel','lostpointercapture'].forEach(k=>tt.addEventListener(k,endDrag));
 tt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?3.2:-3.2}});
 const pickCake=k=>{const m=BKQ.item(CAKES[k])||BKQ.DEF.find(x=>x.id===CAKES[k]);$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>{const on=b.dataset.cake===k;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
-  const cap=$('ttCap');cap.innerHTML=`<b>${esc(m.n)}</b><span>Mini cake</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');vel+=7}tt.setAttribute('aria-label',BKQ.name(m,1)+'. Drag, or use the arrow keys, to turn it.')};
+  const cap=$('ttCap');cap.innerHTML=`<b>${esc(m.n)}</b><span>6-inch cake</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');vel+=7}tt.setAttribute('aria-label',BKQ.name(m,1)+'. Drag, or use the arrow keys, to turn it.')};
 $$('[data-cake]').forEach((b,i)=>{b.tabIndex=i?-1:0;b.addEventListener('click',()=>pickCake(b.dataset.cake))});
 document.querySelector('.tt-pick').addEventListener('keydown',e=>{if(!/Arrow(Right|Left|Up|Down)/.test(e.key))return;e.preventDefault();const bs=$$('[data-cake]'),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true'),n=bs[(i+(/Right|Down/.test(e.key)?1:-1)+bs.length)%bs.length];n.focus();pickCake(n.dataset.cake)});
 /* first load: the name rises, the cake turns into place */
@@ -71,7 +71,7 @@ else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,ne
 /* ---------- what we bake: four poster panels ---------- */
 const PRODUCTS=[
  {id:'slices',name:'Cake slices',src:'assets/img/slice.webp',w:690,h:820,alt:'Slice of red velvet layer cake with cream cheese frosting',
-  desc:"Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today’s. Want a whole one? Pre-order a mini cake.",inside:'Four layers, cream cheese frosting, red velvet crumbs',t:{w:'33%',x:'9%',y:'9%',r:'-4deg'}},
+  desc:"Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today’s. Want a whole one? Pre-order a 6-inch cake.",inside:'Four layers, cream cheese frosting, red velvet crumbs',t:{w:'33%',x:'9%',y:'9%',r:'-4deg'}},
  {id:'cinnamon',name:'Cinnamon buns',src:'assets/img/cinnamon.webp',w:820,h:749,alt:'Cinnamon bun covered in thick white icing',
   desc:'Soft dough rolled up with cinnamon sugar and butter, then iced while warm. Some days they are gone by noon.',inside:'Thick icing, cinnamon sugar swirl, big enough to share',t:{w:'92%',x:'-18%',y:'-14%',r:'9deg'}},
  {id:'chewies',name:'Chewies and brownies',src:'assets/img/chewies.webp',w:731,h:820,alt:'Stack of a red velvet chewie, a Charleston chewie, a brownie and a chocolate chunk cookie',
@@ -123,34 +123,36 @@ const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-
   wall.classList.add('shut');wall.inert=true;label();addEventListener('resize',()=>{if(cols()!==was)draw()});draw()}
 
 /* ---------- pre-order now: a still picture of a full box ---------- */
-BKQBox($('nowBox')).set({'mini-redvelvet':1,cinnamon:3,chewies:2,brownies:1,cookies:2});
+BKQBox($('nowBox')).set({'cake-redvelvet':1,'buns-4':1,'chewies-4':1});
 
 /* ---------- menu ---------- */
-const CATS=['All',...SECS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
+/* on the website the whole preorder menu is one section, one row for each heading on Jackie's list */
+const PO='Pre-order',grp=m=>BKQ.PRE.includes(m.c)?PO:m.c,GRPS=[PO,...SECS.filter(c=>!BKQ.PRE.includes(c))];
+const CATS=['All',...GRPS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
+  if(m.so)return{t:'Sold out',k:'out'};if(m.names)return{t:'Pre-order',k:''};
   if(m.when&&!BKQ.inSeason(m,S.date))return{t:BKQ.whenT(m.when),k:''};
-  if(m.low)return{t:'From '+BKQ.money(m.low),k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};if(m.c==='Mini cakes'||m.c==='Platters')return{t:'Pre-order',k:''};if(m.c==='Holiday specials')return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
+  if(m.low)return{t:'From '+BKQ.money(m.low),k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};if(BKQ.PRE.includes(m.c))return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
   if(m.c==='Now and then')return S.doughnut&&open?{t:'Today',k:'ok'}:{t:'Watch socials',k:''};
   const only=m.c==='Fridays'?5:m.c==='Saturdays'?6:0;if(only&&!(open&&wd===only))return{t:m.c,k:''};
   return open?{t:'Today',k:'ok'}:{t:'Wed to Sat',k:''}};
 $('cats').innerHTML=CATS.map(c=>`<button type="button" role="tab" aria-selected="${c===cat}" data-cat="${c}">${c}</button>`).join('');
 const WIDE=matchMedia('(min-width:761px)');WIDE.addEventListener('change',()=>drawMenu());
-/* on the full list, one-day specials share a single row so the menu stays short. Their own tab and the search show each one */
-const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!m.on)return out.push(m);if(seen[m.on])return seen[m.on].names.push(m.n);
-  out.push(seen[m.on]={id:'on-'+m.on,n:BKQ.occasion(m.on),c:m.c,on:m.on,pre:1,go:'/order',names:[m.n]})});
-  return out.map(x=>x.names?{...x,d:x.names.slice(0,-1).join(', ')+(x.names.length>1?' and ':'')+x.names[x.names.length-1]+'.'}:x)};
+const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!BKQ.PRE.includes(m.c))return out.push(m);const k=m.on||m.c;if(seen[k])return seen[k].all.push(m);out.push(seen[k]={all:[m],on:m.on})});
+  return out.map(x=>{if(!x.all)return x;const a=x.all,m=a[0],one=a.length===1,P=[...new Set(a.map(y=>y.price))],same=P.length===1,nm=y=>y.sn||y.n,L=a.map((y,i)=>{const t=i?BKQ.low(nm(y)):nm(y);return same?t:t+' '+BKQ.money(y.price)}),d=[...new Set(a.map(y=>y.d))];
+    return{id:one?m.id:'pre-'+BKQ.PRE.indexOf(m.c),n:one?m.n:x.on?BKQ.occasion(x.on):m.c,c:m.c,on:x.on,pre:1,go:'/order',names:L,so:a.every(y=>y.so),ok:same&&a.every(y=>y.ok),price:P[0],each:!one&&same,notice:Math.min(...a.map(y=>y.notice)),d:one?m.d:L.slice(0,-1).join(', ')+(same?' and ':', ')+L[L.length-1]+'.'+(d.length===1?' '+d[0]:'')}})};
 const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
-  let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.fl+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(cat==='All'&&!q)list=fold(list);const groups=SECS.filter(g=>list.some(m=>m.c===g));
+  let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||grp(m)===cat)&&(!q||(m.n+' '+m.d+' '+m.fl+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(!q)list=fold(list);const groups=GRPS.filter(g=>list.some(m=>grp(m)===g));
   const row=m=>{const s=mStatus(m);
-    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" aria-label="Pre-order ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}">${m.notice&&!m.on?`Pre-order<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:'Pre-order'}</a>`:''}</p></div>`};
-  const head=g=>`<h3 class="mgrp">${g}</h3>`,its=g=>list.filter(m=>m.c===g);
+    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}${m.each?' each':''}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" aria-label="Pre-order ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}">${m.notice&&!m.on?`Pre-order<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:'Pre-order'}</a>`:''}</p></div>`};
+  const head=g=>`<h3 class="mgrp">${g}</h3>`,its=g=>list.filter(m=>grp(m)===g);
   /* two columns on a computer or tablet: whole sections go to whichever side is shorter, and a section on its own is split down the middle */
   let cols=[];
   if(!WIDE.matches)cols=[groups.map(g=>head(g)+its(g).map(row).join('')).join('')];
   else if(groups.length===1){const l=its(groups[0]),h=Math.ceil(l.length/2);cols=[l.slice(0,h),l.slice(h)].map(x=>x.map(row).join(''))}
   else{const n=[0,0];cols=['',''];groups.forEach(g=>{const l=its(g),c=n[1]<n[0]?1:0;cols[c]+=head(g)+l.map(row).join('');n[c]+=l.length+.6})}
   $('mlist').innerHTML=list.length?(WIDE.matches&&groups.length===1?head(groups[0]):'')+cols.map(c=>`<div class="mcol">${c}</div>`).join(''):`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`;
-  $('mnote').textContent=MENU.some(m=>m.pre&&!m.ok)?'The rest of the prices go up here once Jackie’s menu is connected. Everyday prices are at the counter.':'Prices can change with the season.'};
+  $('mnote').textContent='Everyday prices are at the counter. Seasonal and limited-edition items are added through the year.'};
 /* a sliding ink pill marks the chosen section */
 const cats=$('cats'),ind=document.createElement('i');ind.className='ind still';ind.setAttribute('aria-hidden','true');cats.prepend(ind);cats.classList.add('has-ind');
 const moveInd=(scroll)=>{const b=cats.querySelector('[aria-selected=true]');if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
@@ -170,8 +172,8 @@ $('mlist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
   if(pk!==m.art){peek.innerHTML=`<img src="${BKQ.src(m)}" alt="">`;pk=m.art}tx=e.clientX+28;ty=e.clientY-110;if(!peek.classList.contains('on')){px=tx;py=ty}peek.classList.add('on');if(!pRun&&!RM){pRun=true;requestAnimationFrame(pLoop)}else if(RM){peek.style.transform=`translate3d(${tx}px,${ty}px,0)`}});
 $('mlist').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 
-/* ---------- mini cakes ---------- */
-const paintMinis=()=>{const l=MENU.filter(m=>m.c==='Mini cakes'&&m.pre).map(m=>BKQ.low(m.n));$('mini').hidden=!l.length;$$('[href="#mini"]').forEach(a=>a.hidden=!l.length);
+/* ---------- celebration cakes ---------- */
+const paintMinis=()=>{const c=MENU.filter(m=>m.c===BKQ.CAKES&&m.pre&&!m.so),l=c.map((m,i)=>i?BKQ.low(m.n):m.n),P=[...new Set(c.map(m=>m.price))];$('miniP').textContent=P.length===1?BKQ.money(P[0])+' each':'From '+BKQ.money(Math.min(...P));$('leadN').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';$('mini').hidden=!l.length;$$('[href="#mini"]').forEach(a=>a.hidden=!l.length);
   $('miniNames').textContent=l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join('')};
 
 /* ---------- catering: the bakery's printed catering menu, prices circled ---------- */
