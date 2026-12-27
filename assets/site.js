@@ -154,8 +154,8 @@ const RING='<svg viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="tr
 /* "48 cookies. The rest" shows how many first */
 const parts=d=>{const m=/^(\d[^.]*)\.\s*(.*)$/.exec(d);return m?[m[1],m[2]]:['',d]};
 const paintCater=()=>{const p=MENU.filter(m=>m.c==='Catering'),a=MENU.filter(m=>m.c==='Catering add-ons');
-  $('cPlat').innerHTML=p.map(m=>{const[n,d]=parts(m.d);return`<li><div><h3>${esc(m.n)}</h3>${n?`<b>${esc(n)}</b>`:''}${d?`<p>${esc(d)}</p>`:''}</div><span class="ring">${RING}${BKQ.money(m.price)}</span></li>`}).join('');
-  $('cAdd').innerHTML=a.map(m=>`<li><h4>${esc(m.n)}</h4><b>${BKQ.money(m.price)}</b><p>${esc(m.d)}</p></li>`).join('');$('cAddH').hidden=!a.length};
+  $('cPlat').innerHTML=p.map(m=>{const[n,d]=parts(m.d);return`<li><h3>${esc(m.n)}</h3><p>${n?`<b>${esc(n)}</b>`:''}${d?`<span>${esc(d)}</span>`:''}</p><span class="ring">${RING}${BKQ.money(m.price)}</span></li>`}).join('');
+  $('cAdd').innerHTML=a.map(m=>`<li><span>${esc(m.n)}<small>${esc(m.d.replace(/\.$/,''))}</small></span><b>${BKQ.money(m.price)}</b></li>`).join('');$('cAddW').hidden=!a.length};
 /* on the full menu, catering is one row that points down to its own section */
 const caterRow=()=>{const p=MENU.filter(m=>m.c==='Catering');return p.length?[{id:'catering',n:'Catering platters',c:'Catering',d:'For meetings, showers and birthdays, with coffee and tableware to add.',href:'#catering',low:Math.min(...p.map(m=>m.price)),k:MENU.filter(BKQ.CAT).map(m=>m.n).join(' ')}]:[]};
 
