@@ -13,6 +13,6 @@ Every food photo is an AI-generated stand-in (GPT Image 2, Vercel AI Gateway), a
 | `mini-cakes-photo` (.webp, plus `-800`) | A tall photo of the mini cakes |
 | `og.jpg` | 1200 by 630 picture shown when the link is shared |
 
-Also swap the sample reviews on the homepage for real ones, with permission.
+Google reviews live in `assets/reviews.js`: real ones only, word for word. Update the rating and counts there too.
 
 Type: Fraunces and Figtree, self-hosted in `assets/fonts` (SIL Open Font License).

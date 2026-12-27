@@ -10,7 +10,7 @@ Practice build: nothing is charged and no email is sent. The menu, rules and ord
 - Prices, limits and every notice except cinnamon buns (2 days) are samples until Jackie saves the item in the Menu tab. Only saved prices show on the homepage.
 - `api/send-order-email.js` can send mail through Resend once the keys in `.env.example` are set. Nothing calls it yet.
 
-Before launch: a login for `/owner`, a database, Square, real photos, real reviews.
+Before launch: a login for `/owner`, a database, Square, real photos.
 
 The earlier version with custom cake orders is kept on the branch `custom-cakes-archive`.
 
