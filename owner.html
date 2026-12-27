@@ -332,7 +332,14 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .mitem>div>b{display:block}
 #v-schedule .step.sm input{border:1px solid var(--line)}.step.sm{flex:none;gap:6px}.step.sm input::placeholder{color:var(--soft)}
 .calr{display:flex;align-items:center;gap:10px}.calr .pvt{display:inline-flex;gap:2px;padding:4px;border-radius:14px;background:#efe6e1}
-.cell em{font-style:normal;font-size:13px;font-weight:600;line-height:1.2}.cell.open em{color:var(--c-paid)}.cell.nopick em{color:var(--c-inv)}.cell.closed em{color:var(--cherry)}.cell.off em{color:var(--mute);font-weight:500}
+.k-open{--kc:#2f7d57;--kb:#e3f1e8}.k-walk{--kc:#a86700;--kb:#fdeecb}.k-shut{--kc:#9e3b4d;--kb:#f8dfe4}
+.cal .cell.k-open,.cal .cell.k-walk,.cal .cell.k-shut{background:var(--kb);box-shadow:none;min-height:92px;padding:10px 10px 12px;gap:6px}.cal .cell.off{--kc:#8d7a7f;--kb:#f1eae6}
+.cal .cell:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--kc)}
+.cal .cell .ch b{width:auto;min-width:0;height:auto;display:inline;text-align:left;color:var(--ink);font-size:19px;font-weight:600}.cal .cell.past .ch b,.cal .cell.off .ch b{color:#8d7a7f}
+.cell em{font-style:normal;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:13px;font-weight:700;line-height:1.15;color:#fff!important;background:var(--kc);border-radius:99px;padding:5px 11px 5px 9px}.cell em i{font-style:normal;font-size:12px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.ky{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:99px;background:var(--kb);color:var(--ink);font-weight:600;font-size:15px;padding:9px 16px 9px 12px;min-height:42px}.ky i{width:14px;height:14px;border-radius:50%;background:var(--kc)}.ky b{color:var(--kc);font-weight:700}.ky:hover{box-shadow:inset 0 0 0 1.5px var(--kc)}.ky[aria-pressed=true]{background:var(--kc);color:#fff}.ky[aria-pressed=true] b{color:#fff}.ky[aria-pressed=true] i{background:#fff}
+.cal .cell .ch b{margin:0}.cal .cell.k-open,.cal .cell.k-walk,.cal .cell.k-shut{padding:10px 8px 12px}.cal .cell.today .ch b{margin-left:-3px}.cal .cell.k-walk em{padding:6px 8px;font-size:11.5px;letter-spacing:-.01em;white-space:nowrap}.cal .cell.k-walk em i{display:none}.cal .cell.past,.cal .cell.out{min-height:46px;padding:10px}
+.kf .cell{opacity:.28}.kf-open .k-open,.kf-walk .k-walk,.kf-shut .k-shut{opacity:1}
 .cell:disabled{cursor:default;transform:none!important;box-shadow:none!important}.cell{gap:4px}.cell .cnote{margin-top:auto}
 .qc p{margin:0;font-size:14px;color:var(--soft)}.qc>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}.qc b{font-size:19px;font-weight:600;line-height:1.25}.qc small{display:block;margin-top:8px;font-size:13.5px;color:var(--soft)}.qc .medb{flex:none}
 button.stk{width:100%;text-align:left;border-left:0;border-right:0;border-bottom:0;background:none;cursor:pointer}.stk>span{flex:1}.stk b{display:block;font-weight:600}.stk small{display:block}.stk em{font-style:normal;font-weight:600;white-space:nowrap}.stk .medb{font-style:normal;flex:none}.stk:hover .medb{border-color:var(--ink);background:#fff}
@@ -348,8 +355,8 @@ section h2+.stk{border-top:0}
 .chg{display:grid;gap:10px;margin-top:16px}.chg>div{border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}.chg p{margin:0 0 8px;font-weight:600;font-size:16px}.chg dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}.chg dt{font-size:13px;color:var(--soft)}.chg dd{margin:2px 0 0;font-size:16px;overflow-wrap:anywhere}.chg .to dd{font-weight:700;color:var(--c-paid)}
 .next{margin-top:12px;border-radius:16px;padding:14px 16px;background:#fff6e5}.next b{display:block;font-size:14px;color:#8a5200;margin-bottom:2px}.next p{margin:0;font-size:15px;line-height:1.45}.warn2{background:#fbeff1}.warn2 b{color:var(--cherry)}
 .say .btn{flex:none}
-.cell.today .ch b{width:auto!important;min-width:30px;padding:0 7px;border-radius:99px;white-space:nowrap}
-@media(max-width:760px){.cell em{display:block!important;font-size:10px;letter-spacing:-.01em}.cell{padding:7px 4px!important;min-height:62px!important;align-items:center;text-align:center}.cell .ch{justify-content:center}.cell.today .ch b{padding:0 4px}.cell .cnote{display:none}.calh{flex-wrap:wrap;gap:10px}}
+.cal .cell.today .ch b{background:var(--ink);color:#fff!important;padding:3px 9px;border-radius:99px;white-space:nowrap}
+@media(max-width:760px){.cal .cell em{display:block;align-self:stretch;font-size:10px;font-weight:700;letter-spacing:-.01em;padding:0;background:none;color:var(--kc)!important}.cal .cell.k-walk em{padding:0;font-size:10px;white-space:normal}.cal .cell em i{display:none}.cal .cell.cell.cell{padding:9px 2px 7px;min-height:62px;align-items:center;text-align:center;border-radius:12px;gap:4px}.cell .ch{justify-content:center}.cal .cell .ch b{font-size:16px}.ky{font-size:14px;padding:8px 12px 8px 10px;gap:7px}.cell .cnote{display:none}.calh{flex-wrap:wrap;gap:10px}}
 @media(max-width:560px){.stk .medb{display:none}.stk em{color:var(--c-paid)}.say{flex-wrap:wrap}.say input{flex-basis:100%}}.mpr{font-weight:500;color:var(--soft);margin-left:8px;white-space:nowrap}
 .cell.today .ch b{color:#fff!important}
 @media(max-width:1180px){.mcols{columns:1}}
@@ -404,7 +411,7 @@ const openO=f=>BKQ.orders().filter(o=>o.st!=='off'&&o.st!=='done'&&o.day>=TODAY&
 /* ---------- her notes and settings for this screen ---------- */
 const KEY='bkq-dash-v1',S={note:{},...(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
-let cur='menu',cm=0,cw=0,undoFn=null;
+let cur='menu',cm=0,cw=0,kf='',undoFn=null;
 
 /* past, closed (day off), nopick (pickup switched off), off (not a usual pickup day) or open */
 const dayState=d=>{const T=BKQ.today();if(d<TODAY)return{k:'past'};if(BKQ.off()[d]||(T.closed&&T.date===d))return{k:'closed'};if(BKQ.canPick(d))return{k:'open'};return{k:BKQ.week().includes(D(d).getDay())?'nopick':'off'}};
@@ -424,18 +431,22 @@ const amt=v=>v==null?'No limit':v===0?'None':String(v);
 /* "Wednesday to Saturday", "Friday and Saturday" */
 const dayList=w=>{const l=[...w].sort((a,b)=>a-b),n=l.map(i=>DN[i]);return!n.length?'No days':n.length>2&&l.every((x,i)=>!i||x===l[i-1]+1)?`${n[0]} to ${n[n.length-1]}`:n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0]};
 const earliest=l=>{let d=add(TODAY,l),n=0;while(n++<200)if(dayState(d).k==='open')return d;else d=add(d,1);return null};
-const WORD={open:'Open',nopick:'No pre-orders',closed:'Closed',off:'Closed',past:''};
+const WORD={open:'Open',nopick:'Walk-ins only',closed:'Closed',off:'Closed',past:''};
+const KIND0={open:'open',nopick:'walk',closed:'shut',off:'shut',past:'past'};
 const offDays=()=>Object.keys(BKQ.off()).filter(d=>d>=TODAY).sort();
 const qcard=(q,a,x,b,k)=>`<div class="panel qc"><p>${q}</p><div><b>${a}</b><button type="button" class="medb" data-do="${k}" aria-label="${b}: ${q}">${b}</button></div>${x?`<small>${x}</small>`:''}</div>`;
 const stockRow=m=>`<button type="button" class="srw mitem stk" data-stock="${m.id}">${pic(m)}<span><b>${esc(iname(m))}</b>${m.own!=null&&m.own!==BKQ.lead()?`<small>${m.own?`Order ${before(m.own)}`:'Same day is fine'}</small>`:''}</span><em>${m.max?m.max+' a day':'No limit'}</em><i class="medb" aria-hidden="true">Change</i></button>`;
 const renderSched=()=>{const wkv=S.cv==='weeks',f=CM[cm],mo=f.slice(0,7),w0=add(TODAY,-D(TODAY).getDay()+28*cw),wk=BKQ.week(),st=BKQ.stock(),offs=offDays(),far=earliest(BKQ.lead());
   const days=wkv?[...Array(28)].map((_,i)=>add(w0,i)):(()=>{const a=add(f,-D(f).getDay()),n=Math.ceil((D(f).getDay()+new Date(+mo.slice(0,4),+mo.slice(5),0).getDate())/7)*7;return[...Array(n)].map((_,i)=>add(a,i))})();
   const cells=days.map((d,i)=>{if(!wkv&&d.slice(0,7)!==mo)return'<div class="cell out" aria-hidden="true"></div>';const k=dayState(d).k,own=k==='open'&&st[d]&&Object.keys(st[d]).length,n=D(d).getDate();
-    return`<button type="button" class="cell ${k}${d===TODAY?' today':''}" data-day="${d}"${k==='past'?' disabled':''} aria-label="${BKQ.fmt(d,1)}${WORD[k]?', '+WORD[k]:''}"><span class="ch"><b>${wkv&&(i===0||n===1)?md(d):n}</b></span>${WORD[k]?`<em>${WORD[k]}</em>`:''}${own?'<span class="cnote own">Amounts changed</span>':''}${S.note[d]?`<span class="cnote">${esc(S.note[d])}</span>`:''}</button>`}).join('');
+    return`<button type="button" class="cell k-${KIND0[k]} ${k}${d===TODAY?' today':''}" data-day="${d}"${k==='past'?' disabled':''} aria-label="${BKQ.fmt(d,1)}${WORD[k]?', '+WORD[k]:''}"><span class="ch"><b>${wkv&&(i===0||n===1)?md(d):n}</b></span>${WORD[k]?`<em><i aria-hidden="true">${{open:'&#10003;',nopick:'&ndash;'}[k]||'&times;'}</i>${WORD[k]}</em>`:''}${own?'<span class="cnote own">Amounts changed</span>':''}${S.note[d]?`<span class="cnote">${esc(S.note[d])}</span>`:''}</button>`}).join('');
+  /* the key doubles as a filter: tap one and only those days stay bright */
+  const vis=days.filter(d=>wkv||d.slice(0,7)===mo),num=k=>vis.filter(d=>KIND0[dayState(d).k]===k).length,key=[['open','Open'],['walk','Walk-ins only'],['shut','Closed']].map(([k,t])=>`<button type="button" class="ky k-${k}" data-key="${k}" aria-pressed="${kf===k}"><i aria-hidden="true"></i>${t}<b>${num(k)}</b></button>`).join('');
   $('v-schedule').innerHTML=mTabs('schedule')+`<div class="vhead"><div><h1>Scheduling and Availability</h1><p class="sub">Tap a day to change it. Nothing changes for customers until you save.</p></div></div>
   <div class="split"><div><div class="calh"><h2>${wkv?`${md(days[0])} to ${md(days[27])}`:D(f).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2><div class="calr"><div class="pvt" role="group" aria-label="Calendar view">${[['month','Month'],['weeks','4 weeks']].map(([k,t])=>`<button type="button" data-cv="${k}" aria-pressed="${(k==='weeks')===wkv}">${t}</button>`).join('')}</div>
   <div class="nav"><button type="button" id="cprev" aria-label="Earlier"${(wkv?cw:cm)===0?' disabled':''}>&#8249;</button><button type="button" id="cnext" aria-label="Later"${wkv?cw>2?' disabled':'':cm===CM.length-1?' disabled':''}>&#8250;</button></div></div></div>
-  <div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((x,i)=>`<span class="wd${wk.includes(i)?' wdp':''}">${x}</span>`).join('')}${cells}</div></div>
+  <div class="keys" role="group" aria-label="Show only">${key}</div>
+  <div class="cal${kf?' kf kf-'+kf:''}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((x,i)=>`<span class="wd${wk.includes(i)?' wdp':''}">${x}</span>`).join('')}${cells}</div></div>
   <div class="cside">${qcard('How early do people need to order?',before(BKQ.lead()),far?`Someone ordering today can pick up from ${BKQ.fmt(far,1)}.`:'','Change','lead')}
   ${qcard('Which days can they pick up?',dayList(wk),'','Change','week')}
   ${qcard('Going away?',offs.length?pl(offs.length,'day')+' off planned':'No days off planned',offs.length?offs.slice(0,4).map(d=>md(d)).join(', ')+(offs.length>4?` and ${offs.length-4} more`:''):'',offs.length?'Change':'Add days off','away')}</div></div>
@@ -451,7 +462,7 @@ const undoAll=()=>{const a=localStorage.getItem('bkq-shop-v1'),n={...S.note};ret
 const inWarn=(n,t='for this day')=>n?`${pl(n,'order')} already in ${t}. ${n===1?'It is':'They are'} not canceled, so check Square and tell ${n===1?'that customer':'those customers'}.`:'';
 
 /* what each draft would change: rows of [what, now, after], what happens next, and anything to watch out for */
-const MODE={open:'Taking pre-orders',walk:'Open, but no pre-orders',shut:'Closed'},modeOf=d=>({open:'open',nopick:'walk'}[dayState(d).k]||'shut');
+const MODE={open:'Taking pre-orders',walk:'Walk-ins only',shut:'Closed'},modeOf=d=>({open:'open',nopick:'walk'}[dayState(d).k]||'shut');
 const PLAN={
  day(){const{d,mode,stock,note}=DR,m0=modeOf(d),rows=[],w=[],n=openO(o=>o.day===d),nt=(note||'').trim();if(mode!==m0)rows.push(['This day',MODE[m0],MODE[mode]]);
   if(mode==='open')Object.entries(stock).forEach(([id,v])=>{const m=BKQ.item(id),a=BKQ.stockOf(m,d),bk=BKQ.booked(id,d);if(a===v)return;rows.push([iname(m),amt(a),amt(v)]);if(v!=null&&bk>v)w.push(`${bk} ${low(BKQ.name(m,bk))} ${bk===1?'is':'are'} already ordered. Those orders stay, but nobody new can order ${bk===1?'it':'them'}.`)});
@@ -476,7 +487,7 @@ const PLAN={
 const plan=()=>{pull();return PLAN[popD]?PLAN[popD]():null};
 
 const FORM={
- day(){const{d,mode,stock}=DR,shop=!!BKQ.HRS(D(d).getDay()),L=preL().filter(m=>fits(m,d)),O=[['open','&#10003;',MODE.open,`People can pick up ${BKQ.PHRS(d).map(BKQ.t12).join(' to ')}`],...(shop?[['walk','&ndash;',MODE.walk,'Walk-ins only']]:[]),['shut','&times;','Closed',shop?'Your website says closed':'You’re not usually open this day']];
+ day(){const{d,mode,stock}=DR,shop=!!BKQ.HRS(D(d).getDay()),L=preL().filter(m=>fits(m,d)),O=[['open','&#10003;',MODE.open,`People can pick up ${BKQ.PHRS(d).map(BKQ.t12).join(' to ')}`],...(shop?[['walk','&ndash;',MODE.walk,'You’re open, but nobody can pre-order']]:[]),['shut','&times;','Closed',shop?'Your website says closed':'You’re not usually open this day']];
   const ch=[...new Set([...Object.keys(BKQ.stock()[d]||{}),...Object.keys(stock)])].filter(id=>L.some(m=>m.id===id)),val=m=>m.id in stock?stock[m.id]:BKQ.stockOf(m,d),dif=ch.filter(id=>val(BKQ.item(id))!==(BKQ.item(id).max||null)).length,rest=L.filter(m=>!ch.includes(m.id));
   return ptop(wd(d),D(d).toLocaleDateString('en-US',{month:'long',day:'numeric'}))+`<form class="dform" novalidate><p class="ask">What’s happening this day?</p>
   <div class="opts" role="radiogroup" aria-label="What’s happening this day?">${O.map(([k,i,t,h])=>`<button type="button" role="radio" class="opt o-${k}" data-mode="${k}" aria-checked="${mode===k}"><i aria-hidden="true">${i}</i><span><b>${t}</b><small>${h}</small></span></button>`).join('')}</div>
@@ -587,6 +598,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
     return}
   /* schedule */
   if(x.day){const d=x.day;DR={d,mode:modeOf(d),stock:{},note:S.note[d]||'',noteOn:!!S.note[d],list:0};openPop('day',t,`[data-day="${d}"]`);return}
+  if(x.key){kf=kf===x.key?'':x.key;render();document.querySelector(`[data-key="${x.key}"]`).focus({preventScroll:true});return}
   if(x.cv){S.cv=x.cv;save();render();document.querySelector(`[data-cv="${x.cv}"]`).focus({preventScroll:true});fadeIn(document.querySelector('.cal'));return}
   if(id==='cprev'||id==='cnext'){const d=id==='cprev'?-1:1;if(S.cv==='weeks')cw=Math.min(3,Math.max(0,cw+d));else cm=Math.min(CM.length-1,Math.max(0,cm+d));render();slideIn(document.querySelector('.cal'),d);return}
   if(x.do){DR=x.do==='away'?{a:'',b:'',back:[]}:{v:x.do==='lead'?BKQ.lead():[...BKQ.week()]};openPop(x.do,t,`[data-do="${x.do}"]`);return}
