@@ -800,6 +800,25 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .pvdev[data-dev=tab] .vp{aspect-ratio:820/1180;border-radius:18px}
 .pvdev[data-dev=ph]{position:relative;width:min(100%,300px);padding:10px;border-radius:42px;background:#1d1013}
 .pvdev[data-dev=ph] .vp{aspect-ratio:390/844;border-radius:32px}
+.mrow.mhid b{opacity:.5}
+.madd{margin-top:14px}
+.medb{border:1px solid rgba(58,29,36,.22);background:#fffdfc;border-radius:999px;padding:8px 18px;font:600 14px Figtree,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.medb:hover{border-color:var(--ink);background:#fff}
+.medb:active{transform:scale(.96)}
+.mreset{display:block;margin:12px 0 0;border:0;background:none;padding:0;font:600 13px Figtree,sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.medit{display:grid;gap:12px;margin:10px 0;padding:16px;border-radius:16px;background:#faf4f1;box-shadow:inset 0 0 0 1px rgba(58,29,36,.1)}
+.medit .mh{margin:0;font-weight:700}
+.medit label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.medit label small{font-weight:500;color:var(--soft)}
+.medit input,.medit textarea,.medit select{width:100%;box-sizing:border-box;border:1px solid rgba(58,29,36,.2);border-radius:12px;background:#fffdfc;padding:11px 13px;font:500 15px Figtree,sans-serif;color:var(--ink)}
+.medit textarea{resize:vertical;min-height:58px}
+.medit input:focus,.medit textarea:focus,.medit select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(58,29,36,.1)}
+.medit input.bad{border-color:#a3304b;box-shadow:0 0 0 3px rgba(163,48,75,.15)}
+.mtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.mlink{border:0;background:none;padding:0;font:600 14px Figtree,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mlink.mdel{color:#a3304b}
+@media(max-width:560px){.mtwo{grid-template-columns:1fr}}
 .pvnote{font-size:12.5px;color:var(--soft);margin:10px 0 0}
 @media(max-width:1180px){.sgrid{grid-template-columns:1fr}.pvs{position:static}}
 @media(max-width:700px){.pvstage{padding:12px}.pvh{flex-wrap:wrap;gap:10px}.snum{grid-template-columns:1fr 1fr}.snum div:last-child{grid-column:1/-1}}
@@ -1700,7 +1719,12 @@ const closePop=()=>{if(!popD)return;const d=popD;popD=null;const w=$('pwrap'),p=
 const SKEY='bkq-site';
 const sGet=()=>{try{return Object.assign({sold:{},special:'',doughnut:false,closed:false},JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){return{sold:{},special:'',doughnut:false,closed:false}}};
 const sSet=o=>{try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}document.querySelectorAll('#v-site iframe').forEach(f=>{try{f.contentWindow.postMessage({bkq:'refresh'},location.origin)}catch(e){}});sBadge()};
-const CASE=[['cinnamon','Cinnamon buns','Every day'],['slices','Cake slices','Every day'],['chewies','Chewies','Every day'],['brownies','Brownies','Every day'],['cookies','Cookies','Every day'],['pound','Pound cakes','Every day'],['pudding','Bread pudding','Every day'],['cheesecake','Cheesecakes','Every day'],['focaccia','Focaccia','Fridays'],['sticky','Sticky buns','Saturdays'],['biscuits','Bacon jalapeño cheddar biscuits','Saturdays']];
+/* the website's menu: Jackie can rename, re-describe, move, price, hide, add or remove items; the site reads it from the shared store */
+const MSECS=['Every day','Fridays','Saturdays','Now and then','Cakes and catering'];
+const MDEF=[['cinnamon','Cinnamon buns','Every day','Iced, soft and gone early.'],['slices','Cake slices','Every day','Layer cakes sold by the slice. The flavor changes, so check Instagram.'],['chewies','Chewies','Every day','Charleston and red velvet. Chewy, golden, a regulars favorite.'],['brownies','Brownies','Every day','Fudgy squares from small batches.'],['cookies','Cookies','Every day','Flavors rotate through the week.'],['pound','Pound cakes','Every day','Classic and buttery.'],['pudding','Bread pudding','Every day','Warm, rich comfort.'],['cheesecake','Cheesecakes','Every day','Creamy, by the slice or whole.'],['focaccia','Focaccia','Fridays','Fridays and some Saturdays. Toppings change weekly.'],['lunch','Sandwiches and lunch specials','Fridays','Made to order and changing weekly, so expect a short wait. The daily menu goes up on social media.'],['sticky','Sticky buns','Saturdays','Saturdays only, unless a special takes their place.'],['biscuits','Bacon jalapeño cheddar biscuits','Saturdays','Saturdays only. Square, craggy and full of cheddar.'],['doughnuts','Doughnuts','Now and then','About twice a quarter, announced on Facebook, Instagram and TikTok.'],['custom','Custom cakes','Cakes and catering','Two weeks notice. No character cakes.','from $150'],['catering','Catering trays','Cakes and catering','Selections and rates by email.','from $500'],['holiday','Holiday menus','Cakes and catering','Posted at least two weeks before Mother’s Day, Father’s Day, Thanksgiving and Christmas.']].map(([id,n,c,d,price])=>({id,n,c,d,price:price||''}));
+const menuNow=S=>Array.isArray(S.menu)?S.menu:MDEF.map(m=>({...m}));
+const caseOf=S=>menuNow(S).filter(m=>!m.h&&m.id!=='lunch'&&['Every day','Fridays','Saturdays'].includes(m.c)).map(m=>[m.id,m.n,m.c]);
+let mEdit=null,mArm='';
 const SAYS=['Fresh cake slices just went in','Focaccia Friday','Sticky buns and biscuits today','Running low, come soon','Holiday menu is up'];
 const sBadge=()=>{const n=Object.values(sGet().sold).filter(Boolean).length,b=$('soldNb');if(b){b.hidden=!n;b.textContent=n+' out'}};
 const DEV={pc:[1280,800],tab:[820,1180],ph:[390,844]};
@@ -1708,7 +1732,28 @@ const pvDev=()=>{try{return localStorage.getItem('bkq-pvdev')||'pc'}catch(e){ret
 const sScale=()=>{document.querySelectorAll('#v-site .vp').forEach(v=>{const f=v.querySelector('iframe'),d=v.closest('.pvdev'),[W,H]=DEV[d?d.dataset.dev:'pc'],k=v.clientWidth/W;f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${k})`})};
 const setDev=k=>{try{localStorage.setItem('bkq-pvdev',k)}catch(e){}const d=$('pvdev');if(!d)return;d.dataset.dev=k;document.querySelectorAll('[data-dev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.dev===k));
   const t0=performance.now(),loop=()=>{sScale();if(performance.now()-t0<700)requestAnimationFrame(loop)};loop()};
-const renderSite=()=>{const v=$('v-site');if(!v)return;const S=sGet(),out=CASE.filter(([id])=>S.sold[id]).length;
+const medit=m=>`<div class="medit" data-medit="${esc(m.id)}"><p class="mh">${m.id?'Edit '+esc(m.n):'New menu item'}</p>
+  <label>Name<input id="me-n" maxlength="60" value="${esc(m.n)}" placeholder="Lemon bars"></label>
+  <label>Description<textarea id="me-d" maxlength="160" rows="2" placeholder="One line customers read on the menu">${esc(m.d)}</textarea></label>
+  <div class="mtwo"><label>Section<select id="me-c">${MSECS.map(c=>`<option${c===m.c?' selected':''}>${c}</option>`).join('')}</select></label>
+  <label><span>Price <small>optional</small></span><input id="me-p" maxlength="24" value="${esc(m.price)}" placeholder="$4 or from $150"></label></div>
+  <div class="mbtns"><button type="button" class="btn" data-mact="save">${m.id?'Save changes':'Add to menu'}</button><button type="button" class="btn soft" data-mact="cancel">Cancel</button>
+  ${m.id?`<button type="button" class="mlink" data-mact="hide">${m.h?'Show on the menu':'Hide from the menu'}</button><button type="button" class="mlink mdel" data-mact="remove">${mArm==='remove'?'Tap again to remove':'Remove'}</button>`:''}</div></div>`;
+const menuAct=t=>{const S=sGet(),M=menuNow(S),a=t.dataset.mact,i=M.findIndex(m=>m.id===mEdit),cur=M[i];
+  const done=(msg,undo)=>{S.menu=M;sSet(S);mArm='';renderSite();if(msg)toast(msg,undo)};
+  if(a==='edit'){mEdit=t.dataset.mid;mArm='';renderSite();requestAnimationFrame(()=>{const n=$('me-n');if(!n)return;const box=n.closest('.medit');if(!box.contains(document.activeElement))n.focus();box.scrollIntoView({block:'nearest',behavior:'smooth'})});return}
+  if(a==='add'){mEdit='new';mArm='';renderSite();requestAnimationFrame(()=>{const n=$('me-n');if(!n)return;const box=n.closest('.medit');if(!box.contains(document.activeElement))n.focus();box.scrollIntoView({block:'nearest',behavior:'smooth'})});return}
+  if(a==='cancel'){mEdit=null;mArm='';renderSite();return}
+  if(a==='reset'){if(mArm!=='reset'){mArm='reset';renderSite();setTimeout(()=>{if(mArm==='reset'){mArm='';renderSite()}},2600);return}delete S.menu;sSet(S);mEdit=null;mArm='';renderSite();toast('Original menu is back on your website.');return}
+  if(a==='save'){const n=$('me-n').value.trim(),d=$('me-d').value.trim(),c=$('me-c').value,p=$('me-p').value.trim();
+    if(!n){$('me-n').classList.add('bad');$('me-n').focus();toast('Give the item a name first.');return}
+    if(mEdit==='new'){const id=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)+'-'+Date.now().toString(36);M.push({id,n,d,c,price:p});mEdit=null;done(`${n} added to your menu. Customers see it now.`);return}
+    Object.assign(cur,{n,d,c,price:p});mEdit=null;done(`${n} updated on your website.`);return}
+  if(a==='hide'&&cur){cur.h=!cur.h;const h=cur.h,nm=cur.n;mEdit=null;done(h?`${nm} hidden from your menu.`:`${nm} is back on your menu.`);return}
+  if(a==='remove'&&cur){if(mArm!=='remove'){mArm='remove';renderSite();setTimeout(()=>{if(mArm==='remove'){mArm='';renderSite()}},2600);return}
+    const was=JSON.parse(JSON.stringify(M)),nm=cur.n;M.splice(i,1);if(S.sold)delete S.sold[cur.id];mEdit=null;
+    done(`${nm} removed from your menu.`,()=>{const T=sGet();T.menu=was;sSet(T);renderSite()});return}};
+const renderSite=()=>{const v=$('v-site');if(!v)return;const S=sGet(),out=caseOf(S).filter(([id])=>S.sold[id]).length;
   if(!v.dataset.built){v.dataset.built=1;
     v.innerHTML=`<div class="vhead"><div><p class="sk2" id="sdate"></p><h1>Website</h1><p class="sub">What customers see on your website today. Change it here and the site updates right away.</p></div><div class="ctl"><a class="btn" href="/" target="_blank" rel="noopener">Open your website &#8599;</a></div></div>
     <div class="snum" id="snum"></div>
@@ -1718,17 +1763,17 @@ const renderSite=()=>{const v=$('v-site');if(!v)return;const S=sGet(),out=CASE.f
         <div class="pvstage"><div class="pvdev" id="pvdev" data-dev="${pvDev()}"><div class="pvchrome"><i></i><i></i><i></i><span>butterkremequeen.com</span><a href="/" target="_blank" rel="noopener" aria-label="Open the website in a new tab">&#8599;</a></div><div class="vp"><iframe title="Your website preview" src="/" loading="lazy" tabindex="-1"></iframe></div></div></div>
         <p class="pvnote">Mark something sold out and watch the menu and the treat's sticker change. In this demo the changes stay in this browser.</p></div></div>`;
     addEventListener('resize',sScale);
-    v.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.dev){setDev(t.dataset.dev);return}const S=sGet();
-      if(t.dataset.sold){const id=t.dataset.sold,was=!!S.sold[id];S.sold[id]=!was;sSet(S);renderSite();const n=CASE.find(c=>c[0]===id)[1];try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}
+    v.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.dev){setDev(t.dataset.dev);return}if(t.dataset.mact){menuAct(t);return}const S=sGet();
+      if(t.dataset.sold){const id=t.dataset.sold,was=!!S.sold[id];S.sold[id]=!was;sSet(S);renderSite();const n=(caseOf(S).find(c=>c[0]===id)||[0,'That item'])[1];try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}
         toast(was?`${n} back in the case on your website.`:`${n} marked sold out. Customers see it now.`,()=>{const T=sGet();T.sold[id]=was;sSet(T);renderSite()});return}
       if(t.id==='sclosed'){S.closed=!S.closed;sSet(S);renderSite();toast(S.closed?'Website now says you are closed today.':'Website back to your usual hours.');return}
       if(t.id==='sdough'){S.doughnut=!S.doughnut;sSet(S);renderSite();toast(S.doughnut?'Doughnut day is on the website.':'Doughnut day taken down.');return}
       if(t.dataset.say!=null){S.special=t.dataset.say;sSet(S);renderSite();toast(S.special?'Customers now see: '+S.special:'Back to the usual message.');return}
       if(t.id==='snewday'){if(t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='Tap again to reset everything';setTimeout(()=>{t.dataset.arm='';t.textContent='New day: put everything back in the case'},2600);return}
-        sSet({sold:{},special:'',doughnut:false,closed:false});renderSite();toast('Fresh day. Everything is back in the case.')}});
+        {const K=sGet();sSet({sold:{},special:'',doughnut:false,closed:false,...(K.menu?{menu:K.menu}:{})})};renderSite();toast('Fresh day. Everything is back in the case.')}});
     let tt;v.addEventListener('input',e=>{if(e.target.id!=='ssay')return;clearTimeout(tt);tt=setTimeout(()=>{const S=sGet();S.special=e.target.value.trim().slice(0,60);sSet(S);paintNums()},350)});
     setTimeout(sScale,30)}
-  const paintNums=()=>{const S=sGet(),n=CASE.filter(([id])=>S.sold[id]).length;$('snum').innerHTML=`<div><b>${n}</b><span>sold out today</span></div><div><b>${CASE.length-n}</b><span>in the case</span></div><div><b class="t">${esc(S.closed?'Closed today':S.special||(S.doughnut?'Doughnut day!':'Made from scratch daily'))}</b><span>what customers are told</span></div>`};
+  const paintNums=()=>{const S=sGet(),C=caseOf(S),n=C.filter(([id])=>S.sold[id]).length;$('snum').innerHTML=`<div><b>${n}</b><span>sold out today</span></div><div><b>${C.length-n}</b><span>in the case</span></div><div><b class="t">${esc(S.closed?'Closed today':S.special||(S.doughnut?'Doughnut day!':'Made from scratch daily'))}</b><span>what customers are told</span></div>`};
   $('sdate').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · ButterKreme Queen, Irmo';
   paintNums();
   const keepFocus=document.activeElement&&document.activeElement.id==='ssay';
@@ -1739,8 +1784,12 @@ const renderSite=()=>{const v=$('v-site');if(!v)return;const S=sGet(),out=CASE.f
       <div class="say"><input id="ssay" maxlength="60" placeholder="Made from scratch daily" value="${esc(S.special)}"></div>
       <div class="chips">${SAYS.map(x=>`<button type="button" data-say="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" data-say="">Clear</button></div></div>
     <div class="scard"><h2>In the case today</h2><p>Tap when something sells out. Your menu and the treat's sticker change straight away.</p>
-      ${CASE.map(([id,n,w])=>`<div class="srw"><div><b>${n}</b><small>${w}</small></div><button type="button" class="tg2 ${S.sold[id]?'out':''}" data-sold="${id}">${S.sold[id]?'Sold out':'In the case'}</button></div>`).join('')}
-      <button type="button" class="btn soft newday" id="snewday">New day: put everything back in the case</button></div>`;
+      ${caseOf(S).map(([id,n,w])=>`<div class="srw"><div><b>${esc(n)}</b><small>${w}</small></div><button type="button" class="tg2 ${S.sold[id]?'out':''}" data-sold="${id}">${S.sold[id]?'Sold out':'In the case'}</button></div>`).join('')}
+      <button type="button" class="btn soft newday" id="snewday">New day: put everything back in the case</button></div>
+    <div class="scard" id="smenu"><h2>Menu items</h2><p>Rename a treat, change its description or price, move it to another day, or add something new. The menu on your website changes as soon as you save.</p>
+      ${menuNow(S).map(m=>mEdit===m.id?medit(m):`<div class="srw mrow${m.h?' mhid':''}"><div><b>${esc(m.n)}</b><small>${esc(m.c)}${m.price?' · '+esc(m.price):''}${m.h?' · Hidden':''}</small></div><button type="button" class="medb" data-mact="edit" data-mid="${esc(m.id)}">Edit</button></div>`).join('')}
+      ${mEdit==='new'?medit({id:'',n:'',d:'',c:'Every day',price:''}):`<button type="button" class="btn madd" data-mact="add">Add a menu item</button>`}
+      <button type="button" class="mreset" data-mact="reset">${mArm==='reset'?'Tap again to put the original menu back':'Put the original menu back'}</button></div>`;
   if(keepFocus){const i=$('ssay');i.focus();i.setSelectionRange(i.value.length,i.value.length)}
   sScale()};
 setTimeout(sBadge,0);

@@ -1,6 +1,6 @@
 /* ButterKreme Queen website behaviour.
    Shares a small data store with the owner panel (/owner):
-   localStorage "bkq-site" = {sold:{id:true}, special:"", doughnut:false, closed:false} */
+   localStorage "bkq-site" = {sold:{id:true}, special:"", doughnut:false, closed:false, menu?:[{id,n,d,c,price,h}]} */
 (()=>{
 const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -132,7 +132,7 @@ const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-
 
 /* ---------- menu ---------- */
 const ART={cinnamon:'assets/img/cinnamon.webp',slice:'assets/img/slice.webp',chewies:'assets/img/chewies.webp',biscuit:'assets/img/biscuit.webp'};
-const MENU=[
+const MDEF=[
  {id:'cinnamon',n:'Cinnamon buns',c:'Every day',d:'Iced, soft and gone early.',art:'cinnamon'},
  {id:'slices',n:'Cake slices',c:'Every day',d:'Layer cakes sold by the slice. The flavor changes, so check Instagram.',art:'slice'},
  {id:'chewies',n:'Chewies',c:'Every day',d:'Charleston and red velvet. Chewy, golden, a regulars favorite.',art:'chewies'},
@@ -149,17 +149,26 @@ const MENU=[
  {id:'custom',n:'Custom cakes',c:'Cakes and catering',d:'Two weeks notice. No character cakes.',price:'from $150',href:'/order',art:'slice',ahead:1},
  {id:'catering',n:'Catering trays',c:'Cakes and catering',d:'Selections and rates by email.',price:'from $500',href:'#catering',ahead:1},
  {id:'holiday',n:'Holiday menus',c:'Cakes and catering',d:"Posted at least two weeks before Mother’s Day, Father’s Day, Thanksgiving and Christmas.",ahead:1}];
-const CATS=['All','Every day','Fridays','Saturdays','Now and then','Cakes and catering'];let cat='All',q='';
-const mStatus=m=>{const{d}=now(),open=!S.closed&&HRS(d);if(m.price)return{t:m.price,k:'price'};if(open&&S.sold[m.id])return{t:'Sold out today',k:'out'};
-  if(m.dough)return S.doughnut&&open?{t:'Today',k:''}:{t:'Watch socials',k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};
+/* the owner can rename, re-describe, move, price, hide, add or remove menu items from the dashboard */
+const SECS=['Every day','Fridays','Saturdays','Now and then','Cakes and catering'];
+const menuFrom=st=>{if(!Array.isArray(st.menu))return MDEF;return st.menu.filter(x=>x&&x.id&&x.n&&!x.h).map(x=>{const b=MDEF.find(m=>m.id===x.id)||{},c=SECS.includes(x.c)?x.c:'Every day',m={...b,id:String(x.id),n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),c};
+  if(x.price!==undefined)m.price=String(x.price).slice(0,24);if(!m.price)delete m.price;
+  delete m.day;if(c==='Fridays')m.day=5;if(c==='Saturdays')m.day=6;
+  if(c==='Cakes and catering')m.ahead=1;else delete m.ahead;
+  delete m.nt;if(c==='Now and then'){if(!b.dough)m.nt=1}else delete m.dough;
+  return m})};
+let MENU=menuFrom(S);
+const CATS=['All',...SECS];let cat='All',q='';
+const mStatus=m=>{const{d}=now(),open=!S.closed&&HRS(d);if(m.price&&m.ahead)return{t:m.price,k:'price'};if(open&&S.sold[m.id])return{t:'Sold out today',k:'out'};
+  if(m.nt)return{t:'Now and then',k:''};if(m.dough)return S.doughnut&&open?{t:'Today',k:''}:{t:'Watch socials',k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};
   if(!open)return{t:m.day?(m.day===5?'Fridays':'Saturdays'):'Wed to Sat',k:''};if(m.day)return d===m.day?{t:'Today',k:''}:{t:m.day===5?'Fridays':'Saturdays',k:''};return{t:'Today',k:''}};
 const target=()=>{const{d}=now();return !S.closed&&HRS(d)?{d,today:true}:{d:nextOpen(d),today:false}};
-const avail=m=>{const T=target();if(m.ahead)return false;if(T.today&&S.sold[m.id])return false;if(m.dough)return T.today&&S.doughnut;if(m.day)return T.d===m.day;return true};
+const avail=m=>{const T=target();if(m.ahead||m.nt)return false;if(T.today&&S.sold[m.id])return false;if(m.dough)return T.today&&S.doughnut;if(m.day)return T.d===m.day;return true};
 $('cats').innerHTML=CATS.map(c=>`<button type="button" role="tab" aria-selected="${c===cat}" data-cat="${c}">${c}</button>`).join('');
 const drawMenu=()=>{const T=target(),o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
   const list=MENU.filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d).toLowerCase().includes(q)));const groups=CATS.slice(1).filter(g=>list.some(m=>m.c===g));
   $('mlist').innerHTML=list.length?groups.map(g=>`<h3 class="mgrp">${g}</h3>`+list.filter(m=>m.c===g).map(m=>{const s=mStatus(m),inn=avail(m);
-    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${m.n}</a>`:m.n}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}${inn&&s.k!=='price'?' ok':''}">${s.t}</span><p>${m.d}</p></div>`}).join('')).join('')
+    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.price&&!m.ahead?` <span class="mprice">${esc(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}${inn&&s.k!=='price'?' ok':''}">${s.t}</span>${m.d?`<p>${esc(m.d)}</p>`:''}</div>`}).join('')).join('')
     :`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`};
 /* a sliding ink pill marks the chosen section */
 const cats=$('cats'),ind=document.createElement('i');ind.className='ind still';ind.setAttribute('aria-hidden','true');cats.prepend(ind);cats.classList.add('has-ind');
@@ -230,7 +239,7 @@ const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from the owner panel ---------- */
-const refresh=()=>{S=store();paintStatus();paintCase();drawMenu();paintHours()};
+const refresh=()=>{S=store();MENU=menuFrom(S);paintStatus();paintCase();drawMenu();paintHours()};
 addEventListener('storage',e=>{if(e.key===KEY){refresh();$$('.row').forEach(r=>r.classList.add('flash'))}});
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.bkq==='refresh')refresh()});
 refresh();setInterval(paintStatus,60000);

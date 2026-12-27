@@ -285,6 +285,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .row:hover{background:rgba(253,243,214,.7)}
 .row h4{margin:0;font-size:clamp(21px,2vw,28px);font-weight:800;line-height:1.1;transition:transform .45s var(--ez)}
 .row:hover h4{transform:translateX(5px)}
+.row h4 .mprice{margin-left:.35em;font:600 .62em/1 var(--sans);letter-spacing:0;color:var(--rasp);vertical-align:.12em;white-space:nowrap}
 .row h4 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.15em;text-decoration-color:rgba(58,29,36,.4);transition:text-decoration-color .25s}
 .row h4 a:hover{text-decoration-color:currentColor}
 .row p{grid-column:1/-1;margin:-4px 0 0;font-size:15px;color:#5a3e45;max-width:70ch}
