@@ -162,12 +162,12 @@ const caterRow=()=>{const p=MENU.filter(m=>m.c==='Catering');return p.length?[{i
 /* ---------- visit: hours with today ---------- */
 const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
 
-/* ---------- scroll: header, active section, catering photo drifts ---------- */
+/* ---------- scroll: header, active section, the hero cake turns a little ---------- */
 const secs=['bakes','preorder','menu','mini','catering','visit'].map(id=>$(id));
-const band=document.querySelector('.cater-band img');let ticking=false;
+let ticking=false;
 const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y>24);
   let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
-  if(!RM){scrollAng=Math.min(y,innerHeight*1.2)*.09;if(band){const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height)/(innerHeight+r.height);band.style.transform=`translate3d(0,${((p-.5)*14).toFixed(2)}%,0)`}}}};
+  if(!RM)scrollAng=Math.min(y,innerHeight*1.2)*.09};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from Jackie's dashboard ---------- */

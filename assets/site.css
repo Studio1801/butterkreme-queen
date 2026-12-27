@@ -307,11 +307,8 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .cakes-body .intro{margin-top:28px;max-width:38ch}
 
 /* ---------- catering ---------- */
-/* the Catering link lands on the menu itself, just under the photo strip */
-.cater{background:var(--rose-2);scroll-margin-top:calc(-1*clamp(150px,24svh,250px))}
-.cater-band{height:clamp(150px,24svh,250px);overflow:hidden;position:relative}
-.cater-band img{width:100%;height:150%;object-fit:cover;position:absolute;left:0;top:-25%;will-change:transform}
-.cater-body{display:grid;justify-items:center;text-align:center;padding:clamp(40px,4.4vw,64px) var(--gut) clamp(44px,4.6vw,68px)}
+.cater{background:var(--rose-2)}
+.cater-body{display:grid;justify-items:center;text-align:center;padding:clamp(48px,4.6vw,68px) var(--gut) clamp(48px,4.6vw,68px)}
 .cater-body .h-xl{font-size:clamp(48px,5.4vw,84px)}
 .cater-body .intro{margin-top:14px;max-width:none}
 /* five platters side by side; as many columns as there are platters, up to five */
