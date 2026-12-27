@@ -1,0 +1,105 @@
+/* ButterKreme Queen: the shop. One place for the menu, the pre-order rules, days off and orders.
+   The website, the pre-order page and Jackie's dashboard all read and write through this file, so when Square is
+   connected only this file changes. Until then everything is kept in this browser:
+     bkq-shop-v1    { items:[…], off:{ "2026-12-31":1 }, today:{ date, sold:{id:1}, special, doughnut, closed } }
+     bkq-orders-v1  [ { id, day, slot, name, phone, who, items:[{id,n,q,p}], st:"new"|"ready"|"done"|"off", at, sample } ]
+   "today" switches carry a date, so they clear themselves overnight. */
+window.BKQ=(()=>{
+const KS='bkq-shop-v1',KO='bkq-orders-v1';
+const SECS=['Every day','Mini cakes','Fridays','Saturdays','Now and then','Catering'];
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const HRS=d=>d===6?[10,17]:d>=3&&d<=5?[11,18]:null;
+
+/* notice = days ahead, max = most to bake in a day (0 = no limit).
+   Only the cinnamon bun notice is from Jackie. The other numbers and every price are samples until she sets them. */
+const I=(id,n,c,d,price,notice,max,art,x)=>({id,n,c,d,price,notice,max,art,pre:1,...x});
+const DEF=[
+ I('cinnamon','Cinnamon buns','Every day','Iced, soft and gone early.',4.5,2,48,'top-bun'),
+ I('chewies','Chewies','Every day','Charleston and red velvet. Chewy, golden, a regulars favorite.',3.5,1,36,'top-chewie'),
+ I('brownies','Brownies','Every day','Fudgy squares from small batches.',3.5,1,36,'top-brownie'),
+ I('cookies','Cookies','Every day','Flavors rotate through the week.',2.5,1,48,'top-cookie'),
+ I('slices','Cake slices','Every day','Layer cakes sold by the slice. The flavor changes, so check Instagram.',7,0,0,'',{pre:0}),
+ I('pound','Pound cakes','Every day','Classic and buttery.',24,2,6,'top-pound',{big:1}),
+ I('pudding','Bread pudding','Every day','Warm, rich comfort.',6,1,16,'top-pudding'),
+ I('cheesecake','Cheesecakes','Every day','Creamy, whole or by the slice.',32,2,4,'top-cheesecake',{big:1}),
+ I('mini-redvelvet','Red velvet','Mini cakes','Cream cheese frosting and red velvet crumbs.',28,2,6,'mini-redvelvet',{big:1}),
+ I('mini-carrot','Carrot','Mini cakes','Cream cheese frosting, pecans and a little cinnamon.',28,2,6,'mini-carrot',{big:1}),
+ I('mini-german','German chocolate','Mini cakes','Coconut pecan frosting with a chocolate border.',28,2,6,'mini-german',{big:1}),
+ I('mini-vanilla','Vanilla','Mini cakes','Vanilla buttercream, inside and out.',28,2,6,'mini-vanilla',{big:1}),
+ I('focaccia','Focaccia','Fridays','Fridays and some Saturdays. Toppings change weekly.',9,1,12,'top-focaccia'),
+ I('lunch','Sandwiches and lunch specials','Fridays','Made to order and changing weekly, so expect a short wait. The daily menu goes up on social media.',12,0,0,'',{pre:0}),
+ I('sticky','Sticky buns','Saturdays','Saturdays only, unless a special takes their place.',5,2,24,'top-sticky'),
+ I('biscuits','Bacon jalapeño cheddar biscuits','Saturdays','Square, craggy and full of cheddar.',5,1,36,'top-biscuit'),
+ I('doughnuts','Doughnuts','Now and then','About twice a quarter, announced on Facebook, Instagram and TikTok.',3,0,0,'',{pre:0}),
+ I('catering','Catering trays','Catering','Selections and rates by email. Starts at $500.',0,0,0,'',{pre:0,href:'#catering'}),
+ I('holiday','Holiday menus','Catering','Posted at least two weeks before Mother’s Day, Father’s Day, Thanksgiving and Christmas.',0,0,0,'',{pre:0})];
+
+/* ---------- time in Irmo ---------- */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=s=>new Date(s+'T12:00');
+const now=()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',year:'numeric',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>f.find(x=>x.type===t).value;
+  const date=new Date(+g('year'),+g('month')-1,+g('day'),12);return{d:date.getDay(),h:+g('hour')+(+g('minute'))/60,date,iso:iso(date)}};
+const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
+const gap=(a,b)=>Math.round((day(b)-day(a))/864e5);
+const fmt=(s,long)=>day(s).toLocaleDateString('en-US',long?{weekday:'long',month:'long',day:'numeric'}:{weekday:'short',month:'short',day:'numeric'});
+const t12=n=>{const h=Math.floor(n),m=Math.round((n-h)*60);return(h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?' pm':' am')};
+
+/* ---------- storage ---------- */
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const raw=()=>read(KS,{});
+const num=(v,f)=>{const n=+v;return isFinite(n)&&n>=0?n:f};
+const items=()=>{const s=raw().items;return(Array.isArray(s)?s:DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),notice:Math.floor(num(x.notice,1)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big}})};
+const item=id=>items().find(x=>x.id===id);
+const off=()=>raw().off||{};
+/* the day the bakery is getting ready for: today if it is open, otherwise the next open day */
+const isOpen=s=>!!HRS(day(s).getDay())&&!off()[s];
+const nextOpen=(s,skip)=>{let d=skip?plus(s,1):s;for(let i=0;i<60;i++,d=plus(d,1))if(isOpen(d))return d;return d};
+const target=()=>nextOpen(now().iso);
+const BLANK={sold:{},special:'',doughnut:false,closed:false};
+const today=()=>{const t=raw().today,d=target();return t&&t.date===d?{...BLANK,...t}:{...BLANK,date:d}};
+/* like nextOpen, but also skips a day Jackie has switched to closed */
+const doors=(x,skip)=>{const t=today(),d=nextOpen(x,skip);return t.closed&&t.date===d?nextOpen(d,true):d};
+const saveItems=l=>write(KS,{...raw(),items:l});
+const saveToday=p=>write(KS,{...raw(),today:{...today(),...p}});
+const saveOff=o=>write(KS,{...raw(),off:o});
+const orders=()=>read(KO,[]).filter(o=>o&&o.id&&o.day);
+const saveOrders=l=>write(KO,l);
+
+/* ---------- the rules ---------- */
+const booked=(id,s)=>orders().reduce((n,o)=>o.day===s&&o.st!=='off'?n+o.items.reduce((m,i)=>m+(i.id===id?i.q:0),0):n,0);
+/* can this be picked up on this day, and if not, why? left = how many can still be ordered */
+const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:false,left:0,why});
+  if(!m||!m.pre||m.h)return no('At the counter only');
+  if(!isOpen(s)||(t.closed&&t.date===s))return no('Closed that day');
+  if(m.c==='Fridays'&&wd!==5)return no('Fridays only');
+  if(m.c==='Saturdays'&&wd!==6)return no('Saturdays only');
+  if(m.c==='Now and then'&&!(t.doughnut&&t.date===s))return no('Now and then');
+  if(t.sold[m.id]&&t.date===s)return no('Sold out that day');
+  if(gap(n.iso,s)<m.notice)return no(`Needs ${m.notice} day${m.notice>1?'s':''}’ notice`.replace('day’','day’s'));
+  if(s===n.iso&&n.h>HRS(wd)[1]-1)return no('Too late for today');
+  if(!m.max)return{ok:true,left:99};
+  const left=m.max-booked(m.id,s);return left>0?{ok:true,left}:no('Sold out that day')};
+const days=(n=12)=>{const out=[];let d=now().iso;for(let i=0;i<70&&out.length<n;i++,d=plus(d,1))if(HRS(day(d).getDay()))out.push({iso:d,open:isOpen(d)&&!(today().closed&&today().date===d)&&!(d===now().iso&&now().h>HRS(day(d).getDay())[1]-1)});return out};
+/* first day everything in {id:qty} can be ready together */
+const first=box=>{const l=Object.entries(box||{}).filter(([,q])=>q>0).map(([id,q])=>[item(id),q]);let d=now().iso;
+  for(let i=0;i<70;i++,d=plus(d,1)){if(!isOpen(d))continue;if(l.length?l.every(([m,q])=>{const c=check(m,d);return c.ok&&c.left>=q}):days(1)[0]&&d>=days(1)[0].iso)return d}return null};
+const slots=s=>{const h=HRS(day(s).getDay());if(!h)return[];const n=now(),from=s===n.iso?Math.max(h[0],Math.ceil(n.h+1)):h[0],o=[];for(let t=from;t<h[1];t++)o.push(t);return o};
+const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
+const code=()=>'BKQ-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
+const place=o=>{const l=orders(),x={...o,id:code(),st:'new',at:Date.now()};l.push(x);return saveOrders(l)?x:null};
+
+/* box in a link: ?box=cinnamon.3,mini-carrot.1 */
+const toLink=b=>Object.entries(b).filter(([,q])=>q>0).map(([k,q])=>k+'.'+q).join(',');
+const fromLink=s=>{const b={};String(s||'').split(',').forEach(p=>{const i=p.lastIndexOf('.'),id=p.slice(0,i),q=Math.min(99,parseInt(p.slice(i+1),10)||0);if(q>0&&item(id)&&item(id).pre)b[id]=(b[id]||0)+q});return b};
+/* a mini cake needs its flavor and "mini cake" when it is named away from its section */
+const name=(m,q)=>m.c==='Mini cakes'?m.n+' mini cake'+(q>1?'s':''):q===1?m.n.replace(/ies$/,'ie').replace(/([^s])s$/,'$1'):m.n;
+const low=s=>s.toLowerCase().replace('german','German');
+const src=m=>m.art?`assets/img/${m.art}.webp`:'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reset=()=>{[KS,KO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
+const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO)f(e)})};
+
+return{SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,slots,money,place,toLink,fromLink,name,low,src,esc,reset,watch};
+})();
