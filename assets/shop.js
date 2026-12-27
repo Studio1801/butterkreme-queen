@@ -1,7 +1,7 @@
 /* ButterKreme Queen: the shop. One place for the menu, the pre-order rules, days off and orders.
    The website, the pre-order page and Jackie's dashboard all read and write through this file, so when Square is
    connected only this file changes. Until then everything is kept in this browser:
-     bkq-shop-v1    { items:[…], off:{ "2026-12-31":1 }, lead:7, week:[3,4,5,6], pick:{ "2027-01-05":1 }, stock:{ "2027-01-06":{ cinnamon:24 } }, today:{ date, sold:{id:1}, special, doughnut, closed } }
+     bkq-shop-v1    { items:[…], off:{ "2026-12-31":1 }, lead:7, far:60, week:[3,4,5,6], pick:{ "2027-01-05":1 }, stock:{ "2027-01-06":{ cinnamon:24 } }, today:{ date, sold:{id:1}, special, doughnut, closed } }
      bkq-orders-v1  [ { id, day, name, phone, who, items:[{id,n,q,p}], st, at, via, note, log, sample } ]
                     st: "wait" (logged by hand, not paid) | "new" (paid, to bake) | "ready" | "done" (picked up) | "off" (canceled)
    "today" switches carry a date, so they clear themselves overnight. */
@@ -76,6 +76,8 @@ const fresh=l=>l.map(x=>({...x,notice:(DEF.find(m=>m.id===x.id)||{}).notice??nul
 const upgrade=(s,v)=>v>=3?fresh(s):fresh([...DEF.filter(x=>v<2&&(x.c==='Platters'||x.c==='Holiday specials')),...s.filter(x=>x&&x.id!=='catering').map(x=>x.id==='holiday'&&x.c==='Catering'?{...x,c:'Now and then'}:x),...DEF.filter(CAT)]);
 /* ---------- when people can pick up, and how much there is ---------- */
 const lead=()=>Math.min(60,Math.floor(num(raw().lead,7)));
+/* how far into the future people can order, in days */
+const far=()=>Math.max(1,Math.min(366,Math.floor(num(raw().far,60))));
 const week=()=>Array.isArray(raw().week)?raw().week:[3,4,5,6];
 const picks=()=>raw().pick||{},stock=()=>raw().stock||{};
 /* pre-order pickup on this day: her own choice for the day if she made one, otherwise the usual weekdays. A day off always wins */
@@ -123,16 +125,17 @@ const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:fals
   if(m.c==='Saturdays'&&wd!==6)return no('Saturdays only');
   if(m.c==='Now and then'&&!(t.doughnut&&t.date===s))return no('Now and then');
   if(t.sold[m.id]&&t.date===s)return no('Sold out that day');
+  if(gap(n.iso,s)>far())return no('Not open for orders yet');
   if(gap(n.iso,s)<m.notice)return no(`Needs ${m.notice} day${m.notice>1?'s':''}’ notice`.replace('day’','day’s'));
   if(s===n.iso&&n.h>PHRS(s)[1]-1)return no('Too late for today');
   const max=stockOf(m,s);if(max==null)return{ok:true,left:99};
   const left=max-booked(m.id,s);return left>0?{ok:true,left}:no('Sold out that day')};
 /* the days to choose from. open = pickup is on and at least one thing can be ordered for it, soon = pickup is on but it is too soon for everything */
-const days=(n=12)=>{const out=[],t=today(),nw=now(),L=items().filter(m=>m.pre&&live(m));let d=nw.iso;for(let i=0;i<120&&out.length<n;i++,d=plus(d,1)){if(!week().includes(day(d).getDay())&&!canPick(d))continue;
+const days=(n=12)=>{const out=[],t=today(),nw=now(),L=items().filter(m=>m.pre&&live(m));let d=nw.iso;for(let i=0,z=far();i<=z&&out.length<n;i++,d=plus(d,1)){if(!week().includes(day(d).getDay())&&!canPick(d))continue;
   const p=canPick(d)&&!(t.closed&&t.date===d)&&!(d===nw.iso&&nw.h>PHRS(d)[1]-1),o=p&&L.some(m=>check(m,d).ok);out.push({iso:d,open:o,soon:p&&!o})}return out};
 /* first day everything in {id:qty} can be ready together */
 const first=box=>{const l=Object.entries(box||{}).filter(([,q])=>q>0).map(([id,q])=>[item(id),q]).filter(x=>x[0]);let d=now().iso;
-  for(let i=0;i<120;i++,d=plus(d,1)){if(!canPick(d))continue;if(l.length?l.every(([m,q])=>{const c=check(m,d);return c.ok&&c.left>=q}):days(1)[0]&&d>=days(1)[0].iso)return d}return null};
+  for(let i=0,z=far();i<=z;i++,d=plus(d,1)){if(!canPick(d))continue;if(l.length?l.every(([m,q])=>{const c=check(m,d);return c.ok&&c.left>=q}):days(1)[0]&&d>=days(1)[0].iso)return d}return null};
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
 const code=()=>'BKQ-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 const place=o=>{const l=orders(),x={st:'new',...o,id:code(),at:Date.now()};l.push(x);return saveOrders(l)?x:null};
@@ -151,5 +154,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO)f(e)})};
 
-return{lead,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();
