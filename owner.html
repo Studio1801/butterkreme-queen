@@ -538,7 +538,7 @@ const FORM={
   ${fld('eD','Description',`<textarea id="eD" rows="3" maxlength="160" placeholder="One line customers read on the menu">${esc(m.d)}</textarea>`)}
   ${fld('eP','Price',`<span class="dol"><input id="eP" inputmode="decimal" value="${typeof m.price==='number'?(m.price?m.price.toFixed(2).replace(/\.00$/,''):''):esc(m.price)}" placeholder="0" autocomplete="off"></span>`)}
   ${m.flv?fld('eF','Flavors right now',`<input id="eF" maxlength="120" value="${esc(m.fl||'')}" placeholder="Red velvet, lemon, chocolate" autocomplete="off">`,'Customers see these on your website.'):''}
-  ${m.isNew?fld('eC','Where does it go on the menu?',`<select id="eC">${[['People can pre-order it',BKQ.PRE],['Only at the bakery',SHOPS]].map(([l,S])=>`<optgroup label="${l}">${S.map(s=>`<option${s===m.c?' selected':''}>${s}</option>`).join('')}</optgroup>`).join('')}</select>`):''}</div>
+  ${m.isNew?fld('eC','Where does it go on the menu?',`<select id="eC">${BKQ.PRE.map(s=>`<option${s===m.c?' selected':''}>${s}</option>`).join('')}</select>`):''}</div>
   <p class="ask">When do you sell this?</p>
   <div class="opts" role="radiogroup" aria-label="When do you sell this?">${[['all','&#10003;','All the time','Always on your menu'],['months','&#9679;','Only some months','Like every November and December'],['dates','&#9679;','Only between two dates','Like Feb 1 to Feb 14'],['sold','&ndash;','Sold out','Customers see it, but can’t order it'],['off','&times;','Not right now','Hidden from customers']].map(([k,i,t,h])=>`<button type="button" role="radio" class="opt o-${k==='all'?'open':k==='off'||k==='sold'?'shut':'walk'}" data-wk="${k}" aria-checked="${m.w.k===k}"><i aria-hidden="true">${i}</i><span><b>${t}</b><small>${h}</small></span></button>${m.w.k!==k?'':k==='months'?`<div class="wx"><div class="mos" role="group" aria-label="Months">${BKQ.MN.map((x,n)=>`<button type="button" data-mo="${n+1}" aria-pressed="${m.w.m.includes(n+1)}" aria-label="${x}">${x.slice(0,3)}</button>`).join('')}</div><p>Tap every month you sell it. It repeats each year.</p></div>`:k==='dates'?`<div class="wx"><div class="g2"><label class="f" for="wa">First day<input type="date" id="wa" value="${m.w.a}"></label><label class="f" for="wb">Last day<input type="date" id="wb" value="${m.w.b}"></label></div><div class="prow"><div><b>Same dates every year</b></div><button type="button" class="tg" role="switch" id="wy" aria-checked="${!!m.w.y}" aria-label="Same dates every year"></button></div></div>`:''}`).join('')}</div>
   ${m.id.startsWith('x')&&!m.isNew?'<p class="ilinks"><button type="button" class="lk red" id="edel">Remove it</button></p>':''}${foot(helpW(m.w,m))}</form>`}};
@@ -570,14 +570,13 @@ const ask=(p,sel)=>{DR=null;SURE={warn:[],title:'Save this change?',...p};openPo
 
 /* ---------- Menu ---------- */
 /* the small line under an item: nothing for items that are always there */
-const SHOPS=BKQ.SECS.filter(c=>!BKQ.PRE.includes(c));
 const said=m=>{if(m.h)return['off','Not right now'];if(m.so)return['off','Sold out'];if(!m.on&&!m.when)return null;const d=nextIn(m),t=sayW(m);return!d||!BKQ.live(m)?['off',`${t}. Finished, off your website`]:[d===TODAY?'in':'out',`${t}${d===TODAY?'. On now':m.on?'':'. Starts '+md(d)}`]};
 const pic=m=>BKQ.src(m)?`<img src="${BKQ.src(m)}" alt="" width="52" height="52" loading="lazy">`:`<i class="nopic" aria-hidden="true">${esc(m.n[0])}</i>`;
 const secs=(L,row,S=BKQ.SECS)=>`<div class="mcols">${S.map(s=>{const g=L.filter(m=>m.c===s);return g.length?`<section class="scard"><h2>${s}</h2>${g.map(row).join('')}</section>`:''}).join('')}</div>`;
 const nowRow=m=>{const w=said(m);
   return`<div class="srw mitem${w&&w[0]==='off'?' mhid':''}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}${m.price?`<span class="mpr">${money(m.price)}</span>`:''}</b>${w?`<small class="sn sn-${w[0]}">${w[1]}</small>`:''}${m.d?`<small>${esc(m.d)}</small>`:''}${m.fl?`<small><b>Right now:</b> ${esc(m.fl)}</small>`:''}</div><button type="button" class="medb" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></div>`};
-const renderMenu=()=>{$('v-menu').innerHTML=mTabs('menu')+`<div class="vhead"><div><h1>Menu Items</h1><p class="sub">Tap Edit to change an item, or to choose when you sell it.</p></div><div class="ctl"><button type="button" class="btn" id="madd">Add an item</button></div></div>${secs(BKQ.items(),nowRow,BKQ.PRE)}
-  <div class="stkh"><h2>Only at the bakery</h2><p class="sub">These show on your website, but people can’t pre-order them online.</p></div>${secs(BKQ.items(),nowRow,SHOPS)}`};
+/* counter and catering items still show on the website, but are parked here until she wants to edit them too */
+const renderMenu=()=>{$('v-menu').innerHTML=mTabs('menu')+`<div class="vhead"><div><h1>Menu Items</h1><p class="sub">Tap Edit to change an item, or to choose when you sell it.</p></div><div class="ctl"><button type="button" class="btn" id="madd">Add an item</button></div></div>${secs(BKQ.items(),nowRow,BKQ.PRE)}`};
 const fld=(id,l,inp,h='')=>`<label class="prow col" for="${id}"><b>${l}</b>${inp}${h?`<small>${h}</small>`:''}</label>`;
 
 /* ---------- Website: what customers see today ---------- */
