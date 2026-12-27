@@ -14,6 +14,8 @@ Before launch: a login for `/owner`, a database, Square, real photos, real revie
 
 The earlier version with custom cake orders is kept on the branch `custom-cakes-archive`.
 
-All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item (`/order?for=cinnamon`) or put catering first (`/order?show=catering`).
+All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item: `/order?for=cinnamon`. There are no pickup times: people come any time the bakery is open that day.
+
+Catering is shown on the homepage and ordered by call or text. An online version (flavors, a week's notice) was built in commit f1fee50 and taken out for now.
 
 Preview link that never changes: https://butterkreme-queen-git-preorders-studio1801.vercel.app (always the newest push to `preorders`).

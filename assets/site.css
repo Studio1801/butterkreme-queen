@@ -329,8 +329,10 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .cadds ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px}
 .cadds li{display:flex;align-items:center;gap:12px;text-align:left;font-size:15.5px;font-weight:600;line-height:1.3}
 .cadds small{display:block;font-size:14px;font-weight:500;color:var(--ink-2)}.cadds b{color:var(--rasp);font-size:18px}
-.cater-body .btn-lg{margin-top:28px;height:58px}
-.cater-body .fine{margin-top:14px;max-width:none;font-size:15px;color:var(--ink-2)}.cater-body .fine a{white-space:nowrap}
+.cater-body .acts{justify-content:center;gap:12px;margin-top:28px}.cater-body .btn-lg{margin:0;height:58px}
+.btn-out{background:transparent;color:var(--ganache);box-shadow:inset 0 0 0 1.5px var(--ganache)}
+@media (hover:hover){.btn-out:hover{background:var(--ganache);color:var(--sugar);box-shadow:var(--lift-2)}}
+.cater-body .fine{margin-top:14px;max-width:none;font-size:15px;color:var(--ink-2)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .fields label{display:grid;gap:8px;font-size:14px;font-weight:600}
 .fields input{transition:border-color .25s var(--ez),box-shadow .25s var(--ez),background-color .25s}
