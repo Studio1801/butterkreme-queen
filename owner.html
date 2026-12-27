@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order book, ButterKreme Queen</title>
+<title>Dashboard, ButterKreme Queen</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.png">
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,58 +48,17 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:"board needs" "board side";gap:20px;align-items:start}
 .board{grid-area:board;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.needs{grid-area:needs}.side{grid-area:side;display:grid;gap:16px}
 .day{background:var(--rail);border-radius:18px;padding:12px 10px 14px;min-height:440px;display:flex;flex-direction:column;gap:10px}
 .day.shut{background:#f7f1f2}
-.dh{padding:0 4px}
-.dh h3{font:22px/1.1 Figtree,system-ui,sans-serif;font-weight:400;margin:0}
-.dh p{margin:2px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;color:var(--soft);font-size:14px}
 .lk{background:none;border:0;padding:0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:28px}
 .note{margin:4px;color:var(--soft);font-size:14px}
-.slip{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;border:0;border-radius:14px;padding:12px;background:var(--paper);box-shadow:0 1px 2px rgba(61,33,38,.08),0 8px 18px -14px rgba(61,33,38,.45);transition:transform .15s}
-.slip:hover{transform:translateY(-2px)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nm{font-weight:600;font-size:15px;margin-top:4px}
-.sp{font-size:14px;color:var(--soft)}
 .st{font-size:13px;margin-top:4px;flex-wrap:wrap}
-.who{color:var(--soft)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--ink)}
 .s-new{--sc:var(--c-new)}.s-invoiced{--sc:var(--c-inv)}.s-paid{--sc:var(--c-paid)}.s-done{--sc:var(--c-done)}
-.stl{color:var(--sc);font-weight:600}.stl .dot{background:var(--sc)}
-.s-done.slip{opacity:.6}.slip.dim{opacity:.28}
-.trk{display:flex;gap:3px;margin-top:8px}.trk i{flex:1;height:4px;border-radius:2px;background:var(--line)}.trk i.on{background:var(--sc)}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 16px}
-.fs{position:relative;background:var(--rail);border:0;border-radius:14px;padding:10px 14px;text-align:left;display:grid;gap:1px;min-height:44px;--sc:var(--c-new)}
-.fs.s-invoiced{--sc:var(--c-inv)}.fs.s-paid{--sc:var(--c-paid)}.fs.s-done{--sc:var(--c-done)}
-.fs b{font:28px/1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--sc)}
-.fs span{font-weight:600;font-size:15px}.fs small{color:var(--soft);font-size:13px}
-.fs:not(:last-child)::after{content:"\203A";position:absolute;right:-12px;top:50%;transform:translateY(-52%);color:var(--mute);font-size:24px;line-height:1}
-.fs[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--sc)}
-.dh .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.fnote{margin:-6px 0 14px;font-size:13px;color:var(--soft)}
-.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}
-.big div{font-size:12px;line-height:1.25;color:var(--mute);font-weight:600}.big div i{display:block;height:5px;border-radius:3px;background:var(--line);margin-bottom:5px}
-.big div.on{color:var(--soft)}.big div.on i{background:var(--c-x)}.big div.cur{color:var(--ink)}
-.land{animation:land .7s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes land{from{transform:translateY(-40px) scale(.96);opacity:0}}
 .panel{background:var(--rail);border-radius:18px;padding:16px}
 .panel h2,h2.h{font:20px/1.15 Figtree,system-ui,sans-serif;font-weight:400;margin:0 0 10px}
 .panel h2 small,h2.h small{font:14px Figtree,sans-serif;color:var(--soft);margin-left:6px}
-.ng{margin-top:12px;background:#fff;border-radius:14px;padding:4px 12px}
-.ng h3{font-size:13px;font-weight:700;color:var(--sc);margin:8px 0 0}
-.nr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ng h3+.nr{border-top:0}
-.nm2{flex:1;display:grid;text-align:left;background:none;border:0;padding:0;min-height:40px}
-.nm2 b{font-weight:600;font-size:15px}.nm2:hover b{text-decoration:underline}
-.nm2 b em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--cherry);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
-.nm2 span.hotd{color:var(--cherry);font-weight:600}
-.nm2 span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qa{flex:none;border:0;border-radius:999px;background:var(--sc);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;min-height:36px}
-.qa:hover{filter:brightness(1.08)}
-.nx{background:none;border:0;text-align:left;padding:6px 0;font-size:14px;color:var(--soft);font-weight:600;min-height:36px}.nx:hover{color:var(--ink)}
-.sw{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(61,33,38,.25);vertical-align:-2px;margin-right:5px}
-.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#fff;margin:4px 0 10px}
-.bar i{display:block}
 .mr{display:flex;justify-content:space-between;font-size:15px;padding:2px 0}
 .mr b{font-variant-numeric:tabular-nums}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
@@ -117,17 +76,11 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .cell.closed{background:repeating-linear-gradient(135deg,#f6eaed 0 7px,#fcf7f4 7px 14px);color:var(--soft)}
 .cell.closed .ch b{color:var(--soft)}
 .cell.off .ch b,.cell.past .ch b{color:var(--mute)}
-.cell.past{opacity:.8}.cell.past:has(.cn){background:#fcf7f8}.cell.off:hover,.cell.past:hover{background:#fcf7f8}
-.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dots i.s-new{background:var(--c-new)}.dots i.s-invoiced{background:var(--c-inv)}.dots i.s-paid{background:var(--c-paid)}.dots i.s-done{background:var(--c-done)}
-.cns{display:grid;gap:1px}
-.cn{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cn i{width:6px;height:6px;border-radius:50%;background:var(--sc);flex:none}.cn.more{color:var(--soft);font-weight:500}
-.cell.past .cn{color:var(--soft);font-weight:500}
+.cell.past{opacity:.8}.cell.off:hover,.cell.past:hover{background:#fcf7f8}
 .cnote{margin-top:auto;font-size:12px;color:var(--soft);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px;color:var(--soft)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:7px}
-.lg-open{background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.25)}.lg-shut{background:repeating-linear-gradient(135deg,#ecd6db 0 3px,#fcf7f4 3px 6px)}.legend i.lg-dot{width:9px;height:9px;border-radius:50%;background:var(--c-paid);vertical-align:0}
+.lg-open{background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.25)}.lg-shut{background:repeating-linear-gradient(135deg,#ecd6db 0 3px,#fcf7f4 3px 6px)}
 .mfig{display:flex;flex-wrap:wrap;gap:8px 40px;margin:-4px 0 22px}
 .mfig b{display:block;font:30px/1.05 Figtree,system-ui,sans-serif;font-weight:400}.mfig span{font-size:13px;color:var(--soft)}
 .cside{display:grid;gap:14px}
@@ -148,17 +101,10 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.3);transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .tg[aria-checked=true]{background:var(--c-paid)}.tg[aria-checked=true]::after{transform:translateX(22px)}
 .step.sm b{font-size:22px}.step.sm button{width:36px;height:36px}
-.por{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:48px}
-.mini+.por{border-top:0}.por b{display:block;font-weight:600;font-size:15px}.por small{font-size:13px;color:var(--soft)}.por .stl{font-size:13px;white-space:nowrap}.por:hover b{text-decoration:underline}
-.btn.wide{width:100%;margin-top:12px}
-@media(max-width:700px){.cell{min-height:72px;padding:6px;gap:4px}.cns,.cnote,.ch em{display:none}.ch b{font-size:15px;min-width:24px;height:24px}.dots i{width:7px;height:7px}.cal{gap:4px}.prow:not(.col){flex-wrap:wrap}}
+@media(max-width:700px){.cell{min-height:72px;padding:6px;gap:4px}.cnote,.ch em{display:none}.ch b{font-size:15px;min-width:24px;height:24px}.cal{gap:4px}.prow:not(.col){flex-wrap:wrap}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
 .step{display:flex;align-items:center;gap:10px}
 .step b{font:28px Figtree,system-ui,sans-serif;font-weight:400;min-width:1.2em;text-align:center}
-.filters{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0}
-.filters button{background:none;border:0;padding:6px 0;min-height:40px;color:var(--soft);font-weight:600;border-bottom:2px solid transparent}
-.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.search{width:min(100%,360px);font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:#fff}
 table.t{width:100%;border-collapse:collapse;font-size:15px}
 .t th{text-align:left;font-weight:600;color:var(--soft);font-size:14px;padding:8px 10px;border-bottom:1px solid var(--line)}
 .t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -166,239 +112,69 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .t tr[data-open]:hover td{background:var(--rail)}
 .t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .t td.nw{white-space:nowrap}
-.hi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
 .f{display:grid;gap:4px;font-size:14px;color:var(--soft);margin-bottom:10px}
 .f input,.f select,.f textarea{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);width:100%}
 .f textarea{min-height:90px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .err{color:var(--cherry);font-weight:600}
-.sum{position:sticky;top:16px;background:var(--rail);border-radius:20px;padding:20px}
-.sum h3{font:22px Figtree,system-ui,sans-serif;font-weight:400;margin:0 0 8px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
 .foot button{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px}
-#scrim{position:fixed;inset:0;background:rgba(61,33,38,.25);opacity:0;pointer-events:none;transition:opacity .2s}
-#scrim.on{opacity:1;pointer-events:auto}
-#drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;overflow-y:auto;padding:20px 22px 32px;transform:translateX(105%);transition:transform .25s ease;box-shadow:-10px 0 30px -12px rgba(61,33,38,.4)}
-#drawer.on{transform:none}
-.dtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.dtop h2{font:30px/1.05 Figtree,system-ui,sans-serif;font-weight:400;margin:0}
 .x{width:44px;height:44px;border:0;border-radius:50%;background:var(--rail2);font-size:22px;flex:none}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-#drawer h4{font:18px Figtree,system-ui,sans-serif;font-weight:400;margin:22px 0 6px}
-.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
-.kv>span:first-child{color:var(--soft);flex:none}
-.kv>span:last-child{text-align:right;font-weight:500}
-.kv input{font-size:16px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff}
 .price{width:100%;border-collapse:collapse;font-size:15px}
 .price td{padding:5px 0;border-top:1px solid var(--line)}
 .price td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.price tr.tt td{font-weight:700;font-size:17px}
 .back{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;min-height:44px;padding:0;margin-top:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;max-width:min(92vw,480px);font-size:15px;transition:transform .25s,visibility 0s .25s;visibility:hidden;z-index:70}
 #toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .25s}
 #toast button{background:none;border:0;color:#fff;font-weight:600;text-decoration:underline;min-height:36px}
-.vl{font-size:13px;color:var(--soft);white-space:nowrap}
-#dayv{background:var(--rail);border-radius:24px;padding:20px}
-.dz{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
-.dzh{font-size:13px;font-weight:700;color:var(--soft);margin:2px 0 8px 4px}.dzh~.dzh{margin-top:18px}
-.tk{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:18px;background:#fff;border-radius:18px;padding:18px 20px;margin-bottom:10px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 10px 24px -20px rgba(61,33,38,.5)}
-.tk.s-done{opacity:.55}
-.tk-t b{display:block;font:26px/1 Figtree,system-ui,sans-serif;font-weight:400}
-.tk-t small{display:block;color:var(--soft);font-size:13px;margin-top:8px;line-height:1.3}
-.tk-n{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;background:none;border:0;padding:0;text-align:left;min-height:32px}
-.tk-n b{font-size:19px;font-weight:600}.tk-n:hover b{text-decoration:underline}.tk-n .stl{font-size:13px}
-.tk-w{margin:2px 0 0;font-size:15px}
-.tk-no{margin:8px 0 0;font-size:14px;color:var(--soft);font-style:italic}
-.tk-a{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.tk-a .amt{font-size:19px}
-.otools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin:8px 0 12px}.otools .filters{margin:0}
-.dsel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);font-weight:600}.dsel select{font-size:15px;min-height:40px;border:0;border-radius:12px;background:var(--rail);padding:6px 10px;font-weight:600}
-.xl{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff}
-.xt{border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
-.xt th,.xt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 10px;white-space:nowrap;text-align:left;vertical-align:middle}
-.xt thead th{position:sticky;top:0;z-index:2;background:var(--rail);padding:0}
-.xt thead th button{width:100%;text-align:inherit;background:none;border:0;padding:9px 10px;font-weight:700;font-size:13px;color:var(--soft);min-height:38px;white-space:nowrap}.xt thead th button:hover{color:var(--ink)}
-.xt .rn{position:sticky;left:0;z-index:1;background:#fcf7f4;color:var(--mute);text-align:center;font-size:12px;min-width:38px;padding:7px 6px}.xt thead .rn{z-index:3;background:var(--rail2);color:var(--soft)}
-.xt .n{text-align:right}.xt thead th.n button{text-align:right}
-.xt tbody tr{cursor:pointer}.xt tbody tr:hover td{background:#fdf4f6}.xt tbody tr:hover td.rn{background:var(--rail2)}
-.xt tbody tr:focus-visible td{background:#fbe7eb}
-.xt .c-name b{font-weight:600}.xt a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--mute)}.xt a:hover{color:var(--cherry)}
-.xt .c-text{font:20px/1 Caveat,cursive;font-weight:600}.xt .c-addons{max-width:240px;overflow:hidden;text-overflow:ellipsis}
-.xt .c-colors .sw{width:13px;height:13px;margin:0 2px 0 0}
-.xt .mu,.mu{color:var(--mute)}
-.xt tfoot td{position:sticky;bottom:0;background:var(--rail);border-bottom:0;font-size:14px}
-.hk{margin:0;font-weight:700;font-size:14px;color:var(--cherry)}
 .hits{display:flex;flex-wrap:wrap;gap:4px 14px}
 .prow input{font-size:16px;border:0;border-radius:12px;padding:10px 12px;background:#fff;min-height:44px;width:100%}
 .step button:disabled{opacity:.35;cursor:default}
 .pfoot{position:sticky;bottom:-24px;display:flex;align-items:center;gap:14px;background:#fff;margin:14px -24px -24px;padding:14px 24px 20px;border-top:1px solid var(--line)}
 .pfoot>div{flex:1}.pfoot span{display:block;font-size:13px;color:var(--soft)}.pfoot b{font:26px/1 Figtree,system-ui,sans-serif;font-weight:400}
-.pbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
-.dk{color:var(--soft);font-size:14px}.dv{text-align:right;font-weight:600}.dv.big{font:24px Figtree,system-ui,sans-serif;font-weight:400}.dv s{color:var(--mute);font-size:16px}
 @media(max-width:900px){.hits{grid-column:2/-1;grid-row:2}}
-.ringa{animation:ring 1.2s cubic-bezier(.22,1,.36,1)}@keyframes ring{from{stroke-dasharray:0 400}}
-.sent{font-size:13px;font-weight:600;color:var(--c-paid);white-space:nowrap}
-.rdy{color:var(--c-paid);font-weight:700}
+@keyframes ring{from{stroke-dasharray:0 400}}
 .prow a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
-.fhero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin:8px 0 16px}
-.fh-l{position:relative;background:var(--ink);color:#fff;border-radius:28px;padding:24px 30px 20px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(61,33,38,.9)}
-.fh-l .hk{color:#f6b7c6;margin-top:18px}.fh-l .sub{color:#f3d3da;margin:4px 0 0}
-.mtabs{display:flex;flex-wrap:wrap;gap:4px}.mtabs button{border:0;background:rgba(255,255,255,.1);color:#f9dbe2;border-radius:999px;padding:6px 14px;min-height:36px;font-weight:600;font-size:14px;transition:background .15s}
-.mtabs button:hover{background:rgba(255,255,255,.2)}.mtabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.fbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}.fbig b{font:clamp(54px,7vw,92px)/1 Figtree,system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.dlt{font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px}.dlt.up{background:#d8f0e3;color:#1f6b45}.dlt.dn{background:#fde2e6;color:#a3102f}
-.goal{background:#fff;border-radius:28px;padding:22px 24px;box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -40px rgba(61,33,38,.5);display:flex;flex-direction:column}
-.gring{position:relative;width:150px;height:150px;margin:6px auto 4px}.gring svg{width:150px;height:150px}.gring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.gring b{font:34px/1 Figtree,system-ui,sans-serif;font-weight:400}.gring span{font-size:12px;color:var(--soft)}
-.gmsg{text-align:center;font-size:14px;color:var(--soft);margin:8px 0 12px}.gmsg b{color:var(--ink)}
-.gstats{display:grid;gap:2px;margin:0 0 14px}.gstats div{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}.gstats span{color:var(--soft)}
-.gset{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:14px}.gset button{width:36px;height:36px;border:0;border-radius:50%;background:var(--rail2);font-size:18px}
-.ftiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:26px}
-.ft{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 14px 28px -24px rgba(61,33,38,.6);transition:transform .2s cubic-bezier(.22,1,.36,1)}.ft:hover{transform:translateY(-2px)}
-.ft span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--soft)}.ft span i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
-.ft b{display:block;font:28px/1.1 Figtree,system-ui,sans-serif;font-weight:400;margin:6px 0 2px;font-variant-numeric:tabular-nums}.ft small{font-size:12.5px;color:var(--soft)}
-.fchart{background:#fff;border-radius:28px;padding:22px 24px;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:16px}
-.fch-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;margin-bottom:10px}.fch-h .h{margin:0}.fch-h .sub{margin:2px 0 0;font-size:14px}
-.lgd{display:flex;gap:16px;font-size:13px;color:var(--soft)}.lgd i,.ftip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-i.bp{background:var(--ink)}i.bu{background:#f2bfca}
-.fch-b{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
-.svgw{position:relative}.wsvg{width:100%;height:auto;display:block;overflow:visible}
-.wsvg .gl{stroke:var(--line);stroke-width:1}.wsvg .ax{font:12px Figtree,sans-serif;fill:var(--soft)}.wsvg .vl{font:600 13px Figtree,sans-serif;fill:var(--ink)}
-.wsvg path.bp{fill:var(--ink)}.wsvg path.bu{fill:#f2bfca}.wsvg .wk{transition:opacity .2s}.wsvg .wk.dim{opacity:.32}.wsvg .wk:hover{opacity:1}
-.wsvg .wk.sel path.bp{fill:var(--cherry)}.wsvg [data-wk]{cursor:pointer;outline:none}.wsvg .wk.sel text.ax{fill:var(--ink);font-weight:700}
-.ftip{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;display:grid;gap:2px;pointer-events:none;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}.ftip small{color:#f3c2cd}.ftip i.bp{background:#fff}
-.wkd{background:var(--rail);border-radius:20px;padding:16px;max-height:330px;overflow:auto}.wkd .hk{margin:0}.wkt{display:block;font:32px/1.1 Figtree,system-ui,sans-serif;font-weight:400}
-.wko{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:#fff;border-radius:12px;padding:8px 10px;margin-top:6px}.wko b{display:block;font-size:14px;font-weight:600}.wko small{font-size:12px;color:var(--soft)}.wko .stl{font-size:13px}
-.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.fcard{background:#fff;border-radius:28px;padding:22px 24px;box-shadow:inset 0 0 0 1px var(--line)}
-.seg2{display:flex;background:var(--rail);border-radius:999px;padding:3px}.seg2 button{border:0;background:none;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--soft);min-height:32px}.seg2 button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(61,33,38,.15)}
-.hb2{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.6em;align-items:center;gap:10px;font-size:14px;padding:5px 0}
-.hb2 i{height:12px;border-radius:6px;background:var(--rail);overflow:hidden}.hb2 em{display:block;height:100%;border-radius:6px;background:var(--ink);transition:width .5s cubic-bezier(.22,1,.36,1)}
-.hb2.top em{background:var(--cherry)}.hb2 b{text-align:right;font-variant-numeric:tabular-nums}
-.dws{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:120px;align-items:end}
-.dws div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;color:var(--soft)}.dws i{width:70%;border-radius:8px 8px 3px 3px;background:var(--cherry)}.dws b{color:var(--ink);font-size:14px}
-.wif{background:#fff}
-.wifr{display:grid;gap:10px;margin:16px 0}.wifr span{font-size:15px}.wifr b{font:24px Figtree,system-ui,sans-serif;font-weight:400;color:var(--cherry)}
-.wifr input{width:100%;accent-color:var(--cherry);height:28px}
-.wifo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wifo div{background:#fff;border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px var(--line)}.wifo b{display:block;font:30px/1.1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--c-paid)}.wifo span{font-size:13px;color:var(--soft)}
-@media(max-width:1100px){.ftiles{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.fhero,.fch-b{grid-template-columns:minmax(0,1fr)}.ftiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pace{position:relative;margin-top:18px}.psvg{width:100%;height:auto;display:block;overflow:visible}
-.parea{fill:rgba(255,255,255,.07)}.pline{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.pl1{stroke:#fff}.pl2{stroke:#f2a3b6;stroke-width:2.5}
-.pgoal{stroke:#f6d36b;stroke-width:1.5;stroke-dasharray:6 6}.pgl{font:600 13px Figtree,sans-serif;fill:#f6d36b}
-.ptoday{stroke:rgba(255,255,255,.35);stroke-width:1}.ptl{font:600 12px Figtree,sans-serif;fill:#f3c2cd}
-.pdot1{fill:#fff;stroke:var(--ink);stroke-width:2}.pdot2{fill:#f2a3b6;stroke:var(--ink);stroke-width:2}
-.pv1{font:400 20px Figtree,system-ui,sans-serif;fill:#fff}.pv2{font:600 13px Figtree,sans-serif;fill:#f2a3b6}
-.pax{font:12px Figtree,sans-serif;fill:#e3a9b6}.pcross{stroke:rgba(255,255,255,.5);stroke-width:1}.phit{cursor:crosshair}
-.ptip{position:absolute;top:4px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:12px;padding:9px 12px;font-size:13px;display:grid;gap:1px;pointer-events:none;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}.ptip small{color:var(--soft)}
-.plg{display:flex;gap:18px;font-size:13px;color:#f3c2cd;margin-top:6px}.plg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:3px}.plg i.w{background:#fff}.plg i.p{background:#f2a3b6}.plg i.g{background:#f6d36b}
-.wsvg .wk path{transform-box:fill-box;transform-origin:50% 100%}
-.fb{background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
 .br{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.br:first-of-type{border-top:0}
 .tg.sm{width:44px;height:26px;flex:none}.tg.sm::after{width:20px;height:20px}.tg.sm[aria-checked=true]::after{transform:translateX(18px)}
 .br>.tg.sm{margin-left:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .pvf{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 30px 60px -40px rgba(61,33,38,.6),inset 0 0 0 1px var(--line);overflow:hidden}
-@media(max-width:1000px){.fb{position:static;max-height:none}}
+.warn{margin-top:12px;background:#fff6e5;border-radius:16px;padding:12px 16px;font-size:14px;color:#6b4300}.warn b{display:block;color:#8a5200;margin-bottom:4px}.warn ul{margin:0;padding-left:18px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .s-review{--sc:var(--c-new)}.s-wait{--sc:#7a5ab0}
 .ph{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--rail);cursor:zoom-in}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s cubic-bezier(.22,1,.36,1)}.ph:hover img{transform:scale(1.05)}
-.callout{margin:16px 0 0;border-radius:18px;padding:14px 16px;background:#fff7e6;box-shadow:inset 0 0 0 1.5px #f0c56a}.callout b{display:block;font-size:13px;font-weight:700;color:#8a5a00;margin-bottom:4px}.callout p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
-.kv a{color:var(--ink);font-weight:600}
-/* tally */
-.tally{margin:22px 0 6px;background:var(--rail);border-radius:22px;padding:0}
-.tally summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}.tally summary::-webkit-details-marker{display:none}
-.tsum{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.tsum b{font:19px Figtree,system-ui,sans-serif;font-weight:400}.tsum span{color:var(--soft);font-size:14px}
-.chev{width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .35s cubic-bezier(.22,1,.36,1)}.tally[open] .chev{transform:rotate(-135deg)}
-.tbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;padding:0 14px 14px}
-.tcol{background:#fff;border-radius:18px;padding:14px 16px}
-.tcol h3{font-size:12.5px;font-weight:700;color:var(--soft);margin:14px 0 6px}.tcol h3:first-of-type{margin-top:6px}
-.tscope{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}.tscope button{border:0;background:var(--rail);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--soft);min-height:34px}.tscope button[aria-pressed=true]{background:var(--ink);color:#fff}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:2px}.tl li{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}.tl li:last-child{border-bottom:0}.tl b{font-variant-numeric:tabular-nums;font-weight:700}
-.tfoot{margin:12px 0 0;font-size:13px;color:var(--soft)}.tfoot b{color:#8a5a00}
-.tnote{display:flex;flex-direction:column}.tnote label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.tnote label b{font:17px Figtree,system-ui,sans-serif;font-weight:400}.tnote label span{font-size:12px;color:var(--soft)}
-#prepn{flex:1;min-height:200px;width:100%;border:0;border-radius:14px;background:var(--rail);padding:12px 14px;font:15px/1.55 inherit;color:var(--ink);resize:vertical}
-#prepn:focus{outline:2px solid var(--ink);outline-offset:1px;background:#fff}
-@media(max-width:760px){.tbody{grid-template-columns:1fr}}
-/* capacity meter */
-.capm{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'n s k' 'b b b';align-items:center;gap:6px 8px;margin-top:8px;font-size:13px;color:var(--soft)}.capn{grid-area:n;white-space:nowrap}.capst{grid-area:s;white-space:nowrap}.capb{grid-area:b}
-.capn{font-variant-numeric:tabular-nums}.capn b{color:var(--ink);font-size:15px}
-.capb{flex:1;min-width:30px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.capb b{display:block;height:100%;background:var(--c-paid);border-radius:3px;transition:width .4s cubic-bezier(.22,1,.36,1)}
-.capm.full .capb b{background:var(--ink)}.capm.full .capst{color:var(--ink);font-weight:700}
-/* urgency */
-.slip.urg{box-shadow:inset 0 0 0 1.5px #ecc06a,0 8px 18px -14px rgba(138,90,0,.5)}
-.urgb{display:inline-block;vertical-align:1px;background:#fff1d6;color:#8a5a00;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
-.dfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.back.cx{color:var(--cherry)}
-.cxl{flex-basis:100%;background:#fff1f3;border-radius:16px;padding:14px;display:flex;flex-wrap:wrap;gap:8px}.cxl p{flex-basis:100%;margin:0 0 4px;font-size:14.5px}.btn.cxly{background:var(--cherry)}
-.mlog{list-style:none;margin:0;padding:0}.mlog li{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px}
-.mlog i{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--mute)}.mlog i.ok{background:var(--c-paid);box-shadow:none}
-.mlog span{flex:1}.mlog em{font-style:normal;color:var(--soft);font-size:13px;white-space:nowrap}
-.qa.ghost{background:var(--rail);color:var(--ink)}
-.donel{font-size:13px;color:var(--soft);font-weight:600}
 .empty{background:#fff;border-radius:18px;padding:28px;color:var(--soft);margin:0}
-.dz-r{background:#fff;border-radius:18px;padding:20px;position:sticky;top:16px}
-.bl{margin-top:18px}.bl h3{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 8px}
-.bl-s{margin:4px 0 0;font-size:14px;color:var(--soft)}
-.bl-b{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.bl-b li{display:flex;align-items:center;gap:14px;background:var(--rail);border-radius:14px;padding:10px 14px}
-.bl-b b{font:30px/1 Figtree,system-ui,sans-serif;font-weight:400;color:var(--cherry);min-width:.8em;text-align:center}
-.bl-b span{font-weight:600;font-size:15px;line-height:1.3}.bl-b small{display:block;font-weight:400;color:var(--soft);font-size:14px;text-transform:lowercase}
-.bl-r{list-style:none;margin:0;padding:0}.bl-r li{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}.bl-r em{font-style:normal;color:var(--soft);font-size:13px}
-.dz-r h2{font:24px/1.1 Figtree,system-ui,sans-serif;font-weight:400;margin:0}
-.wait{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}.wait b{color:var(--c-inv)}
-.dfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-@media(max-width:1000px){.dz{grid-template-columns:minmax(0,1fr)}.dz-r{position:static}}
-@media(max-width:600px){#dayv{padding:12px}.tk{grid-template-columns:minmax(0,1fr);gap:10px}.tk-a{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.tk-t{display:flex;align-items:baseline;gap:10px}.tk-t small{margin:0}}
-@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"needs" "board" "side"}.day{min-height:0}.split{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
-@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fs::after{display:none}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.hi{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table.t{font-size:14px}.cell{min-height:64px;padding:5px;font-size:12px}.cell em{display:none}#drawer{top:auto;bottom:0;height:90svh;width:100%;border-radius:22px 22px 0 0;transform:translateY(105%)}}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"needs" "board" "side"}.day{min-height:0}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table.t{font-size:14px}.cell{min-height:64px;padding:5px;font-size:12px}.cell em{display:none}}
 @media(max-width:480px){.board,.g2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- motion polish ---------- */
 .tabs{position:relative}.tabs a{border-bottom-color:transparent!important;transition:color .25s ease}
 .tabind{position:absolute;left:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ink);pointer-events:none}
-.btn,.qa,.seg2 button,.mtabs button,.filters button,.nav button,.step button,.gset button,.x,.lk,.fs,.nr,.wko,.por,.tg,.slip,.dws i,.hb2 em,.fs b{transition:background-color .22s ease,color .22s ease,box-shadow .25s ease,opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
-.btn:active,.qa:active,.seg2 button:active,.mtabs button:active,.nav button:active:not(:disabled),.step button:active,.gset button:active,.x:active,.fs:active{transform:scale(.95)}
-.slip:active,.por:active,.wko:active{transform:scale(.985)}
+.btn,.nav button,.step button,.x,.lk,.tg{transition:background-color .22s ease,color .22s ease,box-shadow .25s ease,opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.btn:active,.nav button:active:not(:disabled),.step button:active,.x:active{transform:scale(.95)}
 .btn:hover:not(:disabled){filter:brightness(1.06)}
-.filters button{transition:color .22s ease,border-color .3s cubic-bezier(.22,1,.36,1)}
-#scrim{transition:opacity .35s ease;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}#scrim.on{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-#drawer{transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .5s;visibility:hidden}#drawer.on{visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 #toast{transition:transform .45s cubic-bezier(.34,1.35,.5,1),visibility 0s linear .45s}#toast.on{transition:transform .45s cubic-bezier(.34,1.35,.5,1)}
 .tg::after{transition:transform .32s cubic-bezier(.34,1.4,.5,1)}
-.slip.dim{transition:opacity .3s ease}
-@media(hover:none){.slip:hover,.cell:hover,.ft:hover{transform:none}}
+@media(hover:none){.cell:hover{transform:none}}
 html{-webkit-tap-highlight-color:transparent}
 /* ---------- mobile ---------- */
 @media(max-width:760px){
- .filters,.mtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
- .otools>*{min-width:0;max-width:100%}
- .filters::-webkit-scrollbar,.mtabs::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
- .filters button,.mtabs button{flex:none}
+ .tabs::-webkit-scrollbar{display:none}
  .vhead h1{font-size:30px}
- .ctl{width:100%}.ctl .search{flex:1;min-width:0;width:auto}
- .otools{flex-direction:column;align-items:stretch}.dsel select{flex:1}
+ .ctl{width:100%}
  .hits{grid-column:2;grid-row:2}
- .fgrid{grid-template-columns:minmax(0,1fr)}
- .fh-l{padding:20px 18px 16px;border-radius:24px}.fbig b{font-size:54px}
- .fchart,.fcard,.goal{padding:18px;border-radius:22px}
- .wkd{max-height:none}
  #pwrap{place-items:end center;padding:0}.pop{width:100%;border-radius:26px 26px 0 0;max-height:90svh;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
  .pfoot{margin:14px -18px -20px;padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
  #toast{bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 24px);justify-content:space-between}
- .xt th,.xt td{padding:6px 8px}
- .tk{padding:16px}
- .flow .fs{padding:10px 12px}.fs b{font-size:24px}
 }
 @media(max-width:600px){input,select,textarea{font-size:16px!important}}
-@media(max-width:760px){
- .wsvg .ax{font-size:14px}.wsvg .vl{font-size:15px}.psvg .pax{font-size:13px}.psvg .pgl,.psvg .ptl{font-size:13px}.psvg .pv1{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-#scrim{z-index:60}#drawer{z-index:61}#pwrap{z-index:70}#toast{z-index:80}
-.vhead .ctl{flex-wrap:nowrap}@media(max-width:760px){.vhead .ctl{flex-wrap:wrap}}.vhead .ctl .search{min-width:0;flex:1 1 auto}.vhead .ctl>.btn{flex:none;padding-inline:20px}.btn{white-space:nowrap}
-.xl::-webkit-scrollbar{height:6px;width:6px}.xl::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}.xl::-webkit-scrollbar-track{background:transparent}
-.xl{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-@media(max-width:760px){.vhead .ctl{flex-wrap:wrap!important;gap:8px}.vhead .ctl>*{flex:none}.vhead .ctl .search{flex:1 1 100%}.seg2 button{white-space:nowrap}.vhead .ctl #ocsv{flex:1}}
-.note2{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#fff6e5;color:#8a5200;font-size:13px}
+#pwrap{z-index:70}#toast{z-index:80}
+.vhead .ctl{flex-wrap:nowrap}@media(max-width:760px){.vhead .ctl{flex-wrap:wrap}}.vhead .ctl>.btn{flex:none;padding-inline:20px}.btn{white-space:nowrap}
+@media(max-width:760px){.vhead .ctl{flex-wrap:wrap!important;gap:8px}.vhead .ctl>*{flex:none}}
 /* ButterKreme Queen, premium pass
    VOICE: a patisserie order book, quiet and exact
    IDEA: the pink cake box and its piped edge, everything else porcelain and ink
@@ -431,28 +207,12 @@ button,.btn{transition:transform .2s var(--ease),background-color .3s ease,box-s
 button:not(:disabled):active,.btn:active{transform:scale(.965)}
 ::selection{background:var(--pink);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}button:active,.btn:active{transform:none}}
-#dayv,#prepn,.bl-b li,.day,.dsel select,.fs,.hb2 i,.panel,.pg2,.ph,.qa.ghost,.seg2,.sum,.t tr[data-open]:hover td,.tscope button,.wkd,.xt tfoot td,.xt thead th,/* tally */
-.tally{box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px rgba(36,22,26,.38)}
-.lsrc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.lsrc button{border:0;border-radius:999px;padding:9px 15px;min-height:40px;background:#fff;color:var(--soft);font-weight:600;font-size:14px;box-shadow:0 0 0 1px var(--hair)}
-.lsrc button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.day,.panel,.pg2,.ph,.t tr[data-open]:hover td{box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px rgba(36,22,26,.38)}
 .pop select{font-size:16px;border:0;border-radius:12px;padding:10px 12px;background:#fff;min-height:44px;width:100%;box-shadow:0 0 0 1px var(--hair)}
 .pop input,.pop textarea{box-shadow:0 0 0 1px var(--hair)}
-.via{display:block;font-size:11.5px;font-weight:600;color:var(--soft);margin:2px 0 1px;letter-spacing:.01em}
-.via::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#d8c7cb}
-.via.v-web::before{background:var(--pink)}.via.v-phone::before,.via.v-text::before,.via.v-wa::before{background:#7aa38c}.via.v-ig::before,.via.v-fb::before{background:#c98a9c}.via.v-walk::before{background:var(--gold)}
-#lognew{white-space:nowrap}
-.ccta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}.ccta a.btn{text-decoration:none;display:inline-flex;align-items:center}.cph{flex-basis:100%;font-size:13px;color:var(--soft)}
 @keyframes dvRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#drawer{transition:transform .45s var(--ease)!important}
-#drawer.on{transition:transform .55s var(--ease)!important}
-#scrim{transition:opacity .4s var(--ease)!important}
 #toast{transition:transform .5s var(--ease),visibility 0s .5s!important;box-shadow:0 18px 40px -18px rgba(36,22,26,.7)}
 #toast.on{transition:transform .5s var(--ease)!important}
-.slip{transition:box-shadow .3s var(--ease),transform .2s var(--ease),background-color .3s}
-.slip:hover{box-shadow:0 0 0 1px #d9c9cd,0 16px 30px -22px rgba(36,22,26,.45)}
-.slip:active{transform:scale(.985)}
-.slip.land{animation:dvLand .8s var(--ease)}
 @keyframes dvLand{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}
 .tabs a{position:relative}
 .tabs a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--hair);transform:scaleX(0);transition:transform .35s var(--ease)}
@@ -464,7 +224,6 @@ button:not(:disabled):active,.btn:active{transform:scale(.965)}
    Fraunces 900 soft for names and titles, Paytone One for nav and pills, Fraunces for big numbers */
 :root{--cocoa:#2e1a1f;--butter:#fbefe0;--rose:#9e3b4d;--gold:#e0b04a}
 h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.03em!important}
-.fs b{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-variation-settings:"opsz" 144,"SOFT" 100;letter-spacing:.01em}
 .band{background:var(--cocoa)!important;color:var(--butter)}
 .brand b{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--butter);text-shadow:.045em .05em 0 var(--rose);font-size:22px!important;line-height:1!important}
 .brand span{color:#c9a3ab!important}
@@ -491,7 +250,6 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
   .sbl{display:grid;gap:6px;margin-top:auto;padding-top:24px}
   .sbl a{color:var(--butter);text-decoration:none;font:14px Figtree,sans-serif;padding:12px 16px;border-radius:99px;background:rgba(251,239,224,.08);transition:background .3s;font-weight:700}
   .sbl a:hover{background:rgba(251,239,224,.16)}
-  #drawer{z-index:60}
 }
 /* ---------- Website tab ---------- */
 .sk2{font:13px Figtree,sans-serif;letter-spacing:.04em;color:var(--rose);margin:0 0 6px;font-weight:700}
@@ -549,14 +307,6 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 @media(max-width:700px){.pvstage{padding:12px}.pvh{flex-wrap:wrap;gap:10px}.snum{grid-template-columns:1fr 1fr}.snum div:last-child{grid-column:1/-1}}
 /* ---------- pre-orders: the parts the first dashboard did not have ---------- */
 .s-off{--sc:var(--mute)}
-.capm+.capm{margin-top:10px}.capm .capn{white-space:nowrap}.capm .capst{white-space:normal;line-height:1.25}
-.its{display:grid;gap:3px;margin:4px 0 2px;font-size:14px;line-height:1.35}.its span{display:grid;grid-template-columns:1.7em 1fr;gap:6px}.its b{font-variant-numeric:tabular-nums;text-align:right}
-.slip .via{margin:0}
-.nm2 span{white-space:normal!important;overflow:visible!important;line-height:1.35}
-.bl-b li.ok{opacity:.55}.bl-b li.ok b{color:var(--c-paid);font-size:22px}.bl-b small{text-transform:none!important}
-a.qa{text-decoration:none;display:inline-flex;align-items:center}
-.acts a.btn{text-decoration:none;display:inline-flex;align-items:center}
-.lline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}.lline small{font-weight:400}.lline small.hotd{color:var(--cherry);font-weight:600}
 .step.sm input{width:64px;min-height:40px;text-align:center;padding:6px 4px;font-weight:600;background:#fff;border:0;border-radius:12px;font-size:16px}
 .dol{position:relative;display:block}.dol::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft)}.dol input{padding-left:28px}
 .sofar>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sofar span{font-size:12.5px;color:var(--soft)}.sofar span b{font-size:20px;color:var(--ink);font-weight:600}
@@ -572,10 +322,8 @@ a.qa{text-decoration:none;display:inline-flex;align-items:center}
 .cnt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--c-paid);margin-top:4px}.cnt i{flex:none;width:64px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.cnt i b{display:block;height:100%;background:var(--c-paid)}
 .btn{text-decoration:none}
 .cell.today .ch b{color:#fff!important}
-@media(min-width:761px){.cell .dots{display:none}}
-@media(min-width:900px){.ftiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:none!important}}
 @media(max-width:1180px){.mcols{columns:1}}
-@media(min-width:1240px){.main{grid-template-columns:minmax(0,1fr) 278px;gap:16px}.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.in{max-width:1320px}.day{padding:12px 8px 14px}.slip .nm{font-size:15.5px}}
+@media(min-width:1240px){.main{grid-template-columns:minmax(0,1fr) 278px;gap:16px}.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.in{max-width:1320px}.day{padding:12px 8px 14px}}
 @media(max-width:560px){.sofar>div{grid-template-columns:1fr 1fr}.mitem img,.nopic{width:44px;height:44px}}
 </style>
 </head>
@@ -584,377 +332,86 @@ a.qa{text-decoration:none;display:inline-flex;align-items:center}
   <div class="in">
     <div class="brand">
       <img src="assets/img/logo-crown.webp" alt="ButterKreme Queen logo" width="380" height="355" style="height:60px;width:auto;flex:none">
-      <div><b>ButterKreme Queen</b><br><span>Jackie's order book</span></div>
+      <div><b>ButterKreme Queen</b><br><span>Jackie's dashboard</span></div>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <span class="tgl">Orders</span><a href="#week">This week</a><a href="#calendar">Calendar</a><a href="#orders">All orders</a><span class="tgl">Store</span><a href="#site">Website <em class="nb" id="soldNb" hidden></em></a><a href="#menu">Menu</a><span class="tgl">Business</span><a href="#money">Financials</a><i class="tabind" aria-hidden="true"></i>
+      <span class="tgl">Your shop</span><a href="#menu">Menu</a><a href="#site">Website <em class="nb" id="soldNb" hidden></em></a><a href="#calendar">Calendar</a><i class="tabind" aria-hidden="true"></i>
     </nav>
     <div class="sbl"><a href="/" target="_blank" rel="noopener">Your website &#8599;</a><a href="/order" target="_blank" rel="noopener">Your order page &#8599;</a></div>
   </div>
 </header>
 
 <main class="in">
-  <section class="view" id="v-week">
-    <div class="vhead">
-      <div><h1 id="title">This week</h1><p class="sub" id="sub"></p></div>
-      <div class="ctl">
-        <button type="button" class="btn soft" id="zback" hidden>&#8249; All days</button>
-        <div class="nav"><button type="button" id="prev" aria-label="Previous week">&#8249;</button><button type="button" id="next" aria-label="Next week">&#8250;</button></div>
-        <button type="button" class="btn soft" id="autob">Automatic messages</button><button type="button" class="btn" id="lognew">Log an order</button>
-      </div>
-    </div>
-    <div class="flow" id="flow"></div><p class="fnote" id="fnote">Every order moves left to right. Tap a step to see only those orders.</p>
-    <div class="main" id="wmain">
-      <div class="board" id="board"></div>
-      <div class="panel needs" id="needs"></div>
-      <div class="side"><div class="panel" id="wmoney"></div></div>
-    </div>
-    <div id="dayv" hidden></div>
-    <details class="tally" id="tally"></details>
-  </section>
-  <section class="view" id="v-calendar" hidden></section>
-  <section class="view" id="v-orders" hidden></section>
-  
-  
-  <section class="view" id="v-money" hidden></section>
-  <section class="view" id="v-menu" hidden></section>
+  <section class="view" id="v-menu"></section>
   <section class="view" id="v-site" hidden></section>
+  <section class="view" id="v-calendar" hidden></section>
   <footer class="foot">
-    <span>Sample orders, not real customers. Real ones come from your order page, or you log them from calls, texts and DMs.</span>
+    <span>Practice version. Changes stay in this browser for now.</span>
     <button type="button" id="reset">Reset demo</button>
   </footer>
 </main>
 
-<div id="scrim"></div>
 <div id="pwrap" hidden><div class="pback"></div><div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="ptitle"></div></div>
-<aside id="drawer" aria-label="Order details" aria-hidden="true"></aside>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="assets/shop.js"></script>
 <script>
 (()=>{
-/* Jackie's order book. The menu, limits, days off and orders all come from assets/shop.js (BKQ), the same place the website reads.
+/* Jackie's dashboard: menu, website and days off. It all comes from assets/shop.js (BKQ), the same place the website reads.
+   Orders are tracked in Square. The order board, log an order, all orders and financials are kept in git at commit 59f2567.
    Only her own notes and settings for this screen are kept here, in bkq-dash-v1. */
 const {esc,DN,plus:add,gap}=BKQ,$=id=>document.getElementById(id),D=BKQ.day,wds=s=>BKQ.fmt(s);
 const TODAY=BKQ.now().iso;
 const md=s=>D(s).toLocaleDateString('en-US',{month:'short',day:'numeric'}),wd=s=>DN[D(s).getDay()];
 const mon=s=>add(s,-((D(s).getDay()+6)%7));
-const money=n=>{n=Math.round(n*100)/100;return'$'+n.toLocaleString('en-US',n%1?{minimumFractionDigits:2}:{})},m0=n=>'$'+Math.round(n).toLocaleString('en-US');
-const ord=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])},pl=(n,w)=>n+' '+w+(n===1?'':'s');
-const nOf=pl,first=o=>String(o.name).split(' ')[0],dig=p=>String(p||'').replace(/[^\d+]/g,'');
-/* pickup weeks, Wednesday to Saturday. On a Sunday the board moves on to the coming week */
-const WEEKS=(()=>{const s=add(mon(D(TODAY).getDay()===0?add(TODAY,1):TODAY),2);return[...Array(12)].map((_,i)=>add(s,7*i))})();
-const ALLD=WEEKS.flatMap(w=>[0,1,2,3].map(i=>add(w,i)));
+const money=BKQ.money;
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 const mAdd=(m,n)=>{const d=D(m.slice(0,7)+'-01');d.setMonth(d.getMonth()+n);return BKQ.iso(d).slice(0,7)};
 const CM=[0,1,2,3].map(i=>mAdd(TODAY,i)+'-01');
 
-/* ---------- orders ---------- */
-const ST={wait:'Pending payment',new:'Paid, baking',ready:'Ready',done:'Picked up',off:'Canceled'};
-const SH={wait:'Waiting on payment',new:'Ready to bake',ready:'Waiting for pickup',done:'All done'};
-const ORD=['wait','new','ready','done'],CL={wait:'invoiced',new:'paid',ready:'new',done:'done',off:'off'},CV={wait:'var(--c-inv)',new:'var(--c-paid)',ready:'var(--c-new)',done:'var(--c-done)'};
-const LSRC=[['phone','Phone call'],['text','Text'],['ig','Instagram DM'],['fb','Facebook'],['walk','Walk-in']],VIA={web:'Website',...Object.fromEntries(LSRC)},viaOf=o=>VIA[o.via]||'Website';
-const total=o=>o.items.reduce((t,i)=>t+i.q*i.p,0),isPd=o=>o.st!=='wait'&&o.st!=='off';
-/* the name to match the quantity, or the name it was ordered under if the item has gone from the menu */
-const nm=(i,q)=>{const m=BKQ.item(i.id);return m?BKQ.name(m,q):i.n};
-const low=s=>BKQ.low(s),spec=o=>o.items.map(i=>`${i.q} ${low(nm(i,i.q))}`).join(', ');
-const trk=st=>`<span class="trk" aria-hidden="true">${ORD.map((k,i)=>`<i class="${i<=ORD.indexOf(st)?'on':''}"></i>`).join('')}</span>`;
-const hrsOf=d=>{const h=BKQ.HRS(D(d).getDay());return h?h.map(BKQ.t12):null};
-
-/* sample history for Financials and Past. Made up here, never saved, never counted against the daily limits */
-const HIST=(()=>{const N=['Denise Walker','Marcus Hill','Tanya Brooks','Alicia Greene','Lena Ortiz','Chris Dunn','Renee Foster','Paul Simmons','Kim Alston','Derrick James','Holly Mason','Grace Chen','Terrence Boyd','Nina Patel','Erin Walsh','Sam Ortega','Jasmine Ford','Walter Pugh','Leah Cooper','Maria Santos','Bailey Scott','Omar Reid','Tess Hall','Vera Lyles'];
-  const P=[['cinnamon',12],['cinnamon',6],['chewies',12],['plat-chewie',1],['plat-redvelvet',1],['cookies',12],['brownies',6],['mini-redvelvet',1],['mini-carrot',1],['mini-german',1],['mini-vanilla',1],['pound',1],['cheesecake',1],['pudding',4]],out=[];
-  for(let k=190;k>0;k--){const d=add(TODAY,-k),w=D(d).getDay();if(w<3)continue;let r=[...d].reduce((h,c)=>(h*31+c.charCodeAt(0))%2147483647,7);const rnd=()=>(r=r*16807%2147483647)/2147483647;rnd();
-    const n=1+Math.floor(rnd()*(w>4?4:3));for(let j=0;j<n;j++){const reg=rnd()<.22,x=Math.floor(rnd()*N.length),y=Math.floor(rnd()*N.length),z=(x*7+y*3)%99,ids={};for(let q=1+Math.floor(rnd()*2.4);q;q--){const[id,c]=P[Math.floor(rnd()*P.length)];ids[id]=(ids[id]||0)+c}
-      const v=rnd();out.push({id:'H'+k+'-'+j,day:d,name:reg?N[x]:N[x].split(' ')[0]+' '+N[y].split(' ')[1],phone:reg||x===y?'(803) 555-01'+(10+x*3):`(${y%2?839:704}) 555-01${String(z).padStart(2,'0')}`,who:'',via:v<.7?'web':v<.83?'phone':v<.94?'text':'walk',st:'done',sample:1,hist:1,at:D(add(d,-3-Math.floor(rnd()*5))).getTime(),items:Object.entries(ids).map(([id,q])=>{const m=BKQ.DEF.find(y=>y.id===id);return{id,n:BKQ.name(m,2),q,p:m.price}})})}}
-  return out})();
-let ALL=[],OFF=[];
-const load=()=>{const l=BKQ.orders();OFF=l.filter(o=>o.st==='off');ALL=[...HIST,...l.filter(o=>o.st!=='off')]};
-const onDay=d=>ALL.filter(o=>o.day===d).sort((a,b)=>ORD.indexOf(a.st)-ORD.indexOf(b.st)||a.name.localeCompare(b.name));
-const find=id=>ALL.find(o=>o.id===id)||OFF.find(o=>o.id===id);
-
-/* sample orders, so the first look isn't empty. They go away with "Reset demo" */
-const seed=()=>{if(localStorage.getItem('bkq-seeded-v2'))return;localStorage.setItem('bkq-seeded-v2','1');const d=[];let x=BKQ.target();for(let i=0;i<8;i++){d.push(x);x=BKQ.nextOpen(x,true)}
-  const it=(id,q)=>{const m=BKQ.item(id)||BKQ.DEF.find(y=>y.id===id);return{id,n:BKQ.name(m,2),q,p:m.price}};
-  const mk=(n,day,name,phone,via,st,items,who='',note='')=>({id:'BKQ-S'+n,day,name,phone,who,via,note,items,st,at:Date.now()-n*5*36e5,sample:1});
-  BKQ.saveOrders([...BKQ.orders().filter(o=>!o.sample),
-    mk(1,d[0],'Denise Walker','(803) 555-0110','web','ready',[it('cinnamon',12)]),mk(2,d[0],'Marcus Hill','(803) 555-0113','web','new',[it('mini-redvelvet',1),it('chewies',4)]),
-    mk(3,d[0],'Tanya Brooks','(803) 555-0116','phone','wait',[it('cinnamon',6),it('brownies',6),it('cookies',12)],'Andre Brooks','For the office, she will pay when she comes in.'),
-    mk(4,d[1],'Alicia Greene','(803) 555-0119','web','new',[it('cinnamon',24),it('chewies',12)],'','Church breakfast'),mk(5,d[1],'Lena Ortiz','(803) 555-0122','text','wait',[it('mini-carrot',1)]),
-    mk(6,d[2],'Chris Dunn','(803) 555-0125','web','new',[it('mini-german',2),it('cookies',12)]),mk(7,d[2],'Renee Foster','(803) 555-0128','web','new',[it('plat-chewie',1)]),
-    mk(8,d[3],'Paul Simmons','(803) 555-0131','ig','new',[it('plat-redvelvet',1),it('cinnamon',12)]),mk(9,d[4],'Kim Alston','(803) 555-0134','web','new',[it('cinnamon',12)]),
-    mk(10,d[5],'Derrick James','(803) 555-0137','web','new',[it('cheesecake',1),it('brownies',12)]),mk(11,d[7],'Holly Mason','(803) 555-0140','phone','wait',[it('pound',2)])])};
+const low=s=>BKQ.low(s),hrsOf=d=>{const h=BKQ.HRS(D(d).getDay());return h?h.map(BKQ.t12):null};
+/* pre-orders already in for a day or a month. Only used to keep to the limits and to warn her before she closes a day */
+const openO=f=>BKQ.orders().filter(o=>o.st!=='off'&&o.st!=='done'&&o.day>=TODAY&&f(o)).length,inSq=n=>`${pl(n,'order')} already in. Check Square.`;
 
 /* ---------- her notes and settings for this screen ---------- */
-const KEY='bkq-dash-v1',S={prep:{},note:{},goal:2000,auto:{got:1,rdy:1,pick:1,rem:1,thx:0},...(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})()};
+const KEY='bkq-dash-v1',S={note:{},...(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
-let cur='week',wk=0,cm=0,openId=null,last=null,undoFn=null,of='upcoming',oq='',sf=null,zd=null,cxl=null;
+let cur='menu',cm=0,undoFn=null;
 
 /* open, day off, closed on the day, past, or not a pickup day */
-const dayState=d=>{const n=ALL.filter(o=>o.day===d).length,T=BKQ.today();if(d<TODAY)return{k:'past',n};if(!BKQ.HRS(D(d).getDay()))return{k:'off',n};if(!BKQ.isOpen(d)||(T.closed&&T.date===d))return{k:'closed',n};return{k:'open',n}};
+const dayState=d=>{const T=BKQ.today();if(d<TODAY)return{k:'past'};if(!BKQ.HRS(D(d).getDay()))return{k:'off'};if(!BKQ.isOpen(d)||(T.closed&&T.date===d))return{k:'closed'};return{k:'open'}};
 const shut=(L,on)=>{const o={...BKQ.off()};L.forEach(d=>{if(on)o[d]=1;else delete o[d]});BKQ.saveOff(o);const T=BKQ.today();if(!on&&T.closed&&L.includes(T.date))BKQ.saveToday({closed:false})};
 /* the fullest items for a day: "36 of 48 cinnamon buns" */
 const lims=d=>BKQ.items().filter(m=>m.max&&!m.h).map(m=>({m,n:BKQ.booked(m.id,d)})).filter(x=>x.n).sort((a,b)=>b.n/b.m.max-a.n/a.m.max);
-const custN=o=>ALL.filter(x=>dig(x.phone)===dig(o.phone)&&x.day<=o.day).length;
-
-/* ---------- text messages: open her own messages app with the words ready ---------- */
-const TXT={ready:o=>`Hi ${first(o)}! Your ButterKreme Queen order is ready. Come by ${o.day===TODAY?'today':wd(o.day)} any time between ${(hrsOf(o.day)||['11 am','6 pm']).join(' and ')}. 7703 St. Andrews Rd, Suite D. Thank you!`,
-  pay:o=>`Hi ${first(o)}! Your ButterKreme Queen order for ${wds(o.day)} comes to ${money(total(o))}. You can pay at the bakery, or call us at (803) 862-0037. Thank you!`,
-  hi:o=>`Hi ${first(o)}! This is ButterKreme Queen about your order for ${wds(o.day)}. `};
-const sms=(o,k)=>`sms:${dig(o.phone)}?&body=${encodeURIComponent(TXT[k](o))}`;
-
-/* ---------- This week ---------- */
-const urg=o=>{if(o.st!=='wait')return'';const g=gap(TODAY,o.day);return g<0?'Late':g===0?'Due today':g===1?'Tomorrow':g===2?'In 2 days':''};
-const card=o=>{const n=custN(o);return`<button type="button" class="slip s-${CL[o.st]}${urg(o)?' urg':''}${o.id===last?' land':''}${sf&&sf!==o.st?' dim':''}" data-open="${o.id}">
-<span class="row"><span class="via v-${o.via||'web'}">${viaOf(o)}</span><span class="amt">${money(total(o))}</span></span>
-<b class="nm">${esc(o.name)}</b><span class="its">${o.items.map(i=>`<span><b>${i.q}</b>${esc(low(nm(i,i.q)))}</span>`).join('')}</span>
-${trk(o.st)}<span class="row st"><span class="stl">${ST[o.st]}${urg(o)?`<span class="urgb">${urg(o)}</span>`:''}</span></span>${o.who?`<span class="sp">${esc(o.who.split(' ')[0])} picks up</span>`:''}
-${n>1?`<span class="sp">${ord(n)} order with you</span>`:''}</button>`};
-const tally=os=>{const m={};os.forEach(o=>o.items.forEach(i=>{const k=m[i.id]||(m[i.id]={id:i.id,n:i.n,left:0,box:0});o.st==='wait'||o.st==='new'?k.left+=i.q:k.box+=i.q}));return Object.values(m).sort((a,b)=>b.left-a.left||b.box-a.box)};
-
-let tday=null,prepT=null;
-const scopeOf=()=>{const days=[0,1,2,3].map(i=>add(WEEKS[wk],i)),scope=zd?'day':S.tscope||'week',day=zd||(tday&&days.includes(tday)?tday:days[0]);return{days,scope,day,os:ALL.filter(o=>o.st!=='done'&&(scope==='week'?o.day>=days[0]&&o.day<=days[3]:o.day===day))}};
-const renderTally=()=>{const{days,scope,day,os}=scopeOf(),T=tally(os).filter(k=>k.left),n=T.reduce((t,k)=>t+k.left,0),un=os.filter(o=>o.st==='wait').length,note=S.prep[WEEKS[wk]]||'',el=$('tally');
-  el.open=S.tallyOpen==null?innerWidth>700:S.tallyOpen;
-  el.innerHTML=`<summary><span class="tsum"><b>Bake list and prep notes</b><span>${scope==='week'?(wk===0?'This week':'Week of '+md(days[0])):wds(day)}: ${n?pl(n,'treat')+' to make':'Nothing to make yet'}</span></span><i class="chev" aria-hidden="true"></i></summary>
-  <div class="tbody"><div class="tcol">
-    ${zd?'':`<div class="tscope" role="group" aria-label="Count for"><button type="button" data-tsc="week" aria-pressed="${scope==='week'}">Whole week</button>${days.map(d=>`<button type="button" data-tsc="day" data-tday="${d}" aria-pressed="${scope==='day'&&day===d}">${wd(d).slice(0,3)} ${D(d).getDate()}</button>`).join('')}</div>`}
-    ${T.length?`<h3>To make</h3><ul class="tl">${T.map(k=>`<li><b>${k.left}</b><span>${esc(nm(k,k.left))}</span></li>`).join('')}</ul>
-    <p class="tfoot">${pl(os.length,'order')} not picked up yet${un?`, <b>${un} not paid</b>`:''}. <button type="button" class="lk" data-tcopy="1">Copy list</button></p>`:`<p class="sub">Nothing to make for this ${scope==='week'?'week':'day'} yet.</p>`}
-  </div><div class="tcol tnote"><label for="prepn"><b>My prep notes</b><span id="prepst">${note?'Saved':'Only you see these'}</span></label>
-    <textarea id="prepn" placeholder="Shopping list, dough to start the day before, anything to remember">${esc(note)}</textarea><p class="tfoot">Saved for the week of ${md(days[0])}.</p></div></div>`};
-const tallyText=()=>{const{days,scope,day,os}=scopeOf();return[scope==='week'?'Week of '+md(days[0]):wds(day),'',...tally(os).filter(k=>k.left).map(k=>`${k.left} ${nm(k,k.left)}`)].join('\n')};
-
-const renderWeek=()=>{const days=[0,1,2,3].map(i=>add(WEEKS[wk],i)),wo=ALL.filter(o=>zd?o.day===zd:o.day>=days[0]&&o.day<=days[3]),zi=ALLD.indexOf(zd);
-  $('title').textContent=zd?wd(zd)+', '+md(zd):(wk===0?'This week, ':'Week of ')+md(days[0]);
-  $('sub').textContent=`${pl(wo.length,'order')} for pickup ${md(days[0])} to ${md(days[3])}. Pickups at the bakery during shop hours.`;
-  $('prev').disabled=zd?zi<=0:wk===0;$('next').disabled=zd?zi>=ALLD.length-1:wk===WEEKS.length-1;$('zback').hidden=!zd;
-  $('flow').hidden=$('fnote').hidden=$('wmain').hidden=!!zd;$('dayv').hidden=!zd;renderTally();if(zd){renderDay();return}
-  $('board').innerHTML=days.map(d=>{const s=dayState(d),os=onDay(d),L=s.k==='past'?[]:lims(d).slice(0,2),sh=s.k==='closed';
-    return`<section data-dayz="${d}" title="Open ${wd(d)}" class="day${sh?' shut':''}"><div class="dh"><div class="top"><h3>${wd(d)}</h3></div><p><span>${md(d)}${sh?', closed':d===TODAY?', today':''}</span>${sh?`<button type="button" class="lk" data-shut="${d}">Reopen</button>`:s.k==='open'?`<button type="button" class="lk" data-shut="${d}">Close day</button>`:''}</p>
-    ${L.map(({m,n})=>`<div class="capm${n>=m.max?' full':''}"><span class="capn"><b>${n}</b> of ${m.max}</span><span class="capst">${esc(low(BKQ.name(m,2)))}${n>=m.max?', sold out':''}</span><i class="capb" aria-hidden="true"><b style="width:${Math.min(100,n/m.max*100)}%"></b></i></div>`).join('')}</div>
-    ${os.map(card).join('')}${!os.length?`<p class="note">${sh?'Nobody can order for this day.':s.k==='past'?'No orders.':'Nothing yet. Still open for orders.'}</p>`:''}</section>`}).join('');
-  $('flow').innerHTML=ORD.map(k=>`<button type="button" class="fs s-${CL[k]}" data-sf="${k}" aria-pressed="${sf===k}"><b>${wo.filter(o=>o.st===k).length}</b><span>${ST[k]}</span><small>${SH[k]}</small></button>`).join('');
-  renderNeeds();
-  const sum=f=>wo.filter(f).reduce((t,o)=>t+total(o),0),p=sum(isPd),w=sum(o=>o.st==='wait'),T=p+w||1;
-  $('wmoney').innerHTML=`<h2>This week's money</h2><div class="bar" aria-hidden="true"><i style="width:${p/T*100}%;background:var(--c-paid)"></i><i style="width:${w/T*100}%;background:var(--c-inv)"></i></div>
-  <div class="mr"><span><i class="dot" style="background:var(--c-paid)"></i>Paid</span><b>${money(p)}</b></div><div class="mr"><span><i class="dot" style="background:var(--c-inv)"></i>Pending payment</span><b>${money(w)}</b></div><div class="mr"><span>Total</span><b>${money(p+w)}</b></div>`};
-/* what to do next: chase payment, get orders ready, hand them over */
-const renderNeeds=()=>{const N=[],nx=BKQ.target();ALL.forEach(o=>{if(o.hist)return;const f=esc(first(o)),w=o.day===TODAY?'today':wd(o.day).slice(0,3)+' '+D(o.day).getDate();
-    if(o.st==='wait'&&gap(TODAY,o.day)<=7)N.push({g:'wait',o,n:f,hot:o.day<=add(TODAY,1),d:`${money(total(o))}, pickup ${w}`,b:['new','Mark as paid']});
-    else if(o.st==='new'&&o.day<=nx)N.push({g:'new',o,n:f,hot:o.day<TODAY,d:esc(spec(o)),b:['ready','It’s ready']});
-    else if(o.st==='ready')N.push({g:'ready',o,n:f,hot:o.day<TODAY,d:o.day<TODAY?`Not picked up ${w}`:`Pickup ${w}, ${money(total(o))}`,b:['done','Picked up']})});
-  const G=[['wait','Chase payment'],['new',`Get ready for ${nx===TODAY?'today':wd(nx)}`],['ready','Ready to hand over']];
-  $('needs').innerHTML=`<h2>Needs you<small>${N.length?pl(N.length,'order'):''}</small></h2>`+(N.length?G.map(([g,lab])=>{const r=N.filter(n=>n.g===g).sort((a,b)=>a.o.day<b.o.day?-1:1);
-    return r.length?`<div class="ng s-${CL[g]}"><h3>${lab}</h3>${r.map(n=>`<div class="nr"><button type="button" class="nm2" data-open="${n.o.id}"><b>${n.n}</b><span class="${n.hot?'hotd':''}">${n.d}</span></button><button type="button" class="qa" data-st="${n.b[0]}:${n.o.id}">${n.b[1]}</button></div>`).join('')}</div>`:''}).join(''):'<p class="sub">All caught up.</p>')};
-
-/* ---------- one day ---------- */
-const NEXT={wait:['new','Mark as paid'],new:['ready','It’s ready'],ready:['done','Picked up']};
-const tick=o=>`<article class="tk s-${CL[o.st]}"><div class="tk-t"><b>${o.items.reduce((n,i)=>n+i.q,0)}</b><small>${o.who?esc(o.who.split(' ')[0])+' picks up':o.items.reduce((n,i)=>n+i.q,0)===1?'item':'items'}</small></div>
-  <div><button type="button" class="tk-n" data-open="${o.id}"><b>${esc(o.name)}</b><span class="stl">${ST[o.st]}</span></button><p class="tk-w">${esc(spec(o))}</p>${o.note?`<p class="tk-no">${esc(o.note)}</p>`:''}</div>
-  <div class="tk-a"><b class="amt">${money(total(o))}</b>${NEXT[o.st]?`<button type="button" class="qa" data-st="${NEXT[o.st][0]}:${o.id}">${NEXT[o.st][1]}</button>${o.st==='ready'?`<a class="qa ghost" href="${sms(o,'ready')}">Text them</a>`:o.st==='wait'?`<a class="qa ghost" href="${sms(o,'pay')}">Text a reminder</a>`:''}`:'<span class="donel">Complete</span>'}</div></article>`;
-const renderDay=()=>{const d=zd,os=onDay(d),st=dayState(d),h=hrsOf(d),mk=tally(os),L=st.k==='past'?[]:lims(d),wait=os.filter(o=>o.st==='wait'),sum=f=>os.filter(f).reduce((t,o)=>t+total(o),0);
-  $('sub').textContent=(os.length?`${pl(os.length,'order')}, ${money(sum(()=>1))} total, ${money(sum(isPd))} paid. `:'No orders yet. ')+(st.k==='closed'?'You’re closed this day.':h?`Pickups any time from ${h.join(' to ')}.`:'');
-  $('dayv').innerHTML=`<div class="dz"><div>${ORD.map(k=>{const r=os.filter(o=>o.st===k);return r.length?`<h3 class="dzh">${ST[k]}</h3>${r.map(tick).join('')}`:''}).join('')||`<p class="empty">No orders for ${wd(d)} yet.${st.k==='open'?' It’s still open for orders.':''}</p>`}</div>
-  <aside class="dz-r"><h2>Bake list</h2><p class="bl-s">${mk.some(k=>k.left)?'Still to make for '+wd(d):mk.length?'Everything is made.':'Nothing to make yet.'}</p>
-    ${mk.length?`<section class="bl"><ul class="bl-b">${mk.map(k=>`<li class="${k.left?'':'ok'}"><b>${k.left||'✓'}</b><span>${esc(nm(k,k.left||k.box))}${k.box?`<small>${k.left?k.box+' already made':'all '+k.box+' made'}</small>`:''}</span></li>`).join('')}</ul></section>`:''}
-    ${L.length?`<section class="bl"><h3>Ordered so far</h3><ul class="bl-r">${L.map(({m,n})=>`<li><span>${esc(m.c==='Mini cakes'?BKQ.name(m,2):m.n)}</span><em>${n>=m.max?'Sold out, ':''}${n} of ${m.max}</em></li>`).join('')}</ul></section>`:''}
-    ${wait.length?`<p class="wait"><b>Not paid yet:</b> ${wait.map(o=>esc(first(o))).join(', ')}.</p>`:''}
-    ${st.k==='open'||st.k==='closed'?`<div class="dfoot"><span>${st.k==='open'?'Open for orders':'Closed'}</span><button type="button" class="lk" data-shut="${d}">${st.k==='closed'?'Reopen day':'Close day'}</button></div>`:''}</aside></div>`};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EZ='cubic-bezier(.22,1,.36,1)';
-const stag=(dx,dy,base)=>{if(RM())return;$('dayv').querySelectorAll('.dzh,.tk,.dz-r,.empty').forEach((c,i)=>c.animate([{opacity:0,transform:`translate(${dx}px,${dy}px)`},{opacity:1,transform:'none'}],{duration:480,delay:base+i*45,easing:EZ,fill:'backwards'}))};
-const zoomTo=(d,src)=>{const r=src&&src.getBoundingClientRect(),sy=scrollY;zd=d;render();scrollTo(0,0);const el=$('dayv');if(RM()||!r)return;const R=el.getBoundingClientRect(),T=Math.max(0,r.top+sy-R.top),L=Math.max(0,r.left-R.left),Rt=Math.max(0,R.right-r.right),B=Math.max(0,R.bottom-(r.bottom+sy));
-  el.animate([{clipPath:`inset(${T}px ${Rt}px ${B}px ${L}px round 18px)`},{clipPath:'inset(0px 0px 0px 0px round 24px)'}],{duration:600,easing:EZ});stag(0,18,160)};
-const zoomOut=()=>{const d=zd;zd=null;render();if(RM())return;const L=[...document.querySelectorAll('#board .day')],i0=L.findIndex(x=>x.dataset.dayz===d);
-  L.forEach((x,i)=>x.animate(i===i0?[{transform:'scale(1.06)',opacity:.3},{transform:'none',opacity:1}]:[{opacity:0,transform:`translateX(${(i-i0)*28}px)`},{opacity:1,transform:'none'}],{duration:500,delay:i===i0?0:60+Math.abs(i-i0)*50,easing:EZ,fill:'backwards'}))};
 
 /* ---------- Calendar ---------- */
-const renderCal=()=>{const f=CM[cm],start=add(f,-D(f).getDay()),mo=f.slice(0,7),days=[...Array(42)].map((_,i)=>add(start,i)),inM=days.filter(d=>d.slice(0,7)===mo),MO=ALL.filter(o=>o.day.slice(0,7)===mo);
-  const cells=days.map(d=>{if(d.slice(0,7)!==mo)return'<div class="cell out" aria-hidden="true"></div>';const s=dayState(d),os=onDay(d),full=s.k==='open'&&lims(d).some(x=>x.n>=x.m.max),lab={open:'',closed:'Closed',off:'',past:''}[s.k];
-    return`<button type="button" class="cell ${s.k}${d===TODAY?' today':''}" data-day="${d}" aria-label="${wds(d)}, ${s.k==='off'?'no pickups':s.k}, ${pl(os.length,'order')}"><span class="ch"><b>${D(d).getDate()}</b>${lab?`<em>${lab}</em>`:''}</span><span class="dots" aria-hidden="true">${os.map(o=>`<i class="s-${CL[o.st]}"></i>`).join('')}</span><span class="cns">${os.slice(0,3).map(o=>`<span class="cn s-${CL[o.st]}"><i></i>${esc(first(o))}</span>`).join('')}${os.length>3?`<span class="cn more">+${os.length-3} more</span>`:''}</span>${full?'<span class="cnote">Something sold out</span>':''}${S.note[d]?`<span class="cnote">${esc(S.note[d])}</span>`:''}</button>`}).join('');
+const renderCal=()=>{const f=CM[cm],start=add(f,-D(f).getDay()),mo=f.slice(0,7),days=[...Array(42)].map((_,i)=>add(start,i)),inM=days.filter(d=>d.slice(0,7)===mo);
+  const cells=days.map(d=>{if(d.slice(0,7)!==mo)return'<div class="cell out" aria-hidden="true"></div>';const s=dayState(d),full=s.k==='open'&&lims(d).some(x=>x.n>=x.m.max),lab={open:'',closed:'Closed',off:'',past:''}[s.k];
+    return`<button type="button" class="cell ${s.k}${d===TODAY?' today':''}" data-day="${d}" aria-label="${wds(d)}, ${s.k==='off'?'no pickups':s.k}"><span class="ch"><b>${D(d).getDate()}</b>${lab?`<em>${lab}</em>`:''}</span>${full?'<span class="cnote">Something sold out</span>':''}${S.note[d]?`<span class="cnote">${esc(S.note[d])}</span>`:''}</button>`}).join('');
   const offs=Object.keys(BKQ.off()).filter(d=>d>=TODAY).sort(),mx=BKQ.items().filter(m=>m.max&&m.pre&&!m.h).sort((a,b)=>b.max-a.max);
-  $('v-calendar').innerHTML=`<div class="vhead"><div><h1>${D(f).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h1><p class="sub">Tap any day to see who’s coming, close it, or leave yourself a note.</p></div>
+  $('v-calendar').innerHTML=`<div class="vhead"><div><h1>${D(f).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h1><p class="sub">Tap any day to close it or leave yourself a note.</p></div>
   <div class="ctl"><div class="nav"><button type="button" id="cprev" aria-label="Previous month"${cm===0?' disabled':''}>&#8249;</button><button type="button" id="cnext" aria-label="Next month"${cm===CM.length-1?' disabled':''}>&#8250;</button></div></div></div>
-  <div class="mfig"><div><b>${MO.length}</b><span>orders this month</span></div><div><b>${m0(MO.reduce((t,o)=>t+total(o),0))}</b><span>booked</span></div><div><b>${inM.filter(d=>dayState(d).k==='open').length}</b><span>days still open</span></div><div><b>${inM.filter(d=>dayState(d).k==='closed').length}</b><span>days you closed</span></div></div>
+  <div class="mfig"><div><b>${inM.filter(d=>dayState(d).k==='open').length}</b><span>days still open</span></div><div><b>${inM.filter(d=>dayState(d).k==='closed').length}</b><span>days you closed</span></div></div>
   <div class="split"><div><div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((x,i)=>`<span class="wd${i>2?' wdp':''}">${x}</span>`).join('')}${cells}</div>
-  <div class="legend"><span><i class="lg-open"></i>Open for orders</span><span><i class="lg-shut"></i>Closed</span>${ORD.map(k=>`<span class="s-${CL[k]}"><i class="lg-dot" style="background:var(--sc)"></i>${ST[k]}</span>`).join('')}</div></div>
+  <div class="legend"><span><i class="lg-open"></i>Open for orders</span><span><i class="lg-shut"></i>Closed</span></div></div>
   <div class="cside"><div class="panel"><h2>Taking time off</h2><p class="sub" style="margin:0 0 10px">Nobody can order for the days you close.</p>
   <div class="g2"><label class="f" for="off1">From<input type="date" id="off1" min="${TODAY}"></label><label class="f" for="off2">To<input type="date" id="off2" min="${TODAY}"></label></div>
   <button type="button" class="btn" id="offgo">Close these days</button>
   ${offs.length?`<h3 class="mini">Closed coming up</h3>${offs.slice(0,8).map(d=>`<div class="mr"><span>${wds(d)}</span><button type="button" class="lk" data-shut="${d}">Reopen</button></div>`).join('')}`:''}</div>
   <div class="panel"><h2>The most you make in a day</h2><p class="sub" style="margin:0 0 6px">Each item sells out by itself when it hits this.</p>${mx.slice(0,6).map(m=>`<div class="mr"><span>${esc(m.c==='Mini cakes'?BKQ.name(m,2):m.n)}</span><b>${m.max}</b></div>`).join('')}<button type="button" class="btn soft" data-go="menu" style="margin-top:12px">Change these in Menu</button></div></div></div>`};
 
-/* ---------- All orders ---------- */
-const FILT={upcoming:['Upcoming',o=>o.day>=TODAY&&o.st!=='done'&&o.st!=='off'],wait:['Pending payment',o=>o.st==='wait'],new:['Paid, baking',o=>o.st==='new'],ready:['Ready',o=>o.st==='ready'],done:['Picked up',o=>o.st==='done'],off:['Canceled',o=>o.st==='off']};
-let oday='all',osort={k:'day',d:1};
-const COLS=[['day','Pickup',o=>o.day,o=>wds(o.day)],['name','Customer',o=>o.name,o=>`<b>${esc(o.name)}</b>`],['items','Order',spec,o=>esc(spec(o))],
- ['status','Status',o=>ORD.indexOf(o.st),o=>`<span class="stl s-${CL[o.st]}"><i class="dot"></i>${ST[o.st]}</span>`],['total','Total',total,o=>money(total(o)),'n'],['phone','Phone',o=>o.phone,o=>`<a href="tel:${dig(o.phone)}">${esc(o.phone)}</a>`],
- ['via','Came in by',viaOf,o=>esc(viaOf(o))],['who','Picks up',o=>o.who||'Customer',o=>esc(o.who||'Customer')],['note','Note',o=>o.note||'',o=>esc(o.note||'')],['at','Ordered',o=>o.at||0,o=>o.at?md(BKQ.iso(new Date(o.at))):'']];
-const renderOrders=()=>{$('v-orders').innerHTML=`<div class="vhead"><div><h1>All orders</h1><p class="sub">Every order in one sheet. Tap a header to sort, tap a row for details.</p></div>
-  <div class="ctl" style="flex-wrap:nowrap"><input class="search" id="oq" type="search" placeholder="Search orders" value="${esc(oq)}" aria-label="Search orders"><button type="button" class="btn soft" id="ocsv">Download sheet</button><button type="button" class="btn" data-lognew="1">Log an order</button></div></div>
-  <div class="otools"><div class="filters" id="ofl"></div><label class="dsel" for="oday"><span>Pickup day</span><select id="oday"></select></label></div>
-  <div class="xl"><table class="xt"><thead id="oth"></thead><tbody id="otb"></tbody><tfoot id="otf"></tfoot></table></div>`;renderRows()};
-const base=()=>[...ALL,...OFF].filter(FILT[of][1]);
-const oRows=()=>{const q=oq.trim().toLowerCase(),L=(q?[...ALL,...OFF]:base()).filter(o=>q||oday==='all'||(oday==='week'?o.day>=WEEKS[0]&&o.day<=add(WEEKS[0],3):o.day===oday)).filter(o=>!q||[o.name,o.phone,o.who,o.note,spec(o),o.id].join(' ').toLowerCase().includes(q));
-  const c=COLS.find(x=>x[0]===osort.k),dn=of==='done'&&osort.k==='day'?-1:1;return L.sort((a,b)=>{const x=c[2](a),y=c[2](b);return(x<y?-1:x>y?1:0)*osort.d*dn||(a.day<b.day?-1:1)})};
-const renderRows=()=>{$('ofl').innerHTML=Object.entries(FILT).map(([k,[l,fn]])=>`<button type="button" data-f="${k}" aria-pressed="${of===k}">${l} ${[...ALL,...OFF].filter(fn).length}</button>`).join('');
-  const B=base(),ds=[...new Set(B.map(o=>o.day))].sort();if(of==='done')ds.reverse();if(oday!=='all'&&oday!=='week'&&!ds.includes(oday))oday='all';
-  $('oday').innerHTML=`<option value="all">All days</option><option value="week">This week</option><optgroup label="One day">${ds.map(d=>`<option value="${d}">${wds(d)} (${B.filter(o=>o.day===d).length})</option>`).join('')}</optgroup>`;$('oday').value=oday;
-  $('oth').innerHTML=`<tr><th class="rn">#</th>${COLS.map(c=>`<th class="${c[4]||''}"><button type="button" data-sort="${c[0]}">${c[1]}${osort.k===c[0]?(osort.d>0?' &#9650;':' &#9660;'):''}</button></th>`).join('')}</tr>`;
-  const L=oRows(),sm=L.reduce((t,o)=>t+total(o),0),un=L.filter(o=>o.st==='wait').reduce((t,o)=>t+total(o),0);
-  $('otb').innerHTML=L.length?L.map((o,i)=>`<tr data-open="${o.id}" tabindex="0"><td class="rn">${i+1}</td>${COLS.map(c=>`<td class="${c[4]||''} c-${c[0]}">${c[3](o)}</td>`).join('')}</tr>`).join(''):`<tr><td class="rn"></td><td colspan="${COLS.length}">No orders match.</td></tr>`;
-  $('otf').innerHTML=`<tr><td class="rn"></td><td colspan="${COLS.length}"><b>${pl(L.length,'order')}, ${money(sm)}</b>${of==='off'?'':`<span class="mu"> &nbsp; ${money(un)} still to collect</span>`}</td></tr>`};
-const csvOut=()=>{const q=v=>{v=String(v??'');return'"'+(/^[=+\-@]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"'},rows=[COLS.map(c=>c[1]),...oRows().map(o=>COLS.map(c=>c[0]==='total'?total(o).toFixed(2):c[0]==='status'?ST[o.st]:c[0]==='at'?(o.at?BKQ.iso(new Date(o.at)):''):c[2](o)))];
-  const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.href=u;a.download='butterkreme-orders.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
-
-/* ---------- Money ---------- */
-let fm=TODAY.slice(0,7),fw=null,fmet='money',fAnim=false,whatIf=2;
-const MONTHS=[...Array(7)].map((_,i)=>mAdd(TODAY,i-5));
-const mName=(m,o)=>D(m+'-01').toLocaleDateString('en-US',o||{month:'long'});
-const mStat=m=>{const L=ALL.filter(o=>o.day.slice(0,7)===m),sum=a=>a.reduce((t,o)=>t+total(o),0),all=sum(L);return{L,n:L.length,paid:sum(L.filter(isPd)),all,avg:L.length?all/L.length:0}};
-/* a usual month and a usual order, from the last three full months */
-const usual=()=>{const M=[-3,-2,-1].map(i=>mStat(mAdd(TODAY,i))),n=M.reduce((t,m)=>t+m.n,0);return{per:n/3,avg:n?M.reduce((t,m)=>t+m.all,0)/n:40}};
-const topR=(x,y,w,h,r)=>{r=Math.min(r,h,w/2);return h<=0?'':`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
-const niceMax=v=>{const st=[100,200,250,500,1000];let s=st.find(x=>v/x<=4)||1000;return Math.ceil(v/s)*s||s};
-const renderWif=()=>{const{per,avg}=usual();$('wifd').textContent='$'+whatIf;$('wifm').textContent=m0(whatIf*per);$('wify').textContent=m0(whatIf*per*12);$('wifp').textContent=Math.round(whatIf/avg*100)};
-const renderMoney=()=>{const st=mStat(fm),pi=MONTHS.indexOf(fm),pv=pi>0?mStat(MONTHS[pi-1]):null,dl=pv&&pv.all?(st.all-pv.all)/pv.all:null,past=fm<TODAY.slice(0,7),fut=fm>TODAY.slice(0,7);
-  const MS=MONTHS.map(m=>({m,v:mStat(m).all})),mmx=Math.max(...MS.map(x=>x.v),1);
-  const gp=Math.min(1,st.all/S.goal),left=Math.max(0,S.goal-st.all),{per:perMo,avg:avgAll}=usual();
-  const r=58,Cc=2*Math.PI*r;
-  const [yy,mm]=fm.split('-').map(Number),nd=new Date(yy,mm,0).getDate(),DAYS=[...Array(nd)].map((_,i)=>fm+'-'+String(i+1).padStart(2,'0'));
-  let cb=0,cp=0;const PTS=DAYS.map(d=>{const L=ALL.filter(o=>o.day===d);
-    cb+=L.reduce((t,o)=>t+total(o),0);cp+=L.filter(isPd).reduce((t,o)=>t+total(o),0);return{d,b:cb,p:cp}});
-  const MB=innerWidth<640,PW=MB?400:760,PH=MB?230:220,ppl=4,ppr=MB?78:96,ppt=18,ppb=26,pym=Math.max(S.goal,cb,1)*1.12,px=i=>ppl+i*(PW-ppl-ppr)/(nd-1),py=v=>ppt+(PH-ppt-ppb)*(1-v/pym);
-  const stp=k=>PTS.map((q,i)=>(i?`H${px(i).toFixed(1)}V${py(q[k]).toFixed(1)}`:`M${px(0)},${py(q[k]).toFixed(1)}`)).join('');
-  const ti=fm===TODAY.slice(0,7)?+TODAY.slice(8)-1:-1,gy=py(S.goal);
-  const paceSvg=`<svg viewBox="0 0 ${PW} ${PH}" class="psvg${fAnim?' anim':''}" role="img" aria-label="Money booked through ${mName(fm)}, day by day">
-    <path d="${stp('b')}V${PH-ppb}H${px(0)}Z" class="parea"/>
-    <line x1="${ppl}" x2="${PW-ppr+6}" y1="${gy}" y2="${gy}" class="pgoal"/><text x="${PW-ppr+12}" y="${gy+4}" class="pgl">Goal ${m0(S.goal)}</text>
-    ${ti>=0?`<line x1="${px(ti)}" x2="${px(ti)}" y1="${ppt-6}" y2="${PH-ppb}" class="ptoday"/><text x="${px(ti)}" y="${ppt-8}" text-anchor="middle" class="ptl">Today</text>`:''}
-    <path d="${stp('p')}" class="pline pl2"/><path d="${stp('b')}" class="pline pl1"/>
-    <circle cx="${px(nd-1)}" cy="${py(cb)}" r="5" class="pdot1"/><text x="${px(nd-1)+12}" y="${py(cb)+5}" class="pv1">${m0(cb)}</text>
-    ${Math.abs(py(cp)-py(cb))>16?`<circle cx="${px(nd-1)}" cy="${py(cp)}" r="4" class="pdot2"/><text x="${px(nd-1)+12}" y="${py(cp)+5}" class="pv2">${m0(cp)} paid</text>`:''}
-    ${(MB?[1,15,nd]:[1,8,15,22,nd]).map(dd=>`<text x="${px(dd-1)}" y="${PH-6}" text-anchor="${dd===1?'start':dd===nd?'end':'middle'}" class="pax">${mName(fm,{month:'short'})} ${dd}</text>`).join('')}
-    <g class="phov" hidden><line class="pcross" y1="${ppt}" y2="${PH-ppb}"/><circle r="5" class="pdot1"/></g>
-    <rect x="0" y="0" width="${PW-ppr}" height="${PH}" fill="transparent" class="phit"/></svg><div class="ptip" hidden></div>
-    <div class="plg"><span><i class="w"></i>Booked</span><span><i class="p"></i>Paid</span><span><i class="g"></i>Goal</span></div>`;
-  // weekly
-  const NW=innerWidth<640?8:16,w0=add(mon(TODAY),-(NW-3)*7),WK=[...Array(NW)].map((_,i)=>{const s=add(w0,7*i),e=add(s,6),L=ALL.filter(o=>o.day>=s&&o.day<=e),pd=L.filter(isPd).reduce((t,o)=>t+total(o),0),all=L.reduce((t,o)=>t+total(o),0);return{s,e,L,pd,un:all-pd,all}});
-  if(fw===null)fw=WK.findIndex(w=>WEEKS[0]>=w.s&&WEEKS[0]<=w.e);
-  const W=innerWidth<640?420:760,H=innerWidth<640?280:300,pl=innerWidth<640?44:50,pb=32,pt=22,ymx=niceMax(Math.max(...WK.map(w=>w.all),1)),bw=(W-pl)/WK.length,y=v=>pt+(H-pt-pb)*(1-v/ymx);
-  const grid=[0,.5,1].map(f=>`<line x1="${pl}" x2="${W}" y1="${y(ymx*f)}" y2="${y(ymx*f)}" class="gl"/><text x="${pl-10}" y="${y(ymx*f)+4}" class="ax" text-anchor="end">${m0(ymx*f)}</text>`).join('');
-  const bars=WK.map((w,i)=>{const x=pl+i*bw+bw*.19,ww=bw*.62,inM=w.s.slice(0,7)===fm||w.e.slice(0,7)===fm,h1=(H-pt-pb)*w.pd/ymx,h2=(H-pt-pb)*w.un/ymx,b0=H-pb;
-    const seg2=h2>0?`<path d="${topR(x,b0-h1-h2-(h1>0?2:0),ww,h2,4)}" class="bu"/>`:'',seg1=h1>0?`<path d="${h2>0?`M${x},${b0}V${b0-h1}H${x+ww}V${b0}Z`:topR(x,b0-h1,ww,h1,4)}" class="bp"/>`:'';
-    return `<g class="wk${inM?'':' dim'}${i===fw?' sel':''}">${seg1}${seg2}${i===fw&&w.all?`<text x="${x+ww/2}" y="${b0-h1-h2-10}" text-anchor="middle" class="vl">${m0(w.all)}</text>`:''}<text x="${x+ww/2}" y="${H-10}" text-anchor="middle" class="ax">${md(w.s)}</text><rect x="${pl+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent" data-wk="${i}" tabindex="0" role="button" aria-label="Week of ${md(w.s)}, ${m0(w.all)}"/></g>`}).join('');
-  const sw=WK[fw]||WK[0];
-  // what sells
-  const R90=ALL.filter(o=>o.day>add(TODAY,-90)&&o.day<=add(TODAY,30)),bs=Object.values(R90.reduce((m,o)=>{o.items.forEach(i=>{const x=m[i.id]||(m[i.id]={k:nm(i,2),v:0,n:0});x.v+=i.q*i.p;x.n+=i.q});return m},{})).sort((a,b)=>fmet==='money'?b.v-a.v:b.n-a.n).slice(0,8),bmx=Math.max(...bs.map(x=>fmet==='money'?x.v:x.n),1);
-  const src=Object.entries(R90.reduce((m,o)=>{const k=viaOf(o);m[k]=(m[k]||0)+1;return m},{})).sort((a,b)=>b[1]-a[1]),smx=Math.max(...src.map(x=>x[1]),1);
-  const DW=[['Wed',3],['Thu',4],['Fri',5],['Sat',6]].map(([n,w])=>({n,c:R90.filter(o=>D(o.day).getDay()===w).length})),dmx=Math.max(...DW.map(x=>x.c),1);
-  $('v-money').innerHTML=`<div class="fhero"><div class="fh-l"><div class="mtabs">${MONTHS.map(m=>`<button type="button" data-fm="${m}" aria-pressed="${m===fm}">${mName(m,{month:'short'})}</button>`).join('')}</div>
-    <p class="hk">${fut?'Booked so far for':past?'Total for':'So far in'} ${mName(fm)}</p><div class="fbig"><b data-fcount="${Math.round(st.all)}">${m0(st.all)}</b>${dl!==null?`<span class="dlt ${dl>=0?'up':'dn'}">${dl>=0?'&#9650;':'&#9660;'} ${Math.abs(Math.round(dl*100))}% vs ${mName(MONTHS[pi-1],{month:'short'})}</span>`:''}</div>
-    <p class="sub">${nOf(st.n,'pre-order')}. Counted by pickup day. What you sell at the counter stays in Square.</p>
-    <div class="pace" id="pace">${paceSvg}</div></div>
-   <div class="goal"><p class="hk" style="color:var(--soft)">${mName(fm)} goal</p><div class="gring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#f6dfe3" stroke-width="14"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="${gp>=1?'#2f7d57':'var(--cherry)'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Cc*gp} ${Cc}" transform="rotate(-90 70 70)" class="ringa"/></svg><div><b>${Math.round(gp*100)}%</b><span>of ${m0(S.goal)}</span></div></div>
-    <p class="gmsg">${gp>=1?`<b>Goal hit.</b> ${m0(st.all-S.goal)} over. `:past?`Ended ${m0(left)} short.`:`<b>${m0(left)} to go.</b> About ${Math.ceil(left/avgAll)} more order${Math.ceil(left/avgAll)>1?'s':''} at your ${m0(avgAll)} average.`}</p>
-    <div class="gstats">${(()=>{const best=MS.reduce((a,b)=>b.v>a.v?b:a),dl2=fm===TODAY.slice(0,7)?nd-+TODAY.slice(8):0;return [['Days left',fm===TODAY.slice(0,7)?dl2:past?'Done':nd],['Needed per day',gp>=1?'Nothing':dl2?m0(left/dl2):'',],['Best month',`${mName(best.m,{month:'short'})}, ${m0(best.v)}`]].filter(x=>x[1]!=='').map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')})()}</div>
-    <div class="gset"><button type="button" data-goal="-250" aria-label="Lower goal">&minus;</button><span>Goal ${m0(S.goal)}</span><button type="button" data-goal="250" aria-label="Raise goal">+</button></div></div></div>
-  <div class="ftiles">${[['Paid',m0(st.paid),'var(--c-paid)','Money in'],['Still to collect',m0(st.all-st.paid),'var(--c-inv)','Not paid yet'],['Orders',st.n,'var(--ink)',`${(st.n/4.3).toFixed(1)} a week`],['Average order',m0(st.avg),'var(--ink)',`Your ${mName(fm,{month:'short'})} average`]].map(([l,v,c,n])=>`<div class="ft" style="--tc:${c}"><span><i></i>${l}</span><b>${v}</b><small>${n}</small></div>`).join('')}</div>
-  <div class="fchart"><div class="fch-h"><div><h2 class="h">Week by week</h2><p class="sub">Tap a week to see its orders. Weeks in ${mName(fm)} are highlighted.</p></div><div class="lgd"><span><i class="bp"></i>Paid</span><span><i class="bu"></i>Booked, not paid yet</span></div></div>
-    <div class="fch-b"><div class="svgw"><svg viewBox="0 0 ${W} ${H}" class="wsvg" role="img" aria-label="Weekly pre-orders">${grid}${bars}</svg><div class="ftip" id="ftip" hidden></div></div>
-    <aside class="wkd"><p class="hk">Week of ${md(sw.s)}</p><b class="wkt">${m0(sw.all)}</b><p class="sub" style="margin:0 0 10px">${sw.L.length} order${sw.L.length===1?'':'s'}, ${m0(sw.pd)} paid</p>${sw.L.slice().sort((a,b)=>a.day<b.day?-1:1).map(o=>`<button type="button" class="wko" data-open="${o.id}"><span><b>${esc(o.name)}</b><small>${wds(o.day)}, ${esc(spec(o))}</small></span><span class="stl s-${CL[o.st]}">${m0(total(o))}</span></button>`).join('')||'<p class="sub">No orders this week.</p>'}</aside></div></div>
-  <div class="fgrid">
-   <section class="fcard"><div class="fch-h"><div><h2 class="h">What sells</h2><p class="sub">Last 90 days, plus the next month booked</p></div><div class="seg2">${[['money','Money'],['count','How many']].map(([k,l])=>`<button type="button" data-fmet="${k}" aria-pressed="${fmet===k}">${l}</button>`).join('')}</div></div>
-    ${bs.map((x,i)=>`<div class="hb2${i===0?' top':''}" title="${esc(x.k)}: ${x.n} sold, ${m0(x.v)}"><span>${esc(x.k)}</span><i><em style="width:${(fmet==='money'?x.v:x.n)/bmx*100}%"></em></i><b>${fmet==='money'?m0(x.v):x.n}</b></div>`).join('')}</section>
-   <section class="fcard"><div class="fch-h"><div><h2 class="h">Where orders come from</h2><p class="sub">Last 90 days, plus the next month booked</p></div></div>
-    ${src.map(([k,v],i)=>`<div class="hb2${i===0?' top':''}"><span>${esc(k)}</span><i><em style="width:${v/smx*100}%"></em></i><b>${v}</b></div>`).join('')}
-    <h3 class="mini">Busiest pickup days</h3><div class="dws">${DW.map(x=>`<div title="${x.c} pickups"><i style="height:${x.c/dmx*100}%"></i><b>${x.c}</b><span>${x.n}</span></div>`).join('')}</div></section>
-   <section class="fcard wif"><h2 class="h">What if you raised prices?</h2><p class="sub">You average ${perMo.toFixed(0)} orders a month. Slide to see what a small bump adds up to.</p>
-    <label class="wifr" for="wif"><span>Add <b id="wifd">$${whatIf}</b> to every order</span><input type="range" id="wif" min="0" max="10" step="1" value="${whatIf}"></label>
-    <div class="wifo"><div><b id="wifm">${m0(whatIf*perMo)}</b><span>more a month</span></div><div><b id="wify">${m0(whatIf*perMo*12)}</b><span>more a year</span></div></div>
-    <p class="sub" style="font-size:13px;margin:10px 0 0">Assumes the same number of orders. Your average order is ${m0(avgAll)}, so $${whatIf} is <span id="wifp">${Math.round(whatIf/avgAll*100)}</span>% more.</p></section></div>`;
-  setTimeout(()=>{const m=document.querySelector('.mtabs'),b=m&&m.querySelector('[aria-pressed=true]');if(b&&m.scrollWidth>m.clientWidth)m.scrollTo({left:b.offsetLeft-(m.clientWidth-b.offsetWidth)/2,behavior:'smooth'})},30);
-  const wasAnim=fAnim;if(fAnim){fAnim=false;const el=document.querySelector('[data-fcount]'),to=+el.dataset.fcount,t0=performance.now();if(!RM()){const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=m0(to*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
-  const ps=document.querySelector('.psvg'),ph=ps.querySelector('.phov'),pt2=document.querySelector('.ptip');
-  ps.querySelector('.phit').addEventListener('pointermove',e=>{const rb=ps.getBoundingClientRect(),sx=(e.clientX-rb.left)/rb.width*PW,i=Math.max(0,Math.min(nd-1,Math.round((sx-ppl)/((PW-ppl-ppr)/(nd-1))))),q=PTS[i];
-    ph.removeAttribute('hidden');ph.querySelector('line').setAttribute('x1',px(i));ph.querySelector('line').setAttribute('x2',px(i));const c=ph.querySelector('circle');c.setAttribute('cx',px(i));c.setAttribute('cy',py(q.b));
-    pt2.hidden=false;pt2.innerHTML=`<b>${D(q.d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b><span>${m0(q.b)} booked</span><span>${m0(q.p)} paid</span><small>${Math.round(q.b/S.goal*100)}% of goal</small>`;
-    pt2.style.left=Math.min(rb.width-80,Math.max(80,px(i)/PW*rb.width))+'px'});
-  ps.querySelector('.phit').addEventListener('pointerleave',()=>{ph.setAttribute('hidden','');pt2.hidden=true});
-  if(ps.classList.contains('anim')&&!RM())ps.querySelectorAll('.pline').forEach((l,k)=>{const L=l.getTotalLength();l.animate([{strokeDasharray:`${L} ${L}`,strokeDashoffset:L},{strokeDasharray:`${L} ${L}`,strokeDashoffset:0}],{duration:1400,delay:k*150,easing:'cubic-bezier(.22,1,.36,1)'})});
-  const wb=document.querySelector('.wsvg');if(wasAnim&&!RM())wb.querySelectorAll('.wk path').forEach((p0,k)=>p0.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:700,delay:200+Math.floor(k/1.6)*35,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
-  const tip=$('ftip'),svg=document.querySelector('.wsvg');
-  const show=e=>{const r0=e.target.closest('[data-wk]');if(!r0){tip.hidden=true;return}const w=WK[+r0.dataset.wk],sv=svg.getBoundingClientRect(),rr=r0.getBoundingClientRect();
-    tip.innerHTML=`<b>Week of ${md(w.s)}</b><span><i class="bp"></i>Paid ${m0(w.pd)}</span><span><i class="bu"></i>Not paid ${m0(w.un)}</span><small>${w.L.length} order${w.L.length===1?'':'s'}</small>`;tip.hidden=false;
-    let lx=rr.left-sv.left+rr.width/2;tip.style.left=Math.min(sv.width-90,Math.max(90,lx))+'px'};
-  svg.addEventListener('pointermove',show);svg.addEventListener('pointerleave',()=>tip.hidden=true);svg.addEventListener('focusin',show);
-  svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.wk){e.preventDefault();fw=+e.target.dataset.wk;renderMoney()}});
-};
-
-/* ---------- one order ---------- */
-const kv=(k,v)=>v?`<div class="kv"><span>${k}</span><span>${v}</span></div>`:'';
-const renderDrawer=()=>{const o=find(openId);if(!o){closeD();return}const F=esc(first(o)),off=o.st==='off',n=custN(o),h=hrsOf(o.day),i0=ORD.indexOf(o.st);
-  const acts={wait:`<button type="button" class="btn" data-st="new:${o.id}">Mark as paid</button><a class="btn soft" href="${sms(o,'pay')}">Text a payment reminder</a>`,
-    new:`<button type="button" class="btn" data-st="ready:${o.id}">It’s ready</button>`,
-    ready:`<button type="button" class="btn" data-st="done:${o.id}">Picked up</button><a class="btn soft" href="${sms(o,'ready')}">Text ${F} it’s ready</a>`,
-    done:'<p class="sub">Picked up. This order is complete.</p>',off:`<p class="sub">Canceled.</p><button type="button" class="btn soft" data-st="${o.was||'new'}:${o.id}">Put it back</button>`}[o.st];
-  const log=(o.log||[]).map(x=>`<li><i class="ok"></i><span>${esc(x.m)}</span><em>${md(x.d)}</em></li>`).join('');
-  $('drawer').innerHTML=`<div class="dtop"><div><h2>${esc(o.name)}</h2><p class="sub">${ord(n)} order with you${o.sample?'. A sample, not a real customer':''}</p><div class="ccta"><a class="btn sm" href="tel:${dig(o.phone)}">Call ${F}</a><a class="btn sm soft" href="${sms(o,'hi')}">Text</a><span class="cph">${esc(o.phone)}</span></div></div><button type="button" class="x" id="x" aria-label="Close">&times;</button></div>
-  ${off?'':`<div class="big s-${CL[o.st]}">${ORD.map((k,i)=>`<div class="${i<=i0?'on':''}${k===o.st?' cur':''}" style="--c-x:${CV[o.st]}"><i></i>${ST[k]}</div>`).join('')}</div>`}
-  <div class="acts">${acts}</div>
-  ${o.note?`<div class="callout"><b>Note</b><p>${esc(o.note)}</p></div>`:''}
-  <h4>The order</h4><table class="price">${o.items.map(i=>`<tr><td><b>${i.q}</b> ${esc(nm(i,i.q))}</td><td>${money(i.q*i.p)}</td></tr>`).join('')}<tr class="tt"><td>Total</td><td>${money(total(o))}</td></tr></table>
-  <h4>Pickup</h4>${kv('Day',BKQ.fmt(o.day,1))}${kv('Shop hours',h?h.join(' to '):'')}${kv('Who picks up',esc(o.who||'The customer'))}
-  <h4>About the order</h4>${kv('Came in by',esc(viaOf(o)))}${kv('Ordered',o.at?wds(BKQ.iso(new Date(o.at))):'')}${o.hist?'':kv('Order number',esc(o.id))}
-  ${log?`<h4>What’s been done</h4><ul class="mlog">${log}</ul>`:''}
-  ${off||o.hist?'':`<div class="dfoot">${i0>0?`<button type="button" class="back" data-st="${ORD[i0-1]}:${o.id}:back">Move back a step</button>`:''}${cxl===o.id?`<div class="cxl" role="alertdialog" aria-label="Cancel order"><p>Cancel ${F}’s order?${o.st==='wait'?'':' You’ll need to refund it in Square.'}</p><button type="button" class="btn cxly" data-act="cxlyes">Yes, cancel it</button><button type="button" class="btn soft" data-act="cxlno">Keep order</button></div>`:o.st==='done'?'':'<button type="button" class="back cx" data-act="cxl">Cancel this order</button>'}</div>`}`};
-const openD=id=>{const was=openId;openId=id;cxl=null;renderDrawer();const d=$('drawer');d.scrollTop=0;d.classList.add('on');d.setAttribute('aria-hidden','false');$('scrim').classList.add('on');$('x')?.focus({preventScroll:true});
-  if(!RM()&&!was)[...d.children].slice(0,8).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:120+i*35,easing:EZ,fill:'backwards'}))};
-const closeD=()=>{openId=null;cxl=null;$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('scrim').classList.remove('on')};
-const setSt=(id,st,msg,undo=true)=>{const l=BKQ.orders(),o=l.find(x=>x.id===id);if(!o)return;const was={st:o.st,log:(o.log||[]).slice()};
-  if(st==='off')o.was=o.st;o.st=st;o.log=[...was.log,{d:TODAY,m:{wait:'Moved back to pending payment',new:was.st==='wait'?'Paid':'Moved back to baking',ready:was.st==='new'?'Ready for pickup':'Moved back to ready',done:'Picked up',off:'Canceled'}[st]}];
-  BKQ.saveOrders(l);render();toast(msg,undo?()=>{const k=BKQ.orders(),p=k.find(x=>x.id===id);if(p){Object.assign(p,was);BKQ.saveOrders(k);render()}}:null)};
 
 /* ---------- pop-ups ---------- */
 let popD=null;
 const ptop=(k,h,x='')=>`<div class="ptop"><div><p class="pk2">${k}</p><h2 id="ptitle">${h}</h2>${x}</div><button type="button" class="x" id="pclose" aria-label="Close">&times;</button></div>`;
-const AU=[['got','Order confirmation','Right after someone orders, with their pickup day.'],['rem','Payment reminder','If an order you logged isn’t paid the day before.'],['pick','Pickup reminder','The day before, so nobody forgets.'],['rdy','It’s ready','When you mark their order ready.'],['thx','Thank you','After pickup, with a link to leave a Google review.']];
-const renderAuto=()=>{$('pop').innerHTML=ptop('Texts to customers','Automatic messages',`<p class="pst pst-open">${AU.filter(a=>S.auto[a[0]]).length} of ${AU.length} chosen</p>`)+`<div class="pg2">${AU.map(([k,t,d])=>`<div class="prow"><div><b>${t}</b><small>${d}</small></div><button type="button" class="tg" role="switch" aria-checked="${!!S.auto[k]}" aria-label="${t}" data-au="${k}"></button></div>`).join('')}</div>
-  <p class="note2">Pick the ones you want. Nothing is sent yet: they start once texting is connected.</p>`};
-
-/* log an order by hand: calls, texts, DMs, walk-ins. It counts toward the daily limits like any other */
-let lg=null,lstep='edit';
-const why=(m,d)=>{const w=D(d).getDay();if(!BKQ.inMonth(m,d))return'isn’t on the menu in '+BKQ.mname(d);if(m.on&&m.on!==d)return'is for '+BKQ.fmt(m.on)+' only';if(m.c==='Fridays'&&w!==5)return'is only made on Fridays';if(m.c==='Saturdays'&&w!==6)return'is only made on Saturdays';
-  const T=BKQ.today();if(T.sold[m.id]&&T.date===d)return'is sold out that day';return''};
-const left=(m,d)=>m.max?Math.max(0,m.max-BKQ.booked(m.id,d)):999;
-const canLog=d=>BKQ.items().filter(m=>!m.h&&m.price>0&&!(m.c==='Now and then'&&!BKQ.today().doughnut)&&!why(m,d));
-const lgL=()=>Object.entries(lg.items).map(([id,q])=>({m:BKQ.item(id),q})).filter(x=>x.m),lgT=()=>lgL().reduce((t,l)=>t+l.q*l.m.price,0);
 const iname=m=>m.c==='Mini cakes'?BKQ.name(m,1):m.n;
-const renderLogPop=()=>{const L=lgL(),T=lgT();
-  if(lstep==='confirm'){$('pop').innerHTML=ptop('Check before saving','Add this order?')+`<div class="pg2">${[['Came in by',VIA[lg.via]],['Customer',esc(lg.name.trim())+', '+esc(lg.phone.trim())],['Pickup',BKQ.fmt(lg.day,1)],['Order',L.map(l=>`${l.q} ${esc(low(BKQ.name(l.m,l.q)))}`).join('<br>')],lg.who.trim()?['Picks up',esc(lg.who.trim())]:null,['Payment',lg.paid?'Paid':'Not paid yet']].filter(Boolean).map(([k,v])=>`<div class="prow"><span class="dk">${k}</span><b class="dv">${v}</b></div>`).join('')}<div class="prow"><span class="dk">Total</span><b class="dv big">${money(T)}</b></div></div>
-    <div class="pbtns"><button type="button" class="btn soft" id="lback">Go back</button><button type="button" class="btn" id="lconfirm">Add order</button></div>`;return}
-  const days=BKQ.days(40).filter(x=>x.open),can=lg.day?canLog(lg.day).filter(m=>!(m.id in lg.items)):[];
-  $('pop').innerHTML=ptop('Log an order','Where did it come in?')+`
-  <div class="lsrc" role="group" aria-label="Where the order came from">${LSRC.map(([k,l])=>`<button type="button" data-lsrc="${k}" aria-pressed="${lg.via===k}">${l}</button>`).join('')}</div>
-  <div class="pg2"><label class="prow col" for="lf-name"><b>Name</b><input id="lf-name" data-lfld="name" maxlength="60" value="${esc(lg.name)}" autocomplete="off" placeholder="Customer name"></label>
-  <label class="prow col" for="lf-phone"><b>Phone</b><input id="lf-phone" data-lfld="phone" inputmode="tel" maxlength="24" value="${esc(lg.phone)}" autocomplete="off" placeholder="(803) 555-0100"></label></div>
-  <div class="pg2"><label class="prow col" for="lf-day"><b>Pickup day</b><select id="lf-day" data-lfld="day"><option value="">Choose a day</option>${days.map(x=>`<option value="${x.iso}"${lg.day===x.iso?' selected':''}>${x.iso===TODAY?'Today, ':''}${BKQ.fmt(x.iso,1)}</option>`).join('')}</select></label></div>
-  <div class="pg2"><div class="prow col"><b>What they want</b>${L.map(({m,q})=>{const w=lg.day?why(m,lg.day):'',lf=lg.day?left(m,lg.day):999;return`<div class="lline"><span><b>${esc(iname(m))}</b><small class="${w||q>lf?'hotd':''}">${w?esc(w[0].toUpperCase()+w.slice(1)):q>lf?`Only ${lf} left that day`:`${money(m.price)} each${m.max&&lg.day?`, ${lf} left that day`:''}`}</small></span><div class="step sm"><button type="button" data-lq="-1:${m.id}" aria-label="Fewer ${esc(m.n)}">&minus;</button><input inputmode="numeric" data-lqty="${m.id}" value="${q}" aria-label="How many ${esc(m.n)}"><button type="button" data-lq="1:${m.id}" aria-label="More ${esc(m.n)}">+</button></div></div>`}).join('')}
-    <select id="lf-add" aria-label="Add an item"${lg.day?'':' disabled'}><option value="">${lg.day?(L.length?'Add another item':'Choose an item'):'Choose the pickup day first'}</option>${BKQ.SECS.map(s=>{const g=can.filter(m=>m.c===s);return g.length?`<optgroup label="${s}">${g.map(m=>{const lf=left(m,lg.day);return`<option value="${m.id}"${lf?'':' disabled'}>${esc(iname(m))}, ${money(m.price)}${m.max?lf?` (${lf} left)`:' (sold out)':''}</option>`}).join('')}</optgroup>`:''}).join('')}</select></div></div>
-  <div class="pg2"><label class="prow col" for="lf-who"><b>Someone else picking up? <small style="display:inline">optional</small></b><input id="lf-who" data-lfld="who" maxlength="60" value="${esc(lg.who)}" autocomplete="off" placeholder="Their name"></label>
-  <label class="prow col" for="lf-notes"><b>Note <small style="display:inline">optional</small></b><textarea id="lf-notes" data-lfld="note" rows="2" maxlength="300" placeholder="Anything to remember">${esc(lg.note)}</textarea></label></div>
-  <div class="pg2"><div class="prow"><div><b>Already paid?</b><small>${lg.paid?'Goes to Paid, baking':'Goes to Pending payment'}</small></div><button type="button" class="tg" role="switch" aria-checked="${lg.paid}" aria-label="Paid" id="lpaid"></button></div></div>
-  <p class="err" id="lperr" hidden></p>
-  <div class="pfoot"><div><span>Total</span><b id="lptot">${money(T)}</b></div><button type="button" class="btn" id="lnext">Review order</button></div>`};
-const lgBad=()=>{const L=lgL();if(!lg.name.trim())return'Add the customer’s name.';if(dig(lg.phone).length<7)return'Add a phone number so you can reach them.';if(!lg.day)return'Choose a pickup day.';if(!L.length)return'Add at least one item.';
-  for(const{m,q}of L){const w=why(m,lg.day);if(w)return`${iname(m)} ${w}. Take it off or choose another day.`;if(q>left(m,lg.day))return`Only ${left(m,lg.day)} ${low(BKQ.name(m,2))} left that day. You can raise the limit in Menu.`}return''};
-
 /* one day from the calendar */
-const renderDayPop=d=>{const s=dayState(d),os=onDay(d),op=s.k==='open',act=os.filter(o=>o.st!=='done').length,L=op?lims(d).slice(0,5):[];
+const renderDayPop=d=>{const s=dayState(d),op=s.k==='open',act=openO(o=>o.day===d),L=op?lims(d).slice(0,5):[];
   $('pop').innerHTML=ptop(wd(d),D(d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),`<p class="pst pst-${s.k}">${{open:'Open for orders',closed:'Closed, nobody can order',off:'No pickups on this day',past:'This day has passed'}[s.k]}</p>`)+
-  (op||s.k==='closed'?`<div class="pg2"><div class="prow"><div><b>Taking orders this day</b><small>${op?`${hrsOf(d).join(' to ')}`:act?`${pl(act,'order')} already booked. Text them.`:'Turn it on to open again'}</small></div><button type="button" class="tg" role="switch" aria-checked="${op}" aria-label="Taking orders this day" data-shut="${d}"></button></div></div>`:'')+
+  (op||s.k==='closed'?`<div class="pg2"><div class="prow"><div><b>Taking orders this day</b><small>${op?`${hrsOf(d).join(' to ')}`:act?inSq(act):'Turn it on to open again'}</small></div><button type="button" class="tg" role="switch" aria-checked="${op}" aria-label="Taking orders this day" data-shut="${d}"></button></div></div>`:'')+
   (L.length?`<div class="pg2">${L.map(({m,n})=>`<div class="prow"><span>${esc(m.c==='Mini cakes'?BKQ.name(m,2):m.n)}</span><b>${n>=m.max?'Sold out':`${n} of ${m.max}`}</b></div>`).join('')}</div>`:'')+
-  `<div class="pg2"><label class="prow col" for="pnote"><b>Note to self</b><textarea id="pnote" rows="2" placeholder="Like: farmers market at 2, start the dough the night before">${esc(S.note[d]||'')}</textarea></label></div>
-  ${os.length?`<h3 class="mini">${pl(os.length,'order')} this day</h3>${os.map(o=>`<button type="button" class="por" data-open="${o.id}"><span><b>${esc(o.name)}</b><small>${esc(spec(o))}, ${money(total(o))}</small></span><span class="stl s-${CL[o.st]}">${ST[o.st]}</span></button>`).join('')}${ALLD.includes(d)?'<button type="button" class="btn soft wide" id="pday">Open this day’s bake list</button>':''}`:''}`};
-const renderPop=()=>popD==='auto'?renderAuto():popD==='log'?renderLogPop():popD==='item'?renderItem():popD&&renderDayPop(popD);
+  `<div class="pg2"><label class="prow col" for="pnote"><b>Note to self</b><textarea id="pnote" rows="2" placeholder="Like: farmers market at 2, start the dough the night before">${esc(S.note[d]||'')}</textarea></label></div>`};
+const renderPop=()=>popD==='item'?renderItem():popD&&renderDayPop(popD);
 const openPop=(d,src)=>{popD=d;renderPop();const w=$('pwrap'),p=$('pop');w.hidden=false;p.scrollTop=0;$('pclose').focus({preventScroll:true});if(RM())return;const mob=innerWidth<640;w.querySelector('.pback').animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
   if(mob||!src||d==='item'){p.animate([{transform:mob?'translateY(100%)':'translateY(16px) scale(.97)',opacity:mob?1:0},{transform:'none',opacity:1}],{duration:mob?440:340,easing:EZ});return}
   const r=src.getBoundingClientRect(),P=p.getBoundingClientRect();p.animate([{transform:`translate(${r.left+r.width/2-(P.left+P.width/2)}px,${r.top+r.height/2-(P.top+P.height/2)}px) scale(.25)`,opacity:0},{transform:'none',opacity:1}],{duration:440,easing:EZ})};
@@ -965,7 +422,7 @@ const closePop=()=>{if(!popD)return;const d=popD,w=$('pwrap'),p=$('pop');popD=nu
 let mview='now',ED=null;
 /* this month and the next three. The monthly menu is for the regular items: catering, one-day specials and the holiday note look after themselves */
 const MON=[0,1,2,3].map(i=>mAdd(TODAY,i)),monthly=m=>!m.h&&!m.on&&!BKQ.CAT(m)&&m.id!=='holiday';
-const inOrders=(id,k)=>BKQ.orders().filter(o=>o.st!=='off'&&o.st!=='done'&&o.day.slice(0,7)===k&&o.day>=TODAY&&o.items.some(i=>i.id===id)).length;
+const inOrders=(id,k)=>openO(o=>o.day.slice(0,7)===k&&o.items.some(i=>i.id===id));
 const said=m=>m.h?'Hidden from your website':!BKQ.inMonth(m,BKQ.target())?`Off the menu in ${BKQ.mname(BKQ.target())}`:!BKQ.live(m)?`Finished ${BKQ.fmt(m.on)}, off your website`:BKQ.CAT(m)?`${money(m.price)}, people call or text to order`:m.id==='holiday'?'A note about your holiday menus':!m.pre?`${m.price?money(m.price)+', a':'A'}t the counter only`:[money(m.price),m.notice?(m.notice===7?'a week’s notice':m.notice===1?'1 day’s notice':m.notice+' days’ notice'):'same day is fine',m.max?`up to ${m.max} a day`:'no daily limit',...(m.on?[BKQ.fmt(m.on)+' only']:[])].join(', ');
 const pic=m=>BKQ.src(m)?`<img src="${BKQ.src(m)}" alt="" width="52" height="52" loading="lazy">`:`<i class="nopic" aria-hidden="true">${esc(m.n[0])}</i>`;
 const secs=(L,row)=>`<div class="mcols">${BKQ.SECS.map(s=>{const g=L.filter(m=>m.c===s);return g.length?`<section class="scard"><h2>${s}</h2>${g.map(row).join('')}</section>`:''}).join('')}</div>`;
@@ -973,10 +430,10 @@ const nowRow=(m,T)=>{const w=wd(T.date),off=m.h||!BKQ.inMonth(m,T.date)||!BKQ.li
   return`<div class="srw mitem${off?' mhid':''}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}</b><small>${said(m)}</small>${m.fl&&!off?`<small class="fl">Right now: ${esc(m.fl)}</small>`:''}${sold?`<small class="full">You marked it sold out ${T.date===TODAY?'today':'for '+w}</small>`:full?`<small class="full">All ${m.max} ordered for ${w}. It sold out by itself.</small>`:n?`<span class="cnt"><i aria-hidden="true"><b style="width:${m.max?n/m.max*100:100}%"></b></i>${n}${m.max?' of '+m.max:''} ordered for ${w}</span>`:''}</div><button type="button" class="medb" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></div>`};
 const renderMenu=()=>{const v=$('v-menu'),T=BKQ.today(),nw=mview==='now',name=nw?'':BKQ.mname(mview),I=BKQ.items(),x0=v.querySelector('.mtab')?.scrollLeft||0,tn=T.date===TODAY?'today':wd(T.date);let body;
   if(nw){const on=I.filter(m=>monthly(m)&&BKQ.inMonth(m,T.date)),out=I.filter(m=>!m.h&&BKQ.inMonth(m,T.date)&&(T.sold[m.id]||(m.max&&BKQ.booked(m.id,T.date)>=m.max))).length;
-    body=`<div class="snum"><div><b>${on.length}</b><span>on the menu in ${BKQ.mname(T.date)}</span></div><div><b>${ALL.filter(o=>o.day===T.date).reduce((t,o)=>t+o.items.reduce((n,i)=>n+i.q,0),0)}</b><span>ordered for ${tn}</span></div><div><b>${out}</b><span>sold out ${T.date===TODAY?'today':'for '+tn}</span></div></div>`+secs(I,m=>nowRow(m,T))}
+    body=`<div class="snum"><div><b>${on.length}</b><span>on the menu in ${BKQ.mname(T.date)}</span></div><div><b>${out}</b><span>sold out ${T.date===TODAY?'today':'for '+tn}</span></div><div><b class="t">${T.date===TODAY?'Today':BKQ.fmt(T.date)}</b><span>${T.date===TODAY?'you’re open':'your next open day'}</span></div></div>`+secs(I,m=>nowRow(m,T))}
   else{const L=I.filter(monthly),all=BKQ.months(),off=all[mview]||{},n=L.filter(m=>!off[m.id]).length,prev=MON[MON.indexOf(mview)-1],same=prev&&L.every(m=>!!off[m.id]===!!(all[prev]||{})[m.id]);
     body=`<div class="mhead"><p>${n===L.length?`Everything is on the menu in ${name}`:`${n} of ${L.length} items on the menu in ${name}`}</p>${prev&&!same?`<button type="button" class="btn soft" data-mc="copy">Make it the same as ${BKQ.mname(prev)}</button>`:''}${n<L.length?'<button type="button" class="btn soft" data-mc="all">Turn everything on</button>':''}</div>`
-      +secs(L,m=>{const on=!off[m.id],o=on?0:inOrders(m.id,mview);return`<div class="srw mitem${on?'':' mhid'}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}</b><small>${on?'On the menu':'Off the menu in '+name}</small>${o?`<small class="full">${pl(o,'order')} already in for ${name}. Text them.</small>`:''}</div><button type="button" class="tg" role="switch" data-mon="${m.id}" aria-checked="${on}" aria-label="${esc(m.n)} on the menu in ${name}"></button></div>`})}
+      +secs(L,m=>{const on=!off[m.id],o=on?0:inOrders(m.id,mview);return`<div class="srw mitem${on?'':' mhid'}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}</b><small>${on?'On the menu':'Off the menu in '+name}</small>${o?`<small class="full">${pl(o,'order')} already in for ${name}. Check Square.</small>`:''}</div><button type="button" class="tg" role="switch" data-mon="${m.id}" aria-checked="${on}" aria-label="${esc(m.n)} on the menu in ${name}"></button></div>`})}
   v.innerHTML=`<div class="vhead"><div><h1>Menu</h1><p class="sub">${nw?'Tap Edit to change a price, the flavors, how much notice you need or the most you make in a day.':`Turn off anything you won’t make in ${name}. ${mview===MON[0]?'It comes off your website straight away.':`Your website changes by itself when ${name} starts.`}`}</p></div>${nw?'<div class="ctl"><button type="button" class="btn" id="madd">Add an item</button></div>':''}</div>
   <div class="mtab pvt" role="radiogroup" aria-label="Which menu">${[['now','Right now'],...MON.map(k=>[k,BKQ.mname(k)])].map(([k,t])=>`<button type="button" role="radio" data-mv="${k}" aria-checked="${mview===k}">${t}</button>`).join('')}</div>${body}`;v.querySelector('.mtab').scrollLeft=x0};
 const NOT=[[0,'Same day is fine'],[1,'1 day'],[2,'2 days'],[3,'3 days'],[7,'A week']];
@@ -1018,71 +475,41 @@ const renderSite=()=>{const v=$('v-site'),T=BKQ.today(),td=T.date===TODAY,w=td?'
         <p class="pvnote">Change something and watch it here. For now the changes stay in this browser.</p></div></div>`;addEventListener('resize',sScale);setTimeout(sScale,30)}
   $('sdate').textContent=(td?'Today, ':'Getting ready for ')+BKQ.fmt(T.date,1);
   $('snum').innerHTML=`<div><b>${n}</b><span>sold out ${td?'today':'for '+w}</span></div><div><b>${L.length-n}</b><span>available ${td?'today':'for '+w}</span></div><div><b class="t">${esc(T.closed?'Closed '+(td?'today':w):T.special||(T.doughnut?'Doughnut day':'Your usual hours'))}</b><span>what customers are told</span></div>`;
-  const keep=document.activeElement&&document.activeElement.id==='ssay'?document.activeElement.value:null,cb=ALL.filter(o=>o.day===T.date&&o.st!=='done').length;
+  const keep=document.activeElement&&document.activeElement.id==='ssay'?document.activeElement.value:null,cb=openO(o=>o.day===T.date);
   $('sed').innerHTML=`<div class="scard"><h2>${td?'Today':wd(T.date)}</h2><p>Snowed in or sold clean out? Tell customers before they drive over.</p>
-      <div class="srw"><div><b>${T.closed?'Closed '+w:'Open as usual'}</b><small>${T.closed&&cb?`${pl(cb,'order')} already booked. Text them.`:hrsOf(T.date).join(' to ')}</small></div><button type="button" class="tg2 ${T.closed?'closed':''}" id="sclosed">${T.closed?'Closed':'Open'}</button></div>
+      <div class="srw"><div><b>${T.closed?'Closed '+w:'Open as usual'}</b><small>${T.closed&&cb?inSq(cb):hrsOf(T.date).join(' to ')}</small></div><button type="button" class="tg2 ${T.closed?'closed':''}" id="sclosed">${T.closed?'Closed':'Open'}</button></div>
       <div class="srw"><div><b>Doughnut day</b><small>Puts doughnuts on the menu ${td?'today':'for '+w}</small></div><button type="button" class="tg2 ${T.doughnut?'':'out'}" id="sdough">${T.doughnut?'On':'Off'}</button></div></div>
     <div class="scard"><h2>What customers are told</h2><p>One short line on the front of your website, until the end of the day.</p>
       <div class="say"><input id="ssay" maxlength="90" placeholder="Red velvet slices just went in" aria-label="Message for customers" value="${esc(keep??T.special)}"></div>
       <div class="chips">${SAYS.map(x=>`<button type="button" data-say="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" data-say="">Clear</button></div></div>
     <div class="scard"><h2>Sold out ${td?'today':'for '+w}</h2><p>Tap when something runs out. It comes back by itself the next day.</p>
-      ${L.map(m=>`<div class="srw" data-si="${m.id}"><div><b>${esc(iname(m))}</b><small>${m.max&&m.pre?`${BKQ.booked(m.id,T.date)} of ${m.max} ordered`:m.pre?m.c:'At the counter'}</small></div><button type="button" class="tg2 ${T.sold[m.id]?'out':''}" data-sold="${m.id}">${T.sold[m.id]?'Sold out':'Available'}</button></div>`).join('')}
+      ${L.map(m=>`<div class="srw" data-si="${m.id}"><div><b>${esc(iname(m))}</b><small>${m.max&&m.pre&&BKQ.booked(m.id,T.date)?`${BKQ.booked(m.id,T.date)} of ${m.max} ordered`:m.pre?m.c:'At the counter'}</small></div><button type="button" class="tg2 ${T.sold[m.id]?'out':''}" data-sold="${m.id}">${T.sold[m.id]?'Sold out':'Available'}</button></div>`).join('')}
       <button type="button" class="btn soft newday" data-go="menu">Change prices, flavors and limits in Menu</button></div>`;
   if(keep!=null){const i=$('ssay');i.focus();i.setSelectionRange(i.value.length,i.value.length)}sScale()};
 
 /* ---------- moving around ---------- */
-const VIEWS={week:renderWeek,calendar:renderCal,orders:renderOrders,money:renderMoney,menu:renderMenu,site:renderSite};
-const view=()=>{load();sBadge();VIEWS[cur]();if(openId)renderDrawer()},render=()=>{view();if(popD)renderPop()};
+const VIEWS={menu:renderMenu,site:renderSite,calendar:renderCal};
+const render=()=>{sBadge();VIEWS[cur]();if(popD)renderPop()};
 const slideIn=(el,dir)=>{if(el&&!RM())el.animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:420,easing:EZ})},fadeIn=el=>{if(el&&!RM())el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZ})};
 const moveInd=an=>{const a=document.querySelector('.tabs a[aria-current=page]'),i=document.querySelector('.tabind'),n=a&&a.parentElement;if(!a)return;i.style.transition=an&&!RM()?'transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1)':'none';i.style.width=a.offsetWidth+'px';i.style.transform=`translateX(${a.offsetLeft}px)`;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:an&&!RM()?'smooth':'auto'})};
 let firstR=true;
-const route=()=>{let h=location.hash.slice(1);if(h==='form')h='menu';if(!VIEWS[h])h='week';if(h==='money'&&cur!=='money')fAnim=true;cur=h;if(openId)closeD();if(popD){popD=null;$('pwrap').hidden=true}
+const route=()=>{let h=location.hash.slice(1);if(!VIEWS[h])h='menu';cur=h;if(popD){popD=null;$('pwrap').hidden=true}
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+h);document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   render();scrollTo(0,0);moveInd(!firstR);if(!firstR)fadeIn($('v-'+h));firstR=false};
 let ttt;const toast=(msg,undo)=>{undoFn=undo||null;$('toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;$('toast').classList.add('on');clearTimeout(ttt);ttt=setTimeout(()=>$('toast').classList.remove('on'),undo?7000:4000)};
-const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
-const wkOf=d=>Math.max(0,WEEKS.findIndex(w=>d>=w&&d<=add(w,3)));
-const SAID={new:'is now Paid, baking.',ready:'is ready for pickup.',done:'picked up.',wait:'is back to Pending payment.'};
 const flip=(id,k)=>{const T=BKQ.today(),s={...T.sold},n=iname(BKQ.item(id)),w=T.date===TODAY?'today':'for '+wd(T.date);if(s[id])delete s[id];else s[id]=1;BKQ.saveToday({sold:s});render();document.querySelector(`[data-sold="${id}"]`)?.focus({preventScroll:true});toast(s[id]?`${n} marked sold out ${w}. Customers see it now.`:`${n} is available again.`,k?null:()=>flip(id,1))};
 
-document.addEventListener('click',async e=>{if(e.target.closest('a'))return;
-  const dz=e.target.closest('[data-dayz]');if(dz&&!zd&&!e.target.closest('button')){zoomTo(dz.dataset.dayz,dz);return}
-  const wk0=e.target.closest('[data-wk]');if(wk0){fw=+wk0.dataset.wk;renderMoney();return}
-  if(e.target.id==='scrim'){closeD();return}if(e.target.classList.contains('pback')){closePop();return}
-  const t=e.target.closest('button,[data-open]');if(!t)return;const x=t.dataset,id=t.id;
-  if(x.open){if(popD){popD=null;$('pwrap').hidden=true}openD(x.open);return}
-  if(id==='x'){closeD();return}if(id==='pclose'||id==='pclose2'){closePop();return}
+document.addEventListener('click',e=>{if(e.target.closest('a'))return;
+  if(e.target.classList.contains('pback')){closePop();return}
+  const t=e.target.closest('button');if(!t)return;const x=t.dataset,id=t.id;
+  if(id==='pclose'||id==='pclose2'){closePop();return}
   if(id==='undo'){const f=undoFn;undoFn=null;$('toast').classList.remove('on');f&&f();return}
-  if(x.st){const[st,oid]=x.st.split(':'),o=find(oid);cxl=null;setSt(oid,st,o.st==='off'?`${first(o)}’s order is back.`:st==='done'?`${first(o)} picked up.`:`${first(o)}’s order ${SAID[st]}`);return}
-  if(x.act){if(x.act==='cxl'){cxl=openId;renderDrawer();setTimeout(()=>document.querySelector('.cxl')?.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'}),30)}else if(x.act==='cxlno'){cxl=null;renderDrawer()}else{const o=find(openId),pd=o.st!=='wait';closeD();setSt(o.id,'off',`${first(o)}’s order is canceled.${pd?' Refund it in Square.':''}`)}return}
-  if(x.shut){const d=x.shut,o=dayState(d).k==='open',n=ALL.filter(y=>y.day===d&&y.st!=='done').length,was=BKQ.off(),T0=BKQ.today().closed;shut([d],o);render();toast(o?`${wds(d)} is closed.${n?` ${pl(n,'order')} already booked, so text them.`:''}`:`${wds(d)} is open again.`,()=>{BKQ.saveOff(was);BKQ.saveToday({closed:T0});render()});return}
+  if(x.shut){const d=x.shut,o=dayState(d).k==='open',n=openO(y=>y.day===d),was=BKQ.off(),T0=BKQ.today().closed;shut([d],o);render();toast(o?`${wds(d)} is closed.${n?' '+inSq(n):''}`:`${wds(d)} is open again.`,()=>{BKQ.saveOff(was);BKQ.saveToday({closed:T0});render()});return}
   if(x.go){location.hash=x.go;return}
-  /* this week */
-  if(id==='autob'){openPop('auto',t);return}if(x.au){S.auto[x.au]=S.auto[x.au]?0:1;save();renderPop();document.querySelector(`[data-au="${x.au}"]`).focus();return}
-  if(x.sf){sf=sf===x.sf?null:x.sf;render();return}if(id==='zback'){zoomOut();return}
-  if((id==='prev'||id==='next')&&zd){const i=ALLD.indexOf(zd)+(id==='prev'?-1:1);if(ALLD[i]){zd=ALLD[i];wk=wkOf(zd);render();stag(id==='prev'?-40:40,0,0)}return}
-  if(id==='prev'||id==='next'){const d=id==='prev'?-1:1;wk=Math.min(WEEKS.length-1,Math.max(0,wk+d));render();slideIn($('board'),d);fadeIn($('flow'));return}
-  if(x.tsc){S.tscope=x.tsc;if(x.tday)tday=x.tday;save();renderTally();return}if(x.tcopy){toast(await copy(tallyText())?'List copied. Paste it in your notes or a text.':'Could not copy on this browser.');return}
   /* calendar */
   if(x.day){openPop(x.day,t);return}if(id==='cprev'||id==='cnext'){const d=id==='cprev'?-1:1;cm=Math.min(CM.length-1,Math.max(0,cm+d));render();slideIn(document.querySelector('.cal'),d);return}
-  if(id==='pday'){const d=popD;popD=null;$('pwrap').hidden=true;zd=d;wk=wkOf(d);if(cur==='week')render();else location.hash='week';return}
   if(id==='offgo'){const a=$('off1').value,b=$('off2').value||a;if(!a||b<a){toast('Pick a start and end date.');return}const L=[];for(let d=a;d<=b&&L.length<200;d=add(d,1))if(d>=TODAY&&dayState(d).k==='open')L.push(d);if(!L.length){toast('No open pickup days in that range.');return}
-    const n=ALL.filter(o=>L.includes(o.day)&&o.st!=='done').length;shut(L,1);render();toast(`Closed ${pl(L.length,'pickup day')}.${n?` ${pl(n,'order')} already booked, so text them.`:''}`,()=>{shut(L,0);render()});return}
-  /* all orders */
-  if(x.sort){osort=osort.k===x.sort?{k:x.sort,d:-osort.d}:{k:x.sort,d:1};renderRows();return}if(x.f){of=x.f;renderRows();fadeIn($('otb'));return}if(id==='ocsv'){csvOut();toast('Sheet saved. It opens in Excel or Google Sheets.');return}
-  /* financials */
-  if(x.fm){fm=x.fm;fw=null;fAnim=true;render();if(fm!==TODAY.slice(0,7)){const NW=innerWidth<640?8:16,w0=add(mon(TODAY),-(NW-3)*7);for(let i=0;i<NW;i++)if(add(w0,7*i).slice(0,7)===fm){fw=i;break}render()}return}
-  if(x.goal){S.goal=Math.max(250,S.goal+ +x.goal);save();render();return}if(x.fmet){fmet=x.fmet;render();return}
-  /* log an order */
-  if(id==='lognew'||x.lognew){lg={via:'phone',name:'',phone:'',day:zd&&dayState(zd).k==='open'?zd:'',items:{},who:'',note:'',paid:false};lstep='edit';openPop('log',t);setTimeout(()=>$('lf-name')?.focus({preventScroll:true}),50);return}
-  if(popD==='log'){const y=$('pop').scrollTop,again=()=>{renderPop();$('pop').scrollTop=y};
-    if(x.lsrc){lg.via=x.lsrc;again();return}if(id==='lpaid'){lg.paid=!lg.paid;again();$('lpaid').focus();return}if(id==='lback'){lstep='edit';renderPop();return}
-    if(x.lq){const[d,i]=x.lq.split(':'),q=lg.items[i]+ +d;if(q<1)delete lg.items[i];else lg.items[i]=q;again();document.querySelector(`[data-lq="${x.lq}"]`)?.focus({preventScroll:true});return}
-    if(id==='lnext'){const b=lgBad();if(b){$('lperr').hidden=false;$('lperr').textContent=b;$('lperr').scrollIntoView({block:'nearest'});return}lstep='confirm';renderPop();$('pop').scrollTop=0;return}
-    if(id==='lconfirm'){const b=lgBad();if(b){lstep='edit';renderPop();$('lperr').hidden=false;$('lperr').textContent=b;return}
-      const o=BKQ.place({day:lg.day,name:lg.name.trim(),phone:lg.phone.trim(),who:lg.who.trim(),note:lg.note.trim(),via:lg.via,items:lgL().map(({m,q})=>({id:m.id,n:BKQ.name(m,2),q,p:m.price})),st:lg.paid?'new':'wait'});if(!o){toast('This browser could not save it.');return}
-      last=o.id;zd=null;wk=wkOf(o.day);closePop();if(cur!=='week')location.hash='week';else render();setTimeout(()=>{last=null},900);setTimeout(()=>document.querySelector(`[data-open="${o.id}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),80);
-      toast(`${first(o)}’s order is on the board.`,()=>{BKQ.saveOrders(BKQ.orders().filter(y=>y.id!==o.id));render()});return}}
+    const n=openO(o=>L.includes(o.day));shut(L,1);render();toast(`Closed ${pl(L.length,'pickup day')}.${n?' '+inSq(n):''}`,()=>{shut(L,0);render()});return}
   /* menu */
   if(x.mv){mview=x.mv;render();document.querySelector('.mtab [aria-checked=true]').focus({preventScroll:true});fadeIn(document.querySelector('.mcols'));return}
   if(x.mon){const all=BKQ.months(),o={...(all[mview]||{})},n=iname(BKQ.item(x.mon)),name=BKQ.mname(mview);if(o[x.mon])delete o[x.mon];else o[x.mon]=1;BKQ.saveMonths({...all,[mview]:o});render();document.querySelector(`[data-mon="${x.mon}"]`)?.focus({preventScroll:true});toast(o[x.mon]?`${n} is off the menu in ${name}.`:`${n} is on the menu in ${name}.`);return}
@@ -1097,28 +524,20 @@ document.addEventListener('click',async e=>{if(e.target.closest('a'))return;
   if(id==='sclosed'){const c=!BKQ.today().closed;BKQ.saveToday({closed:c});render();toast(c?'Your website now says you’re closed.':'Your website is back to your usual hours.');return}
   if(id==='sdough'){const c=!BKQ.today().doughnut;BKQ.saveToday({doughnut:c});render();toast(c?'Doughnuts are on the menu.':'Doughnut day taken down.');return}
   if(x.say!=null){document.activeElement?.blur();BKQ.saveToday({special:x.say});render();toast(x.say?'Customers now see: '+x.say:'Your message is down.');return}
-  if(id==='reset'){BKQ.reset();['bkq-seeded-v2','bkq-seeded-v1',KEY].forEach(k=>localStorage.removeItem(k));location.reload()}});
+  if(id==='reset'){BKQ.reset();[KEY].forEach(k=>localStorage.removeItem(k));location.reload()}});
 document.addEventListener('submit',e=>{if(e.target.id==='iform'){e.preventDefault();saveItem()}});
 let ssT;document.addEventListener('input',e=>{const t=e.target;
-  if(t.id==='prepn'){S.prep[WEEKS[wk]]=t.value;$('prepst').textContent='Saving';clearTimeout(prepT);prepT=setTimeout(()=>{$('prepst').textContent=save()?'Saved':'Could not save'},450)}
-  else if(t.id==='wif'){whatIf=+t.value;renderWif()}else if(t.id==='oq'){oq=t.value;renderRows()}
-  else if(t.id==='ssay'){clearTimeout(ssT);ssT=setTimeout(()=>{BKQ.saveToday({special:t.value.trim()});$('snum').querySelector('.t').textContent=t.value.trim()||'Your usual hours'},400)}
-  else if(t.dataset.lfld&&lg)lg[t.dataset.lfld]=t.value});
+  if(t.id==='ssay'){clearTimeout(ssT);ssT=setTimeout(()=>{BKQ.saveToday({special:t.value.trim()});$('snum').querySelector('.t').textContent=t.value.trim()||'Your usual hours'},400)}});
 document.addEventListener('change',e=>{const t=e.target,y=$('pop').scrollTop;
-  if(t.id==='oday'){oday=t.value;renderRows();fadeIn($('otb'))}
-  else if(t.id==='pnote'&&popD){const v=t.value.trim();if(v)S.note[popD]=v;else delete S.note[popD];save();view()}
-  else if(t.id==='lf-add'&&t.value){lg.items[t.value]=1;const i=t.value;renderPop();$('pop').scrollTop=y;const q=document.querySelector(`[data-lqty="${i}"]`);q.focus({preventScroll:true});q.select()}
-  else if(t.id==='lf-day'){lg.day=t.value;renderPop();$('pop').scrollTop=y;$('lf-day').focus({preventScroll:true})}
-  else if(t.dataset.lqty){const q=Math.min(999,parseInt(t.value,10)||0);if(q<1)delete lg.items[t.dataset.lqty];else lg.items[t.dataset.lqty]=q;setTimeout(()=>{if(popD==='log'&&lstep==='edit'){renderPop();$('pop').scrollTop=y}},0)}
+  if(t.id==='pnote'&&popD){const v=t.value.trim();if(v)S.note[popD]=v;else delete S.note[popD];save();VIEWS[cur]()}
   else if(t.id==='eC'&&popD==='item'){pull();renderPop();$('pop').scrollTop=y;$('eC').focus({preventScroll:true})}});
-document.addEventListener('keydown',e=>{const f=e.target.matches('input,select,textarea');if(e.key==='Escape'){if(popD)closePop();else if(openId)closeD();else if(zd&&cur==='week')zoomOut()}
-  else if(zd&&cur==='week'&&!openId&&!popD&&!f&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))$(e.key==='ArrowLeft'?'prev':'next').click();else if(e.key==='Enter'&&e.target.matches('tr[data-open]'))openD(e.target.dataset.open)});
-document.addEventListener('toggle',e=>{if(e.target.id==='tally'&&e.target.open!==S.tallyOpen){S.tallyOpen=e.target.open;save()}},true);
-let mob0=innerWidth<640,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{moveInd(false);const m=innerWidth<640;if(m!==mob0){mob0=m;if(cur==='money')render()}},150)});document.fonts&&document.fonts.ready.then(()=>moveInd(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popD)closePop()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>moveInd(false),150)});document.fonts&&document.fonts.ready.then(()=>moveInd(false));
 addEventListener('hashchange',route);
-/* an order placed in another tab shows up here on its own. An open form is left alone */
-BKQ.watch(e=>{const n=ALL.length;if(document.activeElement&&['prepn','oq'].includes(document.activeElement.id)){load();return}view();if(e.key==='bkq-orders-v1'&&ALL.length>n){const o=ALL[ALL.length-1];toast(`New order from ${first(o)} for ${wds(o.day)}, ${money(total(o))}.`)}});
-seed();route();
+BKQ.watch(()=>{sBadge();VIEWS[cur]()});
+/* sample orders from the version with the order board don't belong here any more */
+if(BKQ.orders().some(o=>o.sample))BKQ.saveOrders(BKQ.orders().filter(o=>!o.sample));
+route();
 })();
 </script>
 </body>

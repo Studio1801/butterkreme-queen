@@ -6,7 +6,7 @@ Practice build: nothing is charged and no email is sent. The menu, rules and ord
 
 - `assets/shop.js` is the one source for the menu, notice, daily limits, days off, today's switches and orders. Connecting Square means replacing the storage functions in this file.
 - `assets/box.js` draws the bakery box: a still picture in "Pre-order now" on the homepage, and beside "Your order" on the pre-order page. It only shows the order, it is not a control.
-- Dashboard tabs: **This week** (board, needs you, bake list, log an order), **Calendar** (days off, notes), **All orders**, **Website** (open or closed, message, sold out, preview), **Menu** (right now: price, flavors, notice, daily limit and how many are ordered; by month: what is on or off), **Financials**. Orders older than today are samples made up by the page.
+- Dashboard tabs: **Menu** (right now: price, flavors, notice, daily limit and how many are ordered; by month: what is on or off), **Website** (open or closed, message, sold out, preview), **Calendar** (days off, notes). Orders are tracked in Square. The version with the order board, log an order, all orders and financials is commit 59f2567 (tag `order-tracking`).
 - Prices, limits and every notice except cinnamon buns (2 days) are samples until Jackie saves the item in the Menu tab. Only saved prices show on the homepage.
 - `api/send-order-email.js` can send mail through Resend once the keys in `.env.example` are set. Nothing calls it yet.
 
