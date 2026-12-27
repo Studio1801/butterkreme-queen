@@ -861,7 +861,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 /* the demo runs on the real date in Irmo. Sample orders were written for the week of Nov 30, 2026,
    so they move forward by whole weeks (same weekdays) to stay current. Real orders are never moved. */
 const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
-const WSH=(()=>{const a=new Date('2026-11-30T12:00:00'),t=new Date(TODAY+'T12:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7));return Math.max(0,Math.round((t-a)/864e5/7))*7})();
+const WSH=(()=>{const a=new Date('2026-11-30T12:00:00'),t=new Date(TODAY+'T12:00:00');if(t.getDay()===0)t.setDate(t.getDate()+1);t.setDate(t.getDate()-((t.getDay()+6)%7));return Math.max(0,Math.round((t-a)/864e5/7))*7})();
 const T=s=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+WSH);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const HOL={};
 const SIZES={mini:{n:'6" cake',p:150,k:'cake'},classic:{n:'8" cake',p:165,k:'cake'},twelve:{n:'10" round',p:185,k:'cake'},tier:{n:'2 tier cake',p:240,k:'cake'},sheet:{n:'Half sheet cake',p:210,k:'cake'},cup:{n:'Cinnamon buns',p:25,doz:1,k:'cup'},floral:{n:'Cookie and brownie tray',p:96,doz:1,k:'cup'},minicup:{n:'Chewies',p:18,doz:1,k:'cup'},taste:{n:'Whole cheesecake',p:60,k:'taste'},baby:{n:'Whole pound cake',p:60,k:'cake'}};
