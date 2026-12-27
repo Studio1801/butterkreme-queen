@@ -128,6 +128,7 @@ BKQBox($('nowBox')).set({'mini-redvelvet':1,cinnamon:3,chewies:2,brownies:1,cook
 /* ---------- menu ---------- */
 const CATS=['All',...SECS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
+  if(m.when&&!BKQ.inSeason(m,S.date))return{t:BKQ.whenT(m.when),k:''};
   if(m.low)return{t:'From '+BKQ.money(m.low),k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};if(m.c==='Mini cakes'||m.c==='Platters')return{t:'Pre-order',k:''};if(m.c==='Holiday specials')return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
   if(m.c==='Now and then')return S.doughnut&&open?{t:'Today',k:'ok'}:{t:'Watch socials',k:''};
   const only=m.c==='Fridays'?5:m.c==='Saturdays'?6:0;if(only&&!(open&&wd===only))return{t:m.c,k:''};

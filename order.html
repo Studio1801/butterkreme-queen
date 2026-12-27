@@ -178,7 +178,7 @@ if(location.search)history.replaceState(null,'',location.pathname);
 const keep=()=>{BKQ.saveCart(cart);try{sessionStorage.setItem(DK,day)}catch(e){}};
 if(!day)cart={};keep();
 const box=BKQBox($('obox'));
-const menu=()=>BKQ.items().filter(m=>m.pre&&BKQ.live(m));
+const menu=()=>BKQ.items().filter(m=>m.pre&&BKQ.shown(m));
 const lines=()=>menu().filter(m=>cart[m.id]>0).map(m=>({m,q:cart[m.id],c:BKQ.check(m,day)}));
 const count=()=>lines().reduce((n,l)=>n+l.q,0),total=()=>lines().reduce((n,l)=>n+l.q*l.m.price,0);
 /* header: open or closed, and the phone menu */

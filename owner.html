@@ -74,7 +74,6 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .cell.today .ch b{background:var(--cherry);color:#fff}
 .cell.open{background:#fff;box-shadow:0 1px 2px rgba(61,33,38,.06),0 10px 22px -18px rgba(61,33,38,.55)}
 .cell.open em{color:var(--c-paid)}
-.cell.full{background:var(--band)}.cell.full em{color:var(--ink)}
 .cell.closed{background:repeating-linear-gradient(135deg,#f6eaed 0 7px,#fcf7f4 7px 14px);color:var(--soft)}
 .cell.closed .ch b{color:var(--soft)}
 .cell.off .ch b,.cell.past .ch b{color:var(--mute)}
@@ -320,7 +319,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .mcols{columns:2;column-gap:16px}.mcols .scard{break-inside:avoid;margin:0 0 16px}.mcols .scard h2{margin-bottom:8px}
 .mitem{align-items:center}.mitem>div{flex:1}.mitem img,.nopic{flex:none;width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--rail2)}
 .nopic{display:grid;place-items:center;font:900 20px/1 Fraunces,serif;color:#c9b3b1}
-.mitem small{line-height:1.4;margin-top:1px}.mitem small.full{color:var(--cherry);font-weight:600}
+.mitem small{line-height:1.4;margin-top:1px}.mitem small.fl{color:var(--ink)}
 .mitem.mhid img{filter:grayscale(1);opacity:.45}.mitem.mhid>div>b{opacity:.55}
 .btn{text-decoration:none}
 #pop:focus{outline:none}
@@ -336,6 +335,9 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .cell em{font-style:normal;font-size:13px;font-weight:600;line-height:1.2}.cell.open em{color:var(--c-paid)}.cell.nopick em{color:var(--c-inv)}.cell.closed em{color:var(--cherry)}.cell.off em{color:var(--mute);font-weight:500}
 #attNb{background:#e5596f;color:#fff}
 .cell.yet{background:#fdfaf8;box-shadow:inset 0 0 0 1px var(--line)}.cell.yet em{color:var(--mute)}.cell.past,.cell.out{min-height:56px}
+.wx{margin:-2px 0 4px;padding:14px 16px 6px;border-radius:16px;background:#fdf5e6}.wx>p{margin:10px 0 8px;font-size:14px;color:var(--soft)}.wx .prow{padding:6px 0 10px}.wx .f input{background:#fff}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.mos button{border:0;border-radius:12px;min-height:46px;background:#fff;font-size:15px;font-weight:600;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.mos button[aria-pressed=true]{background:#a86700;color:#fff;box-shadow:none}
+.mitem small.sn{font-weight:600}.mitem small.sn-in{color:var(--c-paid)}.mitem small.sn-out{color:#a86700}.mitem small.sn-off{color:var(--cherry)}.mitem small b{display:inline;font-weight:600}
 .attn{background:#fbeff1;border-radius:22px;box-shadow:inset 0 0 0 1.5px #e3a9b5;padding:18px 20px;margin:0 0 24px}.attn h2{display:flex;align-items:center;gap:10px;margin:0;font:700 19px/1.2 Figtree,sans-serif;color:var(--cherry)}.attn h2 i,.stop>i{font-style:normal;display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--cherry);color:#fff;font-weight:800;font-size:17px}.attn>p{margin:6px 0 8px;font-size:15px;color:var(--soft);max-width:70ch}
 .or{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(158,59,77,.18)}.or b{display:block;font-weight:700}.or span{display:block;font-size:14.5px}.or em{display:block;font-style:normal;font-size:13.5px;font-weight:600;color:var(--cherry);margin-top:2px}.orb{display:flex;gap:8px;flex:none}.or a.medb{text-decoration:none;color:var(--ink)}
 .orl{margin-top:12px}.stop{display:flex;align-items:center;gap:14px;margin:-24px -24px 0;padding:22px 24px;background:var(--cherry);color:#fff}.stop>i{width:44px;height:44px;background:#fff;color:var(--cherry);font-size:28px}.stop>div{flex:1}.stop p{margin:0;font-size:14px;font-weight:600;opacity:.9}#pop .stop h2{margin:0;font:700 25px/1.15 Figtree,sans-serif}.stop .x{background:rgba(255,255,255,.18);color:#fff}
@@ -419,7 +421,7 @@ let cur='menu',cm=0,cw=0,undoFn=null;
    When more is ordered than she can make, the first orders keep their place and the last ones are the ones to sort out. */
 const conf=()=>{const T=BKQ.today(),I=BKQ.items(),out=[],sum={};BKQ.orders().filter(o=>o.st!=='off'&&o.st!=='done'&&o.day>=TODAY).sort((a,b)=>(a.at||0)-(b.at||0)).forEach(o=>{const add1=w=>{if(!(o.ok||[]).includes(w))out.push({o,w})};
   if(BKQ.off()[o.day]||(T.closed&&T.date===o.day))add1('You’re closed that day');else if(!BKQ.canPick(o.day))add1('You’re not taking pre-orders that day');
-  o.items.forEach(i=>{const m=I.find(x=>x.id===i.id),k=o.day+i.id;sum[k]=(sum[k]||0)+i.q;if(!m||m.h){add1(`${m?iname(m):i.n} is off your menu`);return}const v=BKQ.stockOf(m,o.day);if(T.sold[i.id]&&T.date===o.day)add1(`${iname(m)}: marked sold out`);else if(v!=null&&sum[k]>v)add1(`${iname(m)}: more ordered than you can make`)})});return out};
+  o.items.forEach(i=>{const m=I.find(x=>x.id===i.id),k=o.day+i.id;sum[k]=(sum[k]||0)+i.q;if(!m||m.h){add1(`${m?iname(m):i.n} is off your menu`);return}if(!BKQ.inSeason(m,o.day)){add1(`${iname(m)} isn’t sold that day`);return}const v=BKQ.stockOf(m,o.day);if(T.sold[i.id]&&T.date===o.day)add1(`${iname(m)}: marked sold out`);else if(v!=null&&sum[k]>v)add1(`${iname(m)}: more ordered than you can make`)})});return out};
 const byO=L=>{const m=new Map();L.forEach(x=>{if(!m.has(x.o.id))m.set(x.o.id,{o:x.o,w:[]});m.get(x.o.id).w.push(x.w)});return[...m.values()].sort((a,b)=>a.o.day<b.o.day?-1:a.o.day>b.o.day?1:0)};
 const smsTo=o=>`sms:${String(o.phone||'').replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(`Hi ${String(o.name).split(' ')[0]}! This is ButterKreme Queen about your order for ${wds(o.day)}. Something changed on our side, and we want to make it right. When is a good time to call?`)}`;
 const ordRow=({o,w},done)=>`<div class="or"><div><b>${esc(o.name)}</b><span>${wds(o.day)}: ${o.items.map(i=>`${i.q} ${esc(low(i.n))}`).join(', ')}</span><em>${w.map(esc).join('. ')}</em></div><div class="orb"><a class="medb" href="${smsTo(o)}">Text</a>${done?`<button type="button" class="medb" data-ok="${esc(o.id)}">Sorted</button>`:''}</div></div>`;
@@ -435,7 +437,7 @@ const mTabs=k=>`<div class="mtab pvt" role="group" aria-label="Pre-order Menu">$
 const iname=m=>m.c==='Mini cakes'?BKQ.name(m,1):m.n;
 const NOT=[0,1,2,3,5,7,10,14];
 /* what can be pre-ordered, for the stock lists. fits = made on that weekday */
-const preL=()=>BKQ.items().filter(m=>m.pre&&!m.h&&!BKQ.CAT(m)&&BKQ.live(m)),fits=(m,d)=>{const w=D(d).getDay();return!(m.on&&m.on!==d)&&!(m.c==='Fridays'&&w!==5)&&!(m.c==='Saturdays'&&w!==6)};
+const preL=()=>BKQ.items().filter(m=>m.pre&&!m.h&&!BKQ.CAT(m)&&BKQ.live(m)),fits=(m,d)=>{const w=D(d).getDay();return BKQ.inSeason(m,d)&&!(m.c==='Fridays'&&w!==5)&&!(m.c==='Saturdays'&&w!==6)};
 /* a number with minus and plus. k says which draft it belongs to */
 const qty=(k,id,v,none,lab)=>`<div class="step sm"><button type="button" data-q="${k}:-1:${id}" aria-label="Fewer ${esc(lab)}">&minus;</button><input inputmode="numeric" data-qv="${k}:${id}" value="${v==null?'':v}" placeholder="${none}" aria-label="How many ${esc(lab)}"><button type="button" data-q="${k}:1:${id}" aria-label="More ${esc(lab)}">+</button></div>`;
 const amt=v=>v==null?'No limit':v===0?'None':String(v);
@@ -491,11 +493,23 @@ const PLAN={
   return{title:'Save these days?',avail:1,err:!a&&!b&&!back.length?'':!a&&b?'Choose the first day off.':a&&e<a?'The last day is before the first day.':a&&!L.length?'You’re already closed on those days.':'',rows,say:`${L.length?'Your website will say you’re closed on those days, and nobody can order for them.':'People can order for those days again.'} ${LIVE}`,warn:[],done:'Saved. Your days off are updated.',run(){shut(back,0);if(L.length)shut(L,1)}}},
  stock(){const m=BKQ.item(DR.id),a=m.max||null,v=DR.max,rows=[],nt=o=>o==null?`${before(BKQ.lead())}, like most items`:before(o);if(a!==v)rows.push(['How many in a day',amt(a),amt(v)]);if(m.own!==DR.own)rows.push(['How early to order it',nt(m.own),nt(DR.own)]);
   return{title:esc(iname(m)),rows,say:`This is for every normal day. Days you changed by hand keep their own number. ${LIVE}`,warn:[],avail:1,done:`${iname(m)}: saved.`,run(){BKQ.saveItems(BKQ.items().map(y=>y.id===m.id?{...y,max:v||0,own:DR.own}:y))}}},
- item(){const m=DR,o=m.isNew?null:BKQ.item(m.id),cat=/^Catering/.test(m.c),p=parseFloat(String(m.price).replace(/[^\d.]/g,''))||0,yn=h=>h?'Not active, hidden':'Active, customers see it',rows=[],R=(l,a,b)=>a!==b&&rows.push([l,a,b]);
-  if(!o){if(m.n||m.d||p)rows.push([esc(m.n)||'New item','Not on the menu',`${p?money(p)+', in ':'In '}${m.c}${m.h?', not active':''}`])}else{R('Name',esc(o.n),esc(m.n));R('Description',esc(o.d)||'None',esc(m.d)||'None');R('Price',o.price?money(o.price):'None',p?money(p):'None');R('On your website',yn(o.h),yn(m.h))}
-  return{title:o?'Save these changes?':'Add this to your menu?',err:!m.n?'Give it a name first.':(m.pre||cat)&&!p?'Add a price first.':'',at:!m.n?'eN':'eP',rows,say:(m.h?'Customers won’t see this item, and nobody can order it.':LIVE)+(o&&o.price!==p?' Orders already in keep the old price.':''),warn:[],avail:o&&!o.h&&m.h,done:m.h?`${m.n} saved. It’s hidden from customers.`:`${m.n} saved. Your website is updated.`,
-   run(){const L=BKQ.items(),x={id:m.id,n:m.n,d:m.d,c:m.c,price:p,max:m.max,pre:m.pre?1:0,on:m.on,ok:1,h:m.h?1:0},i=L.findIndex(y=>y.id===x.id);if(i<0)L.push(x);else L[i]={...L[i],...x};BKQ.saveItems(L)}}}};
+ item(){const m=DR,o=m.isNew?null:BKQ.item(m.id),cat=/^Catering/.test(m.c),p=parseFloat(String(m.price).replace(/[^\d.]/g,''))||0,rows=[],R=(l,a,b)=>a!==b&&rows.push([l,a,b]),bad=badW(m.w,m),x=bad?null:fromW(m.w,m),fl=(m.fl||'').replace(/[.,\s]+$/,'');
+  if(!o){if(m.n||m.d||p)rows.push([esc(m.n)||'New item','Not on the menu',`${p?money(p)+', in ':'In '}${m.c}${x?'. '+sayW(x):''}`])}else{R('Name',esc(o.n),esc(m.n));R('Description',esc(o.d)||'None',esc(m.d)||'None');R('Price',o.price?money(o.price):'None',p?money(p):'None');if(o.flv)R('Flavors right now',esc(o.fl)||'None',esc(fl)||'None');R('When you sell it',sayW(fromW(toW(o),o)),x?sayW(x):'Not finished')}
+  const w=rows.some(r=>r[0]==='When you sell it');
+  return{title:o?'Save these changes?':'Add this to your menu?',err:!m.n?'Give it a name first.':(m.pre||cat)&&!p?'Add a price first.':bad,at:!m.n?'eN':(m.pre||cat)&&!p?'eP':'',rows,say:(m.w.k==='off'?'Customers won’t see this item, and nobody can order it.':m.w.k!=='all'&&x?`It goes by the pickup day. ${helpW(m.w,m)} ${LIVE}`:LIVE)+(o&&o.price!==p?' Orders already in keep the old price.':''),warn:[],avail:o&&w,done:m.w.k==='off'?`${m.n} saved. It’s hidden from customers.`:`${m.n} saved. Your website is updated.`,
+   run(){const L=BKQ.items(),y={id:m.id,n:m.n,d:m.d,c:m.c,fl,price:p,max:m.max,pre:m.pre?1:0,ok:1,...x},i=L.findIndex(z=>z.id===y.id);if(i<0)L.push(y);else L[i]={...L[i],...y};BKQ.saveItems(L)}}}};
 const plan=()=>{pull();return PLAN[popD]?PLAN[popD]():null};
+
+/* when an item is sold: the editor works on a plain copy (w) and turns it back into what is stored */
+const toW=m=>({k:m.h?'off':m.on||m.when&&m.when.a?'dates':m.when?'months':'all',m:m.when&&m.when.m?[...m.when.m]:[],a:m.on||m.when&&m.when.a||'',b:m.on||m.when&&m.when.b||'',y:m.when&&m.when.y?1:0});
+/* switched off keeps the dates, so switching it back on brings them back */
+const fromW=(w,m)=>w.k==='off'?{h:1,on:m.on||'',when:m.when||null}:w.k==='months'?{h:0,on:'',when:w.m.length>11?null:{m:w.m}}:w.k==='dates'?w.a===w.b&&!w.y?{h:0,on:w.a,when:null}:{h:0,on:'',when:{a:w.a,b:w.b,...(w.y?{y:1}:{})}}:{h:0,on:'',when:null};
+const sayW=x=>x.h?'Not right now':x.on?`Only ${BKQ.fmt(x.on)}`:!x.when?'All the time':BKQ.whenT(x.when)+(x.when.m||x.when.y?', every year':'');
+const badW=(w,m)=>w.k==='months'&&!w.m.length?'Tap at least one month.':w.k==='dates'?!w.a||!w.b?'Fill in the first and the last day.':w.b<w.a&&!w.y?'The last day is before the first day.':w.b<TODAY&&!w.y&&JSON.stringify(fromW(w,m))!==JSON.stringify(fromW(toW(m),m))?'Those dates have already passed.':'':'';
+/* the next day an item is sold, from today on */
+const nextIn=x=>{for(let i=0,d=TODAY;i<400;i++,d=add(d,1))if(BKQ.inSeason(x,d))return d;return''};
+const helpW=(w,m)=>{const e=badW(w,m);if(w.k==='off')return'Hidden from customers until you change it back.';if(w.k==='all')return'Always on your menu.';if(e)return e;const x=fromW(w,m),d=nextIn(x);if(!d)return'Those dates have already passed.';if(d===TODAY)return'On your menu now. It comes off by itself.';
+  const o=add(d,-BKQ.far());return m.pre?`First pickup ${wds(d)}. People can order it ${o<=TODAY?'now':'from '+md(o)}.`:`It shows up by itself on ${wds(d)}.`};
 
 const FORM={
  day(){const{d,mode,stock}=DR,shop=!!BKQ.HRS(D(d).getDay()),L=preL().filter(m=>fits(m,d)),O=[['open','&#10003;',MODE.open,`People can pick up ${BKQ.PHRS(d).map(BKQ.t12).join(' to ')}`],...(shop?[['walk','&ndash;',MODE.walk,'You’re open, but nobody can pre-order']]:[]),['shut','&times;','Closed',shop?'Your website says closed':'You’re not usually open this day']];
@@ -519,11 +533,13 @@ const FORM={
   <div class="pg2">${fld('eN','Name',`<input id="eN" maxlength="60" value="${esc(m.n)}" placeholder="Lemon bars" autocomplete="off">`)}
   ${fld('eD','Description',`<textarea id="eD" rows="3" maxlength="160" placeholder="One line customers read on the menu">${esc(m.d)}</textarea>`)}
   ${fld('eP','Price',`<span class="dol"><input id="eP" inputmode="decimal" value="${typeof m.price==='number'?(m.price?m.price.toFixed(2).replace(/\.00$/,''):''):esc(m.price)}" placeholder="0" autocomplete="off"></span>`)}
+  ${m.flv?fld('eF','Flavors right now',`<input id="eF" maxlength="120" value="${esc(m.fl||'')}" placeholder="Red velvet, lemon, chocolate" autocomplete="off">`,'Customers see these on your website.'):''}
   ${m.isNew?fld('eC','Where does it go on the menu?',`<select id="eC">${BKQ.SECS.map(s=>`<option${s===m.c?' selected':''}>${s}</option>`).join('')}</select>`):''}</div>
-  <div class="pg2"><div class="prow"><div><b>Active</b><small id="eAt">${m.h?'Hidden from your website':'Customers see it on your website'}</small></div><button type="button" class="tg" role="switch" aria-checked="${!m.h}" aria-label="Active" id="eact"></button></div></div>
-  ${m.id.startsWith('x')&&!m.isNew?'<p class="ilinks"><button type="button" class="lk red" id="edel">Remove it</button></p>':''}${foot()}</form>`}};
+  <p class="ask">When do you sell this?</p>
+  <div class="opts" role="radiogroup" aria-label="When do you sell this?">${[['all','&#10003;','All the time','Always on your menu'],['months','&#9679;','Only some months','Like every November and December'],['dates','&#9679;','Only between two dates','Like Feb 1 to Feb 14'],['off','&times;','Not right now','Hidden from customers']].map(([k,i,t,h])=>`<button type="button" role="radio" class="opt o-${k==='all'?'open':k==='off'?'shut':'walk'}" data-wk="${k}" aria-checked="${m.w.k===k}"><i aria-hidden="true">${i}</i><span><b>${t}</b><small>${h}</small></span></button>${m.w.k!==k?'':k==='months'?`<div class="wx"><div class="mos" role="group" aria-label="Months">${BKQ.MN.map((x,n)=>`<button type="button" data-mo="${n+1}" aria-pressed="${m.w.m.includes(n+1)}" aria-label="${x}">${x.slice(0,3)}</button>`).join('')}</div><p>Tap every month you sell it. It repeats each year.</p></div>`:k==='dates'?`<div class="wx"><div class="g2"><label class="f" for="wa">First day<input type="date" id="wa" value="${m.w.a}"></label><label class="f" for="wb">Last day<input type="date" id="wb" value="${m.w.b}"></label></div><div class="prow"><div><b>Same dates every year</b></div><button type="button" class="tg" role="switch" id="wy" aria-checked="${!!m.w.y}" aria-label="Same dates every year"></button></div></div>`:''}`).join('')}</div>
+  ${m.id.startsWith('x')&&!m.isNew?'<p class="ilinks"><button type="button" class="lk red" id="edel">Remove it</button></p>':''}${foot(helpW(m.w,m))}</form>`}};
 /* read what is typed back into the draft before anything is drawn again */
-const pull=()=>{const v=(id,k)=>{if($(id))DR[k]=$(id).value.trim()};if(SURE||!DR)return;if(popD==='item'){v('eN','n');v('eD','d');v('eC','c');if($('eP')){const t=$('eP').value.trim(),o=DR.price;if(t!==(typeof o==='number'?(o?o.toFixed(2).replace(/\.00$/,''):''):o))DR.price=t}}else if(popD==='day')v('pnote','note');else if(popD==='away'){v('off1','a');v('off2','b')}
+const pull=()=>{const v=(id,k)=>{if($(id))DR[k]=$(id).value.trim()};if(SURE||!DR)return;if(popD==='item'){v('eN','n');v('eD','d');v('eC','c');v('eF','fl');if($('wa')){DR.w.a=$('wa').value;DR.w.b=$('wb').value}if($('eP')){const t=$('eP').value.trim(),o=DR.price;if(t!==(typeof o==='number'?(o?o.toFixed(2).replace(/\.00$/,''):''):o))DR.price=t}}else if(popD==='day')v('pnote','note');else if(popD==='away'){v('off1','a');v('off2','b')}
   else if(popD==='stock'&&$('sown'))DR.own=$('sown').value===''?null:+$('sown').value;document.querySelectorAll('#pop [data-qv]').forEach(i=>{const[k,id]=i.dataset.qv.split(':'),r=i.value.replace(/\D/g,''),x=r===''?null:Math.min(9998,+r);if(k==='s')DR.max=x===0?null:x;else if(k==='d'&&x!==BKQ.stockOf(BKQ.item(id),DR.d)||id in(DR.stock||{}))DR.stock[id]=x})};
 /* "Check before you save": now, after, what happens next */
 const renderSure=()=>{const p=SURE;if(p.stop){renderStop();return}const h=p.avail&&!p.err&&p.rows.length?(p.hit=p.hit||impact(p)):null;$('pop').innerHTML=ptop(p.leaving?'You haven’t saved yet':'Check before you save',p.leaving?'Save your changes?':p.title)+`<div class="chg">${p.rows.map(([l,a,b])=>`<div><p>${l}</p><dl><div><dt>Now</dt><dd>${a}</dd></div><div class="to"><dt>After you save</dt><dd>${b}</dd></div></dl></div>`).join('')}</div>
@@ -549,12 +565,13 @@ const yes=()=>{const p=SURE;if(p.leaving&&p.err){SURE=null;renderPop();trySave()
 const ask=(p,sel)=>{DR=null;SURE={warn:[],title:'Save this change?',...p};openPop('ask',null,sel)};
 
 /* ---------- Menu ---------- */
-const said=m=>m.h?'Not active':!BKQ.live(m)?`Finished ${BKQ.fmt(m.on)}, off your website`:'';
+/* the small line under an item: nothing for items that are always there */
+const said=m=>{if(m.h)return['off','Not right now'];if(!m.on&&!m.when)return null;const d=nextIn(m),t=sayW(m);return!d||!BKQ.live(m)?['off',`${t}. Finished, off your website`]:[d===TODAY?'in':'out',`${t}${d===TODAY?'. On now':m.on?'':'. Starts '+md(d)}`]};
 const pic=m=>BKQ.src(m)?`<img src="${BKQ.src(m)}" alt="" width="52" height="52" loading="lazy">`:`<i class="nopic" aria-hidden="true">${esc(m.n[0])}</i>`;
 const secs=(L,row)=>`<div class="mcols">${BKQ.SECS.map(s=>{const g=L.filter(m=>m.c===s);return g.length?`<section class="scard"><h2>${s}</h2>${g.map(row).join('')}</section>`:''}).join('')}</div>`;
 const nowRow=m=>{const w=said(m);
-  return`<div class="srw mitem${w?' mhid':''}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}${m.price?`<span class="mpr">${money(m.price)}</span>`:''}</b>${w?`<small class="full">${w}</small>`:''}${m.d?`<small>${esc(m.d)}</small>`:''}</div><button type="button" class="medb" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></div>`};
-const renderMenu=()=>{$('v-menu').innerHTML=mTabs('menu')+`<div class="vhead"><div><h1>Menu Items</h1><p class="sub">Tap Edit to change a name, description or price, or to turn an item off.</p></div><div class="ctl"><button type="button" class="btn" id="madd">Add an item</button></div></div>${secs(BKQ.items(),nowRow)}`};
+  return`<div class="srw mitem${w&&w[0]==='off'?' mhid':''}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}${m.price?`<span class="mpr">${money(m.price)}</span>`:''}</b>${w?`<small class="sn sn-${w[0]}">${w[1]}</small>`:''}${m.d?`<small>${esc(m.d)}</small>`:''}${m.fl?`<small><b>Right now:</b> ${esc(m.fl)}</small>`:''}</div><button type="button" class="medb" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></div>`};
+const renderMenu=()=>{$('v-menu').innerHTML=mTabs('menu')+`<div class="vhead"><div><h1>Menu Items</h1><p class="sub">Tap Edit to change an item, or to choose when you sell it.</p></div><div class="ctl"><button type="button" class="btn" id="madd">Add an item</button></div></div>${secs(BKQ.items(),nowRow)}`};
 const fld=(id,l,inp,h='')=>`<label class="prow col" for="${id}"><b>${l}</b>${inp}${h?`<small>${h}</small>`:''}</label>`;
 
 /* ---------- Website: what customers see today ---------- */
@@ -564,7 +581,7 @@ const pvDev=()=>{try{return localStorage.getItem('bkq-pvdev')||'pc'}catch(e){ret
 const sScale=()=>document.querySelectorAll('#v-site .vp').forEach(v=>{const f=v.querySelector('iframe'),[W,H]=DEV[$('pvdev').dataset.dev];f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${v.clientWidth/W})`});
 const setDev=k=>{try{localStorage.setItem('bkq-pvdev',k)}catch(e){}$('pvdev').dataset.dev=k;document.querySelectorAll('#v-site button[data-dev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.dev===k));const t0=performance.now(),loop=()=>{sScale();if(performance.now()-t0<700)requestAnimationFrame(loop)};loop()};
 /* what could sell out on the day the bakery is getting ready for */
-const outList=T=>BKQ.items().filter(m=>!BKQ.CAT(m)&&!m.h&&m.id!=='holiday'&&BKQ.live(m)&&!(m.on&&m.on!==T.date)&&BKQ.inMonth(m,T.date)&&!(m.c==='Fridays'&&D(T.date).getDay()!==5)&&!(m.c==='Saturdays'&&D(T.date).getDay()!==6)&&!(m.id==='doughnuts'&&!T.doughnut));
+const outList=T=>BKQ.items().filter(m=>!BKQ.CAT(m)&&!m.h&&m.id!=='holiday'&&BKQ.live(m)&&BKQ.inSeason(m,T.date)&&BKQ.inMonth(m,T.date)&&!(m.c==='Fridays'&&D(T.date).getDay()!==5)&&!(m.c==='Saturdays'&&D(T.date).getDay()!==6)&&!(m.id==='doughnuts'&&!T.doughnut));
 const sBadge=()=>{const n=Object.keys(BKQ.today().sold).length,b=$('soldNb');b.hidden=!n;b.textContent=n+' out';const a=byO(conf()).length,c=$('attNb');c.hidden=!a;c.textContent=a};
 const renderSite=()=>{const v=$('v-site'),T=BKQ.today(),td=T.date===TODAY,w=td?'today':wd(T.date),L=outList(T),n=L.filter(m=>T.sold[m.id]).length;
   if(!v.dataset.built){v.dataset.built=1;v.innerHTML=`<div class="vhead"><div><p class="sk2" id="sdate"></p><h1>Website</h1><p class="sub">What customers see on your website today. Change it here and the site updates when you save.</p></div><div class="ctl"><a class="btn" href="/" target="_blank" rel="noopener">Open your website &#8599;</a></div></div>
@@ -612,8 +629,10 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
     if(x.wkd){const i=+x.wkd;DR.v=DR.v.includes(i)?DR.v.filter(y=>y!==i):[...DR.v,i].sort((a,b)=>a-b);redraw(`[data-wkd="${i}"]`);return}
     if(x.far){DR.v=+x.far;redraw(`[data-far="${x.far}"]`);return}
     if(x.back){DR.back=DR.back.includes(x.back)?DR.back.filter(y=>y!==x.back):[...DR.back,x.back];redraw(`[data-back="${x.back}"]`);return}
-    if(id==='eact'){DR.h=DR.h?0:1;redraw('#eact');return}
-    if(id==='edel'){const m=BKQ.item(DR.id);SURE={title:`Remove ${esc(m.n)}?`,rows:[[esc(m.n),'On your menu','Removed']],say:`It’s gone from your menu for good. If you only want to hide it for a while, go back and turn Active off. ${LIVE}`,warn:[],avail:1,yes:'Yes, remove it',done:`${m.n} is removed.`,run(){BKQ.saveItems(BKQ.items().filter(y=>y.id!==m.id))}};redraw('#pyes');return}
+    if(x.wk){DR.w.k=x.wk;redraw(`[data-wk="${x.wk}"]`);document.querySelector(`[data-wk="${x.wk}"]`)?.nextElementSibling?.scrollIntoView({block:'nearest'});return}
+    if(x.mo){const n=+x.mo;DR.w.m=DR.w.m.includes(n)?DR.w.m.filter(y=>y!==n):[...DR.w.m,n].sort((a,b)=>a-b);redraw(`[data-mo="${n}"]`);return}
+    if(id==='wy'){DR.w.y=DR.w.y?0:1;redraw('#wy');return}
+    if(id==='edel'){const m=BKQ.item(DR.id);SURE={title:`Remove ${esc(m.n)}?`,rows:[[esc(m.n),'On your menu','Removed']],say:`It’s gone from your menu for good. If you only want to hide it for a while, go back and pick “Not right now”. ${LIVE}`,warn:[],avail:1,yes:'Yes, remove it',done:`${m.n} is removed.`,run(){BKQ.saveItems(BKQ.items().filter(y=>y.id!==m.id))}};redraw('#pyes');return}
     return}
   if(x.ok){const was=BKQ.orders(),o=was.find(y=>y.id===x.ok),w=conf().filter(y=>y.o.id===x.ok).map(y=>y.w);BKQ.saveOrders(was.map(y=>y.id===x.ok?{...y,ok:[...(y.ok||[]),...w]}:y));render();toast(`${String(o.name).split(' ')[0]}’s order is sorted.`,()=>{BKQ.saveOrders(was);render()});return}
   /* schedule */
@@ -623,8 +642,8 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
   if(x.do){DR=x.do==='away'?{a:'',b:'',back:[]}:{v:x.do==='lead'?BKQ.lead():x.do==='far'?BKQ.far():[...BKQ.week()]};openPop(x.do,t,`[data-do="${x.do}"]`);return}
   if(x.stock){const m=BKQ.item(x.stock);DR={id:m.id,max:m.max||null,own:m.own};openPop('stock',t,`[data-stock="${m.id}"]`);return}
   /* menu */
-  if(x.edit){DR={...BKQ.item(x.edit)};openPop('item',t,`[data-edit="${x.edit}"]`);return}
-  if(id==='madd'){DR={id:'x'+Date.now().toString(36),n:'',d:'',c:'Every day',price:'',own:null,max:0,pre:1,on:'',h:0,isNew:1};openPop('item',t,'#madd');setTimeout(()=>$('eN')?.focus({preventScroll:true}),50);return}
+  if(x.edit){DR=BKQ.item(x.edit);DR.w=toW(DR);openPop('item',t,`[data-edit="${x.edit}"]`);return}
+  if(id==='madd'){DR={id:'x'+Date.now().toString(36),n:'',d:'',c:'Every day',price:'',own:null,max:0,pre:1,on:'',h:0,when:null,w:{k:'all',m:[],a:'',b:'',y:0},isNew:1};openPop('item',t,'#madd');setTimeout(()=>$('eN')?.focus({preventScroll:true}),50);return}
   /* website */
   if(x.dev){setDev(x.dev);return}
   if(x.sold||id==='sclosed'||id==='sdough'||id==='ssave'){const{T,w,end}=site(),sel=x.sold?`[data-sold="${x.sold}"]`:'#'+id;
@@ -638,6 +657,7 @@ document.addEventListener('submit',e=>{if(e.target.matches('.dform')){e.preventD
 document.addEventListener('input',e=>{if(e.target.id==='ssay')WM=e.target.value});
 document.addEventListener('change',e=>{const t=e.target;if(!popD||!DR||SURE)return;
   if(t.id==='dadd'&&t.value){const i=t.value;pull();DR.stock[i]=BKQ.stockOf(BKQ.item(i),DR.d);redraw(`[data-qv="d:${i}"]`);document.querySelector(`[data-qv="d:${i}"]`)?.select()}
+  else if(t.id==='wa'||t.id==='wb'){pull();if(t.id==='wa'&&DR.w.a&&(!DR.w.b||DR.w.b<DR.w.a)&&!DR.w.y)DR.w.b=DR.w.a;redraw('#'+t.id)}
   else if(t.id==='off1'){pull();if(DR.b&&DR.b<DR.a)DR.b='';$('off2').min=DR.a||TODAY;$('off2').value=DR.b}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popD)closePop();else if(e.key==='Enter'&&e.target.id==='ssay')$('ssave').click()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>moveInd(false),150)});document.fonts&&document.fonts.ready.then(()=>moveInd(false));

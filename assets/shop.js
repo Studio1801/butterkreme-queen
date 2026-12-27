@@ -29,8 +29,8 @@ const DEF=[
  I('cinnamon','Cinnamon buns','Every day','Iced, soft and gone early.',4.5,2,48,'top-bun'),
  I('chewies','Chewies','Every day','Charleston and red velvet. Chewy, golden, a regulars favorite.',3.5,null,36,'top-chewie'),
  I('brownies','Brownies','Every day','Fudgy squares from small batches.',3.5,null,36,'top-brownie'),
- I('cookies','Cookies','Every day','Flavors rotate through the week.',2.5,null,48,'top-cookie'),
- I('slices','Cake slices','Every day','Layer cakes sold by the slice. The flavor changes, so check Instagram.',7,0,0,'',{pre:0}),
+ I('cookies','Cookies','Every day','Flavors rotate through the week.',2.5,null,48,'top-cookie',{flv:1}),
+ I('slices','Cake slices','Every day','Layer cakes sold by the slice. The flavor changes, so check Instagram.',7,0,0,'',{pre:0,flv:1}),
  I('pound','Pound cakes','Every day','Classic and buttery.',24,null,6,'top-pound',{big:1}),
  I('pudding','Bread pudding','Every day','Warm, rich comfort.',6,null,16,'top-pudding'),
  I('cheesecake','Cheesecakes','Every day','Creamy, whole or by the slice.',32,null,4,'top-cheesecake',{big:1}),
@@ -86,10 +86,21 @@ const PHRS=s=>HRS(day(s).getDay())||[11,18];
 /* how many can be ordered for a day: a number for that day (-1 = no limit), or the item's usual one. null = no limit */
 const stockOf=(m,s)=>{const o=(stock()[s]||{})[m.id];return o==null?m.max||null:o<0?null:o};
 const saveSched=p=>write(KS,{...raw(),...p});
+/* ---------- when an item is sold ----------
+   when: null = all the time, { m:[2,12] } = those months every year, { a:'2027-02-01', b:'2027-02-14', y:1 } = between two dates, y = every year.
+   It always goes by the pickup day, so people can order a Valentine's cake in January. A single day is kept in "on" */
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const season=w=>{if(!w||typeof w!=='object')return null;if(Array.isArray(w.m)){const m=[...new Set(w.m.map(Number))].filter(x=>x>0&&x<13).sort((a,b)=>a-b);return m.length&&m.length<12?{m}:null}
+  const d=/^\d{4}-\d\d-\d\d$/;return d.test(w.a||'')&&d.test(w.b||'')?{a:w.a,b:w.b,...(w.y?{y:1}:{})}:null};
+const inSeason=(m,s)=>{if(m.on)return m.on===s;const w=m.when;if(!w)return true;if(w.m)return w.m.includes(+s.slice(5,7));if(!w.y)return s>=w.a&&s<=w.b;const x=s.slice(5),a=w.a.slice(5),b=w.b.slice(5);return a<=b?x>=a&&x<=b:x>=a||x<=b};
+/* "February", "November to January", "Feb 1 to Feb 14" */
+const whenT=w=>{if(!w)return'All the time';if(w.m){const m=w.m,i=m.findIndex((x,k)=>k&&x!==m[k-1]+1),r=m[0]===1&&m[m.length-1]===12&&i>0?[...m.slice(i),...m.slice(0,i)]:m,run=r.every((x,k)=>!k||x===r[k-1]%12+1),n=r.map(x=>MN[x-1]);
+    return n.length===1?n[0]:run&&n.length>2?`${n[0]} to ${n[n.length-1]}`:n.slice(0,-1).join(', ')+' and '+n[n.length-1]}
+  const f=s=>day(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});return w.a===w.b?f(w.a):`${f(w.a)} to ${f(w.b)}`};
 const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s,raw().v||1)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
-  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),fl:'',/* "flavors right now" is parked: the dashboard has no field for it at the moment */c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),flv:b.flv,fl:b.flv?String(x.fl||'').trim().slice(0,120):'',when:season(x.when),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
 /* on the website: not hidden, and not a one-day special whose day has gone */
-const live=m=>!m.h&&!(m.on&&m.on<now().iso);
+const live=m=>!m.h&&!(m.on&&m.on<now().iso)&&!(m.when&&m.when.b&&!m.when.y&&m.when.b<now().iso);
 const item=id=>items().find(x=>x.id===id);
 const off=()=>raw().off||{};
 /* the day the bakery is getting ready for: today if it is open, otherwise the next open day */
@@ -106,7 +117,7 @@ const saveMonths=m=>write(KS,{...raw(),months:m});
 const mname=k=>day(k.slice(0,7)+'-01').toLocaleDateString('en-US',{month:'long'});
 const inMonth=(m,s)=>!(months()[s.slice(0,7)]||{})[m.id];
 /* what the homepage lists: on the website, and on the menu this month */
-const shown=m=>live(m)&&inMonth(m,target());
+const shown=m=>{if(!live(m)||!inMonth(m,target()))return false;if(!m.when)return true;if(!m.pre)return inSeason(m,target());for(let i=0,d=now().iso,z=far();i<=z;i++,d=plus(d,1))if(inSeason(m,d))return true;return false};
 const saveItems=l=>write(KS,{...raw(),items:l.map(({own,...m})=>({...m,notice:own===undefined?null:own})),v:VER});
 const saveToday=p=>write(KS,{...raw(),today:{...today(),...p}});
 const saveOff=o=>write(KS,{...raw(),off:o});
@@ -121,6 +132,7 @@ const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:fals
   if(!canPick(s)||(t.closed&&t.date===s))return no('No pickup that day');
   if(!inMonth(m,s))return no('Not on the menu in '+mname(s));
   if(m.on&&m.on!==s)return no(fmt(m.on,1).replace(/^\w+, /,'')+' only');
+  if(!inSeason(m,s))return no('Only '+whenT(m.when));
   if(m.c==='Fridays'&&wd!==5)return no('Fridays only');
   if(m.c==='Saturdays'&&wd!==6)return no('Saturdays only');
   if(m.c==='Now and then'&&!(t.doughnut&&t.date===s))return no('Now and then');
@@ -154,5 +166,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO)f(e)})};
 
-return{lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();
