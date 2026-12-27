@@ -81,8 +81,8 @@ const picks=()=>raw().pick||{},stock=()=>raw().stock||{};
 /* pre-order pickup on this day: her own choice for the day if she made one, otherwise the usual weekdays. A day off always wins */
 const canPick=s=>!off()[s]&&(s in picks()?!!picks()[s]:week().includes(day(s).getDay()));
 const PHRS=s=>HRS(day(s).getDay())||[11,18];
-/* how many can be ordered for a day: a number for that day, or the item's usual one. null = no limit */
-const stockOf=(m,s)=>{const o=stock()[s];return o&&o[m.id]!=null?o[m.id]:m.max||null};
+/* how many can be ordered for a day: a number for that day (-1 = no limit), or the item's usual one. null = no limit */
+const stockOf=(m,s)=>{const o=(stock()[s]||{})[m.id];return o==null?m.max||null:o<0?null:o};
 const saveSched=p=>write(KS,{...raw(),...p});
 const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s,raw().v||1)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
   return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),fl:'',/* "flavors right now" is parked: the dashboard has no field for it at the moment */c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
