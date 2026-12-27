@@ -98,15 +98,18 @@ if(!RM)$$('.tile').forEach(t=>{const im=t.querySelector('img');
   t.addEventListener('pointerleave',()=>{im.style.setProperty('--mx','0px');im.style.setProperty('--my','0px');im.style.setProperty('--mr','0deg')})});
 const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-st="${p.id}"]`),s=pStatus(p);el.className='tst '+s.k;el.querySelector('span').textContent=s.t});
 
-/* ---------- google reviews: a few up front, the rest one tap away ---------- */
-{const R=window.BKQ_REVIEWS,L=R.list,top=$('rTop'),more=$('rMore'),btn=$('rBtn');$('rScore').textContent=R.rating;$('rCount').textContent=R.count;
-  const card=r=>`<article class="rcard"><header><i aria-hidden="true">${esc(r.n.charAt(0))}</i><div><h3>${esc(r.n)}</h3><p>Google review${r.w?', '+esc(r.w):''}</p></div></header><p class="stars" role="img" aria-label="${r.s} out of 5 stars" style="--s:${r.s}"></p><p>${esc(r.t)}</p></article>`;
-  top.innerHTML=L.slice(0,3).map(card).join('');top.hidden=!L.length;$('rQuote').hidden=!!L.length;
-  const words=L.length?['Show more reviews','Show fewer reviews']:['See what people say most','Close'];
-  more.className=L.length?'rmore rcards':'rmore rstat';
-  more.innerHTML=L.length?L.slice(3).map(card).join(''):`<div><h3>Star ratings</h3><ul class="bars">${R.stars.map(([s,n])=>`<li><span>${s} star${s>1?'s':''}</span><i style="--w:${(n/R.count*100).toFixed(1)}%"></i><b>${n}</b></li>`).join('')}</ul></div><div><h3>Mentioned most</h3><ul class="ment">${R.mentions.map(([t,n])=>`<li><b>${esc(t)}</b><span>${n} reviews</span></li>`).join('')}</ul></div>`;
-  btn.hidden=L.length>0&&L.length<4;btn.textContent=words[0];
-  btn.addEventListener('click',()=>{const on=more.hidden;more.hidden=!on;btn.setAttribute('aria-expanded',on);btn.textContent=words[on?1:0]})}
+/* ---------- google reviews: a wall of cards in staggered columns, six first, the rest one tap away ---------- */
+{const R=window.BKQ_REVIEWS||[],wall=$('rWall'),btn=$('rBtn'),PUBLIC=/^(www\.)?butterkremequeen\.com$|^butterkreme-queen\.vercel\.app$/.test(location.hostname);let open=false;
+  /* blank cards show where reviews go. They never appear on the public site */
+  const L=R.length?R:PUBLIC?[]:[5,3,4,3,5,4].map(k=>({blank:k}));
+  const card=(r,i)=>r.blank?`<article class="rcard blank" aria-hidden="true"><header><i></i><div><h3>Customer name</h3><p>Google review</p></div></header><div class="rrow"><span class="stars"></span><b>5.0</b></div><div class="rt">${'<u></u>'.repeat(r.blank)}</div></article>`
+    :`<article class="rcard"><header><i class="t${i%4}" aria-hidden="true">${esc(r.n.charAt(0).toUpperCase())}</i><div><h3>${esc(r.n)}</h3><p>Google review</p></div></header><div class="rrow"><span class="stars" role="img" aria-label="${r.s} out of 5 stars" style="--s:${r.s}"></span><b aria-hidden="true">${r.s.toFixed(1)}</b>${r.tag?`<em>${esc(r.tag)}</em>`:''}</div><p class="rt">${esc(r.t)}</p></article>`;
+  const cols=()=>innerWidth>1000?3:innerWidth>640?2:1;let was=0;
+  const draw=()=>{const c=was=cols(),first=c===3?6:c===2?4:3,show=open?L:L.slice(0,first),C=Array.from({length:c},()=>({h:0,s:''}));
+    show.forEach((r,i)=>{const k=C.reduce((a,b)=>b.h<a.h?b:a);k.s+=card(r,i);k.h+=5+(r.blank||Math.ceil(r.t.length/42))});
+    wall.innerHTML=C.map(k=>`<div>${k.s}</div>`).join('');wall.hidden=!L.length;btn.hidden=L.length<=first;btn.setAttribute('aria-expanded',open);
+    const w=open?'Show fewer reviews':'Show more reviews';if(btn.querySelector('.bl'))btn.querySelectorAll('.bl span').forEach(x=>x.textContent=w);else btn.textContent=w};
+  btn.addEventListener('click',()=>{open=!open;draw();if(!open)$('reviews').scrollIntoView({behavior:RM?'auto':'smooth'})});addEventListener('resize',()=>{if(cols()!==was)draw()});draw()}
 
 /* ---------- pre-order now: a still picture of a full box ---------- */
 BKQBox($('nowBox')).set({'mini-redvelvet':1,cinnamon:3,chewies:2,brownies:1,cookies:2});
