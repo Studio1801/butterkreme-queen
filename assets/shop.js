@@ -151,7 +151,7 @@ const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:fals
   const left=max-booked(m.id,s);return left>0?{ok:true,left}:no('Sold out that day')};
 /* the days to choose from, starting at the first one that is far enough ahead. open = pickup is on and at least one thing can be ordered for it, soon = pickup is on but it is too soon for everything */
 const days=(n=12)=>{const out=[],t=today(),nw=now(),L=items().filter(m=>m.pre&&live(m));let d=nw.iso;for(let i=0,z=far();i<=z&&out.length<n;i++,d=plus(d,1)){if(!week().includes(day(d).getDay())&&!canPick(d))continue;
-  const p=canPick(d)&&!(t.closed&&t.date===d)&&!(d===nw.iso&&nw.h>PHRS(d)[1]-1),f=p&&full(d),o=p&&!f&&L.some(m=>check(m,d).ok);if(!out.length&&p&&!o&&!f)continue;out.push({iso:d,open:o,full:f,soon:p&&!o&&!f})}return out};
+  const p=canPick(d)&&!(t.closed&&t.date===d)&&!(d===nw.iso&&nw.h>PHRS(d)[1]-1),f=p&&full(d),o=p&&!f&&L.some(m=>check(m,d).ok),x=p&&!o&&!f&&L.some(m=>gap(nw.iso,d)>=m.notice&&/^Sold out/.test(check(m,d).why));if(!out.length&&p&&!o&&!f&&!x)continue;out.push({iso:d,open:o,full:f,sold:x,soon:p&&!o&&!f&&!x})}return out};
 /* first day everything in {id:qty} can be ready together */
 const first=box=>{const l=Object.entries(box||{}).filter(([,q])=>q>0).map(([id,q])=>[item(id),q]).filter(x=>x[0]);let d=now().iso;
   for(let i=0,z=far();i<=z;i++,d=plus(d,1)){if(!canPick(d))continue;if(l.length?l.every(([m,q])=>{const c=check(m,d);return c.ok&&c.left>=q}):days(1)[0]&&d>=days(1)[0].iso)return d}return null};
