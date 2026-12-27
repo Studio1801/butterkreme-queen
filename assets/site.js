@@ -130,7 +130,7 @@ BKQBox($('nowBox')).set({'cake-redvelvet':1,'buns-4':1,'chewies-4':1});
 const PO='Pre-order',grp=m=>BKQ.PRE.includes(m.c)?PO:m.c,GRPS=[PO,...SECS.filter(c=>!BKQ.PRE.includes(c))];
 const CATS=['All',...GRPS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
-  if(m.so)return{t:'Sold out',k:'out'};if(m.names)return{t:'Pre-order',k:''};
+  if(m.names)return{t:'Pre-order',k:''};
   if(m.when&&!BKQ.inSeason(m,S.date))return{t:BKQ.whenT(m.when),k:''};
   if(m.low)return{t:'From '+BKQ.money(m.low),k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};if(BKQ.PRE.includes(m.c))return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
   if(m.c==='Now and then')return S.doughnut&&open?{t:'Today',k:'ok'}:{t:'Watch socials',k:''};
@@ -139,8 +139,8 @@ const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.i
 $('cats').innerHTML=CATS.map(c=>`<button type="button" role="tab" aria-selected="${c===cat}" data-cat="${c}">${c}</button>`).join('');
 const WIDE=matchMedia('(min-width:761px)');WIDE.addEventListener('change',()=>drawMenu());
 const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!BKQ.PRE.includes(m.c))return out.push(m);const k=m.on||m.c;if(seen[k])return seen[k].all.push(m);out.push(seen[k]={all:[m],on:m.on})});
-  return out.map(x=>{if(!x.all)return x;const a=x.all,m=a[0],one=a.length===1,P=[...new Set(a.map(y=>y.price))],same=P.length===1,nm=y=>y.sn||y.n,L=a.map((y,i)=>{const t=(i?BKQ.low(nm(y)):nm(y)),x=y.so&&!a.every(z=>z.so)?' (sold out)':'';return(same?t:t+' '+BKQ.money(y.price))+x}),d=[...new Set(a.map(y=>y.d))];
-    return{id:one?m.id:'pre-'+BKQ.PRE.indexOf(m.c),n:one?m.n:x.on?BKQ.occasion(x.on):m.c,c:m.c,on:x.on,pre:1,go:'/order',names:L,so:a.every(y=>y.so),ok:same&&a.every(y=>y.ok),price:P[0],each:!one&&same,notice:Math.min(...a.map(y=>y.notice)),d:one?m.d:L.slice(0,-1).join(', ')+(same?' and ':', ')+L[L.length-1]+'.'+(d.length===1?' '+d[0]:'')}})};
+  return out.map(x=>{if(!x.all)return x;const a=x.all,m=a[0],one=a.length===1,P=[...new Set(a.map(y=>y.price))],same=P.length===1,nm=y=>y.sn||y.n,L=a.map((y,i)=>{const t=i?BKQ.low(nm(y)):nm(y);return same?t:t+' '+BKQ.money(y.price)}),d=[...new Set(a.map(y=>y.d))];
+    return{id:one?m.id:'pre-'+BKQ.PRE.indexOf(m.c),n:one?m.n:x.on?BKQ.occasion(x.on):m.c,c:m.c,on:x.on,pre:1,go:'/order',names:L,ok:same&&a.every(y=>y.ok),price:P[0],each:!one&&same,notice:Math.min(...a.map(y=>y.notice)),d:one?m.d:L.slice(0,-1).join(', ')+(same?' and ':', ')+L[L.length-1]+'.'+(d.length===1?' '+d[0]:'')}})};
 const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
   let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||grp(m)===cat)&&(!q||(m.n+' '+m.d+' '+m.fl+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(!q)list=fold(list);const groups=GRPS.filter(g=>list.some(m=>grp(m)===g));
   const row=m=>{const s=mStatus(m);
@@ -173,7 +173,7 @@ $('mlist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
 $('mlist').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 
 /* ---------- celebration cakes ---------- */
-const paintMinis=()=>{const c=MENU.filter(m=>m.c===BKQ.CAKES&&m.pre),l=c.map((m,i)=>(i?BKQ.low(m.n):m.n)+(m.so?' (sold out)':'')),P=[...new Set(c.map(m=>m.price))];$('miniP').textContent=P.length===1?BKQ.money(P[0])+' each':'From '+BKQ.money(Math.min(...P));$('leadN').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';$('mini').hidden=!l.length;$$('[href="#mini"]').forEach(a=>a.hidden=!l.length);
+const paintMinis=()=>{const c=MENU.filter(m=>m.c===BKQ.CAKES&&m.pre),l=c.map((m,i)=>i?BKQ.low(m.n):m.n),P=[...new Set(c.map(m=>m.price))];$('miniP').textContent=P.length===1?BKQ.money(P[0])+' each':'From '+BKQ.money(Math.min(...P));$('leadN').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';$('mini').hidden=!l.length;$$('[href="#mini"]').forEach(a=>a.hidden=!l.length);
   $('miniNames').textContent=l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join('')};
 
 /* ---------- catering: the bakery's printed catering menu, prices circled ---------- */

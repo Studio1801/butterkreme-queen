@@ -98,7 +98,7 @@ const whenT=w=>{if(!w)return'All the time';if(w.m){const m=w.m,i=m.findIndex((x,
     return n.length===1?n[0]:run&&n.length>2?`${n[0]} to ${n[n.length-1]}`:n.slice(0,-1).join(', ')+' and '+n[n.length-1]}
   const f=s=>day(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});return w.a===w.b?f(w.a):`${f(w.a)} to ${f(w.b)}`};
 const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
-  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),flv:b.flv,fl:b.flv?String(x.fl||'').trim().slice(0,120):'',when:season(x.when),sn:x.n===b.n?b.sn:'',pl:x.n===b.n?b.pl:'',so:x.so?1:0,c:SECS.includes(x.c)?x.c:'Seasonal specials',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),flv:b.flv,fl:b.flv?String(x.fl||'').trim().slice(0,120):'',when:season(x.when),sn:x.n===b.n?b.sn:'',pl:x.n===b.n?b.pl:'',nt:String(x.nt||'').slice(0,200),c:SECS.includes(x.c)?x.c:'Seasonal specials',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
 /* on the website: not hidden, and not a one-day special whose day has gone */
 const live=m=>!m.h&&!(m.on&&m.on<now().iso)&&!(m.when&&m.when.b&&!m.when.y&&m.when.b<now().iso);
 /* "all orders" works like an item, so a day can have its own number of order slots the same way it has its own stock */
@@ -136,7 +136,6 @@ const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:fals
   if(!m||!m.pre||m.h)return no('At the counter only');
   if(!canPick(s)||(t.closed&&t.date===s))return no('No pickup that day');
   if(!inMonth(m,s))return no('Not on the menu in '+mname(s));
-  if(m.so)return no('Sold out');
   if(full(s))return no('Fully booked that day');
   if(m.on&&m.on!==s)return no(fmt(m.on,1).replace(/^\w+, /,'')+' only');
   if(!inSeason(m,s))return no('Only '+whenT(m.when));
