@@ -150,7 +150,7 @@ const tday=()=>BKQ.target()===BKQ.now().iso?'today':wd(BKQ.target());
 
 /* sample orders, so the first look isn't empty. They are marked and go away with a reset */
 const seed=()=>{if(localStorage.getItem('bkq-seeded-v1'))return;localStorage.setItem('bkq-seeded-v1','1');const D=[];let d=BKQ.target();for(let i=0;i<3;i++){D.push(d);d=BKQ.nextOpen(d,true)}
-  const it=(id,q)=>{const m=BKQ.item(id);return{id,n:BKQ.name(m,2),q,p:m.price}};
+  const it=(id,q)=>{const m=BKQ.item(id)||BKQ.DEF.find(x=>x.id===id);return{id,n:BKQ.name(m,2),q,p:m.price}};
   const mk=(n,day,slot,name,phone,items,who='',st='new')=>({id:'BKQ-S'+n,day,slot,name,phone,who,items,st,at:Date.now()-n*36e5,sample:1});
   BKQ.saveOrders([...BKQ.orders(),mk(1,D[0],11,'Denise Walker','(803) 555-0142',[it('cinnamon',12)],'','ready'),mk(2,D[0],12,'Marcus Hill','(803) 555-0118',[it('mini-redvelvet',1),it('chewies',4)]),mk(3,D[0],15,'Tanya Brooks','(803) 555-0167',[it('cinnamon',6),it('brownies',6),it('cookies',12)],'Andre Brooks'),
     mk(4,D[1],11,'Pastor Greene','(803) 555-0193',[it('cinnamon',24),it('chewies',12)]),mk(5,D[1],16,'Lena Ortiz','(803) 555-0125',[it('mini-carrot',1)]),mk(6,D[2],13,'Chris Dunn','(803) 555-0179',[it('mini-german',2),it('cookies',12)])])};
@@ -178,7 +178,7 @@ const Pickups=()=>{const live=BKQ.orders(),D=BKQ.days(10).map(x=>x.iso);if(!pday
 /* ---------- menu ---------- */
 let editing=null,ED=null;
 const NOT=[[0,'Same day'],[1,'1 day'],[2,'2 days'],[3,'3 days'],[7,'A week']];
-const said=m=>m.h?'Hidden from your website':!m.pre?'At the counter only, no pre-orders':[money(m.price),m.notice?(m.notice===7?'a week’s notice':m.notice===1?'1 day’s notice':m.notice+' days’ notice'):'same day is fine',m.max?`up to ${m.max} a day`:'no daily limit'].join(', ');
+const said=m=>m.h?'Hidden from your website':!BKQ.live(m)?`Finished ${fmt(m.on)}, no longer on your website`:!m.pre?'At the counter only, no pre-orders':[money(m.price),m.notice?(m.notice===7?'a week’s notice':m.notice===1?'1 day’s notice':m.notice+' days’ notice'):'same day is fine',m.max?`up to ${m.max} a day`:'no daily limit',...(m.on?[fmt(m.on)+' only']:[])].join(', ');
 const NAME=m=>`<div class="fd"><label for="eN">Name</label><input class="in" id="eN" maxlength="60" value="${esc(m.n)}"></div>`;
 const form=m=>`<form class="ed" id="ed" novalidate>${m.isNew?NAME(m):''}
   <div class="fd"><p class="l">Can people pre-order it?</p><div class="seg" role="radiogroup" data-k="pre">${[[1,'Yes'],[0,'No, counter only']].map(([v,t])=>`<button type="button" role="radio" data-v="${v}" aria-checked="${!!m.pre===!!v}">${t}</button>`).join('')}</div></div>
@@ -187,6 +187,7 @@ const form=m=>`<form class="ed" id="ed" novalidate>${m.isNew?NAME(m):''}
     <div class="fd"><label for="eM">What’s the most you can make in a day?</label><div class="cnt"><button type="button" class="r" data-max="-1" aria-label="Fewer">&minus;</button><input class="in" id="eM" inputmode="numeric" value="${m.max||''}" placeholder="Any"><button type="button" class="r" data-max="1" aria-label="More">+</button></div><small>When that many are ordered, it shows as sold out for that day. Leave it empty for no limit.</small></div></div>
   <div class="two"><div class="fd"><label for="eP">Price</label><div class="pr"><input class="in" id="eP" inputmode="decimal" value="${m.price?m.price.toFixed(2).replace(/\.00$/,''):''}"></div></div>
     <div class="fd"><label for="eC">When do you make it?</label><select class="in" id="eC">${BKQ.SECS.map(s=>`<option${s===m.c?' selected':''}>${s}</option>`).join('')}</select></div></div>
+  <div class="fd"><label for="eO">Only for one day?</label><input class="in" type="date" id="eO" value="${m.on||''}"><small>For holiday specials. It comes off your website by itself after that day. Leave it empty for everything else.</small></div>
   ${m.isNew?'':NAME(m)}
   <div class="fd"><label for="eD">A short description</label><textarea class="in" id="eD" rows="2" maxlength="160">${esc(m.d)}</textarea></div>
   <div class="acts"><button type="submit" class="btn">Save</button><button type="button" class="lk" data-m="close">Close without saving</button>${m.isNew?'':`<button type="button" class="lk" data-m="hide">${m.h?'Show it on the website':'Hide it for now'}</button><button type="button" class="lk red" data-m="del">Remove it</button>`}</div></form>`;
@@ -197,8 +198,9 @@ const Menu=()=>{const L=BKQ.items(),T=BKQ.today(),d=tday();
     ${m.h||m.c==='Catering'?'':`<button type="button" class="sw" role="switch" data-m="sold" aria-checked="${!T.sold[m.id]}" aria-label="${esc(m.n)} available ${d}"><span>${T.sold[m.id]?'Sold out':'Available'}</span><i></i></button>`}</div>${editing===m.id?form(ED):''}</div>`).join('')}</section>`:''}).join('')}`};
 const saveItem=()=>{const v=id=>$(id).value.trim(),n=v('eN');if(!n){$('eN').classList.add('bad');$('eN').focus();toast('Give it a name first.');return}
   const p=parseFloat(v('eP').replace(/[^\d.]/g,''))||0,mx=parseInt(v('eM').replace(/\D/g,''),10)||0;
+  if(v('eO')&&!BKQ.HRS(BKQ.day(v('eO')).getDay())){$('eO').classList.add('bad');$('eO').focus();toast(`You’re closed on ${wd(v('eO'))}s. Choose another day.`);return}
   if(ED.pre&&!p){$('eP').classList.add('bad');$('eP').focus();toast('Add a price so people can pre-order it.');return}
-  const L=BKQ.items(),x={id:ED.id,n,d:v('eD'),c:$('eC').value,price:p,max:mx,pre:ED.pre?1:0,notice:ED.notice,ok:1,h:ED.h?1:0},i=L.findIndex(m=>m.id===x.id);
+  const L=BKQ.items(),x={id:ED.id,n,d:v('eD'),c:$('eC').value,price:p,max:mx,pre:ED.pre?1:0,notice:ED.notice,on:v('eO'),ok:1,h:ED.h?1:0},i=L.findIndex(m=>m.id===x.id);
   if(i<0)L.push(x);else L[i]={...L[i],...x};BKQ.saveItems(L);editing=null;render();toast(`${n} saved. It’s on your website now.`)};
 
 /* ---------- website ---------- */

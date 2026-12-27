@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAl
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const{SECS,DN,HRS,esc,t12,fmt,iso}=BKQ;
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3200)};
-let S=BKQ.today(),MENU=BKQ.items().filter(m=>!m.h);
+let S=BKQ.today(),MENU=BKQ.items().filter(BKQ.live);
 
 /* ---------- time in Irmo ---------- */
 const now=BKQ.now;
@@ -104,16 +104,20 @@ BKQBox($('nowBox')).set({'mini-redvelvet':1,cinnamon:3,chewies:2,brownies:1,cook
 /* ---------- menu ---------- */
 const CATS=['All',...SECS];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
-  if(m.id==='catering')return{t:'By quote',k:''};if(m.c==='Catering')return{t:'2 weeks ahead',k:''};if(m.c==='Mini cakes')return{t:'Pre-order',k:''};
+  if(m.id==='catering')return{t:'By quote',k:''};if(m.c==='Catering')return{t:'2 weeks ahead',k:''};if(m.c==='Mini cakes'||m.c==='Platters')return{t:'Pre-order',k:''};if(m.c==='Holiday specials')return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
   if(m.c==='Now and then')return S.doughnut&&open?{t:'Today',k:'ok'}:{t:'Watch socials',k:''};
   const only=m.c==='Fridays'?5:m.c==='Saturdays'?6:0;if(only&&!(open&&wd===only))return{t:m.c,k:''};
   return open?{t:'Today',k:'ok'}:{t:'Wed to Sat',k:''}};
 $('cats').innerHTML=CATS.map(c=>`<button type="button" role="tab" aria-selected="${c===cat}" data-cat="${c}">${c}</button>`).join('');
 const WIDE=matchMedia('(min-width:761px)');WIDE.addEventListener('change',()=>drawMenu());
+/* on the full list, one-day specials share a single row so the menu stays short. Their own tab and the search show each one */
+const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!m.on)return out.push(m);if(seen[m.on])return seen[m.on].names.push(m.n);
+  out.push(seen[m.on]={id:'on-'+m.on,n:BKQ.occasion(m.on),c:m.c,on:m.on,pre:1,go:'/order',names:[m.n]})});
+  return out.map(x=>x.names?{...x,d:x.names.slice(0,-1).join(', ')+(x.names.length>1?' and ':'')+x.names[x.names.length-1]+'.'}:x)};
 const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
-  const list=MENU.filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.c).toLowerCase().includes(q)));const groups=SECS.filter(g=>list.some(m=>m.c===g));
+  let list=MENU.filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.c).toLowerCase().includes(q)));if(cat==='All'&&!q)list=fold(list);const groups=SECS.filter(g=>list.some(m=>m.c===g));
   const row=m=>{const s=mStatus(m);
-    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.pre?` <a class="mpre" href="/order?for=${m.id}" aria-label="Pre-order ${esc(BKQ.low(BKQ.name(m,2)))}">${m.notice?`Pre-order<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:'Pre-order'}</a>`:''}</p></div>`};
+    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" aria-label="Pre-order ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}">${m.notice&&!m.on?`Pre-order<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:'Pre-order'}</a>`:''}</p></div>`};
   const head=g=>`<h3 class="mgrp">${g}</h3>`,its=g=>list.filter(m=>m.c===g);
   /* two columns on a computer or tablet: whole sections go to whichever side is shorter, and a section on its own is split down the middle */
   let cols=[];
@@ -121,7 +125,7 @@ const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday
   else if(groups.length===1){const l=its(groups[0]),h=Math.ceil(l.length/2);cols=[l.slice(0,h),l.slice(h)].map(x=>x.map(row).join(''))}
   else{const n=[0,0];cols=['',''];groups.forEach(g=>{const l=its(g),c=n[1]<n[0]?1:0;cols[c]+=head(g)+l.map(row).join('');n[c]+=l.length+.6})}
   $('mlist').innerHTML=list.length?(WIDE.matches&&groups.length===1?head(groups[0]):'')+cols.map(c=>`<div class="mcol">${c}</div>`).join(''):`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`;
-  $('mnote').textContent=MENU.some(m=>m.pre&&!m.ok)?'Prices go up here once Jackie’s menu is connected. Everyday prices are at the counter.':'Prices can change with the season.'};
+  $('mnote').textContent=MENU.some(m=>m.pre&&!m.ok)?'The rest of the prices go up here once Jackie’s menu is connected. Everyday prices are at the counter.':'Prices can change with the season.'};
 /* a sliding ink pill marks the chosen section */
 const cats=$('cats'),ind=document.createElement('i');ind.className='ind still';ind.setAttribute('aria-hidden','true');cats.prepend(ind);cats.classList.add('has-ind');
 const moveInd=(scroll)=>{const b=cats.querySelector('[aria-selected=true]');if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
@@ -178,7 +182,7 @@ const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from Jackie's dashboard ---------- */
-const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(m=>!m.h);paintStatus();paintCase();drawMenu();paintMinis();paintHours()};
+const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.live);paintStatus();paintCase();drawMenu();paintMinis();paintHours()};
 BKQ.watch(()=>{refresh();$$('.row').forEach(r=>r.classList.add('flash'))});
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.bkq==='refresh')refresh()});
 refresh();setInterval(paintStatus,60000);

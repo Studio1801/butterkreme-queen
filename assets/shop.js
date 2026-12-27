@@ -6,14 +6,24 @@
    "today" switches carry a date, so they clear themselves overnight. */
 window.BKQ=(()=>{
 const KS='bkq-shop-v1',KO='bkq-orders-v1';
-const SECS=['Every day','Mini cakes','Fridays','Saturdays','Now and then','Catering'];
+const SECS=['Platters','Holiday specials','Every day','Mini cakes','Fridays','Saturdays','Now and then','Catering'];
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const HRS=d=>d===6?[10,17]:d>=3&&d<=5?[11,18]:null;
 
 /* notice = days ahead, max = most to bake in a day (0 = no limit).
    Only the cinnamon bun notice is from Jackie. The other numbers and every price are samples until she sets them. */
 const I=(id,n,c,d,price,notice,max,art,x)=>({id,n,c,d,price,notice,max,art,pre:1,...x});
+/* one = the name is written for a single one, on = sold for that one day only.
+   Platters and New Year's Eve items: names and prices are from Jackie's own Square store, read Dec 27, 2026. Their notice is a sample. */
 const DEF=[
+ I('plat-chewie','Charleston chewie platter','Platters','16 Charleston chewie squares. Contains pecans.',32,2,0,'plat-chewie',{big:1,one:1,ok:1}),
+ I('plat-redvelvet','Red velvet chewie platter','Platters','16 red velvet chewies. Buttermilk tang with a hint of cocoa.',40,2,0,'plat-redvelvet',{big:1,one:1,ok:1}),
+ I('nye-macarons','Macaron 5-pack','Holiday specials','Five Italian macarons in Chocolate Espresso Martini and Champagne.',13.75,2,0,'top-macarons',{one:1,ok:1,on:'2026-12-31'}),
+ I('nye-oxtail','Oxtail focaccia','Holiday specials','Slow-braised oxtail, melted mozzarella, fresh ricotta and a sweet and spicy chili drizzle.',16,2,0,'top-oxtail',{one:1,ok:1,on:'2026-12-31'}),
+ I('nye-cheese','Cheese focaccia pizza','Holiday specials','Slightly sweet red sauce and melty mozzarella.',9,2,0,'top-cheesepizza',{one:1,ok:1,on:'2026-12-31'}),
+ I('nye-pepperoni','Hot honey pepperoni focaccia pizza','Holiday specials','Red sauce, plenty of mozzarella and crisp pepperoni.',10,2,0,'top-pepperoni',{one:1,ok:1,on:'2026-12-31'}),
+ I('nye-berry','Berry pink champagne mini cake','Holiday specials','Pink champagne cake layered with raspberry compote.',35,2,0,'mini-berry',{big:1,one:1,ok:1,on:'2026-12-31'}),
+ I('nye-mousse','Chocolate mousse mini cake','Holiday specials','Rich chocolate cake with silky dark chocolate mousse.',35,2,0,'mini-mousse',{big:1,one:1,ok:1,on:'2026-12-31'}),
  I('cinnamon','Cinnamon buns','Every day','Iced, soft and gone early.',4.5,2,48,'top-bun'),
  I('chewies','Chewies','Every day','Charleston and red velvet. Chewy, golden, a regulars favorite.',3.5,1,36,'top-chewie'),
  I('brownies','Brownies','Every day','Fudgy squares from small batches.',3.5,1,36,'top-brownie'),
@@ -49,8 +59,12 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){re
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const raw=()=>read(KS,{});
 const num=(v,f)=>{const n=+v;return isFinite(n)&&n>=0?n:f};
-const items=()=>{const s=raw().items;return(Array.isArray(s)?s:DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
-  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),notice:Math.floor(num(x.notice,1)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big}})};
+const VER=2,ADDED=x=>x.c==='Platters'||x.c==='Holiday specials';
+/* a menu saved before platters existed gets them added once */
+const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:[...DEF.filter(ADDED),...s]):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),notice:Math.floor(num(x.notice,1)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
+/* on the website: not hidden, and not a one-day special whose day has gone */
+const live=m=>!m.h&&!(m.on&&m.on<now().iso);
 const item=id=>items().find(x=>x.id===id);
 const off=()=>raw().off||{};
 /* the day the bakery is getting ready for: today if it is open, otherwise the next open day */
@@ -61,7 +75,7 @@ const BLANK={sold:{},special:'',doughnut:false,closed:false};
 const today=()=>{const t=raw().today,d=target();return t&&t.date===d?{...BLANK,...t}:{...BLANK,date:d}};
 /* like nextOpen, but also skips a day Jackie has switched to closed */
 const doors=(x,skip)=>{const t=today(),d=nextOpen(x,skip);return t.closed&&t.date===d?nextOpen(d,true):d};
-const saveItems=l=>write(KS,{...raw(),items:l});
+const saveItems=l=>write(KS,{...raw(),items:l,v:VER});
 const saveToday=p=>write(KS,{...raw(),today:{...today(),...p}});
 const saveOff=o=>write(KS,{...raw(),off:o});
 const orders=()=>read(KO,[]).filter(o=>o&&o.id&&o.day);
@@ -73,6 +87,7 @@ const booked=(id,s)=>orders().reduce((n,o)=>o.day===s&&o.st!=='off'?n+o.items.re
 const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:false,left:0,why});
   if(!m||!m.pre||m.h)return no('At the counter only');
   if(!isOpen(s)||(t.closed&&t.date===s))return no('Closed that day');
+  if(m.on&&m.on!==s)return no(fmt(m.on,1).replace(/^\w+, /,'')+' only');
   if(m.c==='Fridays'&&wd!==5)return no('Fridays only');
   if(m.c==='Saturdays'&&wd!==6)return no('Saturdays only');
   if(m.c==='Now and then'&&!(t.doughnut&&t.date===s))return no('Now and then');
@@ -95,12 +110,14 @@ const CK='bkq-cart-v1';
 const cart=()=>{let c={};try{c=JSON.parse(sessionStorage.getItem(CK))||{}}catch(e){}Object.keys(c).forEach(id=>{const m=item(id);if(!m||!m.pre||m.h||!(c[id]>0))delete c[id]});return c};
 const saveCart=c=>{try{sessionStorage.setItem(CK,JSON.stringify(c))}catch(e){}};
 /* a mini cake needs its flavor and "mini cake" when it is named away from its section */
-const name=(m,q)=>m.c==='Mini cakes'?m.n+' mini cake'+(q>1?'s':''):q===1?m.n.replace(/ies$/,'ie').replace(/([^s])s$/,'$1'):m.n;
-const low=s=>s.toLowerCase().replace('german','German');
+/* the heading for a one-day special */
+const occasion=on=>!on?'Holiday specials':on.slice(5)==='12-31'?'New Year’s Eve specials':'Specials for '+fmt(on,1);
+const name=(m,q)=>m.one?m.n+(q>1?'s':''):m.c==='Mini cakes'?m.n+' mini cake'+(q>1?'s':''):q===1?m.n.replace(/ies$/,'ie').replace(/([^s])s$/,'$1'):m.n;
+const low=s=>s.toLowerCase().replace('german','German').replace('charleston','Charleston').replace('italian','Italian');
 const src=m=>m.art?`assets/img/${m.art}.webp`:'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reset=()=>{[KS,KO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO)f(e)})};
 
-return{SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,slots,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,slots,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();
