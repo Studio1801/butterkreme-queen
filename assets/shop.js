@@ -16,7 +16,7 @@ const HRS=d=>d===6?[10,17]:d>=3&&d<=5?[11,18]:null;
 /* notice = days ahead for this item, null = the usual (7 days, her rule for every online order). max = usual stock for a day (0 = no limit). */
 const I=(id,n,c,d,price,notice,max,art,x)=>({id,n,c,d,price,notice,max,art,pre:1,...x});
 /* sn = the short name used under its section heading, pl = the name for more than one, k = pieces in a pack (for the box picture),
-   one = the name is written for a single one, ok = the price is real, so the website shows it */
+   one = the name is written for a single one, u = what to bake: which thing, its name, and how many pieces are in one, ok = the price is real, so the website shows it */
 const DEF=[
  /* names, counts, prices and the 7 days are from Jackie's "2027 Online Preorder Menu", Dec 27, 2026. The stock numbers are samples until she sets them */
  I('cake-redvelvet','Red velvet',CAKES,'Serves 6 to 8.',33,null,6,'mini-redvelvet',{big:1,ok:1}),
@@ -24,13 +24,13 @@ const DEF=[
  I('cake-vanilla','Vanilla',CAKES,'Serves 6 to 8.',33,null,6,'mini-vanilla',{big:1,ok:1}),
  I('cake-chocolate','Chocolate',CAKES,'Serves 6 to 8.',33,null,6,'mini-chocolate',{big:1,ok:1}),
  I('lemon-pound','Half lemon pound cake','Pound cake','Half of a lemon pound cake.',35,null,6,'half-pound',{big:1,one:1,ok:1}),
- I('cookies-6','Half dozen salted chocolate chip cookies','Salted chocolate chip cookies','6 cookies.',18,null,8,'top-cookie',{one:2,sn:'Half dozen',k:6,ok:1}),
- I('cookies-12','Dozen salted chocolate chip cookies','Salted chocolate chip cookies','12 cookies.',36,null,6,'top-cookie',{one:2,sn:'Dozen',k:12,ok:1}),
- I('buns-4','4-pack of OG cinnamon buns','OG cinnamon buns','4 buns, 8 oz. each.',24,null,8,'top-bun',{sn:'4-pack',pl:'4-packs of OG cinnamon buns',k:4,ok:1}),
- I('buns-6','6-pack of OG cinnamon buns','OG cinnamon buns','6 buns, 8 oz. each.',36,null,6,'top-bun',{sn:'6-pack',pl:'6-packs of OG cinnamon buns',k:6,ok:1}),
- I('chewies-4','4-pack of OG Charleston chewies','Charleston chewies','4 chewies. Contains pecans.',10,null,10,'top-chewie',{sn:'OG 4-pack',pl:'4-packs of OG Charleston chewies',k:4,ok:1}),
- I('plat-chewie','OG Charleston chewie platter','Charleston chewies','16 chewies. Contains pecans.',40,null,4,'plat-chewie',{big:1,one:1,sn:'OG platter',ok:1}),
- I('plat-redvelvet','Red velvet chewie platter','Charleston chewies','16 red velvet chewies.',48,null,4,'plat-redvelvet',{big:1,one:1,ok:1}),
+ I('cookies-6','Half dozen salted chocolate chip cookies','Salted chocolate chip cookies','6 cookies.',18,null,8,'top-cookie',{one:2,sn:'Half dozen',k:6,u:['cookie','Salted chocolate chip cookies',6],ok:1}),
+ I('cookies-12','Dozen salted chocolate chip cookies','Salted chocolate chip cookies','12 cookies.',36,null,6,'top-cookie',{one:2,sn:'Dozen',k:12,u:['cookie','Salted chocolate chip cookies',12],ok:1}),
+ I('buns-4','4-pack of OG cinnamon buns','OG cinnamon buns','4 buns, 8 oz. each.',24,null,8,'top-bun',{sn:'4-pack',pl:'4-packs of OG cinnamon buns',k:4,u:['bun','OG cinnamon buns',4],ok:1}),
+ I('buns-6','6-pack of OG cinnamon buns','OG cinnamon buns','6 buns, 8 oz. each.',36,null,6,'top-bun',{sn:'6-pack',pl:'6-packs of OG cinnamon buns',k:6,u:['bun','OG cinnamon buns',6],ok:1}),
+ I('chewies-4','4-pack of OG Charleston chewies','Charleston chewies','4 chewies. Contains pecans.',10,null,10,'top-chewie',{sn:'OG 4-pack',pl:'4-packs of OG Charleston chewies',k:4,u:['chewie','OG Charleston chewies',4],ok:1}),
+ I('plat-chewie','OG Charleston chewie platter','Charleston chewies','16 chewies. Contains pecans.',40,null,4,'plat-chewie',{big:1,one:1,sn:'OG platter',u:['chewie','OG Charleston chewies',16],ok:1}),
+ I('plat-redvelvet','Red velvet chewie platter','Charleston chewies','16 red velvet chewies.',48,null,4,'plat-redvelvet',{big:1,one:1,u:['rvchewie','Red velvet chewies',16],ok:1}),
  /* sold at the counter. Her prices for these are not known, so none are shown until she adds them */
  I('cinnamon','Cinnamon buns','Every day','Iced, soft and gone early.',0,0,0,'top-bun',{pre:0}),
  I('chewies','Chewies','Every day','Charleston and red velvet. Chewy, golden, a regulars favorite.',0,0,0,'top-chewie',{pre:0}),
@@ -98,7 +98,7 @@ const whenT=w=>{if(!w)return'All the time';if(w.m){const m=w.m,i=m.findIndex((x,
     return n.length===1?n[0]:run&&n.length>2?`${n[0]} to ${n[n.length-1]}`:n.slice(0,-1).join(', ')+' and '+n[n.length-1]}
   const f=s=>day(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});return w.a===w.b?f(w.a):`${f(w.a)} to ${f(w.b)}`};
 const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
-  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),flv:b.flv,fl:b.flv?String(x.fl||'').trim().slice(0,120):'',when:season(x.when),sn:x.n===b.n?b.sn:'',pl:x.n===b.n?b.pl:'',nt:String(x.nt||'').slice(0,200),c:SECS.includes(x.c)?x.c:'Seasonal specials',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),flv:b.flv,fl:b.flv?String(x.fl||'').trim().slice(0,120):'',when:season(x.when),sn:x.n===b.n?b.sn:'',pl:x.n===b.n?b.pl:'',u:x.n===b.n?b.u:null,nt:String(x.nt||'').slice(0,200),c:SECS.includes(x.c)?x.c:'Seasonal specials',price:num(x.price,0),own:x.notice==null||x.notice===''?null:Math.floor(num(x.notice,0)),notice:x.notice==null||x.notice===''?lead():Math.floor(num(x.notice,0)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
 /* on the website: not hidden, and not a one-day special whose day has gone */
 const live=m=>!m.h&&!(m.on&&m.on<now().iso)&&!(m.when&&m.when.b&&!m.when.y&&m.when.b<now().iso);
 /* "all orders" works like an item, so a day can have its own number of order slots the same way it has its own stock */
