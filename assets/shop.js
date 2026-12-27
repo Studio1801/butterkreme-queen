@@ -72,7 +72,7 @@ const VER=3,CAT=m=>/^Catering/.test(m.c);
 /* a menu saved before platters (2) or the catering menu (3) existed gets them added once */
 const upgrade=(s,v)=>[...DEF.filter(x=>v<2&&(x.c==='Platters'||x.c==='Holiday specials')),...s.filter(x=>x&&x.id!=='catering').map(x=>x.id==='holiday'&&x.c==='Catering'?{...x,c:'Now and then'}:x),...DEF.filter(CAT)];
 const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s,raw().v||1)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
-  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),fl:String(x.fl||'').trim().slice(0,120),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),notice:Math.floor(num(x.notice,1)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),fl:'',/* "flavors right now" is parked: the dashboard has no field for it at the moment */c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),notice:Math.floor(num(x.notice,1)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
 /* on the website: not hidden, and not a one-day special whose day has gone */
 const live=m=>!m.h&&!(m.on&&m.on<now().iso);
 const item=id=>items().find(x=>x.id===id);
@@ -86,7 +86,7 @@ const today=()=>{const t=raw().today,d=target();return t&&t.date===d?{...BLANK,.
 /* like nextOpen, but also skips a day Jackie has switched to closed */
 const doors=(x,skip)=>{const t=today(),d=nextOpen(x,skip);return t.closed&&t.date===d?nextOpen(d,true):d};
 /* the monthly menu: { "2027-01":{ pudding:1 } } lists what is OFF that month. Everything else is on */
-const months=()=>raw().months||{};
+const months=()=>({});/* parked: the dashboard has no month tabs at the moment. To bring it back: raw().months||{} */
 const saveMonths=m=>write(KS,{...raw(),months:m});
 const mname=k=>day(k.slice(0,7)+'-01').toLocaleDateString('en-US',{month:'long'});
 const inMonth=(m,s)=>!(months()[s.slice(0,7)]||{})[m.id];

@@ -41,11 +41,10 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .sub{margin:6px 0 0;color:var(--soft)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .nav{display:flex;gap:4px}
-.nav button,.step button{width:44px;height:44px;border:0;border-radius:50%;background:var(--rail2);font-size:20px}
+.nav button{width:44px;height:44px;border:0;border-radius:50%;background:var(--rail2);font-size:20px}
 .nav button:disabled{opacity:.35;cursor:default}
 .btn{min-height:44px;border:0;border-radius:999px;padding:10px 18px;background:var(--ink);color:#fff;font-weight:600}
 .btn.soft{background:var(--rail2);color:var(--ink)}
-.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:"board needs" "board side";gap:20px;align-items:start}
 .board{grid-area:board;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .day{background:var(--rail);border-radius:18px;padding:12px 10px 14px;min-height:440px;display:flex;flex-direction:column;gap:10px}
@@ -100,18 +99,14 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .tg{flex:none;width:52px;height:30px;border:0;border-radius:999px;background:#e9cdd3;position:relative;transition:background .2s}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.3);transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .tg[aria-checked=true]{background:var(--c-paid)}.tg[aria-checked=true]::after{transform:translateX(22px)}
-.step.sm b{font-size:22px}.step.sm button{width:36px;height:36px}
 @media(max-width:700px){.cell{min-height:72px;padding:6px;gap:4px}.cnote,.ch em{display:none}.ch b{font-size:15px;min-width:24px;height:24px}.cal{gap:4px}.prow:not(.col){flex-wrap:wrap}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
-.step{display:flex;align-items:center;gap:10px}
-.step b{font:28px Figtree,system-ui,sans-serif;font-weight:400;min-width:1.2em;text-align:center}
 table.t{width:100%;border-collapse:collapse;font-size:15px}
 .t th{text-align:left;font-weight:600;color:var(--soft);font-size:14px;padding:8px 10px;border-bottom:1px solid var(--line)}
 .t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .t tr[data-open]{cursor:pointer}
 .t tr[data-open]:hover td{background:var(--rail)}
 .t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.t td.nw{white-space:nowrap}
 .f{display:grid;gap:4px;font-size:14px;color:var(--soft);margin-bottom:10px}
 .f input,.f select,.f textarea{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);width:100%}
 .f textarea{min-height:90px}
@@ -127,24 +122,18 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;max-width:min(92vw,480px);font-size:15px;transition:transform .25s,visibility 0s .25s;visibility:hidden;z-index:70}
 #toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .25s}
 #toast button{background:none;border:0;color:#fff;font-weight:600;text-decoration:underline;min-height:36px}
-.hits{display:flex;flex-wrap:wrap;gap:4px 14px}
 .prow input{font-size:16px;border:0;border-radius:12px;padding:10px 12px;background:#fff;min-height:44px;width:100%}
-.step button:disabled{opacity:.35;cursor:default}
 .pfoot{position:sticky;bottom:-24px;display:flex;align-items:center;gap:14px;background:#fff;margin:14px -24px -24px;padding:14px 24px 20px;border-top:1px solid var(--line)}
 .pfoot>div{flex:1}.pfoot span{display:block;font-size:13px;color:var(--soft)}.pfoot b{font:26px/1 Figtree,system-ui,sans-serif;font-weight:400}
-@media(max-width:900px){.hits{grid-column:2/-1;grid-row:2}}
 @keyframes ring{from{stroke-dasharray:0 400}}
 .prow a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
 .br{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.br:first-of-type{border-top:0}
-.tg.sm{width:44px;height:26px;flex:none}.tg.sm::after{width:20px;height:20px}.tg.sm[aria-checked=true]::after{transform:translateX(18px)}
-.br>.tg.sm{margin-left:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .pvf{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 30px 60px -40px rgba(61,33,38,.6),inset 0 0 0 1px var(--line);overflow:hidden}
 .warn{margin-top:12px;background:#fff6e5;border-radius:16px;padding:12px 16px;font-size:14px;color:#6b4300}.warn b{display:block;color:#8a5200;margin-bottom:4px}.warn ul{margin:0;padding-left:18px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .s-review{--sc:var(--c-new)}.s-wait{--sc:#7a5ab0}
 .ph{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--rail);cursor:zoom-in}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s cubic-bezier(.22,1,.36,1)}.ph:hover img{transform:scale(1.05)}
-.empty{background:#fff;border-radius:18px;padding:28px;color:var(--soft);margin:0}
 @media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"needs" "board" "side"}.day{min-height:0}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table.t{font-size:14px}.cell{min-height:64px;padding:5px;font-size:12px}.cell em{display:none}}
@@ -153,8 +142,8 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 /* ---------- motion polish ---------- */
 .tabs{position:relative}.tabs a{border-bottom-color:transparent!important;transition:color .25s ease}
 .tabind{position:absolute;left:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ink);pointer-events:none}
-.btn,.nav button,.step button,.x,.lk,.tg{transition:background-color .22s ease,color .22s ease,box-shadow .25s ease,opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
-.btn:active,.nav button:active:not(:disabled),.step button:active,.x:active{transform:scale(.95)}
+.btn,.nav button,.x,.lk,.tg{transition:background-color .22s ease,color .22s ease,box-shadow .25s ease,opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.btn:active,.nav button:active:not(:disabled),.x:active{transform:scale(.95)}
 .btn:hover:not(:disabled){filter:brightness(1.06)}
 #toast{transition:transform .45s cubic-bezier(.34,1.35,.5,1),visibility 0s linear .45s}#toast.on{transition:transform .45s cubic-bezier(.34,1.35,.5,1)}
 .tg::after{transition:transform .32s cubic-bezier(.34,1.4,.5,1)}
@@ -165,7 +154,6 @@ html{-webkit-tap-highlight-color:transparent}
  .tabs::-webkit-scrollbar{display:none}
  .vhead h1{font-size:30px}
  .ctl{width:100%}
- .hits{grid-column:2;grid-row:2}
  #pwrap{place-items:end center;padding:0}.pop{width:100%;border-radius:26px 26px 0 0;max-height:90svh;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
  .pfoot{margin:14px -18px -20px;padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
  #toast{bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 24px);justify-content:space-between}
@@ -307,24 +295,20 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 @media(max-width:700px){.pvstage{padding:12px}.pvh{flex-wrap:wrap;gap:10px}.snum{grid-template-columns:1fr 1fr}.snum div:last-child{grid-column:1/-1}}
 /* ---------- pre-orders: the parts the first dashboard did not have ---------- */
 .s-off{--sc:var(--mute)}
-.step.sm input{width:64px;min-height:40px;text-align:center;padding:6px 4px;font-weight:600;background:#fff;border:0;border-radius:12px;font-size:16px}
 .dol{position:relative;display:block}.dol::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft)}.dol input{padding-left:28px}
-.sofar>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sofar span{font-size:12.5px;color:var(--soft)}.sofar span b{font-size:20px;color:var(--ink);font-weight:600}
 .ilinks{display:flex;gap:24px;margin:16px 4px 0}.lk.red{color:var(--cherry)}
 #iform .pfoot{justify-content:flex-end}
-.mtab{display:flex;gap:2px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:14px;background:#efe6e1;margin:0 0 18px}.mtab button{flex:none;padding:10px 18px}
-.mhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px;min-height:46px}.mhead p{margin:0 auto 0 0;font-weight:600;font-size:17px}
 .mcols{columns:2;column-gap:16px}.mcols .scard{break-inside:avoid;margin:0 0 16px}.mcols .scard h2{margin-bottom:8px}
 .mitem{align-items:center}.mitem>div{flex:1}.mitem img,.nopic{flex:none;width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--rail2)}
 .nopic{display:grid;place-items:center;font:900 20px/1 Fraunces,serif;color:#c9b3b1}
 .mitem small{line-height:1.4;margin-top:1px}.mitem small.fl{color:var(--ink)}.mitem small.full{color:var(--cherry);font-weight:600}
 .mitem.mhid img{filter:grayscale(1);opacity:.45}.mitem.mhid>div>b{opacity:.55}
-.cnt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--c-paid);margin-top:4px}.cnt i{flex:none;width:64px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.cnt i b{display:block;height:100%;background:var(--c-paid)}
 .btn{text-decoration:none}
+#pop:focus{outline:none}.mpr{font-weight:500;color:var(--soft);margin-left:8px;white-space:nowrap}
 .cell.today .ch b{color:#fff!important}
 @media(max-width:1180px){.mcols{columns:1}}
 @media(min-width:1240px){.main{grid-template-columns:minmax(0,1fr) 278px;gap:16px}.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.in{max-width:1320px}.day{padding:12px 8px 14px}}
-@media(max-width:560px){.sofar>div{grid-template-columns:1fr 1fr}.mitem img,.nopic{width:44px;height:44px}}
+@media(max-width:560px){.mitem img,.nopic{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -335,7 +319,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
       <div><b>ButterKreme Queen</b><br><span>Jackie's dashboard</span></div>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <span class="tgl">Your shop</span><a href="#menu">Menu</a><a href="#site">Website <em class="nb" id="soldNb" hidden></em></a><a href="#calendar">Calendar</a><i class="tabind" aria-hidden="true"></i>
+      <span class="tgl">Your shop</span><a href="#menu">Pre-order Menu</a><a href="#site">Website <em class="nb" id="soldNb" hidden></em></a><a href="#calendar">Calendar</a><i class="tabind" aria-hidden="true"></i>
     </nav>
     <div class="sbl"><a href="/" target="_blank" rel="noopener">Your website &#8599;</a><a href="/order" target="_blank" rel="noopener">Your order page &#8599;</a></div>
   </div>
@@ -380,15 +364,13 @@ let cur='menu',cm=0,undoFn=null;
 /* open, day off, closed on the day, past, or not a pickup day */
 const dayState=d=>{const T=BKQ.today();if(d<TODAY)return{k:'past'};if(!BKQ.HRS(D(d).getDay()))return{k:'off'};if(!BKQ.isOpen(d)||(T.closed&&T.date===d))return{k:'closed'};return{k:'open'}};
 const shut=(L,on)=>{const o={...BKQ.off()};L.forEach(d=>{if(on)o[d]=1;else delete o[d]});BKQ.saveOff(o);const T=BKQ.today();if(!on&&T.closed&&L.includes(T.date))BKQ.saveToday({closed:false})};
-/* the fullest items for a day: "36 of 48 cinnamon buns" */
-const lims=d=>BKQ.items().filter(m=>m.max&&!m.h).map(m=>({m,n:BKQ.booked(m.id,d)})).filter(x=>x.n).sort((a,b)=>b.n/b.m.max-a.n/a.m.max);
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EZ='cubic-bezier(.22,1,.36,1)';
 
 /* ---------- Calendar ---------- */
 const renderCal=()=>{const f=CM[cm],start=add(f,-D(f).getDay()),mo=f.slice(0,7),days=[...Array(42)].map((_,i)=>add(start,i)),inM=days.filter(d=>d.slice(0,7)===mo);
-  const cells=days.map(d=>{if(d.slice(0,7)!==mo)return'<div class="cell out" aria-hidden="true"></div>';const s=dayState(d),full=s.k==='open'&&lims(d).some(x=>x.n>=x.m.max),lab={open:'',closed:'Closed',off:'',past:''}[s.k];
-    return`<button type="button" class="cell ${s.k}${d===TODAY?' today':''}" data-day="${d}" aria-label="${wds(d)}, ${s.k==='off'?'no pickups':s.k}"><span class="ch"><b>${D(d).getDate()}</b>${lab?`<em>${lab}</em>`:''}</span>${full?'<span class="cnote">Something sold out</span>':''}${S.note[d]?`<span class="cnote">${esc(S.note[d])}</span>`:''}</button>`}).join('');
-  const offs=Object.keys(BKQ.off()).filter(d=>d>=TODAY).sort(),mx=BKQ.items().filter(m=>m.max&&m.pre&&!m.h).sort((a,b)=>b.max-a.max);
+  const cells=days.map(d=>{if(d.slice(0,7)!==mo)return'<div class="cell out" aria-hidden="true"></div>';const s=dayState(d),lab={open:'',closed:'Closed',off:'',past:''}[s.k];
+    return`<button type="button" class="cell ${s.k}${d===TODAY?' today':''}" data-day="${d}" aria-label="${wds(d)}, ${s.k==='off'?'no pickups':s.k}"><span class="ch"><b>${D(d).getDate()}</b>${lab?`<em>${lab}</em>`:''}</span>${S.note[d]?`<span class="cnote">${esc(S.note[d])}</span>`:''}</button>`}).join('');
+  const offs=Object.keys(BKQ.off()).filter(d=>d>=TODAY).sort();
   $('v-calendar').innerHTML=`<div class="vhead"><div><h1>${D(f).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h1><p class="sub">Tap any day to close it or leave yourself a note.</p></div>
   <div class="ctl"><div class="nav"><button type="button" id="cprev" aria-label="Previous month"${cm===0?' disabled':''}>&#8249;</button><button type="button" id="cnext" aria-label="Next month"${cm===CM.length-1?' disabled':''}>&#8250;</button></div></div></div>
   <div class="mfig"><div><b>${inM.filter(d=>dayState(d).k==='open').length}</b><span>days still open</span></div><div><b>${inM.filter(d=>dayState(d).k==='closed').length}</b><span>days you closed</span></div></div>
@@ -397,8 +379,7 @@ const renderCal=()=>{const f=CM[cm],start=add(f,-D(f).getDay()),mo=f.slice(0,7),
   <div class="cside"><div class="panel"><h2>Taking time off</h2><p class="sub" style="margin:0 0 10px">Nobody can order for the days you close.</p>
   <div class="g2"><label class="f" for="off1">From<input type="date" id="off1" min="${TODAY}"></label><label class="f" for="off2">To<input type="date" id="off2" min="${TODAY}"></label></div>
   <button type="button" class="btn" id="offgo">Close these days</button>
-  ${offs.length?`<h3 class="mini">Closed coming up</h3>${offs.slice(0,8).map(d=>`<div class="mr"><span>${wds(d)}</span><button type="button" class="lk" data-shut="${d}">Reopen</button></div>`).join('')}`:''}</div>
-  <div class="panel"><h2>The most you make in a day</h2><p class="sub" style="margin:0 0 6px">Each item sells out by itself when it hits this.</p>${mx.slice(0,6).map(m=>`<div class="mr"><span>${esc(m.c==='Mini cakes'?BKQ.name(m,2):m.n)}</span><b>${m.max}</b></div>`).join('')}<button type="button" class="btn soft" data-go="menu" style="margin-top:12px">Change these in Menu</button></div></div></div>`};
+  ${offs.length?`<h3 class="mini">Closed coming up</h3>${offs.slice(0,8).map(d=>`<div class="mr"><span>${wds(d)}</span><button type="button" class="lk" data-shut="${d}">Reopen</button></div>`).join('')}`:''}</div></div></div>`};
 
 
 /* ---------- pop-ups ---------- */
@@ -406,57 +387,40 @@ let popD=null;
 const ptop=(k,h,x='')=>`<div class="ptop"><div><p class="pk2">${k}</p><h2 id="ptitle">${h}</h2>${x}</div><button type="button" class="x" id="pclose" aria-label="Close">&times;</button></div>`;
 const iname=m=>m.c==='Mini cakes'?BKQ.name(m,1):m.n;
 /* one day from the calendar */
-const renderDayPop=d=>{const s=dayState(d),op=s.k==='open',act=openO(o=>o.day===d),L=op?lims(d).slice(0,5):[];
+const renderDayPop=d=>{const s=dayState(d),op=s.k==='open',act=openO(o=>o.day===d);
   $('pop').innerHTML=ptop(wd(d),D(d).toLocaleDateString('en-US',{month:'long',day:'numeric'}),`<p class="pst pst-${s.k}">${{open:'Open for orders',closed:'Closed, nobody can order',off:'No pickups on this day',past:'This day has passed'}[s.k]}</p>`)+
   (op||s.k==='closed'?`<div class="pg2"><div class="prow"><div><b>Taking orders this day</b><small>${op?`${hrsOf(d).join(' to ')}`:act?inSq(act):'Turn it on to open again'}</small></div><button type="button" class="tg" role="switch" aria-checked="${op}" aria-label="Taking orders this day" data-shut="${d}"></button></div></div>`:'')+
-  (L.length?`<div class="pg2">${L.map(({m,n})=>`<div class="prow"><span>${esc(m.c==='Mini cakes'?BKQ.name(m,2):m.n)}</span><b>${n>=m.max?'Sold out':`${n} of ${m.max}`}</b></div>`).join('')}</div>`:'')+
   `<div class="pg2"><label class="prow col" for="pnote"><b>Note to self</b><textarea id="pnote" rows="2" placeholder="Like: farmers market at 2, start the dough the night before">${esc(S.note[d]||'')}</textarea></label></div>`};
 const renderPop=()=>popD==='item'?renderItem():popD&&renderDayPop(popD);
-const openPop=(d,src)=>{popD=d;renderPop();const w=$('pwrap'),p=$('pop');w.hidden=false;p.scrollTop=0;$('pclose').focus({preventScroll:true});if(RM())return;const mob=innerWidth<640;w.querySelector('.pback').animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
+const openPop=(d,src)=>{popD=d;renderPop();const w=$('pwrap'),p=$('pop');w.hidden=false;p.scrollTop=0;p.tabIndex=-1;p.focus({preventScroll:true});if(RM())return;const mob=innerWidth<640;w.querySelector('.pback').animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
   if(mob||!src||d==='item'){p.animate([{transform:mob?'translateY(100%)':'translateY(16px) scale(.97)',opacity:mob?1:0},{transform:'none',opacity:1}],{duration:mob?440:340,easing:EZ});return}
   const r=src.getBoundingClientRect(),P=p.getBoundingClientRect();p.animate([{transform:`translate(${r.left+r.width/2-(P.left+P.width/2)}px,${r.top+r.height/2-(P.top+P.height/2)}px) scale(.25)`,opacity:0},{transform:'none',opacity:1}],{duration:440,easing:EZ})};
 const closePop=()=>{if(!popD)return;const d=popD,w=$('pwrap'),p=$('pop');popD=null;const done=()=>{if(popD)return;w.hidden=true;document.querySelector(d==='item'?`[data-mi="${ED&&ED.id}"] .medb`:`[data-day="${d}"]`)?.focus({preventScroll:true})};
   if(RM()){done();return}const mob=innerWidth<640;p.animate([{transform:'none',opacity:1},{transform:mob?'translateY(100%)':'translateY(8px) scale(.96)',opacity:mob?1:0}],{duration:mob?280:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>{done();p.getAnimations().forEach(a=>a.cancel())};w.querySelector('.pback').animate([{opacity:1},{opacity:0}],{duration:mob?280:180,fill:'forwards'}).onfinish=function(){this.cancel()}};
 
 /* ---------- Menu ---------- */
-let mview='now',ED=null;
-/* this month and the next three. The monthly menu is for the regular items: catering, one-day specials and the holiday note look after themselves */
-const MON=[0,1,2,3].map(i=>mAdd(TODAY,i)),monthly=m=>!m.h&&!m.on&&!BKQ.CAT(m)&&m.id!=='holiday';
-const inOrders=(id,k)=>openO(o=>o.day.slice(0,7)===k&&o.items.some(i=>i.id===id));
-const said=m=>m.h?'Hidden from your website':!BKQ.inMonth(m,BKQ.target())?`Off the menu in ${BKQ.mname(BKQ.target())}`:!BKQ.live(m)?`Finished ${BKQ.fmt(m.on)}, off your website`:BKQ.CAT(m)?`${money(m.price)}, people call or text to order`:m.id==='holiday'?'A note about your holiday menus':!m.pre?`${m.price?money(m.price)+', a':'A'}t the counter only`:[money(m.price),m.notice?(m.notice===7?'a week’s notice':m.notice===1?'1 day’s notice':m.notice+' days’ notice'):'same day is fine',m.max?`up to ${m.max} a day`:'no daily limit',...(m.on?[BKQ.fmt(m.on)+' only']:[])].join(', ');
+let ED=null;
+const said=m=>m.h?'Not active':!BKQ.live(m)?`Finished ${BKQ.fmt(m.on)}, off your website`:'';
 const pic=m=>BKQ.src(m)?`<img src="${BKQ.src(m)}" alt="" width="52" height="52" loading="lazy">`:`<i class="nopic" aria-hidden="true">${esc(m.n[0])}</i>`;
 const secs=(L,row)=>`<div class="mcols">${BKQ.SECS.map(s=>{const g=L.filter(m=>m.c===s);return g.length?`<section class="scard"><h2>${s}</h2>${g.map(row).join('')}</section>`:''}).join('')}</div>`;
-const nowRow=(m,T)=>{const w=wd(T.date),off=m.h||!BKQ.inMonth(m,T.date)||!BKQ.live(m),n=off?0:BKQ.booked(m.id,T.date),full=m.max&&n>=m.max,sold=!off&&T.sold[m.id];
-  return`<div class="srw mitem${off?' mhid':''}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}</b><small>${said(m)}</small>${m.fl&&!off?`<small class="fl">Right now: ${esc(m.fl)}</small>`:''}${sold?`<small class="full">You marked it sold out ${T.date===TODAY?'today':'for '+w}</small>`:full?`<small class="full">All ${m.max} ordered for ${w}. It sold out by itself.</small>`:n?`<span class="cnt"><i aria-hidden="true"><b style="width:${m.max?n/m.max*100:100}%"></b></i>${n}${m.max?' of '+m.max:''} ordered for ${w}</span>`:''}</div><button type="button" class="medb" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></div>`};
-const renderMenu=()=>{const v=$('v-menu'),T=BKQ.today(),nw=mview==='now',name=nw?'':BKQ.mname(mview),I=BKQ.items(),x0=v.querySelector('.mtab')?.scrollLeft||0,tn=T.date===TODAY?'today':wd(T.date);let body;
-  if(nw){const on=I.filter(m=>monthly(m)&&BKQ.inMonth(m,T.date)),out=I.filter(m=>!m.h&&BKQ.inMonth(m,T.date)&&(T.sold[m.id]||(m.max&&BKQ.booked(m.id,T.date)>=m.max))).length;
-    body=`<div class="snum"><div><b>${on.length}</b><span>on the menu in ${BKQ.mname(T.date)}</span></div><div><b>${out}</b><span>sold out ${T.date===TODAY?'today':'for '+tn}</span></div><div><b class="t">${T.date===TODAY?'Today':BKQ.fmt(T.date)}</b><span>${T.date===TODAY?'you’re open':'your next open day'}</span></div></div>`+secs(I,m=>nowRow(m,T))}
-  else{const L=I.filter(monthly),all=BKQ.months(),off=all[mview]||{},n=L.filter(m=>!off[m.id]).length,prev=MON[MON.indexOf(mview)-1],same=prev&&L.every(m=>!!off[m.id]===!!(all[prev]||{})[m.id]);
-    body=`<div class="mhead"><p>${n===L.length?`Everything is on the menu in ${name}`:`${n} of ${L.length} items on the menu in ${name}`}</p>${prev&&!same?`<button type="button" class="btn soft" data-mc="copy">Make it the same as ${BKQ.mname(prev)}</button>`:''}${n<L.length?'<button type="button" class="btn soft" data-mc="all">Turn everything on</button>':''}</div>`
-      +secs(L,m=>{const on=!off[m.id],o=on?0:inOrders(m.id,mview);return`<div class="srw mitem${on?'':' mhid'}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}</b><small>${on?'On the menu':'Off the menu in '+name}</small>${o?`<small class="full">${pl(o,'order')} already in for ${name}. Check Square.</small>`:''}</div><button type="button" class="tg" role="switch" data-mon="${m.id}" aria-checked="${on}" aria-label="${esc(m.n)} on the menu in ${name}"></button></div>`})}
-  v.innerHTML=`<div class="vhead"><div><h1>Menu</h1><p class="sub">${nw?'Tap Edit to change a price, the flavors, how much notice you need or the most you make in a day.':`Turn off anything you won’t make in ${name}. ${mview===MON[0]?'It comes off your website straight away.':`Your website changes by itself when ${name} starts.`}`}</p></div>${nw?'<div class="ctl"><button type="button" class="btn" id="madd">Add an item</button></div>':''}</div>
-  <div class="mtab pvt" role="radiogroup" aria-label="Which menu">${[['now','Right now'],...MON.map(k=>[k,BKQ.mname(k)])].map(([k,t])=>`<button type="button" role="radio" data-mv="${k}" aria-checked="${mview===k}">${t}</button>`).join('')}</div>${body}`;v.querySelector('.mtab').scrollLeft=x0};
-const NOT=[[0,'Same day is fine'],[1,'1 day'],[2,'2 days'],[3,'3 days'],[7,'A week']];
+const nowRow=m=>{const w=said(m);
+  return`<div class="srw mitem${w?' mhid':''}" data-mi="${m.id}">${pic(m)}<div><b>${esc(m.n)}${m.price?`<span class="mpr">${money(m.price)}</span>`:''}</b>${w?`<small class="full">${w}</small>`:''}${m.d?`<small>${esc(m.d)}</small>`:''}</div><button type="button" class="medb" data-edit="${m.id}" aria-label="Edit ${esc(m.n)}">Edit</button></div>`};
+const renderMenu=()=>{$('v-menu').innerHTML=`<div class="vhead"><div><h1>Menu Items</h1><p class="sub">Tap Edit to change a name, description or price, or to turn an item off.</p></div><div class="ctl"><button type="button" class="btn" id="madd">Add an item</button></div></div>${secs(BKQ.items(),nowRow)}`};
 const fld=(id,l,inp,h='')=>`<label class="prow col" for="${id}"><b>${l}</b>${inp}${h?`<small>${h}</small>`:''}</label>`;
-const renderItem=()=>{const m=ED,cat=BKQ.CAT(m),N=NOT.some(x=>x[0]===m.notice)?NOT:[...NOT,[m.notice,m.notice+' days']];
+const renderItem=()=>{const m=ED;
   $('pop').innerHTML=ptop(m.isNew?'New on the menu':'Menu',m.isNew?'Add an item':esc(m.n))+`<form id="iform" novalidate>
   <div class="pg2">${fld('eN','Name',`<input id="eN" maxlength="60" value="${esc(m.n)}" placeholder="Lemon bars" autocomplete="off">`)}
-  ${fld('eP','Price',`<span class="dol"><input id="eP" inputmode="decimal" value="${m.price===''?'':m.price?(+m.price).toFixed(2).replace(/\.00$/,''):''}" placeholder="0" autocomplete="off"></span>`)}
-  ${cat?'':fld('eF','Flavors right now',`<input id="eF" maxlength="120" value="${esc(m.fl||'')}" placeholder="Red velvet, lemon, chocolate" autocomplete="off">`,'For things that change flavor, like cake slices. Leave it empty if there’s only one.')}</div>
-  ${cat?'':`<div class="pg2"><div class="prow"><div><b>People can pre-order it</b><small>${m.pre?'Shows on your order page':'At the counter only'}</small></div><button type="button" class="tg" role="switch" aria-checked="${!!m.pre}" aria-label="People can pre-order it" id="epre"></button></div>
-  ${m.pre?fld('eL','How much notice do you need?',`<select id="eL">${N.map(([v,t])=>`<option value="${v}"${m.notice===v?' selected':''}>${t}</option>`).join('')}</select>`)+
-    `<div class="prow"><div><b>The most you make in a day</b><small>It sells out by itself. Empty means no limit.</small></div><div class="step sm"><button type="button" data-emax="-1" aria-label="Fewer">&minus;</button><input id="eM" inputmode="numeric" value="${m.max||''}" placeholder="Any" aria-label="The most you make in a day"><button type="button" data-emax="1" aria-label="More">+</button></div></div>
-    ${m.isNew?'':`<div class="prow col sofar"><b>Ordered so far</b><div>${BKQ.days(8).filter(x=>x.open).slice(0,4).map(x=>`<span>${BKQ.fmt(x.iso)}<b>${BKQ.booked(m.id,x.iso)}</b></span>`).join('')}</div></div>`}`:''}</div>`}
-  <div class="pg2">${fld('eC','When do you make it?',`<select id="eC">${BKQ.SECS.map(s=>`<option${s===m.c?' selected':''}>${s}</option>`).join('')}</select>`)}
-  ${fld('eD','A short description',`<textarea id="eD" rows="2" maxlength="160">${esc(m.d)}</textarea>`)}
-  ${cat?'':fld('eO','Only for one day?',`<input type="date" id="eO" value="${m.on||''}">`,'For holiday specials. It comes off by itself after that day.')}</div>
-  ${m.isNew?'':`<p class="ilinks"><button type="button" class="lk" id="ehide">${m.h?'Show it on your website':'Hide it for now'}</button><button type="button" class="lk red" id="edel">Remove it</button></p>`}
+  ${fld('eD','Description',`<textarea id="eD" rows="3" maxlength="160" placeholder="One line customers read on the menu">${esc(m.d)}</textarea>`)}
+  ${fld('eP','Price',`<span class="dol"><input id="eP" inputmode="decimal" value="${m.price?(+m.price).toFixed(2).replace(/\.00$/,''):''}" placeholder="0" autocomplete="off"></span>`)}
+  ${m.isNew?fld('eC','Where does it go on the menu?',`<select id="eC">${BKQ.SECS.map(s=>`<option${s===m.c?' selected':''}>${s}</option>`).join('')}</select>`):''}</div>
+  <div class="pg2"><div class="prow"><div><b>Active</b><small id="eAt">${m.h?'Hidden from your website':'Customers see it on your website'}</small></div><button type="button" class="tg" role="switch" aria-checked="${!m.h}" aria-label="Active" id="eact"></button></div></div>
+  ${m.id.startsWith('x')?`${m.isNew?'':'<p class="ilinks"><button type="button" class="lk red" id="edel">Remove it</button></p>'}`:''}
   <p class="err" id="ierr" hidden></p><div class="pfoot"><button type="button" class="btn soft" id="pclose2">Cancel</button><button type="submit" class="btn">${m.isNew?'Add to menu':'Save'}</button></div></form>`};
 /* read the form back before it is drawn again, so nothing typed is lost */
-const pull=()=>{const v=(id,f)=>$(id)?$(id).value.trim():f;ED={...ED,n:v('eN',ED.n),price:v('eP',ED.price),fl:v('eF',ED.fl||''),d:v('eD',ED.d),c:v('eC',ED.c),on:v('eO',ED.on||''),notice:+v('eL',ED.notice),max:$('eM')?parseInt($('eM').value.replace(/\D/g,''),10)||0:ED.max}};
+const pull=()=>{const v=(id,f)=>$(id)?$(id).value.trim():f;ED={...ED,n:v('eN',ED.n),price:v('eP',ED.price),d:v('eD',ED.d),c:v('eC',ED.c)}};
 const saveItem=()=>{pull();const m=ED,cat=/^Catering/.test(m.c),p=parseFloat(String(m.price).replace(/[^\d.]/g,''))||0,bad=(id,t)=>{$(id)?.focus();$('ierr').hidden=false;$('ierr').textContent=t};
-  if(!m.n)return bad('eN','Give it a name first.');if((m.pre||cat)&&!p)return bad('eP','Add a price first.');if(m.on&&!BKQ.HRS(D(m.on).getDay()))return bad('eO',`You’re closed on ${wd(m.on)}s. Choose another day.`);
-  const L=BKQ.items(),x={id:m.id,n:m.n,d:m.d,fl:(m.fl||'').replace(/[.,\s]+$/,''),c:m.c,price:p,max:m.max,pre:m.pre?1:0,notice:m.notice,on:m.on,ok:1,h:m.h?1:0},i=L.findIndex(y=>y.id===x.id);if(i<0)L.push(x);else L[i]={...L[i],...x};BKQ.saveItems(L);closePop();render();toast(`${m.n} saved. It’s on your website now.`)};
+  if(!m.n)return bad('eN','Give it a name first.');if((m.pre||cat)&&!p)return bad('eP','Add a price first.');
+  const L=BKQ.items(),x={id:m.id,n:m.n,d:m.d,c:m.c,price:p,max:m.max,pre:m.pre?1:0,notice:m.notice,on:m.on,ok:1,h:m.h?1:0},i=L.findIndex(y=>y.id===x.id);if(i<0)L.push(x);else L[i]={...L[i],...x};BKQ.saveItems(L);closePop();render();toast(m.h?`${m.n} saved. It’s not active, so customers don’t see it.`:`${m.n} saved. Your website is updated.`)};
 
 /* ---------- Website: what customers see today ---------- */
 const SAYS=['Fresh cake slices just went in','Running low, come soon','Focaccia Friday','Closing early today'];
@@ -483,8 +447,8 @@ const renderSite=()=>{const v=$('v-site'),T=BKQ.today(),td=T.date===TODAY,w=td?'
       <div class="say"><input id="ssay" maxlength="90" placeholder="Red velvet slices just went in" aria-label="Message for customers" value="${esc(keep??T.special)}"></div>
       <div class="chips">${SAYS.map(x=>`<button type="button" data-say="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" data-say="">Clear</button></div></div>
     <div class="scard"><h2>Sold out ${td?'today':'for '+w}</h2><p>Tap when something runs out. It comes back by itself the next day.</p>
-      ${L.map(m=>`<div class="srw" data-si="${m.id}"><div><b>${esc(iname(m))}</b><small>${m.max&&m.pre&&BKQ.booked(m.id,T.date)?`${BKQ.booked(m.id,T.date)} of ${m.max} ordered`:m.pre?m.c:'At the counter'}</small></div><button type="button" class="tg2 ${T.sold[m.id]?'out':''}" data-sold="${m.id}">${T.sold[m.id]?'Sold out':'Available'}</button></div>`).join('')}
-      <button type="button" class="btn soft newday" data-go="menu">Change prices, flavors and limits in Menu</button></div>`;
+      ${L.map(m=>`<div class="srw" data-si="${m.id}"><div><b>${esc(iname(m))}</b><small>${m.pre?m.c:'At the counter'}</small></div><button type="button" class="tg2 ${T.sold[m.id]?'out':''}" data-sold="${m.id}">${T.sold[m.id]?'Sold out':'Available'}</button></div>`).join('')}
+      <button type="button" class="btn soft newday" data-go="menu">Change names and prices in Pre-order Menu</button></div>`;
   if(keep!=null){const i=$('ssay');i.focus();i.setSelectionRange(i.value.length,i.value.length)}sScale()};
 
 /* ---------- moving around ---------- */
@@ -511,14 +475,10 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
   if(id==='offgo'){const a=$('off1').value,b=$('off2').value||a;if(!a||b<a){toast('Pick a start and end date.');return}const L=[];for(let d=a;d<=b&&L.length<200;d=add(d,1))if(d>=TODAY&&dayState(d).k==='open')L.push(d);if(!L.length){toast('No open pickup days in that range.');return}
     const n=openO(o=>L.includes(o.day));shut(L,1);render();toast(`Closed ${pl(L.length,'pickup day')}.${n?' '+inSq(n):''}`,()=>{shut(L,0);render()});return}
   /* menu */
-  if(x.mv){mview=x.mv;render();document.querySelector('.mtab [aria-checked=true]').focus({preventScroll:true});fadeIn(document.querySelector('.mcols'));return}
-  if(x.mon){const all=BKQ.months(),o={...(all[mview]||{})},n=iname(BKQ.item(x.mon)),name=BKQ.mname(mview);if(o[x.mon])delete o[x.mon];else o[x.mon]=1;BKQ.saveMonths({...all,[mview]:o});render();document.querySelector(`[data-mon="${x.mon}"]`)?.focus({preventScroll:true});toast(o[x.mon]?`${n} is off the menu in ${name}.`:`${n} is on the menu in ${name}.`);return}
-  if(x.mc){const all=BKQ.months(),prev=MON[MON.indexOf(mview)-1],name=BKQ.mname(mview);BKQ.saveMonths({...all,[mview]:x.mc==='copy'?{...(all[prev]||{})}:{}});render();toast(x.mc==='copy'?`${name} now matches ${BKQ.mname(prev)}.`:`Everything is on in ${name}.`,()=>{BKQ.saveMonths(all);render()});return}
   if(x.edit){ED={...BKQ.item(x.edit)};openPop('item',t);return}
   if(id==='madd'){ED={id:'x'+Date.now().toString(36),n:'',d:'',fl:'',c:'Every day',price:'',notice:1,max:0,pre:1,on:'',isNew:1};openPop('item',t);setTimeout(()=>$('eN')?.focus({preventScroll:true}),50);return}
-  if(popD==='item'){if(id==='epre'){const y=$('pop').scrollTop;pull();ED.pre=ED.pre?0:1;renderPop();$('pop').scrollTop=y;$('epre').focus({preventScroll:true});return}
-    if(x.emax){const i=$('eM'),v=parseInt(i.value,10)||0,s=v>=24?6:1;i.value=Math.max(0,v+s*+x.emax)||'';return}
-    if(id==='ehide'||id==='edel'){const was=BKQ.items(),m=ED,L=id==='edel'?was.filter(y=>y.id!==m.id):was.map(y=>y.id===m.id?{...y,h:y.h?0:1}:y);BKQ.saveItems(L);closePop();render();toast(id==='edel'?`${m.n} removed from your menu.`:m.h?`${m.n} is back on your website.`:`${m.n} is hidden.`,()=>{BKQ.saveItems(was);render()});return}}
+  if(popD==='item'){if(id==='eact'){ED.h=ED.h?0:1;t.setAttribute('aria-checked',!ED.h);$('eAt').textContent=ED.h?'Hidden from your website':'Customers see it on your website';return}
+    if(id==='edel'){const was=BKQ.items(),m=ED;BKQ.saveItems(was.filter(y=>y.id!==m.id));closePop();render();toast(`${m.n} removed from your menu.`,()=>{BKQ.saveItems(was);render()});return}}
   /* website */
   if(x.dev){setDev(x.dev);return}if(x.sold){flip(x.sold);return}
   if(id==='sclosed'){const c=!BKQ.today().closed;BKQ.saveToday({closed:c});render();toast(c?'Your website now says you’re closed.':'Your website is back to your usual hours.');return}
@@ -530,7 +490,7 @@ let ssT;document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='ssay'){clearTimeout(ssT);ssT=setTimeout(()=>{BKQ.saveToday({special:t.value.trim()});$('snum').querySelector('.t').textContent=t.value.trim()||'Your usual hours'},400)}});
 document.addEventListener('change',e=>{const t=e.target,y=$('pop').scrollTop;
   if(t.id==='pnote'&&popD){const v=t.value.trim();if(v)S.note[popD]=v;else delete S.note[popD];save();VIEWS[cur]()}
-  else if(t.id==='eC'&&popD==='item'){pull();renderPop();$('pop').scrollTop=y;$('eC').focus({preventScroll:true})}});
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popD)closePop()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>moveInd(false),150)});document.fonts&&document.fonts.ready.then(()=>moveInd(false));
 addEventListener('hashchange',route);
