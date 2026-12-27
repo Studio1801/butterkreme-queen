@@ -99,14 +99,11 @@ if(!RM)$$('.tile').forEach(t=>{const im=t.querySelector('img');
 const paintCase=()=>PRODUCTS.forEach(p=>{const el=document.querySelector(`[data-st="${p.id}"]`),s=pStatus(p);el.className='tst '+s.k;el.querySelector('span').textContent=s.t});
 
 /* ---------- google reviews: a wall of cards in staggered columns, six first, the rest one tap away ---------- */
-{const R=window.BKQ_REVIEWS||[],wall=$('rWall'),btn=$('rBtn'),PUBLIC=/^(www\.)?butterkremequeen\.com$|^butterkreme-queen\.vercel\.app$/.test(location.hostname);let open=false;
-  /* blank cards show where reviews go. They never appear on the public site */
-  const L=R.length?R:PUBLIC?[]:[5,3,4,3,5,4].map(k=>({blank:k}));
-  const card=(r,i)=>r.blank?`<article class="rcard blank" aria-hidden="true"><header><i></i><div><h3>Customer name</h3><p>Google review</p></div></header><div class="rrow"><span class="stars"></span><b>5.0</b></div><div class="rt">${'<u></u>'.repeat(r.blank)}</div></article>`
-    :`<article class="rcard"><header><i class="t${i%4}" aria-hidden="true">${esc(r.n.charAt(0).toUpperCase())}</i><div><h3>${esc(r.n)}</h3><p>Google review</p></div></header><div class="rrow"><span class="stars" role="img" aria-label="${r.s} out of 5 stars" style="--s:${r.s}"></span><b aria-hidden="true">${r.s.toFixed(1)}</b>${r.tag?`<em>${esc(r.tag)}</em>`:''}</div><p class="rt">${esc(r.t)}</p></article>`;
+{const L=window.BKQ_REVIEWS||[],wall=$('rWall'),btn=$('rBtn'),G=document.querySelector('.rev-head .btn').href;let open=false;
+  const card=(r,i)=>`<article class="rcard"><header><i class="t${i%4}" aria-hidden="true">${esc(r.n.charAt(0).toUpperCase())}</i><div><h3>${esc(r.n)}</h3><p>Google review</p></div></header><div class="rrow"><span class="stars" role="img" aria-label="${r.s} out of 5 stars" style="--s:${r.s}"></span><b aria-hidden="true">${r.s.toFixed(1)}</b>${r.tag?`<em>${esc(r.tag)}</em>`:''}</div><p class="rt">${esc(r.t)}${r.cut?` … <a href="${G}" target="_blank" rel="noopener" aria-label="Read the rest of ${esc(r.n)}’s review on Google">More</a>`:''}</p></article>`;
   const cols=()=>innerWidth>1000?3:innerWidth>640?2:1;let was=0;
   const draw=()=>{const c=was=cols(),first=c===3?6:c===2?4:3,show=open?L:L.slice(0,first),C=Array.from({length:c},()=>({h:0,s:''}));
-    show.forEach((r,i)=>{const k=C.reduce((a,b)=>b.h<a.h?b:a);k.s+=card(r,i);k.h+=5+(r.blank||Math.ceil(r.t.length/42))});
+    show.forEach((r,i)=>{const k=C.reduce((a,b)=>b.h<a.h?b:a);k.s+=card(r,i);k.h+=5+(r.t.split('\n').reduce((n,p)=>n+Math.max(1,Math.ceil(p.length/40)),0))});
     wall.innerHTML=C.map(k=>`<div>${k.s}</div>`).join('');wall.hidden=!L.length;btn.hidden=L.length<=first;btn.setAttribute('aria-expanded',open);
     const w=open?'Show fewer reviews':'Show more reviews';if(btn.querySelector('.bl'))btn.querySelectorAll('.bl span').forEach(x=>x.textContent=w);else btn.textContent=w};
   btn.addEventListener('click',()=>{open=!open;draw();if(!open)$('reviews').scrollIntoView({behavior:RM?'auto':'smooth'})});addEventListener('resize',()=>{if(cols()!==was)draw()});draw()}

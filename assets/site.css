@@ -198,7 +198,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .rcard h3{font-size:17px;font-weight:700;line-height:1.3}.rcard header p{font-size:15px;line-height:1.3;color:var(--ink-2)}
 .rrow{display:flex;align-items:center;gap:10px;margin:18px 0 14px;font-size:15px}.rrow em{margin-left:auto;font-style:normal;color:var(--ink-2);text-align:right}
 .rt{font-size:17px;line-height:1.55;white-space:pre-line}
-.blank h3,.blank header p,.blank b{color:var(--ink-3)}.blank .stars{opacity:.45}.blank u{display:block;height:11px;margin:0 0 14px;border-radius:6px;background:rgba(58,29,36,.09)}.blank u:last-child{width:58%;margin:0}
+.rt a{font-weight:600;color:var(--rasp);text-underline-offset:.2em}
 .rbtn{display:flex;margin:30px auto 0}
 
 /* ---------- in the case ---------- */
