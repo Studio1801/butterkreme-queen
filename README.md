@@ -5,7 +5,7 @@ Website (`/`), pre-order page (`/order`) and Jackie's dashboard (`/owner`) for B
 Practice build: nothing is charged and no email is sent. The menu, rules and orders live in the browser until Square and a database are connected.
 
 - `assets/shop.js` is the one source for the menu, notice, daily limits, days off, today's switches and orders. Connecting Square means replacing the storage functions in this file.
-- `assets/box.js` draws the bakery box beside "Your order" on the homepage and the pre-order page. It only shows the order, it is not a control.
+- `assets/box.js` draws the bakery box beside "Your order" on the pre-order page. It only shows the order, it is not a control.
 - Dashboard tabs: **Pickups** (who is coming, what to make), **Menu** (price, notice, daily limit, sold out), **Website** (open or closed, message, days off, preview).
 - Prices, limits and every notice except cinnamon buns (2 days) are samples until Jackie saves the item in the Menu tab. Only saved prices show on the homepage.
 - `api/send-order-email.js` can send mail through Resend once the keys in `.env.example` are set. Nothing calls it yet.
@@ -13,3 +13,7 @@ Practice build: nothing is charged and no email is sent. The menu, rules and ord
 Before launch: a login for `/owner`, a database, Square, real photos, real reviews.
 
 The earlier version with custom cake orders is kept on the branch `custom-cakes-archive`.
+
+All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item: `/order?for=cinnamon`.
+
+Preview link that never changes: https://butterkreme-queen-git-preorders-studio1801.vercel.app (always the newest push to `preorders`).

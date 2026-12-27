@@ -1,5 +1,5 @@
 /* ButterKreme Queen, website
-   Idea: a cake you can turn, then the case, then a plain pre-order: add things, choose a day.
+   Idea: a cake you can turn, then the case, then the menu. All ordering happens on one page, /order, and starts with the day.
    Colour: her wall pink, sugar white, ganache ink, a little raspberry for live states, gold from the cake boards,
    and the yellow of a printed menu.
    Type: Fraunces Black (soft, wonky, with a hard raspberry shadow) for headlines, Fraunces semibold for anything
@@ -218,15 +218,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .reveal .tile.seen img{opacity:1;--dy:0px;--dr:0deg;transition-duration:1.2s,.8s}
 .reveal .tile.seen:hover img{transition-duration:.6s}
 
-/* ---------- pre-order ---------- */
-.pre{background:var(--rose);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(36px,3.6vw,56px) clamp(40px,5vw,88px);align-items:start;padding:clamp(80px,8vw,128px) var(--gut)}
-.pre-head{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 4vw;align-items:end}
-.pre-head .intro{color:#4e2e35;padding-bottom:8px}
-.pre-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}
-.pi{display:flex;flex-direction:column;align-items:center;text-align:center}.pi>:last-child{margin-top:auto}
-.pi img{width:min(100%,150px);height:auto;aspect-ratio:1;filter:drop-shadow(0 8px 8px rgba(58,29,36,.26))}
-.pi h3{margin-top:16px;font:650 20px/1.2 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}
-.pi p{margin:4px 0 14px;font-size:15px;color:#5d3a41}
+/* ---------- order page pieces ---------- */
 .addb{height:48px;min-width:112px;padding:0 24px;border:0;border-radius:999px;background:var(--sugar);font-weight:600;font-size:16px;cursor:pointer;transition:background .25s var(--ez),color .25s,transform .2s var(--ez)}
 .addb:hover{background:var(--ganache);color:var(--sugar)}.addb:active{transform:scale(.96)}
 /* minus, how many, plus: shared with the order page */
@@ -234,13 +226,6 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .stp button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;font:500 24px/1 var(--sans);cursor:pointer;transition:background .25s,transform .2s var(--ez)}
 .stp button:hover:not(:disabled){background:var(--ganache-2)}.stp button:active:not(:disabled){transform:scale(.9)}.stp button:disabled{opacity:.35;cursor:default}
 .stp output{min-width:28px;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-/* your order, at the side */
-.yours{position:sticky;top:88px;background:var(--white);border-radius:var(--r-lg);padding:26px;box-shadow:0 24px 44px -34px rgba(58,29,36,.55)}
-.yours h3{margin-top:24px;font:650 26px/1.2 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}
-.ylines{list-style:none;margin:8px 0 0;padding:0}
-.ylines li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.yready{margin-top:12px;color:var(--ink-2)}
-.yours .btn{width:100%;margin-top:18px}
 /* the box, a picture of the order */
 .bx{position:relative;aspect-ratio:1244/875;-webkit-user-select:none;user-select:none;pointer-events:none}
 .bx-base{position:absolute;inset:0;width:100%;height:100%}
@@ -436,11 +421,8 @@ body.leaving{opacity:0}
 }
 @media (min-width:861px) and (max-width:1100px){.cater-copy{position:static}}
 @media (max-width:1100px){
-  .pre{grid-template-columns:minmax(0,1fr)}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:rgba(252,247,245,.96);box-shadow:0 -1px 0 var(--line),0 -14px 30px -20px rgba(58,29,36,.5);transform:translateY(110%);transition:transform .45s var(--ez)}
   .mbar.on{transform:none}.mbar p{font-size:14.5px;line-height:1.35;color:var(--ink-2)}.mbar b{display:block;font-size:17px;color:var(--ganache)}
-  .yours{position:static;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0 28px;align-items:start}
-  .yours>div{grid-row:1/6}.yours h3{margin-top:0}
 }
 @media (max-width:860px){
   .hero{display:flex;flex-direction:column;min-height:0;padding-top:100px;padding-bottom:30px;gap:0}
@@ -481,8 +463,6 @@ body.leaving{opacity:0}
   .words{padding-top:72px}
   .minis a{grid-template-columns:76px minmax(0,1fr);gap:6px 16px}.minis img{width:76px;height:76px;grid-row:1/3}.minis em{grid-column:2;justify-self:start;padding:9px 14px}
   .hero .acts .btn{width:100%}
-  .pre-head{grid-template-columns:1fr}.pre-grid{grid-template-columns:1fr 1fr;gap:36px 14px}.pi img{width:118px}
-  .yours{display:block;padding:20px}.yours>div{max-width:240px}.yours h3{margin-top:20px}
   .tt-ui{flex-direction:column-reverse;gap:12px}.tt-cap{text-align:center;min-width:0}
   .est{grid-column:1/-1;grid-row:5;padding:0;margin-top:14px}
   .fields{grid-template-columns:1fr}

@@ -90,9 +90,6 @@ const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
 const code=()=>'BKQ-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 const place=o=>{const l=orders(),x={...o,id:code(),st:'new',at:Date.now()};l.push(x);return saveOrders(l)?x:null};
 
-/* box in a link: ?box=cinnamon.3,mini-carrot.1 */
-const toLink=b=>Object.entries(b).filter(([,q])=>q>0).map(([k,q])=>k+'.'+q).join(',');
-const fromLink=s=>{const b={};String(s||'').split(',').forEach(p=>{const i=p.lastIndexOf('.'),id=p.slice(0,i),q=Math.min(99,parseInt(p.slice(i+1),10)||0);if(q>0&&item(id)&&item(id).pre)b[id]=(b[id]||0)+q});return b};
 /* what the customer has chosen so far, kept for this visit */
 const CK='bkq-cart-v1';
 const cart=()=>{let c={};try{c=JSON.parse(sessionStorage.getItem(CK))||{}}catch(e){}Object.keys(c).forEach(id=>{const m=item(id);if(!m||!m.pre||m.h||!(c[id]>0))delete c[id]});return c};
@@ -105,5 +102,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO)f(e)})};
 
-return{SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,slots,money,place,toLink,fromLink,cart,saveCart,name,low,src,esc,reset,watch};
+return{SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,slots,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();
