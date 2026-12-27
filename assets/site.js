@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAl
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const{SECS,DN,HRS,esc,t12,fmt,iso}=BKQ;
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3200)};
-let S=BKQ.today(),MENU=BKQ.items().filter(BKQ.live);
+let S=BKQ.today(),MENU=BKQ.items().filter(BKQ.shown);
 
 /* ---------- time in Irmo ---------- */
 const now=BKQ.now;
@@ -139,9 +139,9 @@ const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!m.on)return out.push(m);if
   out.push(seen[m.on]={id:'on-'+m.on,n:BKQ.occasion(m.on),c:m.c,on:m.on,pre:1,go:'/order',names:[m.n]})});
   return out.map(x=>x.names?{...x,d:x.names.slice(0,-1).join(', ')+(x.names.length>1?' and ':'')+x.names[x.names.length-1]+'.'}:x)};
 const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
-  let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(cat==='All'&&!q)list=fold(list);const groups=SECS.filter(g=>list.some(m=>m.c===g));
+  let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.fl+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(cat==='All'&&!q)list=fold(list);const groups=SECS.filter(g=>list.some(m=>m.c===g));
   const row=m=>{const s=mStatus(m);
-    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" aria-label="Pre-order ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}">${m.notice&&!m.on?`Pre-order<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:'Pre-order'}</a>`:''}</p></div>`};
+    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" aria-label="Pre-order ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}">${m.notice&&!m.on?`Pre-order<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:'Pre-order'}</a>`:''}</p></div>`};
   const head=g=>`<h3 class="mgrp">${g}</h3>`,its=g=>list.filter(m=>m.c===g);
   /* two columns on a computer or tablet: whole sections go to whichever side is shorter, and a section on its own is split down the middle */
   let cols=[];
@@ -195,7 +195,7 @@ const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from Jackie's dashboard ---------- */
-const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.live);paintStatus();paintCase();drawMenu();paintMinis();paintCater();paintHours()};
+const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.shown);paintStatus();paintCase();drawMenu();paintMinis();paintCater();paintHours()};
 BKQ.watch(()=>{refresh();$$('.row').forEach(r=>r.classList.add('flash'))});
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.bkq==='refresh')refresh()});
 refresh();setInterval(paintStatus,60000);

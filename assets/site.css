@@ -322,6 +322,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .row h4 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.15em;text-decoration-color:rgba(58,29,36,.4);transition:text-decoration-color .25s}
 .row h4 a:hover{text-decoration-color:currentColor}
 .row p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.45;color:#5a3e45;max-width:70ch}
+.mfl{font-weight:600;color:var(--ganache)}
 .mpre{white-space:nowrap;font-weight:600;color:var(--ganache);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:rgba(58,29,36,.35);transition:text-decoration-color .25s}.mpre:hover{text-decoration-color:currentColor}
 .row .lead{border-bottom:3px dotted rgba(58,29,36,.42);transform:translateY(-5px)}
 .mst{font:600 13.5px/1 var(--sans);padding:7px 11px;border-radius:999px;background:var(--paper-2);white-space:nowrap}

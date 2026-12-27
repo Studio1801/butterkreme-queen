@@ -44,6 +44,7 @@
 .it img{width:84px;height:84px;filter:drop-shadow(0 6px 6px rgba(58,29,36,.24));transition:transform .7s var(--ez)}
 .it h3{font:650 22px/1.2 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}
 .it p{font-size:15.5px;line-height:1.45;color:var(--ink-2);margin-top:3px}
+.it .fl{font-weight:600;color:var(--ganache)}
 .it .meta{margin-top:7px;font-size:15px;font-weight:600;color:var(--ganache)}
 .it .meta span{font-weight:500;color:var(--ink-2);margin-left:10px}
 .it .meta .few{color:var(--rasp);font-weight:600}
@@ -202,7 +203,7 @@ const READY=['Platters','Holiday specials','Mini cakes'];
 /* Add, or minus and plus once it is in the order */
 const ctl=(m,c)=>{const q=cart[m.id]||0,nm=esc(low(BKQ.name(m,1)));return q?`<div class="stp"><button type="button" data-by="-1" aria-label="One less ${nm}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${nm}"${q<c.left?'':' disabled'}>+</button></div>${!m.big&&!READY.includes(m.c)&&q<12&&c.left>=12?'<button type="button" class="dz" data-dz>Make it 12</button>':''}`:`<button type="button" class="addb" data-by="1" aria-label="Add ${nm}">Add</button>`};
 const row=(m,card)=>{const c=BKQ.check(m,day),q=cart[m.id]||0,next=c.ok?null:BKQ.first({[m.id]:1}),img=BKQ.src(m);card=card===true;
-  return`<div class="it${card?' card':''}${card&&!img?' plain':''}" data-id="${m.id}">${img?`<img src="${img}" alt="" width="84" height="84">`:card?'':'<span></span>'}<div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${c.ok?`<p class="meta">${BKQ.money(m.price)}${card?'':' each'}${c.left<=12?`<span class="few">${c.left-q>0?(c.left-q)+' left':'That’s all of them'}</span>`:''}</p>`:''}</div>
+  return`<div class="it${card?' card':''}${card&&!img?' plain':''}" data-id="${m.id}">${img?`<img src="${img}" alt="" width="84" height="84">`:card?'':'<span></span>'}<div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${m.fl?`<p class="fl">Right now: ${esc(m.fl)}</p>`:''}${c.ok?`<p class="meta">${BKQ.money(m.price)}${card?'':' each'}${c.left<=12?`<span class="few">${c.left-q>0?(c.left-q)+' left':'That’s all of them'}</span>`:''}</p>`:''}</div>
     ${c.ok?`<div class="act">${ctl(m,c)}</div>`
     :`<div class="why">${c.why}${next?`<button type="button" data-go="${next}">First day: ${BKQ.fmt(next)}</button>`:''}</div>`}</div>`};
 let showLater=false;

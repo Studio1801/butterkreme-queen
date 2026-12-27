@@ -2,7 +2,8 @@
    The website, the pre-order page and Jackie's dashboard all read and write through this file, so when Square is
    connected only this file changes. Until then everything is kept in this browser:
      bkq-shop-v1    { items:[…], off:{ "2026-12-31":1 }, today:{ date, sold:{id:1}, special, doughnut, closed } }
-     bkq-orders-v1  [ { id, day, name, phone, who, items:[{id,n,q,p}], st:"new"|"ready"|"done"|"off", at, sample } ]
+     bkq-orders-v1  [ { id, day, name, phone, who, items:[{id,n,q,p}], st, at, via, note, log, sample } ]
+                    st: "wait" (logged by hand, not paid) | "new" (paid, to bake) | "ready" | "done" (picked up) | "off" (canceled)
    "today" switches carry a date, so they clear themselves overnight. */
 window.BKQ=(()=>{
 const KS='bkq-shop-v1',KO='bkq-orders-v1';
@@ -71,7 +72,7 @@ const VER=3,CAT=m=>/^Catering/.test(m.c);
 /* a menu saved before platters (2) or the catering menu (3) existed gets them added once */
 const upgrade=(s,v)=>[...DEF.filter(x=>v<2&&(x.c==='Platters'||x.c==='Holiday specials')),...s.filter(x=>x&&x.id!=='catering').map(x=>x.id==='holiday'&&x.c==='Catering'?{...x,c:'Now and then'}:x),...DEF.filter(CAT)];
 const items=()=>{const s=raw().items;return(Array.isArray(s)?(raw().v>=VER?s:upgrade(s,raw().v||1)):DEF).filter(x=>x&&x.id&&x.n).map(x=>{const b=DEF.find(m=>m.id===x.id)||{};
-  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),notice:Math.floor(num(x.notice,1)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
+  return{...b,...x,n:String(x.n).slice(0,60),d:String(x.d||'').slice(0,160),fl:String(x.fl||'').trim().slice(0,120),c:SECS.includes(x.c)?x.c:'Every day',price:num(x.price,0),notice:Math.floor(num(x.notice,1)),max:Math.floor(num(x.max,0)),art:b.art||'',big:b.big,one:b.one,...(/^Catering/.test(x.c)?{pre:0}:{}),on:/^\d{4}-\d\d-\d\d$/.test(x.on||'')?x.on:''}})};
 /* on the website: not hidden, and not a one-day special whose day has gone */
 const live=m=>!m.h&&!(m.on&&m.on<now().iso);
 const item=id=>items().find(x=>x.id===id);
@@ -84,6 +85,13 @@ const BLANK={sold:{},special:'',doughnut:false,closed:false};
 const today=()=>{const t=raw().today,d=target();return t&&t.date===d?{...BLANK,...t}:{...BLANK,date:d}};
 /* like nextOpen, but also skips a day Jackie has switched to closed */
 const doors=(x,skip)=>{const t=today(),d=nextOpen(x,skip);return t.closed&&t.date===d?nextOpen(d,true):d};
+/* the monthly menu: { "2027-01":{ pudding:1 } } lists what is OFF that month. Everything else is on */
+const months=()=>raw().months||{};
+const saveMonths=m=>write(KS,{...raw(),months:m});
+const mname=k=>day(k.slice(0,7)+'-01').toLocaleDateString('en-US',{month:'long'});
+const inMonth=(m,s)=>!(months()[s.slice(0,7)]||{})[m.id];
+/* what the homepage lists: on the website, and on the menu this month */
+const shown=m=>live(m)&&inMonth(m,target());
 const saveItems=l=>write(KS,{...raw(),items:l,v:VER});
 const saveToday=p=>write(KS,{...raw(),today:{...today(),...p}});
 const saveOff=o=>write(KS,{...raw(),off:o});
@@ -96,6 +104,7 @@ const booked=(id,s)=>orders().reduce((n,o)=>o.day===s&&o.st!=='off'?n+o.items.re
 const check=(m,s)=>{const n=now(),t=today(),wd=day(s).getDay(),no=why=>({ok:false,left:0,why});
   if(!m||!m.pre||m.h)return no('At the counter only');
   if(!isOpen(s)||(t.closed&&t.date===s))return no('Closed that day');
+  if(!inMonth(m,s))return no('Not on the menu in '+mname(s));
   if(m.on&&m.on!==s)return no(fmt(m.on,1).replace(/^\w+, /,'')+' only');
   if(m.c==='Fridays'&&wd!==5)return no('Fridays only');
   if(m.c==='Saturdays'&&wd!==6)return no('Saturdays only');
@@ -111,7 +120,7 @@ const first=box=>{const l=Object.entries(box||{}).filter(([,q])=>q>0).map(([id,q
   for(let i=0;i<70;i++,d=plus(d,1)){if(!isOpen(d))continue;if(l.length?l.every(([m,q])=>{const c=check(m,d);return c.ok&&c.left>=q}):days(1)[0]&&d>=days(1)[0].iso)return d}return null};
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
 const code=()=>'BKQ-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
-const place=o=>{const l=orders(),x={...o,id:code(),st:'new',at:Date.now()};l.push(x);return saveOrders(l)?x:null};
+const place=o=>{const l=orders(),x={st:'new',...o,id:code(),at:Date.now()};l.push(x);return saveOrders(l)?x:null};
 
 /* what the customer has chosen so far, kept for this visit */
 const CK='bkq-cart-v1';
@@ -127,5 +136,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO)f(e)})};
 
-return{CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();
