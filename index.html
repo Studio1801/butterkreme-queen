@@ -100,16 +100,20 @@
   <div class="case-grid" id="caseGrid"></div>
 </section>
 
-<!-- FILL YOUR BOX -->
-<section class="fill" id="box" data-tone="232,182,185" aria-labelledby="box-h">
-  <div class="fill-copy">
-    <h2 id="box-h" class="h-xl">Fill your box</h2>
-    <p class="intro">Tap a treat to drop it in. Choose a day on the next page, and we’ll have it ready.</p>
-    <p class="boxline" id="boxLine" aria-live="polite"></p>
-    <div class="acts"><a class="btn" id="boxGo" href="/order">Pre-order this box</a><button type="button" class="tlink" id="boxEmpty">Empty it</button></div>
+<!-- PRE-ORDER -->
+<section class="pre" id="preorder" data-tone="232,182,185" aria-labelledby="pre-h">
+  <div class="pre-head">
+    <h2 id="pre-h" class="h-xl">Pre-order</h2>
+    <p class="intro">Add what you want, then choose a pickup day. It’ll be waiting at the counter.</p>
   </div>
-  <div class="box-wrap"><div class="box-tilt" id="boxTilt"><div id="fillBox"></div></div></div>
-  <div class="tray-list" id="trayList" role="group" aria-label="Treats to add"></div>
+  <div class="pre-grid" id="preGrid"></div>
+  <aside class="yours" aria-labelledby="yours-h">
+    <div id="fillBox"></div>
+    <h3 id="yours-h">Your order</h3>
+    <ul class="ylines" id="yLines"></ul>
+    <p class="yready" id="yReady" aria-live="polite"></p>
+    <a class="btn" id="yGo" href="/order">Choose a pickup day</a>
+  </aside>
 </section>
 
 <!-- MENU -->
@@ -141,8 +145,8 @@
     <ul class="minis" id="minis"></ul>
     <h3 class="how-h">How pre-orders work</h3>
     <ol class="steps">
-      <li><b>Choose a pickup day.</b> Some things need a little notice. The dough for cinnamon buns is made the day before.</li>
-      <li><b>Fill your box.</b> You’ll see what’s available that day, and how many are left.</li>
+      <li><b>Choose a pickup day and time.</b> Some things need a little notice. The dough for cinnamon buns is made the day before.</li>
+      <li><b>Add what you’d like.</b> You’ll only see what can be ready that day.</li>
       <li><b>Pay and pick it up.</b> It’s waiting at the counter on St. Andrews Rd, under your name.</li>
     </ol>
   </div>
@@ -212,6 +216,7 @@
   <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery. Photos are AI-generated stand-ins.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 
+<div class="mbar" id="mbar"><p id="mbTxt"></p><a class="btn" href="/order">Choose a day</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/shop.js"></script>
 <script src="assets/box.js"></script>

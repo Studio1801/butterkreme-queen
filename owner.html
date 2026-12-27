@@ -142,7 +142,7 @@ const $=id=>document.getElementById(id),{esc,fmt,DN,money,t12}=BKQ,M=$('main');
 let undoFn=null;
 const toast=(t,undo)=>{const el=$('toast');undoFn=undo||null;el.innerHTML=`<span>${esc(t)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),undo?7000:3200)};
 $('toast').addEventListener('click',e=>{if(e.target.id==='undo'&&undoFn){undoFn();undoFn=null;$('toast').classList.remove('on')}});
-const wd=s=>DN[BKQ.day(s).getDay()],boxes=n=>n===1?'1 box':n+' boxes';
+const wd=s=>DN[BKQ.day(s).getDay()],boxes=n=>n===1?'1 order':n+' orders';
 /* the name to match the quantity, or the name it was ordered under if the item has gone from the menu */
 const nm=(i,q)=>{const m=BKQ.item(i.id);return m?BKQ.name(m,q):i.n};
 /* "today", or the name of the next day the doors open */
@@ -163,7 +163,7 @@ const card=(o,showDay)=>`<article class="ord ${o.st==='off'?'offd':o.st}" data-o
   <div class="bd"><h3>${esc(o.name)}${o.sample?'<span class="tag">Sample</span>':'<span class="tag">Practice</span>'}</h3>${showDay?`<p class="ph">${fmt(o.day,1)}</p>`:''}
   <p class="q">${o.items.map(i=>`<span><b>${i.q}</b> ${esc(nm(i,i.q))}</span>`).join('')}</p>
   <p class="ph"><a href="sms:${o.phone.replace(/[^\d+]/g,'')}">${esc(o.phone)}</a>, ${money(o.items.reduce((n,i)=>n+i.q*i.p,0))}${o.who?`. <b>${esc(o.who)} is picking up</b>`:''}</p></div>
-  <div class="do">${o.st==='new'?'<button type="button" class="btn" data-st="ready">It’s boxed</button><button type="button" class="lk" data-st="off">Cancel it</button>':o.st==='ready'?'<span class="st">Boxed and ready</span><button type="button" class="btn" data-st="done">Picked up</button>':o.st==='done'?'<span class="st">Picked up</span>':'<span class="st" style="color:var(--rasp)">Canceled</span><button type="button" class="lk" data-st="new">Put it back</button>'}</div></article>`;
+  <div class="do">${o.st==='new'?'<button type="button" class="btn" data-st="ready">It’s ready</button><button type="button" class="lk" data-st="off">Cancel it</button>':o.st==='ready'?'<span class="st">Ready</span><button type="button" class="btn" data-st="done">Picked up</button>':o.st==='done'?'<span class="st">Picked up</span>':'<span class="st" style="color:var(--rasp)">Canceled</span><button type="button" class="lk" data-st="new">Put it back</button>'}</div></article>`;
 const Pickups=()=>{const live=BKQ.orders(),D=BKQ.days(10).map(x=>x.iso);if(!pday||!D.includes(pday))pday=BKQ.target();
   const L=byDay(pday),act=L.filter(o=>o.st!=='off'),make={};act.forEach(o=>o.items.forEach(i=>{const k=make[i.id]=make[i.id]||{id:i.id,n:i.n,left:0,box:0};o.st==='new'?k.left+=i.q:k.box+=i.q}));
   const hit=find?live.filter(o=>(o.name+' '+o.who+' '+o.phone+' '+o.id).toLowerCase().includes(find)).sort((a,b)=>a.day<b.day?-1:1):null;
@@ -173,7 +173,7 @@ const Pickups=()=>{const live=BKQ.orders(),D=BKQ.days(10).map(x=>x.iso);if(!pday
   <div class="days">${D.map(d=>{const n=byDay(d).filter(o=>o.st!=='off'&&o.st!=='done').length,sh=!BKQ.isOpen(d);return`<button type="button" class="day${sh?' shut':''}" data-pday="${d}" aria-pressed="${d===pday}"><span>${d===BKQ.now().iso?'Today':wd(d)}</span><small>${BKQ.day(d).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small><small class="n${n&&!sh?' has':''}">${sh?'Day off':n?boxes(n):'Nothing yet'}</small></button>`}).join('')}</div>
   <div class="pk"><section><div class="hd"><h2>${fmt(pday,1)}</h2>${act.length?'<button type="button" class="lk" id="print">Print this day</button>':''}</div>
     ${L.length?L.map(o=>card(o)).join(''):`<p class="none"><b>No pre-orders for ${wd(pday)} yet.</b>They’ll show up here as soon as someone orders.</p>`}</section>
-    ${act.length?`<aside class="make"><h2>To make for ${wd(pday)}</h2><ul>${Object.values(make).sort((a,b)=>b.left-a.left).map(k=>`<li class="${k.left?'':'ok'}"><b>${k.left||'✓'}</b><span>${esc(nm(k,k.left||k.box))}${k.box?`<small>${k.box} already boxed</small>`:''}</span></li>`).join('')}</ul></aside>`:''}</div>`}</div>`};
+    ${act.length?`<aside class="make"><h2>To make for ${wd(pday)}</h2><ul>${Object.values(make).sort((a,b)=>b.left-a.left).map(k=>`<li class="${k.left?'':'ok'}"><b>${k.left||'✓'}</b><span>${esc(nm(k,k.left||k.box))}${k.box?`<small>${k.box} already done</small>`:''}</span></li>`).join('')}</ul></aside>`:''}</div>`}</div>`};
 
 /* ---------- menu ---------- */
 let editing=null,ED=null;
@@ -233,7 +233,7 @@ addEventListener('hashchange',go);
 M.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset;
   if(D.pday){pday=D.pday;render();document.querySelector(`[data-pday="${pday}"]`).focus({preventScroll:true})}
   else if(t.id==='print')print();
-  else if(D.st){const id=t.closest('[data-o]').dataset.o,o=BKQ.orders().find(x=>x.id===id),n=o.name.split(' ')[0];setSt(id,D.st,{ready:`${n}’s box is ready.`,done:`${n} picked up.`,off:`${n}’s order is canceled. Refund it in Square.`,new:`${n}’s order is back.`}[D.st])}
+  else if(D.st){const id=t.closest('[data-o]').dataset.o,o=BKQ.orders().find(x=>x.id===id),n=o.name.split(' ')[0];setSt(id,D.st,{ready:`${n}’s order is ready.`,done:`${n} picked up.`,off:`${n}’s order is canceled. Refund it in Square.`,new:`${n}’s order is back.`}[D.st])}
   else if(D.v!==undefined){const g=t.closest('.seg');g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b===t));ED[g.dataset.k]=+D.v;if(g.dataset.k==='pre')$('rules').hidden=!+D.v}
   else if(D.max){const i=$('eM'),v=parseInt(i.value,10)||0,s=v>=24?6:1;i.value=Math.max(0,v+s*+D.max)||''}
   else if(D.m){const id=t.closest('[data-i]')?.dataset.i;

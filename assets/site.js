@@ -68,29 +68,24 @@ const go=()=>{document.body.classList.add('ready');if(!RM)intro={t0:performance.
 if(RM){document.body.classList.add('ready');document.documentElement.classList.remove('js');render()}
 else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
 
-/* ---------- fill your box ---------- */
-const TRAY=['cinnamon','chewies','brownies','cookies','mini-redvelvet','mini-carrot','mini-german','mini-vanilla'];
-const box=BKQBox($('fillBox'),{onTake:id=>{box.take(id);paintBox()}});
-const tray=()=>TRAY.map(BKQ.item).filter(m=>m&&m.pre&&!m.h);
-const drawTray=()=>{$('trayList').innerHTML=tray().map(m=>`<button type="button" data-add="${m.id}"><img src="${BKQ.src(m)}" alt="" width="56" height="56" draggable="false"><span><b>${esc(m.n)}</b>${m.c==='Mini cakes'?'<small>Mini cake</small>':''}</span><i aria-hidden="true"></i></button>`).join('')};
-const paintBox=()=>{const c=box.counts(),n=Object.values(c).reduce((a,b)=>a+b,0),d=n?BKQ.first(c):null;
-  $$('[data-add]').forEach(b=>{const q=c[b.dataset.add]||0,i=b.querySelector('i');i.textContent=q||'';b.classList.toggle('has',!!q);b.setAttribute('aria-label',`Add ${BKQ.low(BKQ.name(BKQ.item(b.dataset.add),1))} to the box${q?', '+q+' in it now':''}`)});
-  $('boxGo').href='/order'+(n?'?box='+BKQ.toLink(c):'');const lab=n?'Pre-order this box':'Start a pre-order';$$('.bl span',$('boxGo')).forEach(x=>x.textContent=lab);if(!$('boxGo').querySelector('.bl'))$('boxGo').textContent=lab;
-  $('boxEmpty').hidden=!n;$('fillBox').classList.toggle('empty',!n);
-  $('boxLine').innerHTML=n?(d?`<b>Ready as soon as ${fmt(d)}.</b> Tap a treat to take it out.`:'Some of this is sold out. Swap something to see a day.'):'Your box is empty.'};
-$('trayList').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;
-  if(!box.fits(id)){toast(BKQ.item(id).big?'A mini cake needs more room. Take a few treats out first.':'This box is full. You can add more on the next page.');return}
-  box.drop(id,b.querySelector('img'));paintBox()});
-$('boxEmpty').addEventListener('click',()=>{box.clear();paintBox()});
-drawTray();paintBox();
-/* the first time the box comes into view, a few treats drop in to show how it works */
-const START=['mini-redvelvet','cinnamon','chewies','brownies','cinnamon','cinnamon','chewies'];
-const starter=()=>{if(box.used())return;box.fill(START.filter(id=>tray().some(m=>m.id===id)),110,150);paintBox()};
-if(RM||!('IntersectionObserver'in window))starter();
-else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();starter()}},{threshold:.35});io.observe($('fillBox'))}
-/* the box leans a little toward the pointer */
-if(!RM&&matchMedia('(hover:hover)').matches){const bt=$('boxTilt'),sec=$('box'),set=(x,y)=>{bt.style.setProperty('--ty',(x*7).toFixed(2)+'deg');bt.style.setProperty('--tx',(-y*7).toFixed(2)+'deg');bt.style.setProperty('--sx',(-x*26).toFixed(1)+'px');bt.style.setProperty('--sy',(-y*20).toFixed(1)+'px')};
-  sec.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=sec.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});sec.addEventListener('pointerleave',()=>set(0,0))}
+/* ---------- pre-order: add things here, choose the day on the next page ---------- */
+const PRE=['cinnamon','chewies','brownies','cookies','mini-redvelvet','mini-carrot','mini-german','mini-vanilla'];
+const box=BKQBox($('fillBox'));
+/* the bar shows while you are choosing, and steps aside once the full order is on screen */
+let inPre=false,seeOrder=false;const preBar=()=>$('mbar').classList.toggle('on',inPre&&!seeOrder&&!!$('mbTxt').textContent);
+if('IntersectionObserver'in window){new IntersectionObserver(e=>{inPre=e[0].isIntersecting;preBar()},{rootMargin:'-20% 0px -20%'}).observe($('preorder'));new IntersectionObserver(e=>{seeOrder=e[0].isIntersecting;preBar()},{rootMargin:'0px 0px -90px'}).observe(document.querySelector('.yours'))}
+const paintPre=()=>{const c=BKQ.cart();
+  $('preGrid').innerHTML=PRE.map(BKQ.item).filter(m=>m&&m.pre&&!m.h).map(m=>{const q=c[m.id]||0,n=esc(BKQ.low(BKQ.name(m,1)));
+    return`<article class="pi" data-id="${m.id}"><img src="${BKQ.src(m)}" alt="" width="150" height="150" loading="lazy"><h3>${esc(BKQ.name(m,2).replace(/ cakes$/,' cake'))}</h3><p>${m.ok&&m.price?BKQ.money(m.price)+', ':''}${m.notice?`${m.ok&&m.price?'order':'Order'} ${m.notice===7?'a week':m.notice+' day'+(m.notice>1?'s':'')} ahead`:'Same day is fine'}</p>
+      ${q?`<div class="stp on"><button type="button" data-by="-1" aria-label="One less ${n}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${n}">+</button></div>`:`<button type="button" class="addb" data-by="1" aria-label="Add ${n}">Add</button>`}</article>`}).join('');
+  const L=BKQ.items().filter(m=>c[m.id]),d=L.length?BKQ.first(c):null;box.set(c);
+  $('yLines').innerHTML=L.map(m=>`<li><b>${c[m.id]}</b><span>${esc(BKQ.name(m,c[m.id]))}</span></li>`).join('');
+  $('yReady').textContent=!L.length?'Nothing added yet.':d?`Ready from ${fmt(d)}.`:'That’s more than we can make in one day. Take a few out.';
+  $('yGo').hidden=!L.length;const n=L.reduce((a,m)=>a+c[m.id],0);$('mbTxt').innerHTML=n?`<b>${n} ${n===1?'item':'items'}</b>${d?'Ready from '+fmt(d):'Too many for one day'}`:'';preBar()};
+$('preGrid').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(!b)return;const id=b.closest('.pi').dataset.id,c=BKQ.cart(),n=(c[id]||0)+ +b.dataset.by;
+  if(n>0)c[id]=Math.min(n,99);else delete c[id];BKQ.saveCart(c);paintPre();
+  const p=document.querySelector(`.pi[data-id="${id}"]`);(p.querySelector(`[data-by="${b.dataset.by}"]`)||p.querySelector('button')).focus({preventScroll:true})});
+addEventListener('pageshow',e=>{if(e.persisted)paintPre()});
 
 /* ---------- in the case: four poster panels ---------- */
 const PRODUCTS=[
@@ -133,7 +128,7 @@ $('cats').innerHTML=CATS.map(c=>`<button type="button" role="tab" aria-selected=
 const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
   const list=MENU.filter(m=>(cat==='All'||m.c===cat)&&(!q||(m.n+' '+m.d+' '+m.c).toLowerCase().includes(q)));const groups=SECS.filter(g=>list.some(m=>m.c===g));
   $('mlist').innerHTML=list.length?groups.map(g=>`<h3 class="mgrp">${g}</h3>`+list.filter(m=>m.c===g).map(m=>{const s=mStatus(m);
-    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.pre?` <a class="mpre" href="/order?box=${m.id}.1" aria-label="Pre-order ${esc(BKQ.low(BKQ.name(m,2)))}">${m.notice?`Pre-order, ${m.notice} day${m.notice>1?'s':''} ahead`:'Pre-order'}</a>`:''}</p></div>`}).join('')).join('')
+    return`<div class="row${s.k==='out'?' sold':''}" data-m="${m.id}"><h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.pre?` <a class="mpre" href="/order?add=${m.id}.1" aria-label="Pre-order ${esc(BKQ.low(BKQ.name(m,2)))}">${m.notice?`Pre-order, ${m.notice} day${m.notice>1?'s':''} ahead`:'Pre-order'}</a>`:''}</p></div>`}).join('')).join('')
     :`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`;
   $('mnote').textContent=MENU.some(m=>m.pre&&!m.ok)?'Prices go up here once Jackie’s menu is connected. Everyday prices are at the counter.':'Prices can change with the season.'};
 /* a sliding ink pill marks the chosen section */
@@ -157,7 +152,7 @@ $('mlist').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 
 /* ---------- mini cakes ---------- */
 const paintMinis=()=>{$('minis').innerHTML=MENU.filter(m=>m.c==='Mini cakes').map(m=>{const d=BKQ.first({[m.id]:1});
-  return`<li><a href="/order?box=${m.id}.1"><img src="${BKQ.src(m)||'assets/img/mini-vanilla.webp'}" alt="" width="96" height="96" loading="lazy"><span><b>${esc(m.n)}${m.ok&&m.price?` <small>${BKQ.money(m.price)}</small>`:''}</b><span>${esc(m.d)}</span></span><em>${d?'Ready '+fmt(d):'Sold out for now'}</em></a></li>`}).join('')};
+  return`<li><a href="/order?add=${m.id}.1"><img src="${BKQ.src(m)||'assets/img/mini-vanilla.webp'}" alt="" width="96" height="96" loading="lazy"><span><b>${esc(m.n)}${m.ok&&m.price?` <small>${BKQ.money(m.price)}</small>`:''}</b><span>${esc(m.d)}</span></span><em>${d?'Ready '+fmt(d):'Sold out for now'}</em></a></li>`}).join('')};
 
 /* ---------- catering ---------- */
 const gr=$('guests');
@@ -184,7 +179,7 @@ $('quote').addEventListener('submit',e=>{e.preventDefault();const n=$('qn'),m=$(
 const paintHours=()=>{const{d}=now();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?t12(t[0]).replace(' ','')+' to '+t12(t[1]).replace(' ',''):'Closed'}</td></tr>`}).join('')};
 
 /* ---------- scroll: header, active section, catering photo drifts ---------- */
-const secs=['case','box','menu','mini','catering','visit'].map(id=>$(id));
+const secs=['case','preorder','menu','mini','catering','visit'].map(id=>$(id));
 const band=document.querySelector('.cater-band img');let ticking=false;
 const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y>24);
   let on='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
@@ -192,7 +187,7 @@ const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from Jackie's dashboard ---------- */
-const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(m=>!m.h);paintStatus();paintCase();drawMenu();paintMinis();paintHours();drawTray();paintBox()};
+const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(m=>!m.h);paintStatus();paintCase();drawMenu();paintMinis();paintHours();paintPre()};
 BKQ.watch(()=>{refresh();$$('.row').forEach(r=>r.classList.add('flash'))});
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.bkq==='refresh')refresh()});
 refresh();setInterval(paintStatus,60000);
