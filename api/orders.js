@@ -8,7 +8,7 @@ const db = require('./_db.js');
 const login = require('./_login.js');
 const device = require('./_device.js');
 
-module.exports = async (req, res) => {
+module.exports = square.once(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).json({ error: 'Use GET.' }); }
   if (!db.isOn()) return res.status(200).json({ on: false, orders: [] });
@@ -16,11 +16,11 @@ module.exports = async (req, res) => {
     if (!(await device.ok(req))) return device.gone(res);
     const me = await login.isIn(req);
     if (!me || me.first) return res.status(401).json({ error: 'Sign in first.' });
-    if (!square.isOn()) return res.status(200).json({ on: false, orders: [] });
+    if (!(await square.isOn())) return res.status(200).json({ on: false, orders: [] });
     const S = shop(), w = await square.webOrders();
     return res.status(200).json({ on: true, orders: ours(S, w.paid), refunded: ours(S, w.refunded).map(o => ({ ...o, st: 'off', refunded: 1 })) });
   } catch (err) {
     console.error('orders', err.message);
     return res.status(502).json({ error: 'Square didn’t answer.' });
   }
-};
+});

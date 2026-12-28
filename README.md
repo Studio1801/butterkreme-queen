@@ -27,11 +27,24 @@ Preview link that never changes: https://butterkreme-queen-git-preorders-studio1
 ## Pre-order menu
 The pre-order menu in `assets/shop.js` (`PRE` sections in `DEF`) follows Jackie's "2027 Online Preorder Menu" (Dec 27, 2026): names, counts, prices and 7 days' notice for everything. The red velvet chewie platter price ($48) is marked "proposed" on her list. Order slots per day (10) and the stock numbers are samples until she sets them. Everything else on the website menu is sold at the counter only.
 
-## Square test checkout (preview only, sandbox only)
+## Jackie's own Square
+
+Which Square the checkout uses is decided in `pick()` in `api/_square.js`: test Square until real payments are switched on, and only the live site can switch them on. After that it never goes back to test. If her Square is disconnected, paused or can't be reached, online ordering is closed and customers are asked to call.
+
+- **Settings**, in Vercel, Production only: `SQUARE_APP_ID` and `SQUARE_APP_SECRET`, from the app "ButterKreme Queen - Studio 1801" > Production. Redirect URL in that app (OAuth > Production): `https://<live domain>/api/square-connect`. It must match exactly.
+- **Connect**: sign in to the dashboard as admin, press "Square", make her link and text it. It works for 7 days (`api/square-connect.js`). Never press Allow yourself, or it connects your Square. If that happens: Square > Disconnect.
+- **Go live**: Square > choose the location > "Turn on real payments". Check the shop's name first. Then place one real order and have Jackie refund it.
+- Her access is kept encrypted in `bkq_square`, with a key made from `SQUARE_APP_SECRET`. If that secret changes, she has to press Allow again. It lasts 30 days and is renewed every week by a daily check (`api/square-renew.js`, `crons` in vercel.json), and also when it is used and older than 8 days.
+- We ask for PAYMENTS_READ because the dashboard and the stock check look up refunds. We don't ask to change items or stock.
+- `bkq_weborders` keeps Square's numbers of our orders, without names. Her Square also holds every sale in the shop, so orders are looked up by number and never by searching.
+- To try the Allow page on a preview: the app's Sandbox ID and secret plus `SQUARE_APP_ENV=sandbox`, for Preview only.
+- Sales tax is not added yet. Ask Jackie first.
+
+## Square test checkout (sandbox)
 
 Same method as Grandma Vera's, without the item and stock sync. `api/pay.js` checks the order against her own menu and rules (`api/_shop.js` reads `assets/content.js` and `assets/shop.js`), `api/_square.js` makes Square's checkout page, and customers come back to `/order?paid=ID`. An order only counts once Square itself says it is paid.
 
-- Vercel settings: `SQUARE_ACCESS_TOKEN` (secret) and `SQUARE_LOCATION_ID`, both from the app's Sandbox side. Without them the order page keeps taking practice orders. The code only talks to Square's test side, so before launch no real card can be charged anywhere.
+- Vercel settings: `SQUARE_ACCESS_TOKEN` (secret) and `SQUARE_LOCATION_ID`, both from the app's Sandbox side. Without them the order page keeps taking practice orders. Until real payments are switched on, no real card can be charged anywhere.
 - Two people paying for the last one in the same second: once an order is held, `api/pay.js` looks again (`stillFits`). Whoever's hold was there first keeps it, and the other is stopped before they see Square.
 - Refunds are only made in Square. The dashboard reads them (`refunded` in `api/_square.js`), marks the order Refunded and takes it out of what to bake. There is no refund button, on purpose.
 - `api/orders.js` lists paid website orders from Square, and the dashboard asks for them every 15 seconds while it is open. So an order arrives even if the customer pays and never comes back. It holds names and phone numbers, so it needs an approved device, the login and the database. If one is missing it shows nothing.

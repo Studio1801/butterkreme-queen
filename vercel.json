@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/owner", "destination": "/api/owner" }],
+  "rewrites": [
+    { "source": "/owner", "destination": "/api/owner" },
+    { "source": "/connect-square", "destination": "/api/square-connect" }
+  ],
+  "crons": [{ "path": "/api/square-renew", "schedule": "17 9 * * *" }],
   "functions": {
     "api/pay.js": { "includeFiles": "assets/{content,shop}.js" },
     "api/orders.js": { "includeFiles": "assets/{content,shop}.js" },
@@ -9,6 +13,9 @@
     "api/login.js": { "includeFiles": "assets/{content,shop}.js" },
     "api/device.js": { "includeFiles": "assets/{content,shop}.js" },
     "api/send-order-email.js": { "includeFiles": "assets/{content,shop}.js" },
+    "api/square.js": { "includeFiles": "assets/{content,shop}.js" },
+    "api/square-connect.js": { "includeFiles": "assets/{content,shop}.js" },
+    "api/square-renew.js": { "includeFiles": "assets/{content,shop}.js" },
     "api/owner.js": { "includeFiles": "{404.html,api/_owner.html,assets/content.js,assets/shop.js}" }
   }
 }

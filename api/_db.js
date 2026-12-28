@@ -32,7 +32,9 @@ const setup = () => (ready = ready || (async () => {
     create table if not exists bkq_login (who text primary key, name text not null, pass text not null, at timestamptz not null default now());
     create table if not exists bkq_tries (ip text not null, at timestamptz not null default now());
     create table if not exists bkq_devices (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now(), seen timestamptz not null default now());
-    create table if not exists bkq_invites (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now());`);
+    create table if not exists bkq_invites (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now());
+    create table if not exists bkq_square (room text primary key, data jsonb not null default '{}');
+    create table if not exists bkq_weborders (sq text primary key, id text not null, room text not null, link text not null default '', day text not null, shut boolean not null default false, at timestamptz not null default now());`);
   await c.query(`insert into bkq_docs (k) select unnest($1::text[]) on conflict (k) do nothing`, [KEYS]);
   // whatever the site starts with and the database doesn't have yet goes in. What Jackie saved is never touched
   for (const [k, start] of Object.entries(require('./_shop.js').start())) {
@@ -116,4 +118,16 @@ async function devices(days) {
 const dropDevice = id => db().query('delete from bkq_devices where id = $1', [id]);
 const dropInvite = id => db().query('delete from bkq_invites where id = $1', [id]);
 
-module.exports = { KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear, device, addDevice, useInvite, addInvite, devices, dropDevice, dropInvite };
+// Jackie's Square (_square-auth.js), one for the live site and one for previews. A change is added to what is there, so two at once don't undo each other
+const square = async room => { await setup(); const { rows: [r] } = await db().query('select data from bkq_square where room = $1', [room]); return r && r.data.access ? r.data : null; };
+const squareSet = async (room, data) => { await setup(); return db().query('insert into bkq_square (room, data) values ($1, $2::jsonb) on conflict (room) do update set data = bkq_square.data || excluded.data', [room, JSON.stringify(data)]); };
+// whether real payments were ever on stays, so the checkout can't fall back to a test one
+const squareDrop = room => db().query(`update bkq_square set data = jsonb_strip_nulls(jsonb_build_object('mode', case when data->>'mode' in ('on', 'paused') then 'paused' end)) where room = $1`, [room]);
+const squareMode = async room => { await setup(); const { rows: [r] } = await db().query(`select data->>'mode' as mode from bkq_square where room = $1`, [room]); return (r && r.mode) || ''; };
+
+// Square's numbers of the orders our website made. No names or phone numbers. Her Square also holds every sale in the shop, so we ask for ours by number
+async function webSave(room, o) { await setup(); return db().query('insert into bkq_weborders (sq, id, room, link, day) values ($1, $2, $3, $4, $5)', [o.sq, o.id, room, o.link || '', o.day]); }
+async function webList(room, from) { await setup(); return (await db().query('select sq, link from bkq_weborders where room = $1 and not shut and day >= $2 order by at desc', [room, from])).rows; }
+const webShut = list => db().query('update bkq_weborders set shut = true where sq = any($1)', [list]);
+
+module.exports = { square, squareSet, squareDrop, squareMode, webSave, webList, webShut, KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear, device, addDevice, useInvite, addInvite, devices, dropDevice, dropInvite };

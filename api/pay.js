@@ -31,27 +31,34 @@ async function stillFits(sq, before, items, day, d) {
   } catch (err) { console.error('second look', err.message); return true; } // it fitted a second ago, so Square being slow doesn't stop a sale
 }
 
-module.exports = async (req, res) => {
+// what the order page needs to know: real, test, practice (no Square at all), or closed. Closed never turns into practice
+const SHUT = 'Online ordering is closed right now. Please call us to order.';
+module.exports = square.once(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  let c;
+  try { c = await square.conn(); } catch (err) { console.error('which square', err.message); return res.status(req.method === 'GET' && !(req.query || {}).o && !(req.query || {}).booked ? 200 : 502).json({ on: false, down: 1, error: SHUT }); }
   if (req.method === 'GET') {
     const { o, sq } = req.query || {};
     if ((req.query || {}).booked) {
-      if (!square.isOn()) return res.status(200).json({ orders: [] });
+      if (!c || c.none) return res.status(200).json({ orders: [] });
       try { const { d, L } = await taken(); return res.status(200).json({ ...(db.isOn() ? { live: { ver: d.ver, shop: shop.open(d.data.shop), site: shop.changed(d.data.site) } } : {}), orders: L.map(x => ({ id: x.id, day: x.day, ...(x.held ? { held: 1 } : {}), items: x.items.map(i => ({ id: i.id, q: i.q })) })) }); }
       catch (err) { console.error('booked', err.message); return res.status(502).json({ error: 'Square didn’t answer.' }); }
     }
-    if (!o) return res.status(200).json({ on: square.isOn(), test: true, menu: shop().items().filter(m => m.pre).length });
-    if (!square.isOn() || !/^BKQ-[A-Z0-9]{6}$/.test(o) || !/^[\w-]{6,80}$/.test(sq || '')) return res.status(404).json({ error: 'We can’t find that order.' });
+    if (!o) return res.status(200).json({ on: Boolean(c && !c.paused), test: !(c && c.live), ...(c && c.paused ? { down: 1, error: SHUT } : {}), menu: shop().items().filter(m => m.pre).length });
+    if (!c || c.none || !/^BKQ-[A-Z0-9]{6}$/.test(o) || !/^[\w-]{6,80}$/.test(sq || '')) return res.status(404).json({ error: 'We can’t find that order.' });
     try {
       const paid = await square.isPaid(sq, o);
       return paid === null ? res.status(404).json({ error: 'We can’t find that order.' }) : res.status(200).json({ paid });
     } catch (err) { console.error('pay status', err.message); return res.status(502).json({ error: 'Square didn’t answer. Trying again.' }); }
   }
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'Use GET or POST.' }); }
-  if (!square.isOn()) return res.status(503).json({ error: 'Online payment isn’t switched on yet.' });
+  if (!c) return res.status(503).json({ error: 'Online payment isn’t switched on yet.' });
+  if (c.paused) return res.status(503).json({ error: SHUT });
 
   const no = (error, code = 400) => res.status(code).json({ error });
   const b = req.body && typeof req.body === 'object' ? req.body : {}, was = b.was && typeof b.was === 'object' ? b.was : {};
+  // the page they are looking at said test or real. If that changed since, they have to see it before they pay
+  if (Boolean(b.test) === c.live) return no('Our checkout just changed. Refresh this page, then try again. Nothing was charged.', 409);
   let S, D;
   try {
     // their own earlier try doesn't count against them, and its page is closed
@@ -92,9 +99,9 @@ module.exports = async (req, res) => {
       if (l.link) await square.dropLink(l.link, l.sq).catch(err => console.error('drop link', err.message));
       return no('Someone else got there a second before you. Nothing was charged. Please check what’s left.', 409);
     }
-    return res.status(200).json({ id, ...l });
+    return res.status(200).json({ id, ...l, test: !c.live });
   } catch (err) {
     console.error('square link', err.message);
     return res.status(502).json({ error: 'Payment isn’t working right now. Nothing was charged. Please try again, or call the bakery.' });
   }
-};
+});

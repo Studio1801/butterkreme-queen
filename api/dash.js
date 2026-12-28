@@ -9,7 +9,7 @@ const shop = require('./_shop.js');
 const square = require('./_square.js');
 const ours = require('./_orders.js');
 
-module.exports = async (req, res) => {
+module.exports = square.once(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   // no database: the practice version on our own computer, and closed on Vercel
   if (!db.isOn()) return process.env.VERCEL ? device.gone(res) : res.status(200).json({ on: false });
@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
     if (!me) return res.status(401).json({ on: true, need: 'password' });
     if (me.first) return res.status(403).json({ on: true, need: 'choose' });
     if (req.method === 'GET') {
-      const [d, w] = await Promise.all([db.read(), square.isOn() ? square.webOrders().catch(err => { console.error('dash square', err.message); return null; }) : { paid: [], refunded: [] }]);
+      const [d, w] = await Promise.all([db.read(), square.isOn().then(on => (on ? square.webOrders() : { paid: [], refunded: [] })).catch(err => { console.error('dash square', err.message); return null; })]);
       const S = shop([], d.data);
       return res.status(200).json({ on: true, me, ...d, square: w && { orders: [...ours(S, w.paid), ...ours(S, w.refunded).map(o => ({ ...o, st: 'off', refunded: 1 }))] } });
     }
@@ -34,4 +34,4 @@ module.exports = async (req, res) => {
   } catch (err) { console.error('dash', err.message); return res.status(502).json({ error: 'The database didn’t answer.' }); }
   res.setHeader('Allow', 'GET, POST');
   return res.status(405).json({ error: 'Use GET or POST.' });
-};
+});
