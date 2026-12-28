@@ -30,8 +30,14 @@ const setup = () => (ready = ready || (async () => {
     create table if not exists bkq_history (id bigserial primary key, k text not null, ver integer not null, data json not null, at timestamptz not null default now());
     create index if not exists bkq_history_k on bkq_history (k, id desc);
     create table if not exists bkq_tries (ip text not null, at timestamptz not null default now());`);
-  const start = require('./_shop.js').start();
-  await c.query(`insert into bkq_docs (k, data) values ('shop', $1), ('site', '{}'), ('notes', '{}'), ('orders', '{}') on conflict (k) do nothing`, [JSON.stringify(start)]);
+  await c.query(`insert into bkq_docs (k) select unnest($1::text[]) on conflict (k) do nothing`, [KEYS]);
+  // whatever the site starts with and the database doesn't have yet goes in. What Jackie saved is never touched
+  for (const [k, start] of Object.entries(require('./_shop.js').start())) {
+    const { rows: [r] } = await c.query('select ver, data from bkq_docs where k = $1', [k]);
+    if (Object.keys(start).every(x => x in r.data)) continue;
+    await c.query('insert into bkq_history (k, ver, data) values ($1, $2, $3)', [k, r.ver, JSON.stringify(r.data)]);
+    await c.query('update bkq_docs set data = $2, ver = ver + 1, at = now() where k = $1', [k, JSON.stringify({ ...start, ...r.data })]);
+  }
   await c.query('commit');
   } catch (err) { await c.query('rollback').catch(() => {}); throw err; } finally { c.release(); }
 })().catch(err => { ready = null; throw err; }));

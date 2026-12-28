@@ -516,14 +516,16 @@ const $=id=>document.getElementById(id),Y=BKQSync,K={shop:'bkq-shop-v1',site:'bk
 const cp=x=>JSON.parse(JSON.stringify(x)),rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}},wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let B={},V={},raw=[],busy=false,late=false,began=false,T=0;
 const list=()=>rd(KO,[]);
+/* the database holds every word on the website. In this browser only what is different from how it started is kept, which is what the editor works with */
+const D0=BKQC.DEF,full=o=>({...cp(D0),...o}),slim=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>!Y.same(v,D0[k]))),loc=k=>k==='site'?slim(B.site):B[k];
 /* her changes to orders, with the ones for old orders Square no longer lists left alone */
-const mine=k=>{if(k!=='orders')return rd(K[k],{});const e=Y.edits(list(),raw),has=new Set(raw.map(o=>o.id));Object.entries(B.orders||{}).forEach(([id,x])=>{if(!has.has(id))e[id]=x});return e};
+const mine=k=>{if(k!=='orders')return k==='site'?full(rd(K.site,{})):rd(K[k],{});const e=Y.edits(list(),raw),has=new Set(raw.map(o=>o.id));Object.entries(B.orders||{}).forEach(([id,x])=>{if(!has.has(id))e[id]=x});return e};
 const say=(t,bad)=>{const s=$('dbs');s.textContent=t;s.classList.toggle('bad',!!bad)};
 const tell=(key,was)=>{const e=new StorageEvent('storage',{key});if(was)e.was=was;dispatchEvent(e)};
 /* puts a document into this browser. Says so to the screen when it is not what is there already */
 const show=k=>{if(k==='orders'){const l=Y.edited(raw,B.orders);if(!Y.same(l,list())){wr(KO,l);return KO}return''}
-  const was=rd(K[k],{});if(Y.same(was,B[k]))return'';wr(K[k],B[k]);if(k==='site')BKQC.reload();return K[k]};
-const take=x=>{const old=B.site;N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
+  const was=rd(K[k],{}),n=loc(k);if(Y.same(was,n))return'';wr(K[k],n);if(k==='site')BKQC.reload();return K[k]};
+const take=x=>{const old=slim(B.site);N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
 const ask=async(m,b)=>{const r=await fetch('/api/dash',{method:m||'GET',cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));if(r.status===404)return{on:false};if(r.status===401){gate();throw Object.assign(new Error('in'),{out:1})}if(!r.ok)throw new Error(x.error||r.status);return x};
 const waiting=()=>N.filter(k=>Y.diff(B[k],mine(k)).length);
 
@@ -531,8 +533,8 @@ const waiting=()=>N.filter(k=>Y.diff(B[k],mine(k)).length);
 const push=async()=>{if(busy||$('gate').hidden===false)return;const W=waiting();if(!W.length){if(late){late=false;say('Everything is saved.')}return}
   if(Date.now()<T)return;
   busy=true;if(!late)say('Saving…');
-  try{for(const k of W){const sent=cp(mine(k)),ops=Y.diff(B[k],sent),old=B[k],x=await ask('POST',{k,ops}),more=Y.diff(sent,mine(k));B[k]=x.data;V[k]=x.ver;
-      if(k==='orders'){const l=Y.edited(raw,Y.apply(x.data,more));if(!Y.same(l,list())){wr(KO,l);tell(KO)}}else{const n=Y.apply(x.data,more);if(!Y.same(n,rd(K[k],{}))){wr(K[k],n);if(k==='site')BKQC.reload();tell(K[k],k==='site'?old:null)}}}
+  try{for(const k of W){const sent=cp(mine(k)),ops=Y.diff(B[k],sent),old=slim(B.site),x=await ask('POST',{k,ops}),more=Y.diff(sent,mine(k));B[k]=x.data;V[k]=x.ver;
+      if(k==='orders'){const l=Y.edited(raw,Y.apply(x.data,more));if(!Y.same(l,list())){wr(KO,l);tell(KO)}}else{const m=Y.apply(x.data,more),n=k==='site'?slim(m):m;if(!Y.same(n,rd(K[k],{}))){wr(K[k],n);if(k==='site')BKQC.reload();tell(K[k],k==='site'?old:null)}}}
     late=false;say('Everything is saved.')}
   catch(e){if(!e.out){late=true;say('Not saved yet. Check your internet and keep this page open. We’ll keep trying.',1)}}
   T=late?Date.now()+4000:0;busy=false};

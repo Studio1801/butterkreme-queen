@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
     const { o, sq } = req.query || {};
     if ((req.query || {}).booked) {
       if (!square.isOn()) return res.status(200).json({ orders: [] });
-      try { const { d, L } = await taken(); return res.status(200).json({ ...(db.isOn() ? { live: { ver: d.ver, shop: shop.open(d.data.shop), site: d.data.site } } : {}), orders: L.map(x => ({ id: x.id, day: x.day, ...(x.held ? { held: 1 } : {}), items: x.items.map(i => ({ id: i.id, q: i.q })) })) }); }
+      try { const { d, L } = await taken(); return res.status(200).json({ ...(db.isOn() ? { live: { ver: d.ver, shop: shop.open(d.data.shop), site: shop.changed(d.data.site) } } : {}), orders: L.map(x => ({ id: x.id, day: x.day, ...(x.held ? { held: 1 } : {}), items: x.items.map(i => ({ id: i.id, q: i.q })) })) }); }
       catch (err) { console.error('booked', err.message); return res.status(502).json({ error: 'Square didn’t answer.' }); }
     }
     if (!o) return res.status(200).json({ on: square.isOn(), test: true, menu: shop().items().filter(m => m.pre).length });

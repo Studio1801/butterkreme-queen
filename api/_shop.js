@@ -5,7 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-let code;
+const { same } = require('../assets/sync.js');
+
+let code, words;
 // orders = what is already booked, so the usual checks know what is left
 const make = (orders = [], docs = {}, saved = {}) => {
   code = code || ['content.js', 'shop.js'].map(f => new vm.Script(fs.readFileSync(path.join(process.cwd(), 'assets', f), 'utf8'), { filename: f }));
@@ -14,10 +16,19 @@ const make = (orders = [], docs = {}, saved = {}) => {
   box.window = box;
   vm.createContext(box);
   code.forEach(s => s.runInContext(box));
+  words = words || box.BKQC.DEF;
   return box.BKQ;
 };
 module.exports = make;
-// what a new database starts with: her pre-order menu, saved as it is
-make.start = () => { const s = {}, S = make([], {}, s); S.saveItems(S.items()); return JSON.parse(s['bkq-shop-v1']); };
+// everything the site starts with, so the database holds all of it and not only what she changed. The copy in the code is the backup.
+let first;
+make.start = () => {
+  if (first) return first;
+  const s = {}, S = make([], {}, s);
+  S.saveItems(S.items());
+  return (first = { shop: { ...JSON.parse(s['bkq-shop-v1']), lead: S.lead(), far: S.far(), slots: S.slots(), week: [...S.week()] }, site: JSON.parse(JSON.stringify(words)) });
+};
+// the words that are different from the code. The pages already have the rest, so this is all we send
+make.changed = site => { const d = make.start().site; return Object.fromEntries(Object.entries(site || {}).filter(([k, v]) => !same(v, d[k]))); };
 // what customers may see: her private note on an item stays private
 make.open = s => ({ ...s, ...(Array.isArray(s.items) ? { items: s.items.map(({ nt, ...m }) => m) } : {}) });
