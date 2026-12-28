@@ -114,8 +114,6 @@ let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;
   wall.classList.add('shut');wall.inert=true;label();addEventListener('resize',()=>{if(cols()!==was)draw()});
   drawRevs=()=>{const n=C('rev.list').filter(r=>!r.off&&r.t),k=JSON.stringify(n);if(k===wasL)return;wasL=k;L=n;draw()};drawRevs()}
 
-/* ---------- pre-order now: a still picture of a full box ---------- */
-BKQBox($('nowBox')).set({'cake-redvelvet':1,'buns-4':1,'cookies-6':1,'chewies-4':1});
 
 /* ---------- menu ---------- */
 /* on the website the whole preorder menu is one section, one row for each heading on Jackie's list */

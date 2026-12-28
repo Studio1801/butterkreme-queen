@@ -124,15 +124,15 @@
   <div class="case-grid" id="caseGrid"></div>
 </section>
 
-<!-- PRE-ORDER NOW: a sign, not a form. Choosing the day and the treats happens on /order -->
+<!-- PRE-ORDER NOW: one big photo and a sign, not a form. Choosing the day and the treats happens on /order -->
 <section class="now" id="preorder" data-e="pre" data-tone="232,182,185" aria-labelledby="now-h">
-  <div>
+  <div class="now-say">
     <h2 id="now-h" class="h-xl" data-c="pre.title">Pre-order now</h2>
     <p class="intro">Order at least <span id="leadN">7 days</span> ahead and pick it up at the bakery, <span data-c="pick.days">Wednesday to Saturday</span>. <span id="leadX"></span></p>
     <p class="intro" data-c="pre.text" hidden></p>
     <a class="btn btn-lg" href="/order" data-c="pre.btn">Pre-order now</a>
   </div>
-  <div class="now-box" id="nowBox"></div>
+  <img class="now-pic" src="assets/img/preorder.webp" srcset="assets/img/preorder-1200.webp 1200w, assets/img/preorder.webp 2048w" sizes="(max-width:860px) 150vw, 84vw" width="2048" height="1152" loading="lazy" decoding="async" alt="A red velvet cake, iced cinnamon buns, chocolate chunk cookies and a stack of Charleston chewies, set out together">
 </section>
 
 <!-- MENU -->
@@ -208,7 +208,7 @@
     <div data-e="visit"><h3>Talk to us</h3><p><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><br><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
     <div data-e="visit"><h3>Follow</h3><p><span data-c="follow"><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br></span><a href="/order">Pre-order</a></p></div>
   </div>
-  <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery. The cake slice and biscuit photos are AI-generated stand-ins for now. The other photos and the videos are the bakery’s own.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
+  <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery. The cake slice, biscuit and pre-order photos are AI-generated stand-ins for now. The other photos and the videos are the bakery’s own.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -216,7 +216,6 @@
 <script src="/api/state"></script>
 <script src="assets/content.js"></script>
 <script src="assets/shop.js"></script>
-<script src="assets/box.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/ui.js"></script>
 <script src="assets/popup.js"></script>

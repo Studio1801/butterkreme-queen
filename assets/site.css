@@ -262,10 +262,13 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .reveal .tile.seen:hover img{transition-duration:.6s}
 
 /* ---------- pre-order now ---------- */
-.now{background:var(--rose);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);align-items:center;padding:clamp(80px,8vw,128px) var(--gut)}
-.now .intro{margin-top:24px;color:#4e2e35;max-width:34ch}
+/* the photo's backdrop is this exact rose, so it has no edge: the food just sits in the section and runs off the side */
+.now{background:var(--rose);position:relative;overflow:hidden;display:flex;align-items:center;min-height:clamp(540px,54vw,1080px);padding:clamp(56px,5vw,96px) var(--gut)}
+.now-pic{position:absolute;right:0;bottom:0;width:84vw;height:auto;pointer-events:none}
+.now-say{position:relative;z-index:1}
+.now .h-xl{font-size:clamp(50px,8vw,150px);max-width:5.4em;line-height:.92}
+.now .intro{margin-top:28px;color:#4e2e35;max-width:min(34ch,29vw)}
 .btn-lg{height:64px;padding:0 38px;font-size:19px;margin-top:34px}
-.now-box{width:min(100%,600px);justify-self:end}
 
 /* ---------- order page pieces ---------- */
 .addb{height:48px;min-width:112px;padding:0 24px;border:0;border-radius:999px;background:var(--sugar);font-weight:600;font-size:16px;cursor:pointer;transition:background .25s var(--ez),color .25s,transform .2s var(--ez)}
@@ -470,7 +473,8 @@ body.leaving{opacity:0}
 @media (max-width:860px){
   .vtrack{gap:12px;margin-top:22px}.vtrack li{width:min(58vw,250px)}.vids-nav button{display:none}
   .rcard{padding:22px 20px 24px}.rt{font-size:16.5px}
-  .now{grid-template-columns:1fr}.now-box{justify-self:center}
+  .now{display:block;min-height:0;padding:64px 0 0}.now-say{padding:0 var(--gut)}.now .h-xl{font-size:clamp(56px,17vw,120px)}.now .intro{max-width:34ch}
+  .now-pic{position:static;display:block;width:150vw;max-width:none;margin:22px 0 0 -50vw}
   .hero{display:flex;flex-direction:column;min-height:0;padding-top:100px;padding-bottom:30px;gap:0}
   .hero-main,.hero-left,.hero-foot{display:contents}
   .wordmark{order:1;font-size:min(calc((100vw - 2*var(--gut))/6.3),124px)}
