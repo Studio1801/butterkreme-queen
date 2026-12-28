@@ -2,7 +2,7 @@
 // - Our site checks every rule and uses our own menu and prices. Square only gets the finished order.
 // - It adds orders and takes payments. It never reads or changes the client's items, stock or settings.
 //
-// Vercel settings (Preview only for now, never in code):
+// Vercel settings (never in code):
 //   SQUARE_ACCESS_TOKEN   sandbox access token (secret)
 //   SQUARE_LOCATION_ID    sandbox location the orders belong to
 //   SQUARE_MOCK=1         local testing only: a pretend Square that is always paid
@@ -11,8 +11,8 @@ const VERSION = '2025-10-16';
 const BASE = 'https://connect.squareupsandbox.com';
 const MOCK = () => process.env.SQUARE_MOCK === '1' && !process.env.VERCEL;
 
-// Test checkout never shows on the live website.
-const isOn = () => process.env.VERCEL_ENV !== 'production' && (MOCK() || Boolean(process.env.SQUARE_ACCESS_TOKEN && process.env.SQUARE_LOCATION_ID));
+// On wherever the two Square settings are. BASE is Square's test side, so this can't take real money, on the live site either.
+const isOn = () => MOCK() || Boolean(process.env.SQUARE_ACCESS_TOKEN && process.env.SQUARE_LOCATION_ID);
 
 async function call(method, url, body) {
   const r = await fetch(BASE + url, {

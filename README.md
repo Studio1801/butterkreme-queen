@@ -31,7 +31,7 @@ The pre-order menu in `assets/shop.js` (`PRE` sections in `DEF`) follows Jackie'
 
 Same method as Grandma Vera's, without the item and stock sync. `api/pay.js` checks the order against her own menu and rules (`api/_shop.js` reads `assets/content.js` and `assets/shop.js`), `api/_square.js` makes Square's checkout page, and customers come back to `/order?paid=ID`. An order only counts once Square itself says it is paid.
 
-- Vercel settings, Preview only: `SQUARE_ACCESS_TOKEN` (secret) and `SQUARE_LOCATION_ID`, both from the app's Sandbox side. Without them the order page keeps taking practice orders. It never switches on for the live site.
+- Vercel settings: `SQUARE_ACCESS_TOKEN` (secret) and `SQUARE_LOCATION_ID`, both from the app's Sandbox side. Without them the order page keeps taking practice orders. The code only talks to Square's test side, so before launch no real card can be charged anywhere.
 - Two people paying for the last one in the same second: once an order is held, `api/pay.js` looks again (`stillFits`). Whoever's hold was there first keeps it, and the other is stopped before they see Square.
 - Refunds are only made in Square. The dashboard reads them (`refunded` in `api/_square.js`), marks the order Refunded and takes it out of what to bake. There is no refund button, on purpose.
 - `api/orders.js` lists paid website orders from Square, and the dashboard asks for them every 15 seconds while it is open. So an order arrives even if the customer pays and never comes back. It holds names and phone numbers: keep it off the live site until the dashboard has its own login.

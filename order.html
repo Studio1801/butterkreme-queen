@@ -178,7 +178,7 @@
     <div data-e="visit"><h3>Talk to us</h3><p><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><br><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
     <div data-e="visit"><h3>Follow</h3><p><span data-c="follow"><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br></span><a href="/">Back to the website</a></p></div>
   </div>
-  <div class="foot-bot"><span>Sample order page by Studio 1801. Practice orders stay in this browser. Photos are AI-generated stand-ins.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
+  <div class="foot-bot"><span>Sample order page by Studio 1801. Orders here are only tests. Photos are AI-generated stand-ins.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/api/state"></script>
@@ -298,7 +298,7 @@ const done=(o,L,paid,hrs)=>{const day=o.day,h=BKQ.PHRS(day),had=Object.fromEntri
    The server checks the order and its prices, then sends them to Square's own page. They come back to /order?paid=ID, and the order only
    counts once Square itself says it is paid. Without the Square settings on the server, the page takes practice orders as before */
 let payOn=false,busy=false;const PK='bkq-pay-v1',payKeep=v=>{try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch(e){}},payGet=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
-if(!window.BKQ_DRAFT)fetch('/api/pay').then(r=>r.ok?r.json():{}).then(r=>{if(!r.on||!$('place'))return;payOn=true;$('place').textContent='Continue to payment';$('payNote').textContent='You pay by card on Square’s page. We hold your order for 15 minutes while you do. Test mode, so no real money is taken.'}).catch(()=>{});
+if(!window.BKQ_DRAFT)fetch('/api/pay').then(r=>r.ok?r.json():{}).then(r=>{if(!r.on||!$('place'))return;payOn=true;$('place').textContent='Continue to payment';$('payNote').textContent='You pay by card on Square’s page. We hold your order for 15 minutes while you do. This is a test version, so please don’t use a real card.'}).catch(()=>{});
 const pay=async(o,L)=>{if(busy)return;busy=true;const b=$('place'),t=b.textContent,back=m=>{busy=false;b.disabled=false;b.textContent=t;if(m){toast(m);stockIn()}},w=payGet();b.disabled=true;b.textContent='Opening Square…';
   try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total(),...(w?{was:{id:w.id,sq:w.sq,link:w.link}}:{})})}),x=await r.json().catch(()=>({}));if(x.paid)return paidBack(x.paid);if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
     payKeep({id:x.id,sq:x.sq,link:x.link,o});addEventListener('pageshow',e=>{if(e.persisted){back();paidYet()}},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
