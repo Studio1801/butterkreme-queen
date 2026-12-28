@@ -100,7 +100,13 @@
   #start{padding-top:78px;padding-bottom:22px}#start h1{font-size:clamp(42px,12.5vw,62px)}#start .intro{margin-top:6px;font-size:18px}.note{margin-top:10px;font-size:16px}
   /* one week fits the screen, the next one is a swipe away */
   .dsl{margin-top:16px}.slide{scroll-snap-type:x mandatory}.weeks{gap:20px}.wk>div{gap:8px}.day,.day>b{width:calc((100vw - 2*var(--gut) - 24px - 22px)/4);max-width:92px}.day>b{height:auto;aspect-ratio:1}.day b span{font-size:27px}
-  .jump{padding-top:14px;padding-bottom:10px}#list{gap:14px}.card h4{font-size:21px}
+  .jump{padding-top:14px;padding-bottom:10px}#list{gap:14px}
+  /* the treats go up and down on a phone: small photo, name, price and Add on one line. Their names stay on top while scrolling */
+  .jump{position:sticky;top:64px;z-index:6;background:var(--sugar);padding-top:10px;box-shadow:0 1px 0 var(--line)}
+  #list{display:block;overflow:visible;margin:0;padding:4px 0 0}
+  .card{width:auto;min-width:0;display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:52px}.card:last-child{border-bottom:0}
+  .card>img,.card>i{width:88px;aspect-ratio:1;border-radius:18px}.card .kd{margin:0;font-size:14px}.card h4{margin-top:1px;font-size:20px}.it p{margin-top:2px;font-size:15px;line-height:1.35}
+  .card .act{margin:0;padding:0;display:grid;justify-items:end;gap:7px}.card .cost{text-align:right}.card .addb{min-width:86px;height:44px;padding:0 18px}.card .stp{height:44px}.card .stp button{width:40px;height:40px}.it.wait .addb{padding:0 12px;white-space:normal;line-height:1.2;max-width:112px;font-size:14px}.lim{margin-top:6px!important}
   .panel h2,.panel .when{text-align:center}.panel .fields{grid-template-columns:1fr}.panel{margin-inline:-6px;padding:24px 18px 0}#pay{margin-inline:-18px;padding-inline:18px}
   .know{margin-top:36px;margin-bottom:56px}.know h2{text-align:center}.know dl{grid-template-columns:1fr;gap:16px;text-align:center}
 }
@@ -236,10 +242,11 @@ const paintList=()=>{const M=menu(),ok=m=>{const c=BKQ.check(m,day);return c.ok|
   const el=$('list'),at=el.scrollLeft;el.innerHTML=G.flatMap(g=>g[2]).map(item).join('');el.scrollLeft=at;
   const seen=new Set(),J=G.filter(g=>!seen.has(g[0])&&seen.add(g[0])).map(g=>`<button type="button" data-j="${esc(g[0])}">${esc(g[1])}</button>`).join(''),jp=$('jump');if(jp._h!==J){jp._h=J;jp.innerHTML=J;jp.hidden=seen.size<2}spot();ends()};
 /* the part they are looking at is marked, and the arrows go away at either end */
-const spot=()=>{const el=$('list'),jp=$('jump');if(!el||!jp||jp.hidden)return;const k=[...el.children],end=el.scrollLeft>8&&el.scrollLeft>=el.scrollWidth-el.clientWidth-8,x=el.getBoundingClientRect().left+parseFloat(getComputedStyle(el).paddingLeft),c=end?k[k.length-1]:k.find(e=>e.getBoundingClientRect().right>x+40);if(!c)return;
+const UP=matchMedia('(max-width:700px)');
+const spot=()=>{const el=$('list'),jp=$('jump');if(!el||!jp||jp.hidden)return;const k=[...el.children],end=!UP.matches&&el.scrollLeft>8&&el.scrollLeft>=el.scrollWidth-el.clientWidth-8,x=el.getBoundingClientRect().left+parseFloat(getComputedStyle(el).paddingLeft),c=end?k[k.length-1]:UP.matches?k.find(e=>e.getBoundingClientRect().bottom>170)||k[k.length-1]:k.find(e=>e.getBoundingClientRect().right>x+40);if(!c)return;
   [...jp.children].forEach(b=>{const on=b.dataset.j===c.dataset.c;if(on&&!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');jp.scrollTo({left:b.offsetLeft-jp.offsetLeft-jp.clientWidth/2+b.offsetWidth/2,behavior:'auto'})}else if(!on)b.removeAttribute('aria-current')})};
 const ends=()=>document.querySelectorAll('.sl').forEach(w=>{const e=w.querySelector('.slide');w.querySelector('.pv').hidden=e.scrollLeft<8;w.querySelector('.nx').hidden=e.scrollLeft>e.scrollWidth-e.clientWidth-8});
-let sp=0;const slid=()=>{if(!sp)sp=requestAnimationFrame(()=>{sp=0;if(!$('list'))return;spot();ends()})};$('list').addEventListener('scroll',slid,{passive:true});$('days').addEventListener('scroll',slid,{passive:true});addEventListener('resize',slid);
+let sp=0;const slid=()=>{if(!sp)sp=requestAnimationFrame(()=>{sp=0;if(!$('list'))return;spot();ends()})};$('list').addEventListener('scroll',slid,{passive:true});$('days').addEventListener('scroll',slid,{passive:true});addEventListener('resize',slid);addEventListener('scroll',()=>UP.matches&&slid(),{passive:true});
 /* no time to choose: they come by whenever the bakery is open that day */
 const hours=()=>{const h=BKQ.PHRS(day);return`any time, ${BKQ.t12(h[0])} to ${BKQ.t12(h[1])}`.replace(/(\d) (am|pm)/g,'$1\u00a0$2')};
 const bad=()=>lines().filter(l=>!l.c.ok||l.q>l.c.left);
@@ -259,7 +266,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.day||t.dataset.go){pickDay(t.dataset.day||t.dataset.go,!!t.dataset.go);(document.querySelector(`[data-day="${day}"]`)||$('h-box')).focus({preventScroll:true})}
   else if(t.dataset.by){const r=t.closest('[data-id]'),id=r.dataset.id,by=t.dataset.by;change(id,+by);const f=document.querySelector(`[data-id="${id}"] [data-by="${by}"]`);f&&!f.disabled?f.focus({preventScroll:true}):document.querySelector(`[data-id="${id}"] button`)?.focus({preventScroll:true})}
   else if(t.dataset.lb){const id=t.closest('[data-ln]').dataset.ln,by=t.dataset.lb;change(id,+by);const f=document.querySelector(`[data-ln="${id}"] [data-lb="${by}"]`);(f&&!f.disabled?f:document.querySelector(`[data-ln="${id}"] button`)||$('h-box')).focus({preventScroll:true})}
-  else if(t.dataset.j){const el=$('list'),c=[...el.children].find(x=>x.dataset.c===t.dataset.j);if(c)el.scrollTo({left:c.offsetLeft-parseFloat(getComputedStyle(el).paddingLeft),behavior:RM?'auto':'smooth'})}
+  else if(t.dataset.j){const el=$('list'),c=[...el.children].find(x=>x.dataset.c===t.dataset.j);if(c&&UP.matches)c.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});else if(c)el.scrollTo({left:c.offsetLeft-parseFloat(getComputedStyle(el).paddingLeft),behavior:RM?'auto':'smooth'})}
   else if(t.matches('.ar')){const e=t.parentElement.querySelector('.slide');e.scrollBy({left:(t.matches('.nx')?1:-1)*e.clientWidth*.75,behavior:RM?'auto':'smooth'})}
   else if(t.hasAttribute('data-drop')){bad().forEach(l=>{const k=l.c.ok?l.c.left:0;if(k)cart[l.m.id]=k;else delete cart[l.m.id]});keep();paint()}});
 
