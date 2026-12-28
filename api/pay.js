@@ -1,18 +1,27 @@
 // GET  /api/pay                   is online payment switched on here?
 // GET  /api/pay?o=BKQ-XXXX&sq=…   is this order paid?
+// GET  /api/pay?booked=1          what is already bought or being paid for, for the stock on the order page. No names or numbers
 // POST /api/pay                   checks the order, then makes Square's checkout page for it
 const { randomInt } = require('node:crypto');
 const shop = require('./_shop.js');
 const square = require('./_square.js');
+const ours = require('./_orders.js');
 
 const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const makeId = () => 'BKQ-' + Array.from({ length: 6 }, () => CHARS[randomInt(CHARS.length)]).join('');
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
+const taken = async close => { const w = await square.webOrders(), S = shop(); if (close) await square.closeStale(w.stale).catch(err => console.error('close stale', err.message)); return [...ours(S, w.paid), ...ours(S, w.held).map(o => ({ ...o, held: 1 }))]; };
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') {
     const { o, sq } = req.query || {};
+    if ((req.query || {}).booked) {
+      if (!square.isOn()) return res.status(200).json({ orders: [] });
+      try { return res.status(200).json({ orders: (await taken()).map(x => ({ id: x.id, day: x.day, ...(x.held ? { held: 1 } : {}), items: x.items.map(i => ({ id: i.id, q: i.q })) })) }); }
+      catch (err) { console.error('booked', err.message); return res.status(502).json({ error: 'Square didn’t answer.' }); }
+    }
     if (!o) return res.status(200).json({ on: square.isOn(), test: true, menu: shop().items().filter(m => m.pre).length });
     if (!square.isOn() || !/^BKQ-[A-Z0-9]{6}$/.test(o) || !/^[\w-]{6,80}$/.test(sq || '')) return res.status(404).json({ error: 'We can’t find that order.' });
     try {
@@ -24,7 +33,15 @@ module.exports = async (req, res) => {
   if (!square.isOn()) return res.status(503).json({ error: 'Online payment isn’t switched on yet.' });
 
   const no = (error, code = 400) => res.status(code).json({ error });
-  const b = req.body && typeof req.body === 'object' ? req.body : {}, S = shop();
+  const b = req.body && typeof req.body === 'object' ? req.body : {}, was = b.was && typeof b.was === 'object' ? b.was : {};
+  let S;
+  try {
+    // their own earlier try doesn't count against them, and its page is closed
+    const L = await taken(true), mine = L.find(x => x.id === was.id && x.sq === was.sq);
+    let paidAlready = false;
+    if (mine) { paidAlready = await square.isPaid(was.sq, was.id); if (!paidAlready && was.link) await square.dropLink(String(was.link), was.sq).catch(err => console.error('drop link', err.message)); }
+    S = shop(L.filter(x => x !== mine || paidAlready));
+  } catch (err) { console.error('stock check', err.message); return no('We couldn’t check what’s left. Nothing was charged. Please try again.', 502); }
   const name = clean(b.name, 60), who = clean(b.who, 60), tel = clean(b.phone, 30), day = String(b.day || '');
   if (!/^\d{4}-\d\d-\d\d$/.test(day) || isNaN(new Date(day + 'T12:00'))) return no('Choose your pickup day again.');
   if (!name) return no('Add your name so we know whose order it is.');

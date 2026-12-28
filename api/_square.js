@@ -52,7 +52,14 @@ async function createLink(o, origin) {
     checkout_options: { redirect_url: back, ask_for_shipping_address: false },
     payment_note: `Website pre-order ${o.id}`
   });
-  return { url: l.url || l.long_url, sq: l.order_id };
+  return { url: l.url || l.long_url, sq: l.order_id, link: l.id };
+}
+
+// A customer who went back and started over: their first checkout page is closed, so it can't be paid as well.
+async function dropLink(link, sq) {
+  if (MOCK()) return;
+  const { payment_link: l } = await call('GET', `/v2/online-checkout/payment-links/${encodeURIComponent(link)}`);
+  if (l && l.order_id === sq) await call('DELETE', `/v2/online-checkout/payment-links/${encodeURIComponent(link)}`);
 }
 
 const money = m => (m ? m.amount : 0);
@@ -61,23 +68,40 @@ function paidUp(o) {
   return total > 0 && o.state !== 'CANCELED' && (due === 0 || (o.tenders || []).reduce((n, t) => n + money(t.amount_money), 0) >= total);
 }
 
-// Every paid website order from the last four months, straight from Square. This is how an order reaches the dashboard
-// when the customer pays and never comes back to the site. Sales made in the shop have no BKQ number and are left alone.
-async function paidOrders() {
-  if (MOCK()) return [];
+// Website orders from the last four months, straight from Square: paid = the money is in, held = someone is paying right now
+// (for 15 minutes, so two people can't both buy the last cake). This is how an order reaches the dashboard when the customer
+// pays and never comes back to the site. Sales made in the shop have no BKQ number and are left alone.
+const HOLD = 15 * 60000;
+async function webOrders() {
+  if (MOCK()) return { paid: [], held: [], stale: [] };
   const out = [], since = new Date(Date.now() - 120 * 86400000).toISOString();
   let cursor;
   for (let page = 0; page < 10; page++) {
     const r = await call('POST', '/v2/orders/search', {
       location_ids: [process.env.SQUARE_LOCATION_ID], limit: 200, ...(cursor ? { cursor } : {}),
-      query: { filter: { state_filter: { states: ['OPEN', 'COMPLETED'] }, date_time_filter: { created_at: { start_at: since } } }, sort: { sort_field: 'CREATED_AT', sort_order: 'DESC' } }
+      query: { filter: { state_filter: { states: ['OPEN', 'COMPLETED', 'DRAFT'] }, date_time_filter: { created_at: { start_at: since } } }, sort: { sort_field: 'CREATED_AT', sort_order: 'DESC' } }
     });
     out.push(...(r.orders || []));
     cursor = r.cursor;
     if (!cursor) break;
   }
-  return out.filter(o => /^BKQ-[A-Z0-9]{6}$/.test(o.reference_id || '') && paidUp(o)
-    && (o.refunds || []).filter(r => !/FAILED|REJECTED/.test(r.status)).reduce((n, r) => n + money(r.amount_money), 0) < money(o.total_money));
+  const ours = out.filter(o => /^BKQ-[A-Z0-9]{6}$/.test(o.reference_id || ''));
+  const open = ours.filter(o => !paidUp(o) && o.state === 'DRAFT'), fresh = o => Date.now() - Date.parse(o.created_at) < HOLD;
+  return {
+    paid: ours.filter(o => paidUp(o) && (o.refunds || []).filter(r => !/FAILED|REJECTED/.test(r.status)).reduce((n, r) => n + money(r.amount_money), 0) < money(o.total_money)),
+    held: open.filter(fresh),
+    stale: open.filter(o => !fresh(o))
+  };
+}
+
+// Checkout pages left open past their 15 minutes. They are closed before the next person buys, because their treats are free to sell again.
+async function closeStale(stale) {
+  if (MOCK() || !stale.length) return;
+  const { payment_links: links = [] } = await call('GET', '/v2/online-checkout/payment-links?limit=1000');
+  for (const o of stale.slice(0, 20)) {
+    const l = links.find(x => x.order_id === o.id);
+    if (l && !(await isPaid(o.id, o.reference_id))) await call('DELETE', `/v2/online-checkout/payment-links/${encodeURIComponent(l.id)}`);
+  }
 }
 
 // Is this order paid? Square is always asked, so nobody can say "paid" from their own browser.
@@ -88,4 +112,4 @@ async function isPaid(sq, id) {
   return paidUp(o);
 }
 
-module.exports = { isOn, createLink, isPaid, paidOrders, irmoTime };
+module.exports = { isOn, createLink, isPaid, webOrders, dropLink, closeStale, irmoTime };

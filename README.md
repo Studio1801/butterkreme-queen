@@ -33,5 +33,6 @@ Same method as Grandma Vera's, without the item and stock sync. `api/pay.js` che
 
 - Vercel settings, Preview only: `SQUARE_ACCESS_TOKEN` (secret) and `SQUARE_LOCATION_ID`, both from the app's Sandbox side. Without them the order page keeps taking practice orders. It never switches on for the live site.
 - `api/orders.js` lists paid website orders from Square, and the dashboard asks for them every 15 seconds while it is open. So an order arrives even if the customer pays and never comes back. It holds names and phone numbers: keep it off the live site until the dashboard has its own login.
+- Stock between customers: the order page and the last check before payment both count every website order in Square (`webOrders`). Someone on the payment page holds their treats for 15 minutes. A page left open longer is closed before the next person buys. `?booked=1` gives amounts only, no names or numbers.
 - Until there is a database, paid test orders are saved in the browser that paid, and the server only knows the starting menu and prices, not changes made in the dashboard.
 - Still to do, once orders are stored: the webhook, 15-minute holds on unpaid orders, and the private link Jackie uses to connect her own Square (`api/square-connect.js` in Studio1801/grandma-veras).

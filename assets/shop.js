@@ -109,7 +109,10 @@ const orders=()=>read(KO,[]).filter(o=>o&&o.id&&o.day);
 const saveOrders=l=>write(KO,l);
 
 /* ---------- the rules ---------- */
-const booked=(id,s)=>orders().reduce((n,o)=>o.day===s&&o.st!=='off'?n+(id==='_all'?1:0)+o.items.reduce((m,i)=>m+(i.id===id?i.q:0),0):n,0);
+/* the order page also counts what other people bought or are paying for right now, which it gets from the server. An order that is also saved here goes by the version here */
+let web=[];const setWeb=l=>{web=l};
+const counted=()=>{const l=orders();return web.length?[...l,...web.filter(o=>!l.some(x=>x.id===o.id))]:l};
+const booked=(id,s)=>counted().reduce((n,o)=>o.day===s&&o.st!=='off'?n+(id==='_all'?1:0)+o.items.reduce((m,i)=>m+(i.id===id?i.q:0),0):n,0);
 /* every order slot for the day is taken */
 const full=s=>{const v=stockOf(ALLO(),s);return v!=null&&booked('_all',s)>=v};
 /* can this be picked up on this day, and if not, why? left = how many can still be ordered */
@@ -156,5 +159,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO,BKQC.KS].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO||e.key===BKQC.KS)f(e)})};
 
-return{quick,PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{setWeb,quick,PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();

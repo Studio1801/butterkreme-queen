@@ -58,7 +58,7 @@
 .it.so img{filter:grayscale(1);opacity:.45}.it.so h3,.it.so p{opacity:.6}.sot{display:inline-block;border-radius:99px;padding:10px 18px;background:var(--rose-2);color:var(--rasp);font-weight:650;font-size:15px}
 .it .addb{background:var(--rose-2)}.it .addb:hover{background:var(--ganache)}
 /* time and name */
-.sec .fields{margin-top:28px}.fields .wide{grid-column:1/-1}.fields small{font-weight:500;color:var(--ink-2)}
+.sec .fields{margin-top:28px}.fields .whock{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:500}.fields .whock input{width:22px;height:22px;padding:0;margin:0;accent-color:var(--ganache);box-shadow:none}.fields label[hidden]{display:none}.fields .wide{grid-column:1/-1}.fields small{font-weight:500;color:var(--ink-2)}
 /* the box */
 .panel{position:sticky;top:88px}
 .panel{background:var(--white);border-radius:var(--r-lg);padding:26px;box-shadow:0 0 0 1px var(--line),0 24px 44px -34px rgba(58,29,36,.5)}
@@ -135,7 +135,8 @@
         <div class="fields">
           <label>Your name<input id="fn" autocomplete="name"></label>
           <label>Mobile number<input id="fp" type="tel" inputmode="tel" autocomplete="tel"></label>
-          <label class="wide">Someone else picking it up? <small>Optional</small><input id="fw" placeholder="Their name" autocomplete="off"></label>
+          <label class="wide whock"><input type="checkbox" id="fwc">Someone else is picking it up</label>
+          <label class="wide" id="fwl" hidden>Who’s picking it up?<input id="fw" placeholder="Their name" autocomplete="off"></label>
         </div>
         <p class="fine" style="margin-top:18px">Our kitchen uses nuts, dairy, eggs and wheat. If you have an allergy, call <a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a> before you order.</p>
       </section>
@@ -253,9 +254,12 @@ const finish=(o,L,paid)=>{const day=o.day,h=BKQ.PHRS(day),hours=()=>`any time be
    counts once Square itself says it is paid. Without the Square settings on the server, the page takes practice orders as before */
 let payOn=false,busy=false;const PK='bkq-pay-v1',payKeep=v=>{try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch(e){}},payGet=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
 if(!window.BKQ_DRAFT)fetch('/api/pay').then(r=>r.ok?r.json():{}).then(r=>{if(!r.on||!$('place'))return;payOn=true;$('place').textContent='Continue to payment';$('payNote').textContent='Test mode. You’ll pay on Square’s page, and no real money is taken.'}).catch(()=>{});
-const pay=async(o,L)=>{if(busy)return;busy=true;const b=$('place'),t=b.textContent,back=m=>{busy=false;b.disabled=false;b.textContent=t;if(m)toast(m)};b.disabled=true;b.textContent='Opening Square…';
-  try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total()})}),x=await r.json().catch(()=>({}));if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
-    payKeep({id:x.id,sq:x.sq,o});addEventListener('pageshow',e=>{if(e.persisted)back()},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
+const pay=async(o,L)=>{if(busy)return;busy=true;const b=$('place'),t=b.textContent,back=m=>{busy=false;b.disabled=false;b.textContent=t;if(m){toast(m);stockIn()}},w=payGet();b.disabled=true;b.textContent='Opening Square…';
+  try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total(),...(w?{was:{id:w.id,sq:w.sq,link:w.link}}:{})})}),x=await r.json().catch(()=>({}));if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
+    payKeep({id:x.id,sq:x.sq,link:x.link,o});addEventListener('pageshow',e=>{if(e.persisted)back()},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
+/* what other people bought, or are paying for right now. Not their own try from a moment ago */
+let webS='';const stockIn=async()=>{if(document.hidden)return;try{const r=await fetch('/api/pay?booked=1',{cache:'no-store'});if(!r.ok)return;const x=await r.json(),w=payGet(),l=(x.orders||[]).filter(o=>!(o.held&&w&&o.id===w.id)),k=JSON.stringify(l);if(k===webS)return;webS=k;BKQ.setWeb(l);if($('list')&&!busy)paint()}catch(e){}};
+if(!window.BKQ_DRAFT){stockIn();setInterval(()=>payOn&&stockIn(),20000);document.addEventListener('visibilitychange',()=>payOn&&stockIn())}
 const screen=(h,p,a='')=>{$('main').innerHTML=`<section class="done one" data-tone="232,182,185"><div><h1 class="h-xl" tabindex="-1" id="dh">${h}</h1><p class="sum" role="status">${p}</p>${a?`<div class="acts">${a}</div>`:''}</div></section>`;$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true})};
 const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BKQC.tel()}">Call ${esc(BKQC.get('phone'))}</a>`,known=BKQ.orders().find(o=>o.id===id);
   const show=o=>finish(o,o.items.map(i=>({m:BKQ.item(i.id),q:i.q})).filter(l=>l.m),1);if(known)return show(known);
@@ -264,6 +268,7 @@ const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BK
   for(let i=0;i<30;i++){try{const r=await fetch(`/api/pay?o=${id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'}),x=await r.json();if(r.status===404)break;if(x.paid){const o={...p.o,id,st:'new',at:Date.now(),paid:1,sq:p.sq};if(!BKQ.orders().some(y=>y.id===id))BKQ.saveOrders([...BKQ.orders(),o]);payKeep();return show(o)}}catch(e){}await new Promise(r=>setTimeout(r,i<8?1500:3000))}
   screen('We don’t see a payment yet','If you paid, don’t pay again. Call us and we’ll find it. If you didn’t finish, your order is still here.',`<a class="btn" href="/order">Back to your order</a>${call}`)};
 const wrong=(el,msg)=>{el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(el.matches('input')){el.classList.add('bad');el.focus({preventScroll:true})}toast(msg)};
+$('fwc').addEventListener('change',()=>{$('fwl').hidden=!$('fwc').checked;if($('fwc').checked)$('fw').focus()});
 ['fn','fp'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('bad')));
 $('fp').addEventListener('blur',()=>{const d=$('fp').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)$('fp').value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
 $('place').addEventListener('click',()=>{
@@ -271,7 +276,7 @@ $('place').addEventListener('click',()=>{
   if(bad().length)return wrong($('clash'),'Something in your order can’t be ready that day.');
   if(!$('fn').value.trim())return wrong($('fn'),'Add your name so we know whose order it is.');
   if($('fp').value.replace(/\D/g,'').length<10)return wrong($('fp'),'Add your mobile number, with the area code.');
-  const L=lines(),q={day,name:$('fn').value.trim().slice(0,60),phone:$('fp').value.trim(),who:$('fw').value.trim().slice(0,60),items:L.map(l=>({id:l.m.id,n:BKQ.name(l.m,2),q:l.q,p:l.m.price}))};if(payOn)return pay(q,L);
+  const L=lines(),q={day,name:$('fn').value.trim().slice(0,60),phone:$('fp').value.trim(),who:$('fwc').checked?$('fw').value.trim().slice(0,60):'',items:L.map(l=>({id:l.m.id,n:BKQ.name(l.m,2),q:l.q,p:l.m.price}))};if(payOn)return pay(q,L);
   const o=BKQ.place(q);
   if(!o)return toast('This browser is blocking storage, so the practice order can’t be saved.');
   finish(o,L)});
