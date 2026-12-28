@@ -25,10 +25,10 @@
 <header class="top" id="top-bar">
   <a class="brand" href="#hero" aria-label="ButterKreme Queen, back to the top"><img src="assets/img/logo-crown.webp" alt="" width="380" height="355"></a>
   <nav class="nav" aria-label="Main">
-    <a href="#bakes" data-sec="bakes">What we bake</a>
-    <a href="#menu" data-sec="menu">Menu</a>
+    <a href="#bakes" data-sec="bakes" data-c="bake.title">What we bake</a>
+    <a href="#menu" data-sec="menu" data-c="menu.title">Menu</a>
     <a href="#mini" data-sec="mini">Cakes</a>
-    <a href="#catering" data-sec="catering">Catering</a>
+    <a href="#catering" data-sec="catering" data-c="cater.title">Catering</a>
     <a href="#visit" data-sec="visit">Visit</a>
   </nav>
   <p class="status" id="status"><i aria-hidden="true"></i><span>Open Wednesday to Saturday</span></p>
@@ -38,22 +38,22 @@
 
 <div class="sheet" id="sheet" hidden>
   <nav aria-label="Mobile">
-    <a href="#bakes">What we bake</a><a href="#menu">Menu</a><a href="#mini">Cakes</a><a href="#catering">Catering</a><a href="#visit">Visit</a>
+    <a href="#bakes" data-c="bake.title">What we bake</a><a href="#menu" data-c="menu.title">Menu</a><a href="#mini">Cakes</a><a href="#catering" data-c="cater.title">Catering</a><a href="#visit">Visit</a>
   </nav>
-  <div class="sheet-foot"><p class="status" data-status><i aria-hidden="true"></i><span></span></p><p class="sheet-links"><a href="tel:+18038620037">(803) 862-0037</a><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a></p><a class="btn" href="/order">Pre-order</a></div>
+  <div class="sheet-foot"><p class="status" data-status><i aria-hidden="true"></i><span></span></p><p class="sheet-links"><a href="tel:+18038620037" data-l="tel" data-c="phone">(803) 862-0037</a><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" data-l="ig" target="_blank" rel="noopener">Instagram</a></p><a class="btn" href="/order">Pre-order</a></div>
 </div>
 
 <main>
 <!-- HERO -->
-<section class="hero" id="hero" data-tone="232,182,185" aria-labelledby="h1">
+<section class="hero" id="hero" data-e="hero" data-tone="232,182,185" aria-labelledby="h1">
   <div class="hero-main">
     <div class="hero-left">
       <h1 id="h1" class="wordmark" aria-label="ButterKreme Queen"><span class="ln" aria-hidden="true"><span>ButterKreme</span></span><span class="ln" aria-hidden="true"><span>Queen</span></span></h1>
-      <a class="hero-rate" href="#reviews" aria-label="4.9 stars from 193 Google reviews. See the reviews"><span class="stars" aria-hidden="true"></span><b>4.9</b><span>193 Google reviews</span></a>
+      <a class="hero-rate" id="heroRate" data-e="rev" href="#reviews"><span class="stars" aria-hidden="true"></span><b data-c="rev.r">4.9</b><span class="sr"> stars from </span><span data-c="rev.n">193 Google reviews</span></a>
       <div class="hero-copy">
-        <p class="lede">A from-scratch bakery on St. Andrews Road in Irmo. Iced cinnamon buns, chewies, cake by the slice and 6-inch celebration cakes, baked in small batches that sell out.</p>
-        <div class="acts"><a class="btn" href="/order">Start a pre-order</a><a class="tlink" href="#bakes">See what we bake</a></div>
-        <p class="today" id="todayNote" hidden></p>
+        <p class="lede" data-c="hero.text">A from-scratch bakery on St. Andrews Road in Irmo. Iced cinnamon buns, chewies, cake by the slice and 6-inch celebration cakes, baked in small batches that sell out.</p>
+        <div class="acts"><a class="btn" href="/order" data-c="hero.btn">Start a pre-order</a><a class="tlink" href="#bakes">See what we bake</a></div>
+        <p class="today" id="todayNote" data-e="today" hidden></p>
       </div>
     </div>
     <div class="tt-wrap">
@@ -73,9 +73,9 @@
   </div>
   <div class="hero-foot">
     <dl class="hfacts">
-      <div><dt>Today</dt><dd><i class="hdot" id="heroDot" aria-hidden="true"></i><span id="heroNow">Open Wednesday to Saturday</span></dd></div>
-      <div><dt>Find us</dt><dd>7703 St. Andrews Rd, Irmo</dd></div>
-      <div><dt>Pickup</dt><dd>Wednesday to Saturday</dd></div>
+      <div data-e="hours"><dt>Today</dt><dd><i class="hdot" id="heroDot" aria-hidden="true"></i><span id="heroNow">Open Wednesday to Saturday</span></dd></div>
+      <div><dt>Find us</dt><dd data-e="visit" data-c="addr.short">7703 St. Andrews Rd, Irmo</dd></div>
+      <div><dt>Pickup</dt><dd data-c="pick.days">Wednesday to Saturday</dd></div>
     </dl>
     <div class="tt-ui">
       <p class="tt-cap"><span id="ttCap" aria-live="polite"><b>Red velvet</b><span>6-inch cake</span></span></p>
@@ -89,29 +89,21 @@
   </div>
 </section>
 
-<!-- VIDEOS: the bakery's own Instagram clips, sideways. To take one off, delete its <li> -->
-<section class="vids" id="videos" data-tone="244,226,225" aria-labelledby="vid-h">
+<!-- VIDEOS: the bakery's own Instagram clips, sideways. The list is in assets/content.js, and Jackie changes it in the dashboard -->
+<section class="vids" id="videos" data-e="vids" data-tone="244,226,225" aria-labelledby="vid-h">
   <div class="vids-head">
-    <h2 id="vid-h" class="h-xl">From the bakery</h2>
-    <div class="vids-nav"><a class="tlink" href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">More on Instagram</a><button type="button" id="vPrev" aria-label="Earlier videos"></button><button type="button" id="vNext" aria-label="More videos"></button></div>
+    <h2 id="vid-h" class="h-xl" data-c="vid.title">From the bakery</h2>
+    <div class="vids-nav"><a class="tlink" data-l="ig" href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">More on Instagram</a><button type="button" id="vPrev" aria-label="Earlier videos"></button><button type="button" id="vNext" aria-label="More videos"></button></div>
   </div>
-  <ul class="vtrack" id="vTrack">
-    <li><button type="button" class="vid" aria-label="Cinnamon rolls. Play or pause this video"><video src="assets/video/cinnamon-rolls.mp4" poster="assets/video/cinnamon-rolls.webp" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>Cinnamon rolls</p></li>
-    <li><button type="button" class="vid" aria-label="Cakes, stacked and ready. Play or pause this video"><video src="assets/video/mini-cakes.mp4" poster="assets/video/mini-cakes.webp" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>Cakes, stacked and ready</p></li>
-    <li><button type="button" class="vid" aria-label="Rolls out of the oven. Play or pause this video"><video src="assets/video/rolls-tray.mp4" poster="assets/video/rolls-tray.webp" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>Rolls out of the oven</p></li>
-    <li><button type="button" class="vid" aria-label="Getting sticky at the BKQ. Play or pause this video"><video src="assets/video/sticky.mp4" poster="assets/video/sticky.webp" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>Getting sticky at the BKQ</p></li>
-    <li><button type="button" class="vid" aria-label="Cake by the slice. Play or pause this video"><video src="assets/video/cake-slices.mp4" poster="assets/video/cake-slices.webp" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>Cake by the slice</p></li>
-    <li><button type="button" class="vid" aria-label="Cookies by the stack. Play or pause this video"><video src="assets/video/cookies.mp4" poster="assets/video/cookies.webp" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>Cookies by the stack</p></li>
-    <li><button type="button" class="vid" aria-label="Christmas at the bakery. Play or pause this video"><video src="assets/video/christmas.mp4" poster="assets/video/christmas.webp" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>Christmas at the bakery</p></li>
-  </ul>
+  <ul class="vtrack" id="vTrack"></ul>
 </section>
 
 <!-- GOOGLE REVIEWS -->
-<section class="rev" id="reviews" data-tone="244,226,225" aria-labelledby="rev-h">
+<section class="rev" id="reviews" data-e="rev" data-tone="244,226,225" aria-labelledby="rev-h">
   <div class="rev-head">
     <div>
-      <h2 id="rev-h" class="h-xl">Reviews</h2>
-      <p class="rev-sub"><span class="stars" aria-hidden="true"></span><span>4.9 stars from 193 reviews on Google</span></p>
+      <h2 id="rev-h" class="h-xl" data-c="rev.title">Reviews</h2>
+      <p class="rev-sub"><span class="stars" aria-hidden="true"></span><span data-c="rev.line">4.9 stars from 193 reviews on Google</span></p>
     </div>
     <a class="btn btn-out" href="https://www.google.com/maps/search/?api=1&amp;query=ButterKreme+Queen+Bakery+Irmo+SC&amp;query_place_id=ChIJUaYzM6uZ-IgR6J18_ZAeMow" target="_blank" rel="noopener">Read more on Google</a>
   </div>
@@ -120,34 +112,35 @@
 </section>
 
 <!-- WHAT WE BAKE -->
-<section class="case" id="bakes" data-tone="252,247,245" aria-labelledby="bakes-h">
+<section class="case" id="bakes" data-e="bakes" data-tone="252,247,245" aria-labelledby="bakes-h">
   <div class="case-head">
-    <h2 id="bakes-h" class="h-xl">What we bake</h2>
+    <h2 id="bakes-h" class="h-xl" data-c="bake.title">What we bake</h2>
     <div>
-      <p class="intro">Everything is baked in small batches, and when it’s gone, it’s gone. Flavors change through the week, and Jackie posts today’s on Instagram.</p>
-      <p class="live" id="caseLive"></p>
+      <p class="intro" data-c="bake.text">Everything is baked in small batches, and when it’s gone, it’s gone. Flavors change through the week, and Jackie posts today’s on Instagram.</p>
+      <p class="live" id="caseLive" data-e="hours"></p>
     </div>
   </div>
   <div class="case-grid" id="caseGrid"></div>
 </section>
 
 <!-- PRE-ORDER NOW: a sign, not a form. Choosing the day and the treats happens on /order -->
-<section class="now" id="preorder" data-tone="232,182,185" aria-labelledby="now-h">
+<section class="now" id="preorder" data-e="pre" data-tone="232,182,185" aria-labelledby="now-h">
   <div>
-    <h2 id="now-h" class="h-xl">Pre-order now</h2>
-    <p class="intro">Order at least <span id="leadN">7 days</span> ahead and pick it up at the bakery, Wednesday to Saturday.</p>
-    <a class="btn btn-lg" href="/order">Pre-order now</a>
+    <h2 id="now-h" class="h-xl" data-c="pre.title">Pre-order now</h2>
+    <p class="intro">Order at least <span id="leadN">7 days</span> ahead and pick it up at the bakery, <span data-c="pick.days">Wednesday to Saturday</span>.</p>
+    <p class="intro" data-c="pre.text" hidden></p>
+    <a class="btn btn-lg" href="/order" data-c="pre.btn">Pre-order now</a>
   </div>
   <div class="now-box" id="nowBox"></div>
 </section>
 
 <!-- MENU -->
-<section class="menu" id="menu" data-tone="248,231,168" aria-labelledby="menu-h">
+<section class="menu" id="menu" data-e="menu" data-tone="248,231,168" aria-labelledby="menu-h">
   <div class="menu-head">
-    <h2 id="menu-h" class="menu-word">Menu</h2>
+    <h2 id="menu-h" class="menu-word" data-c="menu.title">Menu</h2>
     <div class="menu-side">
-      <p class="intro">Small batch, baked to sell out every day. Sometimes things run out while you’re in line, so come early. Today’s flavors go up on Instagram.</p>
-      <p class="mtoday" id="mtoday"></p>
+      <p class="intro" data-c="menu.text">Small batch, baked to sell out every day. Sometimes things run out while you’re in line, so come early. Today’s flavors go up on Instagram.</p>
+      <p class="mtoday" id="mtoday" data-e="hours"></p>
     </div>
   </div>
   <div class="mtools">
@@ -156,45 +149,45 @@
   </div>
   <div class="mlist" id="mlist" aria-live="polite"></div>
   <div class="peek" id="peek" aria-hidden="true"></div>
-  <p class="mnote" id="mnote"></p>
+  <p class="mnote" id="mnote" data-c="menu.note"></p>
 </section>
 
 <!-- CELEBRATION CAKES -->
-<section class="cakes" id="mini" data-tone="252,247,245" aria-labelledby="mini-h">
-  <figure class="cakes-photo">
-    <img src="assets/img/cakes-photo.webp" srcset="assets/img/cakes-photo-720.webp 720w, assets/img/cakes-photo.webp 984w" sizes="(max-width: 860px) 100vw, 50vw" alt="A red velvet cake and a carrot cake on a white stand" width="984" height="752" loading="lazy">
+<section class="cakes" id="mini" data-e="mini" data-tone="252,247,245" aria-labelledby="mini-h">
+  <figure class="cakes-photo" data-f="cake.pic">
+    <img id="cakeImg" src="assets/img/cakes-photo.webp" srcset="assets/img/cakes-photo-720.webp 720w, assets/img/cakes-photo.webp 984w" sizes="(max-width: 860px) 100vw, 50vw" alt="A red velvet cake and a carrot cake on a white stand" width="984" height="752" loading="lazy">
   </figure>
   <div class="cakes-body">
-    <h2 id="mini-h" class="h-xl">6-inch celebration cakes</h2>
-    <p class="intro"><span id="miniNames">Red velvet, carrot, vanilla and chocolate</span>. <span id="miniP">$33 each</span>, and each one serves 6 to 8.</p>
-    <a class="btn btn-lg" href="/order">Pre-order a cake</a>
+    <h2 id="mini-h" class="h-xl" data-c="cake.title">6-inch celebration cakes</h2>
+    <p class="intro"><span id="miniNames">Red velvet, carrot, vanilla and chocolate</span>. <span id="miniP">$33 each</span>. <span data-c="cake.text">Each one serves 6 to 8.</span></p>
+    <a class="btn btn-lg" href="/order" data-c="cake.btn">Pre-order a cake</a>
   </div>
 </section>
 
 <!-- CATERING -->
-<section class="cater" id="catering" data-tone="244,226,225" aria-labelledby="cater-h">
+<section class="cater" id="catering" data-e="catering" data-tone="244,226,225" aria-labelledby="cater-h">
   <div class="cater-body">
-    <h2 id="cater-h" class="h-xl">Catering</h2>
-    <p class="intro">Small-batch sweets for meetings, showers, birthdays and celebrations.</p>
+    <h2 id="cater-h" class="h-xl" data-c="cater.title">Catering</h2>
+    <p class="intro" data-c="cater.text">Small-batch sweets for meetings, showers, birthdays and celebrations.</p>
     <ul class="cplat" id="cPlat"></ul>
     <div class="cadds" id="cAddW"><h3>Add-ons</h3><ul id="cAdd"></ul></div>
-    <div class="acts"><a class="btn btn-lg" href="tel:+18038620037">Call (803) 862-0037</a><a class="btn btn-lg btn-out" href="sms:+18038620037?&amp;body=Hi%21%20I%E2%80%99d%20like%20to%20order%20catering%20for%20">Text us</a></div>
-    <p class="fine">Call or text to order. Tell us your date and which platters you’d like. Lead time is 2 to 7 business days.</p>
+    <div class="acts"><a class="btn btn-lg" data-l="tel" data-c="call" href="tel:+18038620037">Call (803) 862-0037</a><a class="btn btn-lg btn-out" data-l="sms" href="sms:+18038620037?&amp;body=Hi%21%20I%E2%80%99d%20like%20to%20order%20catering%20for%20">Text us</a></div>
+    <p class="fine" data-c="cater.fine">Call or text to order. Tell us your date and which platters you’d like. Lead time is 2 to 7 business days.</p>
   </div>
 </section>
 
 <!-- VISIT -->
-<section class="visit" id="visit" aria-labelledby="visit-h">
+<section class="visit" id="visit" data-e="visit" aria-labelledby="visit-h">
   <div class="visit-body">
-    <h2 id="visit-h" class="h-xl">Visit</h2>
-    <address class="addr">7703 St. Andrews Rd, Suite&nbsp;D<br>Irmo, SC 29063</address>
-    <p class="contact"><a href="tel:+18038620037">(803) 862-0037</a><a href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p>
-    <table class="hours" id="hours" aria-label="Opening hours"></table>
-    <p class="fine">Picking up for someone else? Bring the name of the person who placed and paid for the order. Lines can’t be skipped, even for pickups.</p>
+    <h2 id="visit-h" class="h-xl" data-c="visit.title">Visit</h2>
+    <address class="addr" data-c="addr">7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</address>
+    <p class="contact"><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p>
+    <table class="hours" id="hours" data-e="hours" aria-label="Opening hours"></table>
+    <p class="fine" data-c="visit.fine">Picking up for someone else? Bring the name of the person who placed and paid for the order. Lines can’t be skipped, even for pickups.</p>
   </div>
   <div class="map">
     <iframe title="Map to ButterKreme Queen Bakery" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=7703+St.+Andrews+Rd+Suite+D+Irmo+SC+29063&amp;output=embed"></iframe>
-    <a class="tlink" href="https://maps.google.com/?q=ButterKreme+Queen+Bakery+7703+St.+Andrews+Rd+Irmo+SC" target="_blank" rel="noopener">Get directions in Google Maps</a>
+    <a class="tlink" data-l="map" href="https://maps.google.com/?q=ButterKreme+Queen+Bakery+7703+St.+Andrews+Rd+Irmo+SC" target="_blank" rel="noopener">Get directions in Google Maps</a>
   </div>
 </section>
 </main>
@@ -202,18 +195,19 @@
 <footer class="foot">
   <p class="foot-mark" aria-hidden="true">ButterKreme Queen</p>
   <div class="foot-cols">
-    <div><h3>Find us</h3><p>7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</p></div>
-    <div><h3>Hours</h3><p>Wednesday to Friday, 11am to 6pm<br>Saturday, 10am to 5pm</p></div>
-    <div><h3>Talk to us</h3><p><a href="tel:+18038620037">(803) 862-0037</a><br><a href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
-    <div><h3>Follow</h3><p><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br><a href="/order">Pre-order</a></p></div>
+    <div data-e="visit"><h3>Find us</h3><p data-c="addr">7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</p></div>
+    <div data-e="hours"><h3>Hours</h3><p data-c="hours.lines">Wednesday to Friday, 11am to 6pm<br>Saturday, 10am to 5pm</p></div>
+    <div data-e="visit"><h3>Talk to us</h3><p><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><br><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
+    <div data-e="visit"><h3>Follow</h3><p><span data-c="follow"><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br></span><a href="/order">Pre-order</a></p></div>
   </div>
   <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery. Photos are AI-generated stand-ins. The videos are the bakery’s own.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/reviews.js"></script>
+<script src="assets/content.js"></script>
 <script src="assets/shop.js"></script>
 <script src="assets/box.js"></script>
-<script src="assets/reviews.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/ui.js"></script>
 </body>

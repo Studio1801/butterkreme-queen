@@ -88,6 +88,8 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .cell.later{background:#fdf8f9}
 .cell.off .ch b,.cell.past .ch b,.cell.later .ch b{color:var(--mute)}
 .cell.past{opacity:.8}.cell.off:hover,.cell.past:hover{background:#fcf7f8}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.s-new{background:var(--c-new)}.dots i.s-invoiced{background:var(--c-inv)}.dots i.s-paid{background:var(--c-paid)}.dots i.s-done{background:var(--c-done)}
 .cnote{margin-top:auto;font-size:12px;color:var(--soft);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cside{display:grid;gap:14px}
 .mini{font-size:13px;font-weight:700;color:var(--soft);margin:18px 0 6px}
@@ -103,9 +105,13 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .prow b{display:block;font-weight:600}.prow small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
 .prow.col{flex-direction:column;align-items:stretch;gap:8px}
 .prow textarea{font-size:16px;border:0;border-radius:12px;padding:10px 12px;background:#fff;resize:vertical;min-height:60px}
+.tg{flex:none;width:52px;height:30px;border:0;border-radius:999px;background:#e9cdd3;position:relative;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(61,33,38,.3);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.tg[aria-checked=true]{background:var(--c-paid)}.tg[aria-checked=true]::after{transform:translateX(22px)}
 .step.sm b{font-size:22px}.step.sm button{width:36px;height:36px}
+.hrs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}.hrs{flex:none}.hrs select{font-size:15px;border:0;border-radius:10px;background:#fff;padding:7px 6px;min-height:38px;min-width:88px}
 .btn.wide{width:100%;margin-top:12px}
-@media(max-width:700px){.cell{min-height:72px;padding:6px;gap:4px}.cnote,.ch em{display:none}.ch b{font-size:15px;min-width:24px;height:24px}.cal{gap:4px}.prow:not(.col){flex-wrap:wrap}}
+@media(max-width:700px){.cell{min-height:72px;padding:6px;gap:4px}.cnote,.ch em{display:none}.ch b{font-size:15px;min-width:24px;height:24px}.dots i{width:7px;height:7px}.cal{gap:4px}.prow:not(.col){flex-wrap:wrap}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
 .step{display:flex;align-items:center;gap:10px}
 .step b{font:28px Figtree,system-ui,sans-serif;font-weight:400;min-width:1.2em;text-align:center}
@@ -138,6 +144,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .price{width:100%;border-collapse:collapse;font-size:15px}
 .price td{padding:5px 0;border-top:1px solid var(--line)}
 .price td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price tr.tt td{font-weight:700;font-size:17px}
 .back{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;min-height:44px;padding:0;margin-top:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;max-width:min(92vw,480px);font-size:15px;transition:transform .25s,visibility 0s .25s;visibility:hidden;z-index:70}
 #toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .25s}
@@ -155,15 +162,20 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .sent{font-size:13px;font-weight:600;color:var(--c-paid);white-space:nowrap}
 .prow a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
 .wkd{background:var(--rail);border-radius:20px;padding:16px;max-height:330px;overflow:auto}
+.fb{background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
 .br{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.br:first-of-type{border-top:0}
+.tg.sm{width:44px;height:26px;flex:none}.tg.sm::after{width:20px;height:20px}.tg.sm[aria-checked=true]::after{transform:translateX(18px)}
+.br>.tg.sm{margin-left:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .pvf{background:#fff;border-radius:24px;box-shadow:0 1px 2px rgba(61,33,38,.06),0 30px 60px -40px rgba(61,33,38,.6),inset 0 0 0 1px var(--line);overflow:hidden}
+@media(max-width:1000px){.fb{position:static;max-height:none}}
 .warn{margin-top:12px;background:#fff6e5;border-radius:16px;padding:12px 16px;font-size:14px;color:#6b4300}.warn b{display:block;color:#8a5200;margin-bottom:4px}.warn ul{margin:0;padding-left:18px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .s-review{--sc:var(--c-new)}.s-wait{--sc:#7a5ab0}
 .ph{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--rail);cursor:zoom-in}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s cubic-bezier(.22,1,.36,1)}.ph:hover img{transform:scale(1.05)}
 .tbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;padding:0 14px 14px}
 @media(max-width:760px){.tbody{grid-template-columns:1fr}}
+.back.cx{color:var(--cherry)}
 .empty{background:#fff;border-radius:18px;padding:28px;color:var(--soft);margin:0}
 .ck h3{font-size:13px;font-weight:700;color:var(--soft);margin:16px 0 2px}
 .ck label{display:flex;align-items:center;gap:10px;padding:5px 0;min-height:36px;font-size:15px;cursor:pointer}
@@ -177,11 +189,12 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 /* ---------- motion polish ---------- */
 .tabs{position:relative}.tabs a{border-bottom-color:transparent!important;transition:color .25s ease}
 .tabind{position:absolute;left:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ink);pointer-events:none}
-.btn,.nav button,.step button,.x,.lk,.nr,.opt{transition:background-color .22s ease,color .22s ease,box-shadow .25s ease,opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.btn,.nav button,.step button,.x,.lk,.nr,.tg,.opt{transition:background-color .22s ease,color .22s ease,box-shadow .25s ease,opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 .btn:active,.nav button:active:not(:disabled),.step button:active,.x:active{transform:scale(.95)}
 .opt:active{transform:scale(.985)}
 .btn:hover:not(:disabled){filter:brightness(1.06)}
 #toast{transition:transform .45s cubic-bezier(.34,1.35,.5,1),visibility 0s linear .45s}#toast.on{transition:transform .45s cubic-bezier(.34,1.35,.5,1)}
+.tg::after{transition:transform .32s cubic-bezier(.34,1.4,.5,1)}
 @media(hover:none){.cell:hover{transform:none}}
 html{-webkit-tap-highlight-color:transparent}
 /* ---------- mobile ---------- */
@@ -221,6 +234,11 @@ h1,h2,h3{font-weight:700!important;letter-spacing:-.025em}
 .tabs a:hover,.tabs a[aria-current=page]{color:var(--ink)!important}
 .tabs a:focus-visible{outline:none;box-shadow:inset 0 -2px 0 var(--cherry)}
 .tabind{top:auto!important;bottom:-1px!important;height:2px!important;border-radius:2px!important;background:var(--cherry)!important;box-shadow:none!important}
+/* order page hero: her pink wall, with a little paper grain */
+.hero{background:var(--pink)!important;position:relative;padding-bottom:14px}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.18;mix-blend-mode:multiply;pointer-events:none}
+.hero>*{position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:9px;pointer-events:none;background:radial-gradient(circle at 7px 9px,var(--bg) 6.6px,transparent 7px) 0 0/14px 9px repeat-x}
 /* motion */
 .view:not([hidden]){animation:dvIn .6s var(--ease) both}
 @keyframes dvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -276,14 +294,6 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
   .sbl a{color:var(--butter);text-decoration:none;font:14px Figtree,sans-serif;padding:12px 16px;border-radius:99px;background:rgba(251,239,224,.08);transition:background .3s;font-weight:700}
   .sbl a:hover{background:rgba(251,239,224,.16)}
 }
-/* ---------- Website tab ---------- */
-.sk2{font:13px Figtree,sans-serif;letter-spacing:.04em;color:var(--rose);margin:0 0 6px;font-weight:700}
-.snum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.snum div{background:#fff;border-radius:20px;padding:16px 18px;border:1px solid var(--line)}
-.snum b{display:block;font:900 34px/1 Fraunces,Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 100;color:var(--cocoa);margin-bottom:6px}
-.snum b.t{font:900 22px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100}
-.snum span{font-size:13.5px;color:var(--soft)}
-.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
 .scard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
 .scard h2{font:900 21px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100;margin:0 0 4px}
 .scard>p{margin:0 0 14px;font-size:14px;color:var(--soft)}
@@ -298,18 +308,12 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips button{border:1.5px solid var(--line);background:#fffdfb;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .chips button:active{transform:scale(.94)}
-.newday{width:100%;margin-top:8px}
-.pvs{position:sticky;top:18px}
-.pvs .pvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13.5px;color:var(--soft)}
-.pvs .pvh i{font-style:normal;display:inline-flex;align-items:center;gap:6px;font:12px Figtree,sans-serif;color:#2f7d57;font-weight:700}
-.pvs .pvh i::before{content:"";width:8px;height:8px;border-radius:50%;background:#2f7d57;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
 .pvh .pvt{display:inline-flex;gap:2px;padding:4px;border-radius:14px;background:#efe6e1}
 .pvt button{border:0;background:transparent;border-radius:10px;padding:8px 14px;font:600 13.5px/1 Figtree,sans-serif;color:var(--soft);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
 .pvt button:hover{color:var(--ink)}
 .pvt button[aria-checked=true]{background:#fffdfc;color:var(--ink);box-shadow:0 1px 2px rgba(58,29,36,.12),0 4px 10px -6px rgba(58,29,36,.3)}
 .pvh span i{margin-left:8px}
-.pvstage{display:grid;place-items:start center;padding:20px;border-radius:22px;background:#f3ece8;min-height:420px}
 .pvdev{width:100%;overflow:hidden;background:#2e1a1f;border-radius:14px;box-shadow:0 2px 4px rgba(58,29,36,.12),0 30px 50px -30px rgba(58,29,36,.55);transition:width .55s cubic-bezier(.22,1,.36,1),padding .55s cubic-bezier(.22,1,.36,1),border-radius .55s}
 .pvdev .pvchrome{display:flex;align-items:center;gap:7px;height:42px;padding:0 14px;background:#2e1a1f}
 .pvdev .pvchrome i{width:10px;height:10px;border-radius:50%;background:#5a3a42}
@@ -327,9 +331,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .medb{border:1px solid rgba(58,29,36,.22);background:#fffdfc;border-radius:999px;padding:8px 18px;font:600 14px Figtree,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .medb:hover{border-color:var(--ink);background:#fff}
 .medb:active{transform:scale(.96)}
-.pvnote{font-size:12.5px;color:var(--soft);margin:10px 0 0}
-@media(max-width:1180px){.sgrid{grid-template-columns:1fr}.pvs{position:static}}
-@media(max-width:700px){.pvstage{padding:12px}.pvh{flex-wrap:wrap;gap:10px}.snum{grid-template-columns:1fr 1fr}.snum div:last-child{grid-column:1/-1}}
+@media(max-width:700px){.pvh{flex-wrap:wrap;gap:10px}}
 /* ---------- pre-orders: the parts the first dashboard did not have ---------- */
 .s-off{--sc:var(--mute)}
 .its{display:grid;gap:3px;margin:4px 0 2px;font-size:14px;line-height:1.35}.its span{display:grid;grid-template-columns:1.7em 1fr;gap:6px}.its b{font-variant-numeric:tabular-nums;text-align:right}
@@ -420,6 +422,39 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 @media(max-width:900px){.od-wk{grid-template-columns:minmax(0,1fr);gap:22px}.od-list.two{columns:1}.od-md{min-height:78px;padding:8px}.od-md small{display:none}.od-part{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#efe6e1;margin:0 0 16px}.od-part button{min-height:44px}.od-cols{grid-template-columns:minmax(0,1fr)}.od-cols[data-part=make] .od-b,.od-cols[data-part=pick] .od-a{display:none}.od-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.od-vw{display:grid}.od-vw button{min-width:0;padding:0}.od-nav{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:10px}.od-nav>div{min-width:0;text-align:center}.od-nav h2{font-size:23px!important}.od-nav .medb{grid-column:1/-1;justify-self:center}.od-tw{padding:6px 10px 8px;border-radius:20px;overflow:visible}.od-tb th,.od-tb td{padding:8px 1px}.od-tb thead th{width:38px;font-size:12.5px}.od-tb thead th:last-child{width:46px}.od-tb thead b{font-size:19px}.od-tb tbody th{font-size:14.5px;padding-right:6px}.od-tb tbody img,.od-tb tbody .nopic{display:none}.od-tb td{font-size:17px}.od-tb td.t{font-size:22px}.od-mo{gap:4px}.od-mo>i{font-size:12px;padding:0;text-align:center}.od-md{min-height:62px;padding:6px 2px;align-items:center;border-radius:13px;gap:3px}.od-md>b{font-size:15px}.od-md.today>b{margin:0;padding:0 7px}.od-md em{background:var(--cherry);color:#fff;border-radius:99px;padding:1px 9px;font-size:13.5px}.od-md u{display:none}.od-strip{margin:0 -16px;padding:4px 16px 16px;scroll-padding:16px}.od-sum{align-items:flex-start!important}.od-ctl{width:100%}.od-ctl input{flex:1 1 100%!important;width:100%}.od-ctl .btn{flex:1!important}.od-day{min-width:88px;padding:10px 8px 9px}.od-day b{font-size:30px}.od-head h2{font-size:26px}.od-sum{width:100%;justify-content:space-between;gap:10px}.od-sum b{font-size:24px}.od-sum>div{display:block}.od-sum span{display:block;margin-top:3px;font-size:13.5px}.od-sum i{font-size:12.5px}#oprint{display:none}.od-list{padding:2px 14px}.od-make{grid-template-columns:60px minmax(0,1fr);gap:2px 12px}.od-make>img,.od-make>.nopic{width:60px;height:60px;border-radius:16px}.od-n{display:block}.od-n b{font-size:34px}.od-n span{display:block;font-size:15.5px}.od-demo{flex-wrap:wrap}.od-back{flex-wrap:wrap;gap:8px 16px}}
 @page{margin:13mm}@media print{.od-vw,.od-ar,.od-nav .medb,.od-off,.band,.mtab,.vhead,.od-strip,.attn,.od-demo,.foot,.od-part,#oprint,.ti,#toast,#tipb,#pwrap{display:none!important}body{background:#fff!important;display:block!important}main.in{margin:0!important;padding:0!important}.od-cols{display:grid!important;grid-template-columns:1fr 1fr!important}.od-cols.wk{grid-template-columns:1fr!important}.od-cols.wk .od-b{break-before:page}.od-wk{grid-template-columns:repeat(var(--n),1fr)!important}.od-a,.od-b{display:block!important}.od-card{break-inside:avoid}}
+/* the website editor. The page's entrance must not leave a transform behind, or the fixed bar and full preview stick to the page instead of the screen */
+.view:not([hidden]){animation-fill-mode:backwards}
+.wb{display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);gap:26px;align-items:start}
+.wgrp{margin:0 0 24px}.wgrp h2{font:700 16px/1.2 Figtree,sans-serif;margin:0 0 10px;color:var(--soft)}
+.wrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:#fff;padding:11px 16px 11px 12px;box-shadow:inset 0 0 0 1px var(--line);margin-top:-1px;transition:background .18s,box-shadow .18s;position:relative}.wrow:first-of-type{border-radius:20px 20px 4px 4px}.wrow:last-of-type{border-radius:4px 4px 20px 20px}.wrow:first-of-type:last-of-type{border-radius:20px}.wrow:hover{background:#fdf6f3;z-index:1;box-shadow:inset 0 0 0 1px #d9c3c0}
+.wrow>span{flex:1;min-width:0}.wrow b{display:block;font-size:17px;font-weight:600;line-height:1.3}.wrow small{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wrow.off .wth,.wrow.off .wic,.wl.off .wth,.wl.off .wic{filter:grayscale(1);opacity:.45}.wrow.off b,.wl.off b{color:var(--soft)}.wrow em{font-style:normal;font-size:13px;font-weight:600;color:#8a5200;background:#fdeccb;border-radius:99px;padding:3px 10px}.wgo{font-style:normal;font-size:24px;line-height:1;color:#cdb8b6}
+.wth,.wic{flex:none;width:50px;height:50px;border-radius:15px;object-fit:cover;background:#f8e9e8}.wth.cut{object-fit:contain;padding:4px}.wth.tall{height:66px;border-radius:12px;width:42px}.wic{display:grid;place-items:center;font:900 22px/1 Fraunces,serif;font-style:normal;color:var(--cherry)}.wic svg{width:26px;height:26px}.wic.star{color:#c27a00;background:#fdf1d8;font-size:26px}.wic.wdt0{background:var(--cocoa);color:#fff}
+.wtop{margin:0 0 16px}.wtop h2{font:900 29px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100;margin:8px 0 0;overflow-wrap:anywhere}.wback{border:0;background:none;padding:6px 0;font-weight:600;font-size:15.5px;color:var(--cherry)}.wback::before{content:"\2039";margin-right:8px;font-size:20px;line-height:0}.wback:hover{text-decoration:underline;text-underline-offset:4px}
+.wnow{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--soft)}.wnow b{color:var(--ink)}
+.wc{background:#fff;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);padding:18px;margin:0 0 14px}.wc h3{display:flex;align-items:center;gap:9px;font:700 17.5px/1.25 Figtree,sans-serif;margin:0 0 6px}.wc h3>span{margin-left:auto;font-weight:500;font-size:14.5px;color:var(--soft)}.wp0{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--soft)}.wp0.c,.sub.c{text-align:center;margin:10px 0 0}
+.wf+.wf,.wf+.w2,.w2+.wf,.wn.in+.wf{margin-top:14px}.wf>label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}.wf input,.wf textarea,.wf select,.whr select{width:100%;border:0;border-radius:13px;padding:12px 14px;font:400 16px/1.45 Figtree,sans-serif;background:#fffdfc;color:var(--ink);box-shadow:inset 0 0 0 1px #ddcfcd;transition:box-shadow .2s}.wf textarea{resize:none;overflow:hidden;display:block}.wf input:focus,.wf textarea:focus,.wf select:focus,.whr select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cocoa)}.wf.hit input,.wf.hit textarea{box-shadow:inset 0 0 0 2px #a86700,0 0 0 5px rgba(168,103,0,.16)}.wf .dol input{padding-left:30px}
+.wh{display:flex;justify-content:space-between;gap:12px;margin:5px 2px 0;font-size:13.5px;line-height:1.4;color:var(--soft)}.wh:has(span:empty):has(em:empty),.wh:has(span:empty):not(:has(em)){display:none}.wh em{font-style:normal;white-space:nowrap;color:#a86700;font-weight:600}.wf .err,.wc>.err{margin:6px 2px 0}.w2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.w2 .wf+.wf{margin-top:0}
+.wsw{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:13px 18px;margin:0 0 14px}.wsw b{display:block;font-weight:600;font-size:16px}.wsw small{display:block;font-size:14px;color:var(--soft)}.wc .wsw{box-shadow:none;padding:12px 0 0;margin:12px 0 0;border-top:1px solid var(--line);border-radius:0}
+.wn{background:#fdf5e6;border-radius:18px;padding:14px 18px;margin:0 0 14px}.wn p{margin:0;font-size:15px;line-height:1.5}.wn .medb{margin-top:10px}.wn.in{margin:14px 0 0;padding:12px 15px;border-radius:14px}.wn.in p{font-size:14.5px}
+.wpic{display:flex;align-items:center;gap:16px;padding:10px 0}.wpic+.wpic{border-top:1px solid var(--line)}.wpic .wth,.wpic .wic{width:84px;height:84px;border-radius:20px}.wpic b{display:block;font-weight:600;font-size:16px;margin-bottom:7px}[data-wver]{white-space:nowrap;flex:none}.wpic span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.wls{list-style:none;margin:0 -8px;padding:0;position:relative;display:grid;gap:4px}.wl{display:flex;align-items:center;gap:2px;border-radius:16px;background:#fff;transition:transform .22s var(--ease),box-shadow .2s;will-change:transform}.wl:hover{background:#fdf6f3}.wl.drag{z-index:5;transition:box-shadow .2s;box-shadow:0 0 0 1px #d9c3c0,0 22px 34px -18px rgba(58,29,36,.55);cursor:grabbing}
+.wh2{flex:none;width:28px;height:52px;border:0;background:none;padding:0;cursor:grab;touch-action:none;display:grid;place-items:center}.wh2 i{width:10px;height:18px;background:radial-gradient(circle,#bfa9a7 1.7px,transparent 1.9px) 0 0/5px 6px}.wh2:hover i{background-image:radial-gradient(circle,var(--ink) 1.7px,transparent 1.9px)}
+.wo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:7px 4px;text-align:left}.wo>span{min-width:0;flex:1}.wo b{display:block;font-weight:600;font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wo small{display:block;font-size:13.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wud{flex:none;display:flex}.wud button{width:32px;height:40px;border:0;background:none;border-radius:10px;font-size:17px;color:var(--soft)}.wud button:hover:not(:disabled){background:var(--rail2);color:var(--ink)}.wud button:disabled{opacity:.22}
+.wadd{width:100%;margin-top:14px;min-height:48px}.wadd2{margin-top:10px}.wdel{text-align:center;margin:6px 0 20px}
+.wvid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;margin:0 0 14px}.wvid video{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--cocoa);display:block}.wcv{margin-top:18px}.wcv b{font-weight:600}.wcv .wp0{margin:3px 0 10px}.wcv .medb{margin-top:10px}
+input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:pointer;background:none;box-shadow:none!important}
+.wst{display:flex;gap:2px;margin-left:-4px}.wst button{border:0;background:none;font-size:34px;line-height:1;padding:2px 4px;color:#e3d5d2;transition:color .15s,transform .2s cubic-bezier(.3,1.7,.5,1)}.wst .on{color:#d99a1c}.wst button:hover{transform:scale(1.12)}
+.whr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 0;min-height:62px;border-top:1px solid var(--line)}.whr:first-child{border-top:0}.whr b{font-weight:600;font-size:15.5px}.whr>span{display:flex;align-items:center;gap:7px}.whr>span i{font-style:normal;font-size:14px;color:var(--soft)}.whr select{flex:1;width:0;padding:9px 4px 9px 10px;font-size:15px;min-width:0}.whr em{font-style:normal;color:var(--soft)}.whr.shut b{color:var(--soft)}.whr .x.sm{width:36px;height:36px;font-size:20px}.wcopy{margin-top:12px}.wc .say .btn{padding-inline:20px}.wc .wx{margin:8px 0 0}
+.wpv{position:sticky;top:16px;height:calc(100vh - 32px);display:flex;flex-direction:column;min-width:0}body.wdirty .wpv{height:calc(100vh - 106px)}
+.wpv .pvh{display:flex;align-items:center;gap:12px;margin-bottom:10px}.wpv .pvh>span{flex:1;font-weight:600;font-size:16px;color:var(--ink)}.wstage{flex:1;min-height:0;display:grid;place-items:center;border-radius:22px;background:#efe6e1;overflow:hidden}
+.wstage .pvdev{width:auto!important;transition:none;border-radius:16px}.wstage .pvdev[data-dev=pc]{align-self:start;box-shadow:none;border-radius:22px}.wstage .vp{aspect-ratio:auto!important}.wstage .pvdev[data-dev=tab]{padding:10px;border-radius:28px;background:#1d1013}.wstage .pvdev[data-dev=ph]{padding:9px;border-radius:38px;background:#1d1013}.wstage .pvdev[data-dev=ph] .vp{border-radius:30px}.wstage .pvdev[data-dev=tab] .vp{border-radius:19px}.wstage .pvchrome{height:40px}
+.wpv.full{position:fixed;inset:0;z-index:60;height:100%!important;background:var(--bg);padding:16px 18px 18px}body.wfull{overflow:hidden}
+.wbar{position:fixed;z-index:45;left:50%;bottom:18px;display:none;align-items:center;gap:16px;background:var(--cocoa);color:#fff;border-radius:99px;padding:10px 10px 10px 26px;box-shadow:0 26px 50px -18px rgba(46,26,31,.75);transform:translateX(calc(-50% + 125px));animation:wup .35s var(--ease)}@keyframes wup{from{opacity:0;translate:0 24px}}.wbar.on{display:flex}.wbar p{margin:0;font-weight:600;white-space:nowrap}.wbar .lk{color:#f0d9d6}.wbar .btn:not(.soft){background:#fbefe0;color:var(--cocoa);box-shadow:none}#wsee{display:none}#v-site[hidden] .wbar{display:none}body.wdirty #toast{bottom:96px}body.wdirty #v-site{padding-bottom:110px}
+.crop{margin:16px auto 0;border-radius:20px;overflow:hidden;background:#efe6e1;position:relative;max-width:432px}.crop canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:none}.crop canvas:active{cursor:grabbing}.crop.round::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent calc(50% - 1px),rgba(46,26,31,.62) 50%);background-size:100% 100%}.crop.round::after{background:radial-gradient(closest-side,transparent calc(100% - 1px),rgba(46,26,31,.62) 100%)}
+.wdf{width:92px;height:92px;object-fit:cover;border-radius:14px;background:#f8e9e8}
+@media(max-width:1180px){.wb{grid-template-columns:minmax(0,1fr)}.wpv:not(.full){position:absolute;visibility:hidden;pointer-events:none;height:700px!important;width:90%;left:0;top:0;z-index:-1;opacity:0;overflow:hidden}#v-site{position:relative;padding-bottom:110px}.wbar{display:flex;left:12px;right:12px;bottom:12px;transform:none;justify-content:center;border-radius:24px;padding:10px;flex-wrap:wrap;gap:8px 12px}#wsee{display:block}.wbar:not(.on) #wdrop,.wbar:not(.on) #wsave,.wbar:not(.on) #wbt{display:none}.wbar:not(.on){left:50%;right:auto;transform:translateX(-50%);padding:6px}#v-site #toast{bottom:96px}}
+@media(max-width:640px){.wbar.on{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.wbar.on p{order:-2;padding-left:8px;font-size:15px}.wbar.on #wdrop{order:-1;justify-self:end;padding-right:8px}.wbar.on .btn{padding-inline:8px}.whr{grid-template-columns:minmax(0,1fr) auto}.whr>span{grid-row:2;grid-column:1/-1}.whr.shut{grid-template-columns:minmax(0,1fr) auto auto;min-height:56px}.wvid{grid-template-columns:116px minmax(0,1fr);gap:14px}.wvid video{width:116px}.wpv.full{padding:10px}.wpv .pvh>span{display:none}.wpv .pvh .pvt{flex:1}.wpv .pvh .pvt button{flex:1;padding-inline:6px}}
 .sumy{margin:12px 0 0;font-size:16px}.fx>b{font-size:16px;color:var(--ink);margin-bottom:4px}.fx dl{margin:0}.fx dl>div{padding:9px 0;border-top:1px solid rgba(138,82,0,.16)}.fx dl>div:first-child{border-top:0}.fx dt{font-size:13.5px;font-weight:600;color:#8a5200}.fx dd{margin:1px 0 0;font-size:15.5px;line-height:1.45}.fx .bad dt,.fx .bad dd{color:var(--cherry);font-weight:600}
 .nt2 .ti{margin-left:8px}.mnt{color:#8a5200!important}
 .cnote.oin{font-style:normal;font-weight:600;color:var(--ink)}.cnote.oin i{font-style:normal}.cnote.gone{font-style:normal;font-weight:600;color:var(--cherry)}.cell .cnote+.cnote{margin-top:0}
@@ -443,6 +478,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 @media(max-width:760px){.cell em{display:block!important;font-size:10px;letter-spacing:-.01em}.cell{padding:7px 4px!important;min-height:62px!important;align-items:center;text-align:center}.cell .ch{justify-content:center}.cell.today .ch b{padding:0 4px}.cell .cnote:not(.oin){display:none}.cell .cnote.oin{display:block;font-size:10px;margin:0}.cell .cnote.oin i{display:none}.calh{flex-wrap:wrap;gap:10px}}
 @media(max-width:560px){.say{flex-wrap:wrap}.say input{flex-basis:100%}}.mpr{font-weight:500;color:var(--soft);margin-left:8px;white-space:nowrap}
 .cell.today .ch b{color:#fff!important}
+@media(min-width:761px){.cell .dots{display:none}}
 @media(max-width:1180px){.mcols{columns:1}}
 @media(min-width:1240px){.main{grid-template-columns:minmax(0,1fr) 278px;gap:16px}.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.in{max-width:1320px}.day{padding:12px 8px 14px}}
 @media(max-width:560px){.mitem img,.nopic{width:44px;height:44px}}
@@ -476,6 +512,8 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 <div id="pwrap" hidden><div class="pback"></div><div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="ptitle"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tipb" role="tooltip"></div>
+<script src="assets/reviews.js"></script>
+<script src="assets/content.js"></script>
 <script src="assets/shop.js"></script>
 <script>
 (()=>{
@@ -490,7 +528,7 @@ const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 const mAdd=(m,n)=>{const d=D(m.slice(0,7)+'-01');d.setMonth(d.getMonth()+n);return BKQ.iso(d).slice(0,7)};
 const CM=[0,1,2,3].map(i=>mAdd(TODAY,i)+'-01');
 
-const low=s=>BKQ.low(s),hrsOf=d=>{const h=BKQ.HRS(D(d).getDay());return h?h.map(BKQ.t12):null};
+const low=s=>BKQ.low(s),hrsOf=d=>{const h=BKQ.HRS(d);return h?h.map(BKQ.t12):null};
 /* pre-orders already in for a day or a month. Only used to keep to the limits and to warn her before she closes a day */
 const openO=f=>BKQ.orders().filter(o=>o.st!=='off'&&o.st!=='done'&&o.day>=TODAY&&f(o)).length,inSq=n=>`${pl(n,'order')} already in. Check Square.`;
 
@@ -538,11 +576,11 @@ const TIP={
  stock:'The most you can make on a usual pickup day. You can still change one day by itself on the calendar.',
  sea:'For things you only sell part of the year, like a pumpkin or Valentine’s item. It shows up on your website by itself when its time comes, and comes off by itself after. It goes by the pickup day, not the day someone orders.',
  note:'A reminder just for you, like “order extra boxes” or “ask about pecans”. Customers never see it.',
- site:'What people see on your website today. The picture on this page shows the change before you tell anyone.',
+ site:'Your real website, ready to change. Tap a part of it, or pick one from the list. You see every change right away. Customers only see it after you save.',
  today:'For surprises, like snow or closing early. It only counts for one day, then goes back to normal by itself.',
  told:'One short line at the front of your website. It comes down by itself at the end of the day.',
  out:'For things you sell at the counter, like cinnamon buns and brownies. Pre-order items are under Scheduling and Availability.',
- prev:'Your real website, as customers see it. Switch between a computer, a tablet and a phone.'};
+ prev:'This is your website with your changes on it. Tap anything to change it. Most people will see it on a phone, so check that one too.'};
 const tip=k=>`<button type="button" class="ti" data-tip="${k}" aria-label="What does this mean?" aria-expanded="false">i</button>`,ht=(h,k)=>`<div class="ht">${h}${tip(k)}</div>`;
 let tipOn=null;
 const tipHide=()=>{if(tipOn){tipOn.setAttribute('aria-expanded','false');tipOn.removeAttribute('aria-describedby')}tipOn=null;$('tipb').classList.remove('on')};
@@ -598,7 +636,7 @@ const foot=(say='',yes='Save changes')=>`<p class="err" id="ierr" aria-live="pol
 const LIVE='Customers see this on your website as soon as you save.';
 const undoAll=()=>{const a=localStorage.getItem('bkq-shop-v1'),n={...S.note};return()=>{a==null?localStorage.removeItem('bkq-shop-v1'):localStorage.setItem('bkq-shop-v1',a);S.note=n;save();render()}};
 /* which orders a change would leave without a place: try it, look, put everything back */
-const impact=p=>{const a=localStorage.getItem('bkq-shop-v1'),n={...S.note},was=conf();p.run();const now=conf();a==null?localStorage.removeItem('bkq-shop-v1'):localStorage.setItem('bkq-shop-v1',a);S.note=n;save();return byO(now.filter(x=>!was.some(y=>y.o.id===x.o.id&&y.w===x.w)))};
+const impact=p=>{const K=['bkq-shop-v1',BKQC.KS],A=K.map(k=>localStorage.getItem(k)),n={...S.note},was=conf();(p.try||p.run).call(p);const now=conf();K.forEach((k,i)=>A[i]==null?localStorage.removeItem(k):localStorage.setItem(k,A[i]));BKQC.reload();S.note=n;save();return byO(now.filter(x=>!was.some(y=>y.o.id===x.o.id&&y.w===x.w)))};
 /* said whenever she changes an amount people have already ordered from */
 const RISK='We don’t recommend changing this once people have ordered. You still need to make what’s already ordered.';
 /* an amount for one day. The same number as what is ordered means nothing is left */
@@ -614,14 +652,14 @@ const PLAN={
   const more=(m,v)=>{const b=had(m.id,d),n=esc(iname(m));return m.id==='_all'?v==null?'There’s no limit on orders.':v<=b?'The day says “Full”, so nobody else can order.':`You can take ${pl(v-b,'more order')}.`:v==null?`${n}: no limit.`:v<=b?`${n} will say “Sold out” on your website.`:`${n}: customers can order ${v-b}${b?' more':''}.`};
   const q=mode==='open'?Object.entries(stock).filter(([id,v])=>BKQ.stockOf(BKQ.item(id),d)!==v).map(([id,v])=>more(BKQ.item(id),v)):[],
     fx=rows.length===1&&nr?[['Your customers','Nothing changes for them. Only you can see your note.']]:[['Your customers',[mode===m0?'':mode==='shut'?'Your website will say you’re closed, and nobody can order for this day.':mode==='walk'?'People can still walk in and buy, but nobody can pre-order for this day.':'People can pre-order for this day.',...q].filter(Boolean).join('<br>')],['Which days',`Only ${BKQ.fmt(d,1)}. Every other day stays the same.`],['When','As soon as you save.']];
-  return{title:BKQ.fmt(d,1),rows,fx,warn:risk.length?[`${risk.map(([m,b])=>m.id==='_all'?`${pl(b,'order')} already in for this day`:`${esc(iname(m))}: ${b} already ordered for this day`).join('. ')}. ${RISK}`]:[],avail:rows.length>1||!nr,done:`${wds(d)} is updated.`,run(){const wk=BKQ.week().includes(D(d).getDay()),shop=!!BKQ.HRS(D(d).getDay()),p={...BKQ.picks()};
+  return{title:BKQ.fmt(d,1),rows,fx,warn:risk.length?[`${risk.map(([m,b])=>m.id==='_all'?`${pl(b,'order')} already in for this day`:`${esc(iname(m))}: ${b} already ordered for this day`).join('. ')}. ${RISK}`]:[],avail:rows.length>1||!nr,done:`${wds(d)} is updated.`,run(){const wk=BKQ.week().includes(D(d).getDay()),shop=!!BKQ.HRS(d),p={...BKQ.picks()};
     if(mode!==m0){if(mode==='shut'&&shop)shut([d],1);else{if(BKQ.off()[d]||dayState(d).k==='closed')shut([d],0);const on=mode==='open';if(on===wk)delete p[d];else p[d]=on?1:0;BKQ.saveSched({pick:p})}}
     if(mode==='open'){const all={...BKQ.stock()},o={...(all[d]||{})};Object.entries(stock).forEach(([id,v])=>{const m=BKQ.item(id);if(v===(m.max||null))delete o[id];else o[id]=v==null?-1:v});if(Object.keys(o).length)all[d]=o;else delete all[d];BKQ.saveSched({stock:all})}
     if(nt)S.note[d]=nt;else delete S.note[d];save()}}},
  lead(){const a=BKQ.lead(),v=DR.v,e=earliest(v),own=preL().filter(m=>m.own!=null).map(iname);return{title:'Save this change?',err:v>BKQ.far()?`People can only order up to ${farT(BKQ.far())} ahead, so this has to be shorter.`:'',avail:1,rows:a===v?[]:[['How early people order',before(a),before(v)]],fx:[['Your customers',`${v?`They have to order at least ${pl(v,'day')} before pickup.`:'They can order and pick up on the same day.'}${e?` Someone ordering today could pick up from ${BKQ.fmt(e,1)}.`:''}`],['Which items',own.length?`Everything, except items with their own rule: ${own.length>3?own.slice(0,2).join(', ')+` and ${own.length-2} more`:own.join(', ')}.`:'Everything on your pre-order menu.'],['When','As soon as you save.']],warn:v<a&&v<2?['That leaves you very little time to bake.']:[],done:'Saved. Your order page is updated.',run(){BKQ.saveSched({lead:v})}}},
  far(){const a=BKQ.far(),v=DR.v;return{title:'Save this change?',err:v<BKQ.lead()?`People have to order ${before(BKQ.lead())}, so this has to be longer.`:'',avail:1,rows:a===v?[]:[['How far ahead people can order',`Up to ${farT(a)}`,`Up to ${farT(v)}`]],fx:[['Your customers',`They can choose any open day up to ${BKQ.fmt(last(v),1)}. Days after that say they’re not open yet.`],['Later on','That date moves forward by itself every day. You don’t have to update it.'],['When','As soon as you save.']],warn:[],done:'Saved. Your order page is updated.',run(){BKQ.saveSched({far:v})}}},
  week(){const a=BKQ.week(),v=DR.v,same=a.length===v.length&&a.every(x=>v.includes(x)); return{avail:1,title:'Save this change?',rows:same?[]:[['Pickup days',dayList(a),dayList(v)]],fx:[['Your customers',v.length?`They can only choose ${dayList(v)} for pickup.`:'They can’t choose any pickup day.'],['Which days','Every week from now on. Days you changed by hand on the calendar stay how you set them.'],['Your shop','Your opening hours on the website stay the same.'],['When','As soon as you save.']],warn:v.length?[]:['With no pickup days, nobody can pre-order at all.'],done:'Saved. Your pickup days are updated.',run(){BKQ.saveSched({week:v})}}},
- away(){const{a,b,back}=DR,e=b||a,L=[],rows=[];if(a&&e>=a)for(let d=a;d<=e&&L.length<200;d=add(d,1))if(d>=TODAY&&!BKQ.off()[d]&&(BKQ.canPick(d)||BKQ.HRS(D(d).getDay())))L.push(d);
+ away(){const{a,b,back}=DR,e=b||a,L=[],rows=[];if(a&&e>=a)for(let d=a;d<=e&&L.length<200;d=add(d,1))if(d>=TODAY&&!BKQ.off()[d]&&(BKQ.canPick(d)||BKQ.HRS(d)))L.push(d);
   if(L.length)rows.push([L.length===1?BKQ.fmt(L[0],1):`${md(L[0])} to ${md(L[L.length-1])}`,'Open',L.length===1?'Closed':`Closed, ${L.length} days`]);back.forEach(d=>rows.push([BKQ.fmt(d,1),'Closed','Open again']));
   return{title:'Save these days?',avail:1,err:!a&&!b&&!back.length?'':!a&&b?'Choose the first day off.':a&&e<a?'The last day is before the first day.':a&&!L.length?'You’re already closed on those days.':'',rows,fx:[['Your customers',[L.length?'Your website will say you’re closed on those days, and nobody can order for them.':'',back.length?`People can order again for ${back.map(md).join(', ')}.`:''].filter(Boolean).join('<br>')],['Which days',L.length?L.length>6?`${pl(L.length,'open day')}, from ${wds(L[0])} to ${wds(L[L.length-1])}. Everything after that goes back to normal by itself.`:`${L.map(wds).join(', ')}. Everything else stays the same.`:'Only those days.'],['When','As soon as you save.']],warn:[],done:'Saved. Your days off are updated.',run(){shut(back,0);if(L.length)shut(L,1)}}},
  stock(){const m=BKQ.item(DR.id),A=m.id==='_all',a=m.max||null,v=DR.max,rows=[],nt=o=>o==null?`${before(BKQ.lead())}, like most items`:before(o),by=Object.entries(BKQ.stock()).filter(([d,o])=>d>=TODAY&&o&&m.id in o).map(x=>x[0]).sort();if(a!==v)rows.push([A?'Orders in a day':'Default quantity per day',amt(a),amt(v)]);if(!A&&m.own!==DR.own)rows.push(['How early to order it',nt(m.own),nt(DR.own)]);
@@ -659,7 +697,7 @@ const rcal=(h,first,last)=>{const mo=rcM(h),f=mo+'-01',n=new Date(+mo.slice(0,4)
 const ck=(id,on,t,h,k='')=>`<div class="ckw"><button type="button" role="checkbox" class="ck" id="${id}" aria-checked="${!!on}"><i aria-hidden="true">&#10003;</i><span><b>${t}</b><small>${h}</small></span></button>${k?tip(k):''}</div>`;
 
 const FORM={
- day(){const{d,mode,stock}=DR,shop=!!BKQ.HRS(D(d).getDay()),L=preL().filter(m=>fits(m,d)),all=had('_all',d),O=[['open','&#10003;',MODE.open,`People can pick up ${BKQ.PHRS(d).map(BKQ.t12).join(' to ')}`],...(shop?[['walk','&ndash;',MODE.walk,'You’re open, but nobody can pre-order']]:[]),['shut','&times;','Closed',shop?'Your website says closed':'You’re not usually open this day']];
+ day(){const{d,mode,stock}=DR,shop=!!BKQ.HRS(d),L=preL().filter(m=>fits(m,d)),all=had('_all',d),O=[['open','&#10003;',MODE.open,`People can pick up ${BKQ.PHRS(d).map(BKQ.t12).join(' to ')}`],...(shop?[['walk','&ndash;',MODE.walk,'You’re open, but nobody can pre-order']]:[]),['shut','&times;','Closed',shop?'Your website says closed':'You’re not usually open this day']];
   /* one line for each thing on the pre-order menu: ordered, left, and how many she can make that day */
   const line=m=>{const id=m.id,A=id==='_all',b=had(id,d),was=BKQ.stockOf(m,d),v=id in stock?stock[id]:was,out=v!=null&&v<=b,less=v!=null&&v<b,ch=v!==was,N=A?'All orders together':esc(iname(m));
     return`<div class="dr${A?' all':''}" data-stk="${id}"><b>${N}</b><span class="dn"><i>Ordered</i>${b}</span><span class="dl${out?' z':''}"><i>Left</i>${out?`<em>${A?'Full':'Sold out'}</em>`:v==null?'No limit':v-b}</span>${qty('d',id,v,'Any',N)}${A?'<span class="dx"></span>':`<button type="button" class="medb dx" data-dso="${id}" aria-pressed="${v===b}">${v===b?'Open again':'Mark sold out'}</button>`}${ch&&b?`<p class="dw">${b} already ordered. ${less?'You’d have fewer than people ordered.':'Changing this isn’t recommended.'}</p>`:v!==(m.max||null)&&!out?`<p class="dw def">Default is ${low(amt(m.max||null))}</p>`:''}</div>`};
@@ -741,7 +779,7 @@ const oDays=()=>{const m={};BKQ.orders().forEach(o=>{if(o.st!=='off')(m[o.day]=m
 const bake=L=>{const I=BKQ.items(),G={};L.filter(o=>o.st!=='off').forEach(o=>o.items.forEach(i=>{const m=I.find(x=>x.id===i.id),u=m&&m.u,k=u?u[0]:i.id,g=G[k]=G[k]||{k,n:u?u[1]:'',i,at:I.indexOf(m),q:0,p:{},d:{}},c=i.q*(u?u[2]:1);g.q+=c;g.d[o.day]=(g.d[o.day]||0)+c;g.at=Math.min(g.at,I.indexOf(m));g.p[i.id]=(g.p[i.id]||0)+i.q}));
   return Object.values(G).sort((a,b)=>a.at-b.at).map(g=>{const m=BKQ.item(g.i.id);return{...g,n:g.n||(m?BKQ.name(m,g.q):g.i.n)}})};
 const leftOf=(id,d,not)=>{const m=BKQ.item(id);if(!m)return null;const v=BKQ.stockOf(m,d);if(v==null)return null;const b=not?BKQ.orders().filter(o=>o.id!==not&&o.day===d&&o.st!=='off').reduce((n,o)=>n+(id==='_all'?1:o.items.reduce((k,i)=>k+(i.id===id?i.q:0),0)),0):had(id,d);return v-b};
-const smsRem=o=>{const h=BKQ.PHRS(o.day).map(BKQ.t12),at='7703 St. Andrews Rd, Suite D, Irmo';return`sms:${String(o.phone||'').replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(`Hi ${one1(o)}! This is ButterKreme Queen. `+(o.day===TODAY?`Your order is ready. Come by any time before ${h[1]} today. We’re at ${at}.`:o.day>TODAY?`A reminder that your order is for ${BKQ.fmt(o.day,1)}. Come by any time from ${h.join(' to ')}. We’re at ${at}.`:`We missed you on ${BKQ.fmt(o.day,1)}. When can you come by for your order?`))}`};
+const smsRem=o=>{const h=BKQ.PHRS(o.day).map(BKQ.t12),at=`${BKQC.get('addr.1')}, ${BKQC.get('addr.2').split(',')[0]}`;return`sms:${String(o.phone||'').replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(`Hi ${one1(o)}! This is ButterKreme Queen. `+(o.day===TODAY?`Your order is ready. Come by any time before ${h[1]} today. We’re at ${at}.`:o.day>TODAY?`A reminder that your order is for ${BKQ.fmt(o.day,1)}. Come by any time from ${h.join(' to ')}. We’re at ${at}.`:`We missed you on ${BKQ.fmt(o.day,1)}. When can you come by for your order?`))}`};
 const isNew=o=>o.st==='new'&&o.by!=='you'&&!o.demo&&(o.at||0)>newCut,nNew=()=>BKQ.orders().filter(o=>o.st==='new'&&o.by!=='you'&&!o.demo&&(o.at||0)>(S.seen||0)).length;
 const tagsOf=o=>[isNew(o)?'<em class="od-t new">New</em>':'',o.st==='off'?'<em class="od-t off">Canceled</em>':'',o.owe&&o.st!=='off'?`<em class="od-t owe">Owes ${money(oSum(o))}</em>`:''].join('');
 
@@ -848,34 +886,229 @@ const oPopTap=(t,x,id)=>{
   if(x.rd){DR.day=x.rd;DR.pick=0;redraw('#ochg');return 1}
   return 0};
 
-/* ---------- Website: what customers see today ---------- */
+/* ---------- Website: change anything on the page. The pre-order menu is the only part that lives elsewhere ----------
+   WD is her draft: only what is different from how the site started (the same shape as what BKQC saves). The preview shows the draft.
+   Nothing reaches customers until she has read the summary and saved. The last versions are kept, so she can always go back. */
 const SAYS=['Fresh cake slices just went in','Running low, come soon','Focaccia Friday','Closing early today'];
 const DEV={pc:[1280,800],tab:[820,1180],ph:[390,844]};let WM=null;
-const pvDev=()=>{try{return localStorage.getItem('bkq-pvdev')||'pc'}catch(e){return'pc'}};
-const sScale=()=>document.querySelectorAll('#v-site .vp').forEach(v=>{const f=v.querySelector('iframe'),[W,H]=DEV[$('pvdev').dataset.dev];f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${v.clientWidth/W})`});
-const setDev=k=>{try{localStorage.setItem('bkq-pvdev',k)}catch(e){}$('pvdev').dataset.dev=k;document.querySelectorAll('#v-site button[data-dev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.dev===k));const t0=performance.now(),loop=()=>{sScale();if(performance.now()-t0<700)requestAnimationFrame(loop)};loop()};
+const WDK='bkq-site-draft-v1',WHK='bkq-site-hist-v1',C=BKQC,jr=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}},jw=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){return 0}};
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),cp=x=>JSON.parse(JSON.stringify(x));
+let WD=jr(WDK,null)||C.saved(),W={sec:'',item:'',add:0,mo:''};
+const wv=k=>k in WD?WD[k]:C.DEF[k],sv=k=>{const s=C.saved();return k in s?s[k]:C.DEF[k]};
 /* what could sell out on the day the bakery is getting ready for */
 const outList=T=>BKQ.items().filter(m=>!m.pre&&!BKQ.CAT(m)&&!m.h&&m.id!=='holiday'&&BKQ.live(m)&&BKQ.inSeason(m,T.date)&&BKQ.inMonth(m,T.date)&&!(m.c==='Fridays'&&D(T.date).getDay()!==5)&&!(m.c==='Saturdays'&&D(T.date).getDay()!==6)&&!(m.id==='doughnuts'&&!T.doughnut));
 const sBadge=()=>{const n=Object.keys(BKQ.today().sold).length,b=$('soldNb');b.hidden=!n;b.textContent=n+' out';const a=byO(conf()).length,c=$('attNb');const w=cur==='orders'?0:nNew();c.hidden=!a&&!w;c.textContent=a||w+' new'};
-const renderSite=()=>{const v=$('v-site'),T=BKQ.today(),td=T.date===TODAY,w=td?'today':wd(T.date),L=outList(T),n=L.filter(m=>T.sold[m.id]).length;
-  if(!v.dataset.built){v.dataset.built=1;v.innerHTML=`<div class="vhead"><div><p class="sk2" id="sdate"></p>${ht('<h1>Website</h1>','site')}<p class="sub">What customers see on your website today. Change it here and the site updates when you save.</p></div><div class="ctl"><a class="btn" href="/" target="_blank" rel="noopener">Open your website &#8599;</a></div></div>
-    <div class="snum" id="snum"></div><div class="sgrid"><div id="sed"></div>
-      <div class="pvs"><div class="pvh"><span>Preview <i>Live</i>${tip('prev')}</span><div class="pvt" role="radiogroup" aria-label="Preview size">${[['pc','Computer'],['tab','Tablet'],['ph','Phone']].map(([k,t])=>`<button type="button" role="radio" data-dev="${k}" aria-checked="${pvDev()===k}">${t}</button>`).join('')}</div></div>
-        <div class="pvstage"><div class="pvdev" id="pvdev" data-dev="${pvDev()}"><div class="pvchrome"><i></i><i></i><i></i><span>Your website</span><a href="/" target="_blank" rel="noopener" aria-label="Open the website in a new tab">&#8599;</a></div><div class="vp"><iframe id="pvf" title="Your website preview" src="/" tabindex="-1"></iframe></div></div></div>
-        <p class="pvnote">Change something and watch it here. For now the changes stay in this browser.</p></div></div>`;addEventListener('resize',sScale);setTimeout(sScale,30)}
-  $('sdate').textContent=(td?'Today, ':'Getting ready for ')+BKQ.fmt(T.date,1);
-  $('snum').innerHTML=`<div><b>${n}</b><span>sold out ${td?'today':'for '+w}</span></div><div><b>${L.length-n}</b><span>available ${td?'today':'for '+w}</span></div><div><b class="t">${esc(T.closed?'Closed '+(td?'today':w):T.special||(T.doughnut?'Doughnut day':'Your usual hours'))}</b><span>what customers are told</span></div>`;
-  const keep=document.activeElement&&document.activeElement.id==='ssay',msg=WM??T.special,cb=openO(o=>o.day===T.date);
-  $('sed').innerHTML=`<div class="scard">${ht(`<h2>${td?'Today':wd(T.date)}</h2>`,'today')}<p>Snowed in or sold clean out? Tell customers before they drive over.</p>
-      <div class="srw"><div><b>${T.closed?'Closed '+w:'Open as usual'}</b><small>${T.closed&&cb?inSq(cb):hrsOf(T.date).join(' to ')}</small></div><button type="button" class="tg2 ${T.closed?'closed':''}" id="sclosed">${T.closed?'Closed':'Open'}</button></div>
-      <div class="srw"><div><b>Doughnut day</b><small>Puts doughnuts on the menu ${td?'today':'for '+w}</small></div><button type="button" class="tg2 ${T.doughnut?'':'out'}" id="sdough">${T.doughnut?'On':'Off'}</button></div></div>
-    <div class="scard">${ht('<h2>What customers are told</h2>','told')}<p>One short line on the front of your website, until the end of the day.</p>
-      <div class="say"><input id="ssay" maxlength="90" placeholder="Red velvet slices just went in" aria-label="Message for customers" value="${esc(msg)}"><button type="button" class="btn" id="ssave">Save changes</button></div>
-      <div class="chips">${SAYS.map(x=>`<button type="button" data-say="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" data-say="">No message</button></div></div>
-    <div class="scard">${ht(`<h2>Sold out ${td?'today':'for '+w}</h2>`,'out')}<p>For what you sell at the counter. Tap when something runs out. It comes back by itself the next day.</p>
-      ${L.map(m=>`<div class="srw" data-si="${m.id}"><div><b>${esc(iname(m))}</b><small>${m.c}</small></div><button type="button" class="tg2 ${T.sold[m.id]?'out':''}" data-sold="${m.id}">${T.sold[m.id]?'Sold out':'Available'}</button></div>`).join('')}
-      <button type="button" class="btn soft newday" data-go="menu">Change your pre-order menu</button></div>`;
-  if(keep){const i=$('ssay');i.focus();i.setSelectionRange(i.value.length,i.value.length)}sScale()};
+
+/* the parts, in the order they come on the page. g 0 = the things she changes most */
+const SVG=p=>`<i class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`,wi=(r,c='')=>`<img class="wth ${c}" src="${C.now(r)}"${C.now(r)?'':` data-late="${esc(r)}"`} alt="" loading="lazy">`;
+const on=L=>L.filter(x=>!x.off),firstOf=L=>on(L)[0]||L[0];
+const mPic=p=>p.pic?wi(p.pic):C.MART[p.id]?wi(`assets/img/${C.MART[p.id]}.webp`,'cut'):`<i class="wic" aria-hidden="true">${esc((p.name||'?')[0])}</i>`,mSub=x=>[x.price?typeof x.price==='number'?money(x.price):x.price:'',x.desc].filter(Boolean).join('. ');
+const bPic=p=>p.pic?wi(p.pic):C.ART[p.id]?wi(C.ART[p.id].src,'cut'):`<i class="wic" aria-hidden="true">${esc((p.name||'?')[0])}</i>`;
+const WS=[
+ {id:'today',g:0,t:'Today',keys:[],s:()=>{const T=BKQ.today();return T.closed?'Closed':T.special||'Open or closed, a message, sold out'},p:()=>`<i class="wic wdt0" aria-hidden="true">${D(BKQ.today().date).getDate()}</i>`},
+ {id:'hours',g:0,t:'Opening hours',keys:['hours','dates'],s:()=>C.range(C.WK.filter(d=>wv('hours')[d])),p:()=>SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')},
+ {id:'hero',g:1,t:'Top of the page',keys:['hero.text','hero.btn','hero.pics','say.5','say.6','say.dough'],s:()=>'First words, the cakes, the button',p:()=>wi(wv('hero.pics').redvelvet||'assets/img/mini-redvelvet.webp','cut')},
+ {id:'vids',g:1,t:'Videos',hide:1,list:'vid.list',keys:['vid.title','vid.list'],s:()=>pl(on(wv('vid.list')).length,'video'),p:()=>wv('vid.list').length?wi(firstOf(wv('vid.list')).p):SVG('<path d="M8 5.5v13l11-6.5z"/>')},
+ {id:'rev',g:1,t:'Reviews',hide:1,list:'rev.list',keys:['rev.title','rev.rate','rev.count','rev.list'],s:()=>`${pl(on(wv('rev.list')).length,'review')}, ${(+wv('rev.rate')).toFixed(1)} stars`,p:()=>'<i class="wic star" aria-hidden="true">&#9733;</i>'},
+ {id:'bakes',g:1,t:'What we bake',hide:1,list:'bake.list',keys:['bake.title','bake.text','bake.list'],s:()=>on(wv('bake.list')).map(x=>x.name).join(', '),p:()=>bPic(firstOf(wv('bake.list')))},
+ {id:'pre',g:1,t:'Pre-order sign',hide:1,keys:['pre.title','pre.text','pre.btn'],s:()=>wv('pre.title'),p:()=>wi('assets/img/box.webp','cut')},
+ {id:'menu',g:1,t:'Menu',hide:1,list:'menu.list',keys:['menu.title','menu.text','menu.note','menu.list'],s:()=>`${pl(on(wv('menu.list')).length,'item')} at the counter: names, prices, photos`,p:()=>mPic(firstOf(wv('menu.list')))},
+ {id:'mini',g:1,t:'Celebration cakes',hide:1,keys:['cake.title','cake.text','cake.btn','cake.pic'],s:()=>'The big picture and its words',p:()=>wi(wv('cake.pic')||'assets/img/cakes-photo-720.webp')},
+ {id:'catering',g:1,t:'Catering',hide:1,list:'cater.list',keys:['cater.title','cater.text','cater.fine','cater.list'],s:()=>`${pl(on(wv('cater.list')).filter(x=>!x.add).length,'platter')} and add-ons: names, prices, photos`,p:()=>wi('assets/img/plat-chewie.webp','cut')},
+ {id:'visit',g:1,t:'Visit and contact',keys:['visit.title','visit.fine','addr.1','addr.2','phone','email','ig','fb','tt'],s:()=>wv('phone')+', '+wv('addr.1'),p:()=>SVG('<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.400 12 21 12 21z"/><circle cx="12" cy="10" r="2.400"/>')}];
+const wSec=id=>WS.find(s=>s.id===id),wChg=s=>s.keys.some(k=>!eq(wv(k),sv(k)))||s.hide&&!!wv('hide')[s.id]!==!!sv('hide')[s.id]||s.id==='rev'&&!!wv('hide').rate!==!!sv('hide').rate;
+
+/* ---------- the draft ---------- */
+let wpT;const wPush=()=>{clearTimeout(wpT);wpT=setTimeout(()=>{const f=$('pvf');f&&f.contentWindow&&f.contentWindow.postMessage({bkq:'draft',d:WD},location.origin)},90)};
+const wGo=(o={})=>{const f=$('pvf');f&&f.contentWindow&&f.contentWindow.postMessage({bkq:'go',sec:W.sec==='today'&&!BKQ.today().special?'hero':W.sec,item:W.item,...o},location.origin)};
+const wSet=(k,v)=>{const n={...WD};if(eq(v,C.DEF[k]))delete n[k];else n[k]=v;WD=n;eq(WD,C.saved())?localStorage.removeItem(WDK):jw(WDK,WD);wPush();wBar()};
+const wItem=()=>{const s=wSec(W.sec);return s&&s.list&&W.item?wv(s.list).find(x=>x.id===W.item):null};
+const wItemSet=(k,v,id=W.item)=>{const l=wSec(W.sec).list;wSet(l,wv(l).map(x=>{if(x.id!==id)return x;const y={...x};if(v===''&&!(k in(C.DEF[l].find(z=>z.id===id)||{[k]:1}))||v===undefined)delete y[k];else y[k]=v;return y}))};
+
+/* ---------- fields ---------- */
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const wf=(k,l,max,o={})=>{const it=o.item,v=it?String(it[k]??''):String(wv(k)??''),at=it?`data-wi="${k}"`:`data-wk="${k}"`,id='w-'+k.replace('.','-');
+  return`<div class="wf"><label for="${id}">${l}</label>${o.rows?`<textarea id="${id}" ${at} rows="${o.rows}" maxlength="${max}" placeholder="${esc(o.ph||'')}">${esc(v)}</textarea>`:`<input id="${id}" ${at} ${o.type?`inputmode="${o.type}"`:''} maxlength="${max}" value="${esc(v)}" placeholder="${esc(o.ph||'')}" autocomplete="off">`}<p class="wh"><span>${o.h||''}</span>${o.type?'':`<em data-left="${id}">${max-v.length<=Math.min(20,max*.2)?`${max-v.length} left`:''}</em>`}</p><p class="err" id="e-${id}" hidden></p></div>`};
+const wsw=(id,onn,t,h)=>`<div class="wsw"><div><b>${t}</b><small>${h}</small></div><button type="button" class="tg" role="switch" id="${id}" aria-checked="${!!onn}" aria-label="${t}"></button></div>`;
+const wPic=(ref,cut,act,has,l)=>`<div class="wpic">${ref?wi(ref,cut?'cut':''):SVG('<path d="M4 7.5h3.200L9 5h6l1.800 2.500H20V19H4z"/><circle cx="12" cy="13" r="3.500"/>')}<div><b>${l}</b><span><button type="button" class="medb" ${act}>${ref?'Change':'Add a'} picture</button>${has?`<button type="button" class="lk" ${act} data-back0="1">Put the first one back</button>`:/witp/.test(act)&&ref&&ref.startsWith('m:')?'<button type="button" class="lk" id="wnop">No photo</button>':''}</span></div></div>`;
+/* a list she can put in any order: drag the dots, or use the arrows */
+const wList=(L,pic,name,sub)=>`<ul class="wls" data-l="1">${L.map((x,i)=>`<li class="wl${x.off?' off':''}" data-id="${esc(x.id)}"><button type="button" class="wh2" data-drag="1" aria-label="Drag to move ${esc(name(x))}"><i></i></button><button type="button" class="wo" data-wit="${esc(x.id)}">${pic(x)}<span><b>${esc(name(x))}</b><small>${x.off?'Hidden from your website':esc(sub(x))}</small></span></button><span class="wud"><button type="button" data-wmv="-1:${esc(x.id)}" aria-label="Move ${esc(name(x))} up"${i?'':' disabled'}>&#8593;</button><button type="button" data-wmv="1:${esc(x.id)}" aria-label="Move ${esc(name(x))} down"${i<L.length-1?'':' disabled'}>&#8595;</button></span></li>`).join('')}</ul>`;
+const starsOf=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+const T12=[...Array(37)].map((_,i)=>5+i/2),tsel=(a,v,l)=>`<select ${a} aria-label="${l}">${T12.map(n=>`<option value="${n}"${n===v?' selected':''}>${BKQ.t12(n)}</option>`).join('')}</select>`;
+const wCal=()=>{const mo=W.mo||TODAY.slice(0,7),f=mo+'-01',n=new Date(+mo.slice(0,4),+mo.slice(5),0).getDate(),dt=wv('dates');W.mo=mo;
+  return`<div class="wx"><div class="rc"><div class="rch"><button type="button" data-wmo="-1" aria-label="Earlier month"${mo<=TODAY.slice(0,7)?' disabled':''}>&#8249;</button><b>${D(f).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" data-wmo="1" aria-label="Later month"${mo>=mAdd(TODAY,14)?' disabled':''}>&#8250;</button></div><div class="rcg">${['S','M','T','W','T','F','S'].map(k=>`<i aria-hidden="true">${k}</i>`).join('')}${'<span></span>'.repeat(D(f).getDay())}${[...Array(n)].map((_,i)=>{const d=add(f,i);return`<button type="button" data-wdt="${d}" class="${dt[d]?'on rs re':'can'}"${d<TODAY||dt[d]?' disabled':''} aria-label="${BKQ.fmt(d,1)}">${i+1}</button>`}).join('')}</div></div><p>Tap the day that has different hours.</p></div>`};
+
+/* ---------- each part ---------- */
+const PAN={
+ today(){const T=BKQ.today(),td=T.date===TODAY,w=td?'today':wd(T.date),L=outList(T),msg=WM??T.special,cb=openO(o=>o.day===T.date);
+  return`<p class="wnow">${td?'For today, ':'For your next open day, '}<b>${BKQ.fmt(T.date,1)}</b>. These save right away, and go back to normal by themselves the next day.</p>
+   <div class="wc"><h3>Are you open?${tip('today')}</h3><div class="srw"><div><b>${T.closed?'Closed '+w:'Open as usual'}</b><small>${T.closed&&cb?inSq(cb):hrsOf(T.date).join(' to ')}</small></div><button type="button" class="tg2 ${T.closed?'closed':''}" id="sclosed">${T.closed?'Closed':'Open'}</button></div>
+    <div class="srw"><div><b>Doughnut day</b><small>Puts doughnuts on the menu ${td?'today':'for '+w}</small></div><button type="button" class="tg2 ${T.doughnut?'':'out'}" id="sdough">${T.doughnut?'On':'Off'}</button></div></div>
+   <div class="wc"><h3>A message for customers${tip('told')}</h3><div class="say"><input id="ssay" maxlength="90" placeholder="Red velvet slices just went in" aria-label="Message for customers" value="${esc(msg)}"><button type="button" class="btn" id="ssave">Save</button></div>
+    <div class="chips">${SAYS.map(x=>`<button type="button" data-say="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" data-say="">No message</button></div></div>
+   <div class="wc"><h3>Sold out at the counter${tip('out')}</h3>${L.map(m=>`<div class="srw" data-si="${m.id}"><div><b>${esc(iname(m))}</b></div><button type="button" class="tg2 ${T.sold[m.id]?'out':''}" data-sold="${m.id}">${T.sold[m.id]?'Sold out':'Available'}</button></div>`).join('')}</div>`},
+ hours(){const h=wv('hours'),dt=wv('dates'),K=Object.keys(dt).filter(d=>d>=TODAY).sort(),f=C.WK.find(d=>h[d]);
+  return`<div class="wc">${C.WK.map(d=>`<div class="whr${h[d]?'':' shut'}" data-hd="${d}"><b>${DN[d]}</b>${h[d]?`<span>${tsel(`data-wh="${d}:0"`,h[d][0],DN[d]+' opens')}<i>to</i>${tsel(`data-wh="${d}:1"`,h[d][1],DN[d]+' closes')}</span>`:'<em>Closed</em>'}<button type="button" class="tg" role="switch" data-wopen="${d}" aria-checked="${!!h[d]}" aria-label="Open on ${DN[d]}"></button></div>`).join('')}<p class="err" id="e-hours" hidden></p>${f!=null?`<button type="button" class="lk wcopy" data-wcopy="${f}">Use ${DN[f]}’s hours for every open day</button>`:''}</div>
+   <div class="wc"><h3>Days with different hours</h3><p class="wp0">For one day only, like closing early on Christmas Eve. Your website shows it three weeks ahead.</p>${K.map(d=>`<div class="whr" data-hx="${d}"><b>${BKQ.fmt(d)}</b><span>${tsel(`data-wx="${d}:0"`,dt[d][0],'Opens')}<i>to</i>${tsel(`data-wx="${d}:1"`,dt[d][1],'Closes')}</span><button type="button" class="x sm" data-wxd="${d}" aria-label="Remove ${BKQ.fmt(d)}">&times;</button></div>`).join('')}
+    ${W.add?wCal():`<button type="button" class="medb" data-wadd="1">Add a day</button>`}</div>
+   <div class="wn"><p><b>Closed for a day or on vacation?</b> Use Going away under Scheduling and Availability. Your pre-order pickup days are there too.</p><button type="button" class="medb" data-go="schedule">Go to Scheduling</button></div>`},
+ hero(){const P=wv('hero.pics');return`<div class="wc">${wf('hero.text','The first words people read',220,{rows:4,h:'Who you are and what you bake.'})}${wf('hero.btn','Button',24,{h:'It takes people to your order page.'})}</div>
+   <div class="wc" id="wpics"><h3>The cakes that turn</h3><p class="wp0">Take each photo from straight above. You’ll cut it into a circle next.</p>${['redvelvet','carrot','chocolate','vanilla'].map(k=>wPic(P[k]||`assets/img/mini-${k}.webp`,1,`data-wcake="${k}"`,P[k],esc((BKQ.item('cake-'+k)||{n:k}).n))).join('')}</div>
+   <div class="wc"><h3>A line that shows by itself</h3><p class="wp0">Under the button, on these days only. A message you write under Today shows instead.</p>${wf('say.5','Every Friday',90)}${wf('say.6','Every Saturday',90)}${wf('say.dough','On doughnut days',90)}</div>`},
+ vids(){const L=wv('vid.list');return`<div class="wc">${wf('vid.title','Title',28)}</div><div class="wc"><h3>Your videos<span>${pl(on(L).length,'video')}</span></h3><p class="wp0">The first one shows first. Drag to change the order, or tap one to change it.</p>${wList(L,x=>wi(x.p,'tall'),x=>x.cap||'No words yet',()=>'')}<button type="button" class="btn wadd" data-wnew="vids">Add a video</button><p class="wp0 c">Tall videos look best, like the ones you post on Instagram.</p></div>`},
+ rev(){const L=wv('rev.list');return`<div class="wc">${wf('rev.title','Title',28)}<div class="w2">${wf('rev.rate','Your Google rating',3,{type:'decimal'})}${wf('rev.count','Number of reviews',5,{type:'numeric'})}</div><p class="wp0">Copy both from your Google page, so they always match.</p>${wsw('wrate',!wv('hide').rate,'Show it at the top of the page','Under your bakery’s name')}</div>
+   <div class="wc"><h3>Your reviews<span>${pl(on(L).length,'review')}</span></h3><p class="wp0">People see the top ones first, so put your favorites there.</p>${wList(L,x=>`<i class="wic" aria-hidden="true">${esc((x.n||'?')[0].toUpperCase())}</i>`,x=>x.n||'New review',x=>`${x.s} stars. ${x.t}`)}<button type="button" class="btn wadd" data-wnew="rev">Add a review</button></div>`},
+ bakes(){const L=wv('bake.list');return`<div class="wc">${wf('bake.title','Title',20,{h:'It’s also the link at the top of your website.'})}${wf('bake.text','Words next to it',260,{rows:4})}</div><div class="wc"><h3>Your panels<span>${on(L).length} showing</span></h3><p class="wp0">Drag to change the order, or tap one to change its picture and words.</p>${wList(L,bPic,x=>x.name||'New panel',x=>x.desc)}${L.length<8?'<button type="button" class="btn wadd" data-wnew="bakes">Add a panel</button>':''}</div>`},
+ pre(){return`<div class="wc">${wf('pre.title','Title',28)}<div class="wn in"><p>“Order at least ${pl(BKQ.lead(),'day')} ahead and pick it up at the bakery, ${dayList(BKQ.week())}.” This part writes itself from your Scheduling page.</p></div>${wf('pre.text','Anything to add?',160,{rows:2,ph:'Like: Easter orders close April 1',h:'You can leave it empty.'})}${wf('pre.btn','Button',24)}</div>`},
+ mini(){const p=wv('cake.pic');return`<div class="wc" id="wpics">${wPic(p||'assets/img/cakes-photo-720.webp',0,'data-wbig="1"',p,'The big picture')}</div><div class="wc">${wf('cake.title','Title',34)}<div class="wn in"><p>The flavors and the price come from your Menu Items by themselves.</p></div>${wf('cake.text','Words after the price',120,{rows:2})}${wf('cake.btn','Button',24)}</div>`},
+ menu(){const L=wv('menu.list'),G=['Every day','Fridays','Saturdays','Now and then'];return`<div class="wn"><p><b>This is what you sell at the counter.</b> Pre-orders are separate. Those come from Menu Items by themselves.</p><button type="button" class="medb" data-go="menu">Go to Menu Items</button></div>
+   ${G.map(g=>{const l=L.filter(x=>x.cat===g);return`<div class="wc"><h3>${g}<span>${pl(on(l).length,'item')}</span></h3>${l.length?wList(l,mPic,x=>x.name||'New item',mSub):'<p class="wp0">Nothing here right now.</p>'}<button type="button" class="medb wadd2" data-wnew="menu" data-cat="${g}">Add to ${g==='Every day'?'every day':g}</button></div>`}).join('')}
+   <div class="wc">${wf('menu.title','Title',12,{h:'It’s also the link at the top of your website.'})}${wf('menu.text','Words next to it',220,{rows:4})}${wf('menu.note','Small line at the bottom',150,{rows:2,h:'If you add prices, change this line too.'})}</div>`},
+ catering(){const L=wv('cater.list');return`${[['Platters',0],['Add-ons',1]].map(([t,a])=>{const l=L.filter(x=>!!x.add===!!a);return`<div class="wc"><h3>${t}<span>${pl(on(l).length,'item')}</span></h3>${l.length?wList(l,x=>x.pic?wi(x.pic):`<i class="wic" aria-hidden="true">${esc((x.name||'?')[0])}</i>`,x=>x.name||'New item',mSub):'<p class="wp0">Nothing here right now.</p>'}<button type="button" class="medb wadd2" data-wnew="catering" data-cat="${a}">Add ${a?'an add-on':'a platter'}</button></div>`}).join('')}
+   <div class="wc">${wf('cater.title','Title',20,{h:'It’s also the link at the top of your website.'})}${wf('cater.text','Words under it',160,{rows:2})}${wf('cater.fine','How to order',260,{rows:4})}</div>`},
+ visit(){return`<div class="wc"><h3>How to reach you</h3><p class="wp0">Changes here update every page, the map and the call buttons.</p>${wf('phone','Phone',20,{type:'tel'})}${wf('email','Email',60,{type:'email'})}${wf('addr.1','Street address',60)}${wf('addr.2','City, state and ZIP',40)}</div>
+   <div class="wc"><h3>Your links</h3><p class="wp0">Paste the link, or just type your @name. Empty ones don’t show.</p>${wf('ig','Instagram',120,{type:'url',ph:'@yourname'})}${wf('fb','Facebook',120,{type:'url',ph:'facebook.com/yourpage'})}${wf('tt','TikTok',120,{type:'url',ph:'@yourname'})}</div>
+   <div class="wc">${wf('visit.title','Title',20)}${wf('visit.fine','Good to know',240,{rows:4,h:'Shows under your opening hours.'})}</div>`}};
+/* one video, one review, one panel or one thing on the menu */
+const wPrice=(x,h)=>`<div class="wf"><label for="w-price">Price</label><span class="dol"><input id="w-price" data-wi="price" inputmode="decimal" maxlength="8" value="${typeof x.price==='number'?x.price?x.price.toFixed(2).replace(/\.00$/,''):'':esc(x.price)}" placeholder="0" autocomplete="off"></span><p class="wh"><span>${h}</span></p><p class="err" id="e-w-price" hidden></p></div>`;
+const PIT={
+ menu(x){return`<div class="wc" id="wpics">${wPic(x.pic||(C.MART[x.id]?`assets/img/${C.MART[x.id]}.webp`:''),!x.pic,'data-witp="1"',x.pic&&C.MART[x.id],x.pic||C.MART[x.id]?'Photo':'No photo yet')}</div><div class="wc">${wf('name','Name',44,{item:x,ph:'Lemon bars'})}${wPrice(x,'Leave it empty to show no price.')}${wf('desc','Description',160,{item:x,rows:3,ph:'One line about it'})}${wf('fl','Flavors right now',110,{item:x,ph:'Red velvet, lemon, chocolate',h:'Change it whenever they change. You can leave it empty.'})}<div class="wf"><label for="wcat">When do you sell it?</label><select id="wcat">${['Every day','Fridays','Saturdays','Now and then'].map(g=>`<option${x.cat===g?' selected':''}>${g}</option>`).join('')}</select></div></div>`},
+ catering(x){return`<div class="wc" id="wpics">${wPic(x.pic,0,'data-witp="1"',0,x.pic?'Photo':'No photo yet')}</div><div class="wc">${wf('name','Name',44,{item:x,ph:'Brownie platter'})}${wPrice(x,'What the whole thing costs.')}${wf('desc','What’s in it',140,{item:x,rows:3,ph:'24 brownies. Fudgy or walnut.',h:'Start with how many, like “24 brownies.” It stands out on your website.'})}<div class="wf"><label for="wadd">What is it?</label><select id="wadd"><option value="">A platter</option><option value="1"${x.add?' selected':''}>An add-on</option></select></div></div>`},
+ vids(x){const c=C.now(x.v);return`<div class="wvid"><video id="wvid" ${c?`src="${c}"`:`data-latev="${esc(x.v)}"`} poster="${C.now(x.p)}" muted loop playsinline preload="metadata" aria-label="Your video"></video><div><button type="button" class="medb" data-wvid="1">Change the video</button><div class="wcv"><b>Cover picture</b><p class="wp0">What people see before it plays. Slide to the moment you like.</p><input type="range" id="wcov" min="0" max="100" value="0" aria-label="Pick the cover picture"><button type="button" class="medb" id="wcovok" hidden>Use this as the cover</button></div></div></div><div class="wc">${wf('cap','Words under the video',44,{item:x,ph:'Cinnamon rolls'})}</div>`},
+ rev(x){return`<div class="wn"><p><b>Only real reviews.</b> Copy it from Google word for word, even the typos.</p></div><div class="wc">${wf('n','Name',30,{item:x,ph:'Megan S.'})}<div class="wf"><label>Stars</label><div class="wst" role="radiogroup" aria-label="Stars">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" data-wstar="${n}" aria-checked="${x.s===n}" aria-label="${pl(n,'star')}" class="${n<=x.s?'on':''}">&#9733;</button>`).join('')}</div></div>${wf('t','What they wrote',1500,{item:x,rows:7,ph:'Paste the review here'})}${wf('tag','What it’s about',24,{item:x,ph:'Cinnamon rolls',h:'A small label on the card. You can leave it empty.'})}</div>`},
+ bakes(x){return`<div class="wc" id="wpics">${wPic(x.pic||(C.ART[x.id]||{}).src||'',!x.pic,'data-wpan="1"',x.pic&&C.ART[x.id],x.pic||C.ART[x.id]?'Picture':'No picture yet')}</div><div class="wc">${wf('name','Name',24,{item:x,ph:'Cookies'})}${wf('desc','About it',190,{item:x,rows:4})}${wf('line','Small line at the bottom',64,{item:x,h:'You can leave it empty.'})}<div class="wf"><label for="wday">When do you have it?</label><select id="wday"><option value="">Every day we’re open</option>${C.WK.map(d=>`<option value="${d}"${x.day===d?' selected':''}>${DN[d]}s only</option>`).join('')}</select></div></div>`}};
+const ONE={vids:'video',rev:'review',bakes:'panel',menu:'item',catering:'item'},ANAME={menu:x=>x.name||'New item',catering:x=>x.name||'New item',vids:x=>x.cap||'New video',rev:x=>x.n||'New review',bakes:x=>x.name||'New panel'};
+const wHist=()=>{const H=jr(WHK,[]),f=n=>new Date(n).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});return`<div class="wtop"><button type="button" class="wback" data-ws="">All parts</button><h2>Earlier versions</h2></div><p class="wnow">Every time you save, the version before it is kept here. Bringing one back only loads it, so you can look first. Then save.</p><div class="wc">${H.map((h,i)=>`<div class="srw"><div><b>Before ${f(h.at)}</b><small>${esc(h.t)}</small></div><button type="button" class="medb" data-wver="${i}">Bring it back</button></div>`).join('')}<div class="srw"><div><b>How it started</b><small>Your website the way Studio 1801 built it</small></div><button type="button" class="medb" data-wver="-1">Bring it back</button></div></div>`};
+const wPanel=()=>{
+  if(W.sec==='hist')return wHist();
+  if(!W.sec){const row=s=>{const ch=wChg(s),hid=s.hide&&wv('hide')[s.id];return`<button type="button" class="wrow${hid?' off':''}" data-ws="${s.id}">${s.p()}<span><b>${s.t}</b><small>${hid?'Hidden from your website':esc(s.s())}</small></span>${ch?'<em>Changed</em>':''}<i class="wgo" aria-hidden="true">&#8250;</i></button>`};
+    return`<div class="wgrp"><h2>Change these most</h2>${WS.filter(s=>!s.g).map(row).join('')}</div><div class="wgrp"><h2>Your website, top to bottom</h2>${WS.filter(s=>s.g).map(row).join('')}</div>`}
+  const s=wSec(W.sec),x=wItem();
+  if(x)return`<div class="wtop"><button type="button" class="wback" data-ws="${s.id}">${s.t}</button><h2>${esc(ANAME[s.id](x))}</h2></div>${wsw('wshow',!x.off,`Show this ${ONE[s.id]}`,x.off?'Customers don’t see it right now':'Customers see it on your website')}${PIT[s.id](x)}<p class="wdel"><button type="button" class="lk red" data-wdel="1">Remove this ${ONE[s.id]}</button></p>`;
+  const cus=s.keys.some(k=>k in WD);
+  return`<div class="wtop"><button type="button" class="wback" data-ws="">All parts</button><h2>${s.t}</h2></div>${s.hide?wsw('wshow',!wv('hide')[s.id],'Show this part',wv('hide')[s.id]?'Customers don’t see it right now':'Customers see it on your website'):''}${PAN[s.id]()}${cus?`<p class="wdel"><button type="button" class="lk" data-wreset="1">Put this part back to how it started</button></p>`:''}`};
+const wDraw=()=>{const e=$('wed');if(!e)return;e.innerHTML=wPanel();e.querySelectorAll('textarea').forEach(grow);e.querySelectorAll('[data-late]').forEach(i=>C.url(i.dataset.late).then(u=>{if(u)i.src=u}));
+  const v=$('wvid');if(v){if(v.dataset.latev)C.url(v.dataset.latev).then(u=>{v.src=u});const p=()=>{const q=v.play();q&&q.catch(()=>{})};if(!RM())p()}wBar()};
+const FK={'rev.line':'rev.rate','rev.r':'rev.rate','rev.n':'rev.rate',call:'phone',addr:'addr.1','addr.short':'addr.1',follow:'ig'};
+/* open a part (or one video, review, panel in it), from the list or from a tap on the page */
+const wOpen=(sec,item='',key='',quiet)=>{if(sec==='preitem'){toast('Pre-orders are changed under Menu Items.');return}W={...W,sec,item,add:0};wFull(0);wDraw();const top=$('wed');if(top){const y=top.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)scrollTo({top:scrollY+y-16,behavior:'auto'})}fadeIn(top);
+  if(!quiet)wGo({key,quiet:sec==='today'?1:0});const k=FK[key]||key,f=k&&(document.querySelector(`#wed [data-wk="${k}"]`)||(/pic/.test(k)&&$('wpics')));if(f){f.scrollIntoView({block:'center'});if(f.focus&&f.matches('input,textarea')){f.focus({preventScroll:true});f.closest('.wf').classList.add('hit');setTimeout(()=>f.closest('.wf')?.classList.remove('hit'),1400)}}else document.querySelector('#wed .wback')?.focus({preventScroll:true})};
+
+/* ---------- the preview ---------- */
+const pvDev=()=>{try{return localStorage.getItem('bkq-pvdev')||(innerWidth<700?'ph':'pc')}catch(e){return'pc'}};
+const sScale=()=>{const s=$('wstage'),f=$('pvf'),b=$('pvdev');if(!s||!f||!s.clientWidth)return;const k=b.dataset.dev,[w,h]=DEV[k],pc=k==='pc',W0=s.clientWidth-(pc?0:24),H0=s.clientHeight-(pc?40:24)-(pc?0:20),z=pc?Math.min(1,W0/w):Math.min(H0/h,(W0-20)/w,1),fh=pc?H0/z:h;f.style.width=w+'px';f.style.height=fh+'px';f.style.transform=`scale(${z})`;const v=f.parentElement;v.style.width=w*z+'px';v.style.height=fh*z+'px'};
+const setDev=k=>{try{localStorage.setItem('bkq-pvdev',k)}catch(e){}$('pvdev').dataset.dev=k;document.querySelectorAll('#v-site button[data-dev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.dev===k));sScale();setTimeout(()=>wGo({quiet:1}),200)};
+const wFull=on=>{const p=$('wpv');if(!p||p.classList.contains('full')===!!on)return;p.classList.toggle('full',!!on);document.body.classList.toggle('wfull',!!on);$('wbig').textContent=on?'Close':'Bigger';sScale();on&&$('wbig').focus({preventScroll:true})};
+const renderSite=()=>{const v=$('v-site');if(!v.dataset.built){v.dataset.built=1;
+  v.innerHTML=`<div class="vhead"><div>${ht('<h1>Website</h1>','site')}<p class="sub">Tap any part of your website to change it. Customers see nothing until you save.</p></div><div class="ctl"><button type="button" class="medb" data-ws="hist">Earlier versions</button><a class="btn soft" href="/" target="_blank" rel="noopener">Open your website &#8599;</a></div></div>
+   <div class="wb"><div id="wed"></div><div class="wpv" id="wpv"><div class="pvh"><span>Tap to change${tip('prev')}</span><div class="pvt" role="radiogroup" aria-label="Preview size">${[['pc','Computer'],['tab','Tablet'],['ph','Phone']].map(([k,t])=>`<button type="button" role="radio" data-dev="${k}" aria-checked="${pvDev()===k}">${t}</button>`).join('')}</div><button type="button" class="medb" id="wbig">Bigger</button></div>
+    <div class="wstage" id="wstage"><div class="pvdev" id="pvdev" data-dev="${pvDev()}"><div class="pvchrome"><i></i><i></i><i></i><span>Your website</span></div><div class="vp"><iframe id="pvf" title="Your website. Tap a part to change it" src="/?edit"></iframe></div></div></div></div></div>
+   <div class="wbar" id="wbar"><button type="button" class="btn soft" id="wsee">See your website</button><p id="wbt" aria-live="polite"></p><button type="button" class="lk" id="wdrop">Throw away</button><button type="button" class="btn" id="wsave">Save changes</button></div>`;
+  addEventListener('resize',sScale);new ResizeObserver(sScale).observe($('wstage'))}
+  const a=document.activeElement;if(a&&a.closest&&a.closest('#wed')&&a.matches('input,textarea,select')&&W.sec!=='today')return wBar();const keep=a&&a.id==='ssay'?[a.selectionStart,a.selectionEnd]:0;wDraw();if(keep){const i=$('ssay');i&&(i.focus(),i.setSelectionRange(...keep))}sScale()};
+addEventListener('message',e=>{const f=$('pvf');if(e.origin!==location.origin||!f||e.source!==f.contentWindow||!e.data||e.data.bkq!=='edit')return;if(e.data.ready){f.contentWindow.postMessage({bkq:'draft',d:WD},location.origin);if(W.sec)setTimeout(()=>wGo({quiet:1}),150);return}
+  if(popD)return;const s=wSec(e.data.sec);wOpen(e.data.sec,s&&s.list?e.data.item:'',e.data.key,1)});
+
+/* ---------- what is different, in words ---------- */
+const KL={'hero.text':'First words','hero.btn':'Button at the top','say.5':'Friday line','say.6':'Saturday line','say.dough':'Doughnut day line','vid.title':'Title of your videos','rev.title':'Title of your reviews','rev.rate':'Google rating','rev.count':'Number of Google reviews','bake.title':'Title of What we bake','bake.text':'Words next to What we bake','pre.title':'Title of the pre-order sign','pre.text':'Extra words on the pre-order sign','pre.btn':'Pre-order button','menu.title':'Title of the menu','menu.text':'Words next to the menu','menu.note':'Small line under the menu','cake.title':'Title of the cakes','cake.text':'Words after the cake price','cake.btn':'Cakes button','cater.title':'Title of Catering','cater.text':'Words under Catering','cater.fine':'How to order catering','visit.title':'Title of Visit','visit.fine':'Good to know','addr.1':'Street address','addr.2':'City, state and ZIP',phone:'Phone',email:'Email',ig:'Instagram',fb:'Facebook',tt:'TikTok'};
+const im=r=>r?`<img class="wdf" src="${C.now(r)}" alt="Picture">`:'None',LF={menu:[['name','name'],['price','price',3],['desc','description'],['fl','flavors right now'],['cat','when'],['pic','photo',1]],catering:[['name','name'],['price','price',3],['desc','what’s in it'],['add','kind',4],['pic','photo',1]],vids:[['cap','words'],['p','cover picture',1],['v','video',2]],rev:[['n','name'],['s','stars'],['t','words'],['tag','label']],bakes:[['name','name'],['desc','words'],['line','small line'],['pic','picture',1],['day','when']]};
+const hx=h=>h?h.map(BKQ.t12).join(' to '):'Closed';
+const wRows=()=>{const R=[],P=(s,l,a,b)=>R.push([l,a,b,s]),h=wv('hide'),h0=sv('hide');
+  WS.forEach(s=>{if(s.hide&&!!h[s.id]!==!!h0[s.id])P(s.id,s.t,h0[s.id]?'Hidden':'Showing',h[s.id]?'Hidden':'Showing');
+    if(s.id==='rev'&&!!h.rate!==!!h0.rate)P('rev','Rating at the top of the page',h0.rate?'Hidden':'Showing',h.rate?'Hidden':'Showing');
+    s.keys.forEach(k=>{const a=sv(k),b=wv(k);if(eq(a,b))return;
+      if(k==='hours')C.WK.forEach(d=>eq(a[d],b[d])||P(s.id,DN[d],hx(a[d]),hx(b[d])));
+      else if(k==='dates')[...new Set([...Object.keys(a),...Object.keys(b)])].sort().forEach(d=>eq(a[d],b[d])||P(s.id,BKQ.fmt(d,1),a[d]?hx(a[d]):'Usual hours',b[d]?hx(b[d]):'Usual hours'));
+      else if(k==='hero.pics')['redvelvet','carrot','chocolate','vanilla'].forEach(c=>a[c]===b[c]||P(s.id,`${esc((BKQ.item('cake-'+c)||{n:c}).n)} cake picture`,im(a[c]||`assets/img/mini-${c}.webp`),im(b[c]||`assets/img/mini-${c}.webp`)));
+      else if(k==='cake.pic')P(s.id,'Big picture of the cakes',im(a||'assets/img/cakes-photo-720.webp'),im(b||'assets/img/cakes-photo-720.webp'));
+      else if(s.list===k){const n=x=>esc(ANAME[s.id](x)),A=Object.fromEntries(a.map(x=>[x.id,x])),B=Object.fromEntries(b.map(x=>[x.id,x])),art=x=>x.pic||(s.id==='bakes'?(C.ART[x.id]||{}).src:s.id==='menu'&&C.MART[x.id]?`assets/img/${C.MART[x.id]}.webp`:''),val=(t,v,o)=>t===3?+v?money(+v):'No price':t===4?v?'Add-on':'Platter':'';
+        b.filter(x=>!A[x.id]).forEach(x=>P(s.id,`New ${{vids:'video',rev:'review',bakes:'panel',menu:'menu item',catering:'catering item'}[s.id]}`,'Not there',n(x)+(x.price?`, ${money(x.price)}`:'')));a.filter(x=>!B[x.id]).forEach(x=>P(s.id,n(x),'Showing','Removed'));
+        b.forEach(x=>{const o=A[x.id];if(!o)return;if(!!o.off!==!!x.off)P(s.id,n(x),o.off?'Hidden':'Showing',x.off?'Hidden':'Showing');LF[s.id].forEach(([f,l,t])=>{const p=o[f]??'',q=x[f]??'';if(eq(p,q))return;if(t>2){P(s.id,`${n(o)}: ${l}`,val(t,p),val(t,q));return}P(s.id,`${n(o)}: ${l}`,t===1?im(f==='pic'?art(o):p):t===2?'The old video':f==='day'?p===''?'Every day':DN[p]+'s only':esc(String(p))||'None',t===1?im(f==='pic'?art(x):q):t===2?'Your new video':f==='day'?q===''?'Every day':DN[q]+'s only':esc(String(q))||'None')})});
+        const oa=a.filter(x=>B[x.id]).map(x=>x.id),ob=b.filter(x=>A[x.id]).map(x=>x.id);if(!eq(oa,ob)){const t=L=>L.slice(0,4).map((x,i)=>`${i+1}. ${n(x)}`).join('<br>')+(L.length>4?`<br>and ${L.length-4} more`:'');P(s.id,`Order of ${{vids:'your videos',rev:'your reviews',bakes:'What we bake',menu:'your menu',catering:'your catering'}[s.id]}`,t(a),t(b))}}
+      else P(s.id,KL[k]||k,esc(String(a))||'None',esc(String(b))||'None')})});return R};
+const wBar=()=>{const b=$('wbar');if(!b)return;const n=wRows().length;b.classList.toggle('on',!!n);document.body.classList.toggle('wdirty',!!n&&cur==='site');$('wbt').textContent=n?`${pl(n,'change')} not saved yet`:''};
+/* anything that has to be filled in or fixed before saving: [part, item, field, what to say] */
+const wBad=()=>{const e=(s,k,m,i='')=>[s,i,k,m],need=[['hero','hero.text'],['hero','hero.btn'],['vids','vid.title'],['rev','rev.title'],['bakes','bake.title'],['pre','pre.title'],['pre','pre.btn'],['mini','cake.title'],['mini','cake.btn'],['menu','menu.title'],['catering','cater.title'],['visit','visit.title'],['visit','addr.1'],['visit','addr.2']].find(([,k])=>!String(wv(k)).trim());if(need)return e(...need,'This can’t be empty.');
+  const h=wv('hours'),dt=wv('dates');if(!C.WK.some(d=>h[d]))return e('hours','hours','Keep at least one day open. If you’re going away, use Going away under Scheduling.');const b=C.WK.find(d=>h[d]&&h[d][1]<=h[d][0]);if(b!=null)return e('hours','hours',`${DN[b]} closes before it opens.`);const c=Object.keys(dt).find(d=>dt[d][1]<=dt[d][0]);if(c)return e('hours','hours',`${BKQ.fmt(c)} closes before it opens.`);
+  if(String(wv('phone')).replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').length!==10)return e('visit','phone','Use a 10-digit number, with the area code.');if(!/^\S+@\S+\.\S+$/.test(wv('email')))return e('visit','email','That doesn’t look like an email address.');
+  const r=+wv('rev.rate');if(!(r>=1&&r<=5))return e('rev','rev.rate','The rating goes from 1 to 5.');if(!(+wv('rev.count')>=0))return e('rev','rev.count','Type a number.');
+  const v=wv('rev.list').find(x=>!x.n||!x.t);if(v)return e('rev',v.n?'t':'n',v.n?'Paste what they wrote.':'Add their name.',v.id);const p=wv('bake.list').find(x=>!x.name);if(p)return e('bakes','name','Give it a name.',p.id);for(const[s,l]of[['menu','menu.list'],['catering','cater.list']]){const x=wv(l).find(y=>!y.name);if(x)return e(s,'name','Give it a name.',x.id);const z=wv(l).find(y=>typeof y.price!=='number');if(z)return e(s,'price','Type a price, like 12 or 12.50.',z.id);if(s==='catering'){const c=wv(l).find(y=>!y.price&&!y.off);if(c)return e(s,'price','Add a price first.',c.id)}}const q=['ig','fb','tt'].find(k=>wv(k)&&!/^https:\/\/[^\s/]+\.[^\s]+$/.test(wv(k)));if(q)return e('visit',q,'Paste the whole link, or type your @name.');return null};
+const wErr=([s,i,k,m])=>{wOpen(s,i);const f=document.querySelector(`#wed [data-wk="${k}"],#wed [data-wi="${k}"]`),p=k==='hours'?$('e-hours'):f&&$('e-'+f.id);if(p){p.hidden=false;p.textContent=m;p.scrollIntoView({block:'center'})}f&&f.focus({preventScroll:true});toast(m)};
+/* Instagram and TikTok also take a plain @name */
+const wLink=(k,v)=>{v=v.trim();if(!v)return'';if(/^@?[\w.]+$/.test(v)&&!/\.(com|net)$/i.test(v)){const n=v.replace(/^@/,'');return k==='ig'?`https://www.instagram.com/${n}/`:k==='tt'?`https://www.tiktok.com/@${n}`:`https://www.facebook.com/${n}`}return/^https?:\/\//i.test(v)?v.replace(/^http:/i,'https:'):'https://'+v};
+const wTidyUp=()=>{['ig','fb','tt'].forEach(k=>{const v=wLink(k,String(wv(k)));if(v!==wv(k))wSet(k,v)});const d=String(wv('phone')).replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)wSet('phone',`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`);['rev.rate','rev.count'].forEach(k=>{const n=parseFloat(wv(k));if(isFinite(n))wSet(k,k==='rev.rate'?Math.round(n*10)/10:Math.round(n))});
+  WS.forEach(s=>s.keys.forEach(k=>{const v=wv(k);if(typeof v==='string'&&v!==v.trim())wSet(k,v.trim());else if(s.list===k){const t=v.map(x=>Object.fromEntries(Object.entries(x).map(([a,b])=>[a,typeof b==='string'?b.trim():b])));eq(t,v)||wSet(k,t)}}))};
+const refsIn=o=>JSON.stringify(o).match(/m:[a-z0-9]+/g)||[];
+const wSave=async()=>{wTidyUp();const bad=wBad();if(bad){wErr(bad);return}const R=wRows();if(!R.length){toast('Nothing was changed.');return}await Promise.all([...refsIn(WD),...refsIn(C.saved())].map(C.url));
+  const was=C.saved(),next=WD,h0=sv('hours'),h1=wv('hours'),shutD=C.WK.filter(d=>h0[d]&&!h1[d]),openD=C.WK.filter(d=>!h0[d]&&h1[d]),wk0=BKQ.week(),wk1=wk0.filter(d=>!shutD.includes(d)),lost=wk0.length!==wk1.length,T=[...new Set(R.map(r=>wSec(r[3]).t))],hrs=R.some(r=>r[3]==='hours'),con=R.some(r=>r[3]==='visit');
+  const doH=()=>{C.save(next);if(lost)BKQ.saveSched({week:wk1})};
+  ask({title:'Update your website?',yes:'Yes, update my website',rows:R.map(r=>r.slice(0,3)),avail:lost,try:doH,
+   fx:[['Your customers','They see the new version as soon as you save.'],['What changes on the page',`${T.join(', ')}. Everything else stays the same.`],...(hrs?[['Your opening hours','They change everywhere: your website, the order page and what it says under Today.']]:[]),...(lost?[['Your pre-orders',`People can’t pick up on ${C.range(shutD)} anymore, because you’re closed.`]]:[]),...(openD.length?[[lost?'Your new day':'Your pre-orders',`${C.range(openD)} ${openD.length>1?'aren’t pickup days':'isn’t a pickup day'} yet. If you want ${openD.length>1?'them':'it'} to be, turn ${openD.length>1?'them':'it'} on under Scheduling and Availability.`]]:[]),...(con?[['Your contact details','They change on every page, with the map and the call and text buttons.']]:[])],
+   warn:lost&&!wk1.length?['That leaves no pickup days, so nobody can pre-order.']:[],back:'Tap Undo right after you save. Later, open Earlier versions to bring back the one before.',done:'Your website is updated.',
+   run(){const H=jr(WHK,[]);H.unshift({at:Date.now(),d:was,t:T.join(', ')});jw(WHK,H.slice(0,12));doH();localStorage.removeItem(WDK);WD=C.saved();W={...W,item:'',sec:''};wPush();C.tidy([...refsIn(WD),...refsIn(jr(WHK,[]))])},
+   undo(){const H=jr(WHK,[]);H.shift();jw(WHK,H);C.save(was);if(lost)BKQ.saveSched({week:wk0});WD=next;jw(WDK,WD);wPush();render();toast('Back to how it was. Your changes are still here, not saved.')}},'#wsave')};
+
+/* ---------- adding pictures and videos ---------- */
+const pickFile=(accept,cb)=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.hidden=true;document.body.append(i);i.onchange=()=>{const f=i.files[0];i.remove();f&&cb(f)};i.oncancel=()=>i.remove();i.click()};
+const blobOf=(c,q=.86)=>new Promise(ok=>c.toBlob(b=>ok(b),'image/webp',q));
+/* o: ratio (width / height), out = width to save, round = cut into a circle, cb gets the saved picture */
+const cropFrom=o=>pickFile('image/*',async f=>{let im=null;try{im=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}if(!im||im.width<80){toast('That file didn’t open as a picture. Try a photo or a screenshot of it.');return}DR={im,...o,z:1,x:.5,y:.5};openPop('crop',null);cropDraw()});
+FORM.crop=()=>ptop(DR.t||'Your picture',DR.round?'Fit your cake in the circle':'Fit your picture')+`<div class="crop${DR.round?' round':''}"><canvas id="cropc" width="900" height="${Math.round(900/DR.ratio)}" tabindex="0" role="img" aria-label="Your picture. Drag to move it, or use the arrow keys"></canvas></div><p class="sub c">Drag to move it. Slide to make it bigger.</p><input type="range" id="cropz" min="100" max="400" value="100" aria-label="Bigger or smaller">${DR.im.width<DR.out*.6?'<div class="next warn2"><p>This picture is small, so it may look blurry. A bigger one would look better.</p></div>':''}<div class="pbtns"><button type="button" class="btn soft" id="cropno">Cancel</button><button type="button" class="btn" id="cropok">Use this picture</button></div>`;
+const cropPut=(c,d=DR)=>{const g=c.getContext('2d'),W0=c.width,H0=c.height,s=Math.max(W0/d.im.width,H0/d.im.height)*d.z,w=d.im.width*s,h=d.im.height*s;d.w=w/W0;d.h=h/H0;g.clearRect(0,0,W0,H0);if(d.round&&c.id!=='cropc'){g.beginPath();g.arc(W0/2,H0/2,W0/2-1,0,7);g.clip()}g.imageSmoothingQuality='high';g.drawImage(d.im,(W0-w)*d.x,(H0-h)*d.y,w,h)};
+const cropDraw=()=>{const c=$('cropc');c&&DR&&DR.im&&cropPut(c)};
+const cl=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),cropMove=(dx,dy)=>{if(DR.w>1.0001)DR.x=cl(DR.x-dx/(DR.w-1));if(DR.h>1.0001)DR.y=cl(DR.y-dy/(DR.h-1));cropDraw()};
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='cropc')return;const c=e.target,r=c.getBoundingClientRect();let x=e.clientX,y=e.clientY;c.setPointerCapture(e.pointerId);const mv=v=>{cropMove((v.clientX-x)/r.width,(v.clientY-y)/r.height);x=v.clientX;y=v.clientY},up=()=>{c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up);c.removeEventListener('pointercancel',up)};c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)});
+const cropSave=async()=>{const d=DR,c=document.createElement('canvas');c.width=d.out;c.height=Math.round(d.out/d.ratio);cropPut(c,d);const ref=await C.put(await blobOf(c)).catch(()=>null);shutPop();if(!ref){toast('This browser is out of room for pictures.');return}d.cb(ref);wDraw();wGo({key:d.key||'',quiet:1})};
+/* one frame of a video as its cover, tall like the video */
+const frameOf=(v,at)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('slow')),9000),go=async()=>{clearTimeout(t);const c=document.createElement('canvas');c.width=540;c.height=960;const g=c.getContext('2d'),s=Math.max(540/v.videoWidth,960/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;g.drawImage(v,(540-w)/2,(960-h)/2,w,h);ok(await C.put(await blobOf(c,.84)))};if(Math.abs(v.currentTime-at)<.02&&v.readyState>1)go();else{v.addEventListener('seeked',go,{once:true});v.currentTime=at}});
+const addVid=cb=>pickFile('video/*',async f=>{if(f.size>120e6){toast('That video is too big. Keep it under a minute, or send a smaller one.');return}toast('Getting your video ready…');const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const u=URL.createObjectURL(f);v.src=u;
+  try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no;setTimeout(no,12000)});if(!v.videoWidth)throw 0;const p=await frameOf(v,Math.min(.6,(v.duration||1)/3)),r=await C.put(f);URL.revokeObjectURL(u);cb(r,p);$('toast').classList.remove('on')}
+  catch(e){toast('This video won’t play on every phone. On an iPhone, share it to yourself first, then add that copy.')}});
+
+/* ---------- taps, typing and dragging in the Website tab ---------- */
+const wHide=(k,h)=>{const o={...wv('hide')};if(h)o[k]=1;else delete o[k];wSet('hide',o)};
+/* put the things in I in that order, and leave everything else in the list where it is */
+const wOrder=(l,I)=>{const L=wv(l),q=I.map(i=>L.find(x=>x.id===i));wSet(l,L.map(x=>I.includes(x.id)?q.shift():x))};
+const wTap=(t,x,id)=>{const l=W.sec&&wSec(W.sec)?.list;
+  if('ws'in x){W.sec==='today'&&(WM=null);x.ws?wOpen(x.ws):(W={...W,sec:'',item:''},wDraw(),fadeIn($('wed')),wGo());return 1}
+  if(id==='wbig'){wFull(!$('wpv').classList.contains('full'));return 1}if(id==='wsee'){wFull(1);wGo({quiet:1});return 1}if(id==='wsave'){wSave();return 1}
+  if(id==='wdrop'){const n=wRows().length,was=WD;ask({title:'Throw away your changes?',yes:'Yes, throw them away',rows:[['Your changes',`${pl(n,'change')}, not saved`,'Gone']],fx:[['Your customers','Nothing changes for them. They never saw these.'],['Your website','It stays the way it is right now.']],back:'Tap Undo right after.',done:'Your changes are gone.',run(){WD=C.saved();localStorage.removeItem(WDK);W={...W,item:''};wPush()},undo(){WD=was;jw(WDK,WD);wPush();render()}},'#wsave');return 1}
+  if(x.wit){wOpen(W.sec,x.wit);return 1}
+  if(x.wmv){const[d,i]=x.wmv.split(':'),I=[...t.closest('.wls').children].map(y=>y.dataset.id),k=I.indexOf(i),n=k+ +d;[I[k],I[n]]=[I[n],I[k]];wOrder(l,I);wDraw();wGo({item:i,quiet:1});(document.querySelector(`[data-wmv="${x.wmv}"]:not(:disabled)`)||document.querySelector(`[data-wit="${i}"]`)).focus({preventScroll:true});return 1}
+  if(id==='wshow'){const it=wItem();if(it)wItemSet('off',it.off?undefined:1);else wHide(W.sec,!wv('hide')[W.sec]);wDraw();$('wshow').focus({preventScroll:true});setTimeout(()=>wGo(),250);return 1}
+  if(id==='wrate'){wHide('rate',!wv('hide').rate);wDraw();$('wrate').focus({preventScroll:true});return 1}
+  if(x.wdel){const it=wItem(),L=wv(l),nm=ANAME[W.sec](it);if(W.sec==='bakes'&&L.length<2){toast('Keep at least one panel. You can hide the whole part instead.');return 1}wSet(l,L.filter(y=>y.id!==it.id));const s=W.sec;W={...W,item:''};wDraw();wGo({quiet:1});toast(`${nm} is taken out. Save to make it real.`,()=>{wSet(l,L);W={...W,sec:s,item:it.id};wDraw()});return 1}
+  if(x.wreset){const n={...WD},was=WD;wSec(W.sec).keys.forEach(k=>delete n[k]);WD=n;jw(WDK,WD);wPush();wDraw();toast('Back to how it started. Save to make it real.',()=>{WD=was;jw(WDK,WD);wPush();wDraw()});return 1}
+  if(x.wver){const i=+x.wver,H=jr(WHK,[]),was=WD;WD=i<0?{}:cp(H[i].d);jw(WDK,WD);W={...W,sec:'',item:''};wPush();wDraw();wGo();toast(wRows().length?'Loaded. Look it over, then save.':'That’s the same as your website now.',()=>{WD=was;jw(WDK,WD);wPush();wDraw()});return 1}
+  if(x.wopen){const d=+x.wopen,h={...wv('hours')};h[d]=h[d]?null:sv('hours')[d]||C.DEF.hours[d]||[11,18];wSet('hours',h);wDraw();document.querySelector(`[data-wopen="${d}"]`).focus({preventScroll:true});return 1}
+  if(x.wcopy){const h={...wv('hours')},f=h[x.wcopy];C.WK.forEach(d=>{if(h[d])h[d]=[...f]});wSet('hours',h);wDraw();return 1}
+  if(x.wadd){W.add=1;W.mo='';wDraw();return 1}if(x.wmo){W.mo=mAdd(W.mo,+x.wmo);wDraw();document.querySelector(`[data-wmo="${x.wmo}"]`).focus({preventScroll:true});return 1}
+  if(x.wdt){const d=x.wdt;wSet('dates',{...wv('dates'),[d]:wv('hours')[D(d).getDay()]||[11,18]});W.add=0;wDraw();document.querySelector(`[data-wx="${d}:0"]`)?.focus();return 1}
+  if(x.wxd){const o={...wv('dates')};delete o[x.wxd];wSet('dates',o);wDraw();return 1}
+  if(x.wstar){wItemSet('s',+x.wstar);wDraw();document.querySelector(`[data-wstar="${x.wstar}"]`).focus({preventScroll:true});return 1}
+  if(x.wcake){const k=x.wcake,P=r=>{const o={...wv('hero.pics')};r?o[k]=r:delete o[k];wSet('hero.pics',o)};if(x.back0){P('');wDraw()}else cropFrom({ratio:1,out:900,round:1,t:'Top of the page',key:'hero.pics',cb:P});return 1}
+  if(x.wbig){if(x.back0){wSet('cake.pic','');wDraw()}else cropFrom({ratio:984/752,out:1400,t:'Celebration cakes',key:'cake.pic',cb:r=>wSet('cake.pic',r)});return 1}
+  if(x.wpan){const i=W.item;if(x.back0){wItemSet('pic','');wDraw()}else cropFrom({ratio:1.12,out:1300,t:'What we bake',cb:r=>wItemSet('pic',r,i)});return 1}
+  if(x.witp){const i=W.item;if(x.back0){wItemSet('pic','');wDraw()}else cropFrom({ratio:1,out:760,t:W.sec==='menu'?'Menu':'Catering',cb:r=>wItemSet('pic',r,i)});return 1}
+  if(id==='wnop'){wItemSet('pic','');wDraw();return 1}
+  if(x.wnew){const nid='n'+Date.now().toString(36);if(x.wnew==='vids')addVid((v,p)=>{wSet('vid.list',[{id:nid,cap:'',v,p},...wv('vid.list')]);wOpen('vids',nid);setTimeout(()=>$('w-cap')?.focus({preventScroll:true}),60)});else{const L=wv(l);wSet(l,W.sec==='rev'?[{id:nid,n:'',s:5,tag:'',t:''},...L]:W.sec==='menu'?[...L,{id:nid,name:'',cat:x.cat,desc:'',price:0,fl:'',pic:''}]:W.sec==='catering'?[...L,{id:nid,name:'',desc:'',price:0,...(x.cat==='1'?{add:1}:{}),pic:''}]:[...L,{id:nid,name:'',desc:'',line:'',pic:''}]);wOpen(W.sec,nid,'',W.sec==='rev');document.querySelector('#wed .wc input')?.focus({preventScroll:true})}return 1}
+  if(x.wvid){const i=W.item;addVid((v,p)=>{const L=wv('vid.list').map(y=>y.id===i?{...y,v,p}:y);wSet('vid.list',L);wDraw();wGo({quiet:1})});return 1}
+  if(id==='wcovok'){const v=$('wvid'),i=W.item;v.pause();frameOf(v,v.currentTime).then(p=>{wItemSet('p',p,i);wDraw();toast('That’s your new cover.')}).catch(()=>toast('That didn’t work. Try another moment.'));return 1}
+  return 0};
+const wPopTap=id=>{if(popD!=='crop')return 0;if(id==='cropok')cropSave();else if(id==='cropno')shutPop();return 1};
+document.addEventListener('input',e=>{const t=e.target,x=t.dataset;if(t.id==='cropz'&&DR){DR.z=t.value/100;cropDraw();return}
+  if(t.id==='wcov'){const v=$('wvid');v.pause();if(v.duration)v.currentTime=Math.min(v.duration-.05,v.duration*t.value/100);$('wcovok').hidden=false;return}
+  if(!x.wk&&!x.wi)return;if(t.matches('textarea'))grow(t);const m=document.querySelector(`[data-left="${t.id}"]`),n=t.maxLength-t.value.length;if(m)m.textContent=n<=Math.min(20,t.maxLength*.2)?`${n} left`:'';const er=$('e-'+t.id);if(er)er.hidden=true;
+  const v=t.value.replace(/\s*\n\s*/g,x.wi==='t'?'\n':' ');if(x.wk)wSet(x.wk,x.wk==='rev.rate'||x.wk==='rev.count'?(v===''?'':isFinite(+v)?+v:v):v);else{wItemSet(x.wi,x.wi==='price'?(v===''?0:/^\$?\d+(\.\d{0,2})?$/.test(v.trim())?+v.replace('$',''):v):v);const h=document.querySelector('#wed .wtop h2');if(h&&(x.wi==='cap'||x.wi==='n'||x.wi==='name'))h.textContent=ANAME[W.sec](wItem())}});
+document.addEventListener('change',e=>{const t=e.target,x=t.dataset;if(x.wh||x.wx){const[d,i]=(x.wh||x.wx).split(':'),k=x.wh?'hours':'dates',o=cp(wv(k));o[d][+i]=+t.value;wSet(k,o);const er=$('e-hours');if(er)er.hidden=true}else if(t.id==='wcat')wItemSet('cat',t.value);else if(t.id==='wadd')wItemSet('add',t.value?1:undefined);else if(t.id==='wday')wItemSet('day',t.value===''?undefined:+t.value);else if(x.wk&&/^(ig|fb|tt|phone)$/.test(x.wk)){const v=x.wk==='phone'?t.value:wLink(x.wk,t.value);if(v!==t.value){t.value=v;wSet(x.wk,v)}}});
+document.addEventListener('keydown',e=>{if(e.target.id==='cropc'&&/^Arrow/.test(e.key)){e.preventDefault();const k=e.key.slice(5);cropMove(k==='Left'?-.02:k==='Right'?.02:0,k==='Up'?-.02:k==='Down'?.02:0)}else if(e.key==='Escape'&&!popD&&document.body.classList.contains('wfull'))wFull(0)});
+document.addEventListener('wheel',e=>{if(e.target.id!=='cropc'||!DR)return;e.preventDefault();const z=$('cropz');z.value=+z.value-e.deltaY/4;DR.z=z.value/100;cropDraw()},{passive:false});
+/* drag a row by its dots. The others make room, and the page follows near the edges */
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('[data-drag]');if(!h||e.button)return;e.preventDefault();const li=h.closest('.wl'),A=[...li.parentElement.children],i=A.indexOf(li),top=A.map(n=>n.offsetTop),ht0=A.map(n=>n.offsetHeight),gap0=A[1]?A[1].offsetTop-A[0].offsetTop-A[0].offsetHeight:0,y0=e.clientY,s0=scrollY;let y=y0,to=i,raf=0,moved=0;
+  h.setPointerCapture(e.pointerId);li.classList.add('drag');
+  const step=()=>{raf=requestAnimationFrame(step);if(y<90)scrollBy(0,-9);else if(y>innerHeight-110)scrollBy(0,9);const dy=y-y0+scrollY-s0;if(Math.abs(dy)>3)moved=1;li.style.transform=`translateY(${dy}px) scale(1.02)`;const c=top[i]+dy+ht0[i]/2;to=A.filter((n,j)=>j!==i&&top[j]+ht0[j]/2<c).length;A.forEach((n,j)=>{if(j===i)return;n.style.transform=j>i&&j<=to?`translateY(${-ht0[i]-gap0}px)`:j<i&&j>=to?`translateY(${ht0[i]+gap0}px)`:''})};step();
+  const mv=v=>{y=v.clientY},up=()=>{cancelAnimationFrame(raf);h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);const l=wSec(W.sec).list,I=A.map(n=>n.dataset.id),id=li.dataset.id;if(moved&&to!==i){const[m]=I.splice(i,1);I.splice(to,0,m);wOrder(l,I)}wDraw();if(moved)wGo({item:id,quiet:1})};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
 
 /* ---------- moving around ---------- */
 const VIEWS={orders:renderOrders,menu:renderMenu,site:renderSite,schedule:renderSched};
@@ -883,7 +1116,7 @@ const render=()=>{tipHide();sBadge();VIEWS[cur]()};
 const slideIn=(el,dir)=>{if(el&&!RM())el.animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:420,easing:EZ})},fadeIn=el=>{if(el&&!RM())el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZ})};
 const moveInd=an=>{const a=document.querySelector('.tabs a[aria-current=page]'),i=document.querySelector('.tabind'),n=a&&a.parentElement;if(!a)return;i.style.transition=an&&!RM()?'transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1)':'none';i.style.width=a.offsetWidth+'px';i.style.transform=`translateX(${a.offsetLeft}px)`;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:an&&!RM()?'smooth':'auto'})};
 let firstR=true;
-const route=()=>{let h=location.hash.slice(1);if(h==='calendar')h='schedule';if(!VIEWS[h])h='orders';cur=h;if(h==='orders')newCut=S.seen||0;if(popD){popD=DR=SURE=null;$('pwrap').hidden=true}WM=null;
+const route=()=>{let h=location.hash.slice(1);if(h==='calendar')h='schedule';if(!VIEWS[h])h='orders';cur=h;if(h==='orders')newCut=S.seen||0;if(popD){popD=DR=SURE=null;$('pwrap').hidden=true}WM=null;document.body.classList.remove('wfull','wdirty');
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+h);document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+(h==='site'?h:'orders')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   render();scrollTo(0,0);moveInd(!firstR);if(!firstR)fadeIn($('v-'+h));firstR=false};
 let ttt;const toast=(msg,undo)=>{undoFn=undo||null;$('toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;$('toast').classList.add('on');clearTimeout(ttt);ttt=setTimeout(()=>$('toast').classList.remove('on'),undo?7000:4000)};
@@ -896,7 +1129,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
   if(id==='undo'){const f=undoFn;undoFn=null;$('toast').classList.remove('on');f&&f();return}
   if(x.go){location.hash=x.go;return}
   /* inside a pop-up */
-  if(popD&&DR){pull();if(oPopTap(t,x,id))return;if(x.see){OV.day=x.see;OV.q='';OV.part='pick';S.ov='day';save();location.hash='orders';return}
+  if(popD&&DR){if(wPopTap(id))return;pull();if(oPopTap(t,x,id))return;if(x.see){OV.day=x.see;OV.q='';OV.part='pick';S.ov='day';save();location.hash='orders';return}
     if(x.mode){DR.mode=x.mode;redraw(`[data-mode="${x.mode}"]`);return}if(x.dso){const i=x.dso,m=BKQ.item(i),b=had(i,DR.d),v=i in DR.stock?DR.stock[i]:BKQ.stockOf(m,DR.d),u=m.max||null;DR.stock[i]=v===b?u==null?null:Math.max(u,b+1):b;redraw(`[data-dso="${i}"]`);return}if(id==='dnote'){DR.noteOn=1;redraw('#pnote');return}
     if(x.q){const[k,s,i]=x.q.split(':'),m=k==='d'?BKQ.item(i):null,v=k==='l'?DR.v:k==='s'?DR.max:i in DR.stock?DR.stock[i]:BKQ.stockOf(m,DR.d),by=k!=='l'&&(v||0)>=24+(s>0?0:6)?6:1;let n=v==null?(s>0?10:null):Math.max(k==='s'?1:0,v+by*s);if(k==='l')DR.v=Math.min(60,n);else if(k==='s')DR.max=n;else DR.stock[i]=n;redraw(`[data-q="${x.q}"]`);return}
     if(id==='snolim'){DR.max=DR.max==null?10:null;redraw('#snolim');return}
@@ -912,7 +1145,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
     if(id==='edel'){const m=BKQ.item(DR.id);SURE={title:`Remove ${esc(m.n)}?`,rows:[[esc(m.n),'On your menu','Removed']],fx:[['Your customers','They won’t see it anymore, and nobody can order it.'],['When','As soon as you save. It’s gone for good. If you only want to hide it for a while, go back and check “Hide it for now”.']],back:'Tap Undo right after you save. Later on, you’d have to add it again.',warn:[],avail:1,yes:'Yes, remove it',done:`${m.n} is removed.`,run(){BKQ.saveItems(BKQ.items().filter(y=>y.id!==m.id))}};redraw('#pyes');return}
     return}
   if(x.ok){const was=BKQ.orders(),o=was.find(y=>y.id===x.ok),w=conf().filter(y=>y.o.id===x.ok).map(y=>y.w);BKQ.saveOrders(was.map(y=>y.id===x.ok?{...y,ok:[...(y.ok||[]),...w]}:y));render();toast(`${String(o.name).split(' ')[0]}’s order is sorted.`,()=>{BKQ.saveOrders(was);render()});return}
-  if(cur==='orders'&&oTap(t,x,id))return;
+  if(cur==='orders'&&oTap(t,x,id))return;if(cur==='site'&&wTap(t,x,id))return;
   /* schedule */
   if(x.day){const d=x.day;DR={d,mode:modeOf(d),stock:{},note:S.note[d]||'',noteOn:!!S.note[d]};openPop('day',t,`[data-day="${d}"]`);return}
   if(x.cv){S.cv=x.cv;save();render();document.querySelector(`[data-cv="${x.cv}"]`).focus({preventScroll:true});fadeIn(document.querySelector('.cal'));return}
@@ -931,7 +1164,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
     else if(id==='sdough'){const c=!T.doughnut;ask({rows:[['Doughnut day',c?'Off':'On',c?'On':'Off']],say:c?`Doughnuts show on your menu ${w}. ${end}`:`Doughnuts come off your menu. ${LIVE}`,done:c?'Doughnuts are on the menu.':'Doughnut day is off.',run(){BKQ.saveToday({doughnut:c})}},sel)}
     else{const v=$('ssay').value.trim();if(v===T.special){WM=null;toast('Nothing was changed.');return}ask({rows:[['Your message',esc(T.special)||'No message',esc(v)||'No message']],say:v?`It shows on the front of your website. ${end}`:`Your message comes down. ${LIVE}`,done:v?'Your message is up.':'Your message is down.',run(){WM=null;BKQ.saveToday({special:v})}},sel)}return}
   if(x.say!=null){WM=x.say;$('ssay').value=x.say;$('ssave').focus({preventScroll:true});return}
-  if(id==='reset'){BKQ.reset();localStorage.removeItem(KEY);location.reload()}});
+  if(id==='reset'){BKQ.reset();[KEY,WDK,WHK].forEach(k=>localStorage.removeItem(k));BKQC.tidy([]);location.reload()}});
 document.addEventListener('submit',e=>{if(e.target.matches('.dform')){e.preventDefault();trySave()}});
 document.addEventListener('input',e=>{if(e.target.id==='oq'){OV.q=e.target.value;oFill()}if(e.target.id==='ssay')WM=e.target.value});
 document.addEventListener('change',e=>{const t=e.target;if(!popD||!DR||SURE)return;
