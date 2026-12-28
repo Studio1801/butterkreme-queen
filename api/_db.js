@@ -54,6 +54,14 @@ const setup = () => (ready = ready || (async () => {
       await c.query(`update bkq_docs set data = $1, ver = ver + 1, at = now() where k = 'shop'`, [JSON.stringify({ ...r.data, items })]);
     }
   }
+  // December 28: her slices have two thick layers, not four. Only if she hasn't changed that line herself
+  if ((await c.query(`insert into bkq_once (name) values ('2026-12-28 slice line') on conflict do nothing`)).rowCount) {
+    const { rows: [r] } = await c.query(`select ver, data from bkq_docs where k = 'site'`), old = JSON.stringify(r.data), now = old.replace('"Four layers, cream cheese frosting, red velvet crumbs"', '"Thick layers, cream cheese frosting, red velvet crumbs"');
+    if (now !== old) {
+      await c.query(`insert into bkq_history (k, ver, data) values ('site', $1, $2)`, [r.ver, old]);
+      await c.query(`update bkq_docs set data = $1, ver = ver + 1, at = now() where k = 'site'`, [now]);
+    }
+  }
   await c.query('commit');
   } catch (err) { await c.query('rollback').catch(() => {}); throw err; } finally { c.release(); }
 })().catch(err => { ready = null; throw err; }));

@@ -7,7 +7,7 @@ const KS='bkq-site-v1';
 const vid=(id,cap)=>({id,cap,v:`assets/video/${id}.mp4`,p:`assets/video/${id}.webp`});
 /* the cut-out pictures that come with the site, and where each one sits in its panel. span = the panel width it was placed for */
 const ART={
- slices:{src:'assets/img/slice.webp',w:690,h:820,alt:'Slice of red velvet layer cake with cream cheese frosting',low:1,span:7,t:{w:33,x:'9%',y:'9%',r:'-4deg'}},
+ slices:{src:'assets/img/slice.webp',w:1000,h:843,alt:'Slice of red velvet cake with cream cheese frosting, on a plate',low:1,span:7,t:{w:59,x:'3%',y:'29%',r:'0deg'}},
  cinnamon:{src:'assets/img/cinnamon.webp',w:900,h:767,alt:'Cinnamon bun covered in thick white icing, on a small plate',span:5,t:{w:92,x:'-18%',y:'-14%',r:'9deg'}},
  chewies:{src:'assets/img/chewies.webp',w:900,h:696,alt:'Four Charleston chewies with pecans, dusted with powdered sugar',span:5,t:{w:70,x:'-13%',y:'-7%',r:'-6deg'}},
  biscuits:{src:'assets/img/biscuit.webp',w:820,h:682,alt:'Square bacon jalapeño cheddar biscuits, one pulled open',span:7,t:{w:60,x:'-5%',px:'-12%',y:'-12%',r:'5deg'}}};
@@ -31,7 +31,7 @@ const DEF={
  'bake.title':'What we bake',
  'bake.text':'Everything is baked in small batches, and when it’s gone, it’s gone. Flavors change through the week, and Jackie posts today’s on Instagram.',
  'bake.list':[
-  {id:'slices',name:'Cake slices',desc:'Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today’s. Want a whole one? Pre-order a 6-inch cake.',line:'Four layers, cream cheese frosting, red velvet crumbs',pic:''},
+  {id:'slices',name:'Cake slices',desc:'Jackie sells her layer cakes by the slice, and the flavor changes, so check Instagram for today’s. Want a whole one? Pre-order a 6-inch cake.',line:'Thick layers, cream cheese frosting, red velvet crumbs',pic:''},
   {id:'cinnamon',name:'Cinnamon buns',desc:'Soft dough rolled up with cinnamon sugar and butter, then iced while warm. Some days they are gone by noon.',line:'Thick icing, cinnamon sugar swirl, big enough to share',pic:''},
   {id:'chewies',name:'Chewies and brownies',desc:'Charleston chewies, red velvet chewies, fudgy brownies and cookies, baked in small batches. Mix a box for the office.',line:'Charleston, red velvet, brownie, chocolate chunk',pic:''},
   {id:'biscuits',name:'Saturday biscuits',desc:'Square, craggy biscuits with bacon, jalapeño and sharp cheddar baked right in. Saturdays only, next to the sticky buns.',line:'Bacon, jalapeño, sharp cheddar, flaky layers',pic:'',day:6}],

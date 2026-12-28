@@ -68,7 +68,7 @@ const pStatus=p=>{const wd=BKQ.day(S.date).getDay();if(S.sold[p.id])return{t:isT
 const SPAN=(i,n)=>n===1||(n%2&&i===n-1)?12:[7,5,5,7][i%4];
 let caseWas='';
 const drawCase=()=>{const L=C('bake.list').filter(p=>!p.off),k=JSON.stringify(L);if(k===caseWas)return;const first=!caseWas;caseWas=k;
-  $('caseGrid').innerHTML=L.map((p,i)=>{const s=SPAN(i,L.length),a=!p.pic&&BKQC.ART[p.id],id=esc(p.id);return`<article class="tile p${i%4} s${s}${p.pic?' photo':''}${a&&a.low?' low':''}${!p.pic&&!a?' bare':''}" data-item="${id}" aria-labelledby="tn-${id}"${a?` style="--w:${(a.t.w*a.span/s).toFixed(1)}%;--mw:${a.t.w>=60?84:a.low?40:62}%;--x:${a.t.x};--y:${a.t.y};--r:${a.t.r}${a.t.px?`;--px:${a.t.px}`:''}"`:''}>
+  $('caseGrid').innerHTML=L.map((p,i)=>{const s=SPAN(i,L.length),a=!p.pic&&BKQC.ART[p.id],id=esc(p.id);return`<article class="tile p${i%4} s${s}${p.pic?' photo':''}${a&&a.low?' low':''}${!p.pic&&!a?' bare':''}" data-item="${id}" aria-labelledby="tn-${id}"${a?` style="--w:${(a.t.w*a.span/s).toFixed(1)}%;--mw:${a.t.w>=60?84:a.low?56:62}%;--x:${a.t.x};--y:${a.t.y};--r:${a.t.r}${a.t.px?`;--px:${a.t.px}`:''}"`:''}>
   <p class="tst" data-st="${id}"><i aria-hidden="true"></i><span></span></p>
   <h3 id="tn-${id}">${esc(p.name)}</h3>
   ${p.desc?`<p class="tdesc">${esc(p.desc)}</p>`:''}
