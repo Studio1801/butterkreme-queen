@@ -14,7 +14,7 @@ const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'
 /* a weekday (0 = Sunday) or a date. Jackie sets them in the dashboard, under Website */
 const HRS=d=>BKQC.hours(d);
 
-/* notice = days ahead for this item, null = the usual (7 days, her rule for every online order). max = usual stock for a day (0 = no limit). */
+/* notice = days ahead for this item, null = the usual (7 days, for cakes). Cinnamon buns and chewies need 2 days, from Jackie's text on Dec 27, 2026. max = usual stock for a day (0 = no limit). */
 const I=(id,n,c,d,price,notice,max,art,x)=>({id,n,c,d,price,notice,max,art,pre:1,...x});
 /* sn = the short name used under its section heading, pl = the name for more than one, k = pieces in a pack (for the box picture),
    one = the name is written for a single one, s = the short name on Jackie's order board, u = what to bake: which thing, its name, and how many pieces are in one, ok = the price is real, so the website shows it */
@@ -27,11 +27,11 @@ const DEF=[
  I('lemon-pound','Half lemon pound cake','Pound cake','Half of a lemon pound cake.',35,null,6,'half-pound',{big:1,one:1,s:'Half pound cake',ok:1}),
  I('cookies-6','Half dozen salted chocolate chip cookies','Salted chocolate chip cookies','6 cookies.',18,null,8,'top-cookie',{one:2,sn:'Half dozen',k:6,u:['cookie','Cookies',6],s:'Half dozen cookies',ok:1}),
  I('cookies-12','Dozen salted chocolate chip cookies','Salted chocolate chip cookies','12 cookies.',36,null,6,'top-cookie',{one:2,sn:'Dozen',k:12,u:['cookie','Cookies',12],s:'Dozen cookies',ok:1}),
- I('buns-4','4-pack of OG cinnamon buns','OG cinnamon buns','4 buns, 8 oz. each.',24,null,8,'top-bun',{sn:'4-pack',pl:'4-packs of OG cinnamon buns',k:4,u:['bun','Cinnamon buns',4],s:'4-pack of buns',ok:1}),
- I('buns-6','6-pack of OG cinnamon buns','OG cinnamon buns','6 buns, 8 oz. each.',36,null,6,'top-bun',{sn:'6-pack',pl:'6-packs of OG cinnamon buns',k:6,u:['bun','Cinnamon buns',6],s:'6-pack of buns',ok:1}),
- I('chewies-4','4-pack of OG Charleston chewies','Charleston chewies','4 chewies. Contains pecans.',10,null,10,'top-chewie',{sn:'OG 4-pack',pl:'4-packs of OG Charleston chewies',k:4,u:['chewie','OG chewies',4],s:'4-pack of chewies',ok:1}),
- I('plat-chewie','OG Charleston chewie platter','Charleston chewies','16 chewies. Contains pecans.',40,null,4,'plat-chewie',{big:1,one:1,sn:'OG platter',u:['chewie','OG chewies',16],s:'OG chewie platter',ok:1}),
- I('plat-redvelvet','Red velvet chewie platter','Charleston chewies','16 red velvet chewies.',48,null,4,'plat-redvelvet',{big:1,one:1,u:['rvchewie','Red velvet chewies',16],s:'Red velvet platter',ok:1})];
+ I('buns-4','4-pack of OG cinnamon buns','OG cinnamon buns','4 buns, 8 oz. each.',24,2,8,'top-bun',{sn:'4-pack',pl:'4-packs of OG cinnamon buns',k:4,u:['bun','Cinnamon buns',4],s:'4-pack of buns',ok:1}),
+ I('buns-6','6-pack of OG cinnamon buns','OG cinnamon buns','6 buns, 8 oz. each.',36,2,6,'top-bun',{sn:'6-pack',pl:'6-packs of OG cinnamon buns',k:6,u:['bun','Cinnamon buns',6],s:'6-pack of buns',ok:1}),
+ I('chewies-4','4-pack of OG Charleston chewies','Charleston chewies','4 chewies. Contains pecans.',10,2,10,'top-chewie',{sn:'OG 4-pack',pl:'4-packs of OG Charleston chewies',k:4,u:['chewie','OG chewies',4],s:'4-pack of chewies',ok:1}),
+ I('plat-chewie','OG Charleston chewie platter','Charleston chewies','16 chewies. Contains pecans.',40,2,4,'plat-chewie',{big:1,one:1,sn:'OG platter',u:['chewie','OG chewies',16],s:'OG chewie platter',ok:1}),
+ I('plat-redvelvet','Red velvet chewie platter','Charleston chewies','16 red velvet chewies.',48,2,4,'plat-redvelvet',{big:1,one:1,u:['rvchewie','Red velvet chewies',16],s:'Red velvet platter',ok:1})];
 
 /* ---------- time in Irmo ---------- */
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -48,9 +48,11 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){re
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const raw=()=>read(KS,{});
 const num=(v,f)=>{const n=+v;return isFinite(n)&&n>=0?n:f};
-const VER=5,CAT=m=>/^Catering/.test(m.c);
+const VER=6,CAT=m=>/^Catering/.test(m.c);
 /* 5 = Jackie's 2027 preorder menu. A menu saved in a browser before that is replaced, keeping only the items added by hand */
-const upgrade=s=>[...DEF,...s.filter(x=>x&&/^x/.test(x.id||'')).map(x=>({...x,c:SECS.includes(x.c)?x.c:'Seasonal specials',pre:1}))];
+/* 6 = cinnamon buns and chewies need 2 days. Everything else she changed stays */
+const QUICK=/^(buns-|chewies-|plat-)/;
+const upgrade=s=>raw().v===5?s.map(x=>x&&QUICK.test(x.id||'')&&x.notice==null?{...x,notice:2}:x):[...DEF,...s.filter(x=>x&&/^x/.test(x.id||'')).map(x=>({...x,c:SECS.includes(x.c)?x.c:'Seasonal specials',pre:1}))];
 /* ---------- when people can pick up, and how much there is ---------- */
 const lead=()=>Math.min(60,Math.floor(num(raw().lead,7)));
 /* how far into the future people can order, in days */
@@ -133,6 +135,9 @@ const days=(n=12)=>{const out=[],t=today(),nw=now(),L=items().filter(m=>m.pre&&l
 /* first day everything in {id:qty} can be ready together */
 const first=box=>{const l=Object.entries(box||{}).filter(([,q])=>q>0).map(([id,q])=>[item(id),q]).filter(x=>x[0]);let d=now().iso;
   for(let i=0,z=far();i<=z;i++,d=plus(d,1)){if(!canPick(d))continue;if(l.length?l.every(([m,q])=>{const c=check(m,d);return c.ok&&c.left>=q}):days(1)[0]&&d>=days(1)[0].iso)return d}return null};
+/* "Cinnamon buns and chewies only need 2 days." Whole sections that need less time than the rest, in words */
+const quick=()=>{const L=items().filter(m=>m.pre&&live(m)),G={};PRE.forEach(c=>{const l=L.filter(m=>m.c===c),n=l.length&&l[0].notice;if(l.length&&n<lead()&&l.every(m=>m.notice===n))(G[n]=G[n]||[]).push(c.replace(/^OG |^Charleston /,''))});
+ return Object.entries(G).map(([n,c])=>{const t=c.map((x,i)=>i?low(x):x[0].toUpperCase()+x.slice(1)),s=t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0];return+n?`${s} only need ${n} day${n>1?'s':''}.`:`${s} can be ordered the same day.`}).join(' ')};
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
 const code=()=>'BKQ-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 const place=o=>{const l=orders(),x={st:'new',...o,id:code(),at:Date.now()};l.push(x);return saveOrders(l)?x:null};
@@ -151,5 +156,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO,BKQC.KS].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO||e.key===BKQC.KS)f(e)})};
 
-return{PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{quick,PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();

@@ -29,6 +29,7 @@
     <a href="#menu" data-sec="menu" data-c="menu.title">Menu</a>
     <a href="#mini" data-sec="mini">Cakes</a>
     <a href="#catering" data-sec="catering" data-c="cater.title">Catering</a>
+    <a href="#faq" data-sec="faq" data-c="faq.title">FAQ</a>
     <a href="#visit" data-sec="visit">Visit</a>
   </nav>
   <p class="status" id="status"><i aria-hidden="true"></i><span>Open Wednesday to Saturday</span></p>
@@ -38,7 +39,7 @@
 
 <div class="sheet" id="sheet" hidden>
   <nav aria-label="Mobile">
-    <a href="#bakes" data-c="bake.title">What we bake</a><a href="#menu" data-c="menu.title">Menu</a><a href="#mini">Cakes</a><a href="#catering" data-c="cater.title">Catering</a><a href="#visit">Visit</a>
+    <a href="#bakes" data-c="bake.title">What we bake</a><a href="#menu" data-c="menu.title">Menu</a><a href="#mini">Cakes</a><a href="#catering" data-c="cater.title">Catering</a><a href="#faq" data-c="faq.title">FAQ</a><a href="#visit">Visit</a>
   </nav>
   <div class="sheet-foot"><p class="status" data-status><i aria-hidden="true"></i><span></span></p><p class="sheet-links"><a href="tel:+18038620037" data-l="tel" data-c="phone">(803) 862-0037</a><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" data-l="ig" target="_blank" rel="noopener">Instagram</a></p><a class="btn" href="/order">Pre-order</a></div>
 </div>
@@ -127,7 +128,7 @@
 <section class="now" id="preorder" data-e="pre" data-tone="232,182,185" aria-labelledby="now-h">
   <div>
     <h2 id="now-h" class="h-xl" data-c="pre.title">Pre-order now</h2>
-    <p class="intro">Order at least <span id="leadN">7 days</span> ahead and pick it up at the bakery, <span data-c="pick.days">Wednesday to Saturday</span>.</p>
+    <p class="intro">Order at least <span id="leadN">7 days</span> ahead and pick it up at the bakery, <span data-c="pick.days">Wednesday to Saturday</span>. <span id="leadX"></span></p>
     <p class="intro" data-c="pre.text" hidden></p>
     <a class="btn btn-lg" href="/order" data-c="pre.btn">Pre-order now</a>
   </div>
@@ -139,7 +140,8 @@
   <div class="menu-head">
     <h2 id="menu-h" class="menu-word" data-c="menu.title">Menu</h2>
     <div class="menu-side">
-      <p class="intro" data-c="menu.text">Small batch, baked to sell out every day. Sometimes things run out while you’re in line, so come early. Today’s flavors go up on Instagram.</p>
+      <p class="intro" data-c="menu.text">Small batch, baked to sell out every day. Sometimes things run out while you’re in line, so come early. We post the menu every day.</p>
+      <div class="dm" id="dm"><b>See today’s menu</b><p data-c="follow"></p></div>
       <p class="mtoday" id="mtoday" data-e="hours"></p>
     </div>
   </div>
@@ -174,6 +176,12 @@
     <div class="acts"><a class="btn btn-lg" data-l="tel" data-c="call" href="tel:+18038620037">Call (803) 862-0037</a><a class="btn btn-lg btn-out" data-l="sms" href="sms:+18038620037?&amp;body=Hi%21%20I%E2%80%99d%20like%20to%20order%20catering%20for%20">Text us</a></div>
     <p class="fine" data-c="cater.fine">Call or text to order. Tell us your date and which platters you’d like. Lead time is 2 to 7 business days.</p>
   </div>
+</section>
+
+<!-- FAQ: Jackie's own answers, from her current website -->
+<section class="faq" id="faq" data-e="faq" data-tone="252,247,245" aria-labelledby="faq-h">
+  <h2 id="faq-h" class="h-xl" data-c="faq.title">FAQ</h2>
+  <div class="faqs" id="faqs"></div>
 </section>
 
 <!-- VISIT -->

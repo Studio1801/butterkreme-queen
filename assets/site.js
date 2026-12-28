@@ -175,7 +175,7 @@ $('mlist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
 $('mlist').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 
 /* ---------- celebration cakes ---------- */
-const paintMinis=()=>{const c=MENU.filter(m=>m.c===BKQ.CAKES&&m.pre),l=c.map((m,i)=>i?BKQ.low(m.n):m.n),P=[...new Set(c.map(m=>m.price))];$('miniP').textContent=P.length===1?BKQ.money(P[0])+' each':'From '+BKQ.money(Math.min(...P));$('leadN').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';$('mini').hidden=!l.length||!!C('hide').mini;$$('[href="#mini"]').forEach(a=>a.hidden=$('mini').hidden);
+const paintMinis=()=>{const c=MENU.filter(m=>m.c===BKQ.CAKES&&m.pre),l=c.map((m,i)=>i?BKQ.low(m.n):m.n),P=[...new Set(c.map(m=>m.price))];$('miniP').textContent=P.length===1?BKQ.money(P[0])+' each':'From '+BKQ.money(Math.min(...P));$('leadN').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';$('leadX').textContent=BKQ.quick();$('mini').hidden=!l.length||!!C('hide').mini;$$('[href="#mini"]').forEach(a=>a.hidden=$('mini').hidden);
   $('miniNames').textContent=l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join('')};
 
 /* ---------- catering: the bakery's printed catering menu, prices circled ---------- */
@@ -188,11 +188,15 @@ const paintCater=()=>{const p=MENU.filter(m=>m.c==='Catering'),a=MENU.filter(m=>
 /* on the full menu, catering is one row that points down to its own section */
 const caterRow=()=>{const p=MENU.filter(m=>m.c==='Catering');return p.length&&!C('hide').catering?[{id:'catering',n:'Catering platters',c:'Catering',d:'For meetings, showers and birthdays, with coffee and tableware to add.',href:'#catering',low:Math.min(...p.map(m=>m.price)),k:MENU.filter(BKQ.CAT).map(m=>m.n).join(' ')}]:[]};
 
+/* ---------- FAQ: the names of her pages and any email address become links ---------- */
+let fq='';const paintFaq=()=>{const L=C('faq.list').filter(x=>!x.off&&x.q&&x.a),N={Instagram:'ig',Facebook:'fb',TikTok:'tt'},ln=t=>esc(t).replace(/\b(Instagram|Facebook|TikTok)\b/g,n=>C(N[n])?`<a href="${esc(C(N[n]))}" target="_blank" rel="noopener">${n}</a>`:n).replace(/[\w.+-]+@[\w-]+\.\w+(?:\.\w+)*/g,m=>`<a href="mailto:${m}">${m}</a>`).replace(/\n+/g,'<br>');
+  $('faq').hidden=!L.length||!!C('hide').faq;$$('[href="#faq"]').forEach(a=>a.hidden=$('faq').hidden);const h=L.map(x=>`<details data-item="${esc(x.id)}"><summary><span>${esc(x.q)}</span></summary><p>${ln(x.a)}</p></details>`).join('');if(h===fq)return;const o=new Set($$('#faqs details[open]').map(d=>d.dataset.item));if(!fq&&L[0])o.add(L[0].id);fq=h;$('faqs').innerHTML=h;$$('#faqs details').forEach(d=>d.open=EDIT||o.has(d.dataset.item))};
+
 /* ---------- visit: hours with today ---------- */
 const paintHours=()=>{const{d,iso:td}=now(),tt=h=>BKQC.t(h[0])+' to '+BKQC.t(h[1]),soon=Object.entries(C('dates')).filter(([k])=>k>=td&&BKQ.gap(td,k)<=21).sort();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><td>${DN[i]}</td><td>${t?tt(t):'Closed'}</td></tr>`}).join('')+soon.map(([k,h])=>`<tr class="sp"><td>${fmt(k)}</td><td>${tt(h)}</td></tr>`).join('')};
 
 /* ---------- scroll: header, active section, the hero cake turns a little ---------- */
-const secs=['bakes','preorder','menu','mini','catering','visit'].map(id=>$(id));
+const secs=['bakes','preorder','menu','mini','catering','faq','visit'].map(id=>$(id));
 let ticking=false;
 const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y>24);
   let on='';secs.forEach(s=>{if(!s.hidden&&s.getBoundingClientRect().top<innerHeight*.45)on=s.id});$$('[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===on));
@@ -206,7 +210,7 @@ const paintSite=()=>{BKQC.apply();const h=C('hide'),P=C('hero.pics');[['vids','v
   $$('.tt-cake').forEach(i=>{const r=P[i.dataset.k];BKQC.set(i,'src',r||`assets/img/hero-${i.dataset.k}.webp`)});$$('[data-cake] img').forEach(i=>{const k=i.parentElement.dataset.cake;BKQC.set(i,'src',P[k]||`assets/img/mini-${k}.webp`)});
   const ci=$('cakeImg'),cp=C('cake.pic');if(cp){ci.removeAttribute('srcset');ci.removeAttribute('sizes');ci.alt='Celebration cakes from the bakery';BKQC.set(ci,'src',cp)}else if(!ci.hasAttribute('srcset')){ci.srcset='assets/img/cakes-photo-720.webp 720w, assets/img/cakes-photo.webp 984w';ci.sizes='(max-width: 860px) 100vw, 50vw';BKQC.set(ci,'src','assets/img/cakes-photo.webp')}
   drawVids();drawRevs();onScroll()};
-const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.shown);paintStatus();paintCase();drawMenu();paintMinis();paintCater();paintHours();paintSite()};
+const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.shown);paintStatus();paintCase();drawMenu();paintMinis();paintCater();paintFaq();$('dm').hidden=!C('ig')&&!C('fb')&&!C('tt');paintHours();paintSite()};
 BKQ.watch(()=>{refresh();$$('.row').forEach(r=>r.classList.add('flash'))});
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.bkq==='refresh')refresh();else if(EDIT&&e.data.bkq==='draft'){BKQC.use(e.data.d);window.BKQ_POP=e.data.pop||'';refresh();dispatchEvent(new Event('bkq-drawn'))}});
 refresh();setInterval(paintStatus,60000);

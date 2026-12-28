@@ -108,19 +108,19 @@
 <a class="skip" href="#main">Skip to the pre-order</a>
 <header class="top" id="top-bar">
   <a class="brand" href="/" aria-label="ButterKreme Queen home"><img src="assets/img/logo-crown.webp" alt="" width="380" height="355"></a>
-  <nav class="nav" aria-label="Main"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Cakes</a><a href="/#catering">Catering</a><a href="/#visit">Visit</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Cakes</a><a href="/#catering">Catering</a><a href="/#faq">FAQ</a><a href="/#visit">Visit</a></nav>
   <p class="status" id="status"><i aria-hidden="true"></i><span>Open Wednesday to Saturday</span></p>
   <a class="btn btn-sm" data-l="tel" data-c="call" href="tel:+18038620037">Call (803) 862-0037</a>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet"><span class="sr">Open navigation</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <nav aria-label="Mobile"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Cakes</a><a href="/#catering">Catering</a><a href="/#visit">Visit</a></nav>
+  <nav aria-label="Mobile"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Cakes</a><a href="/#catering">Catering</a><a href="/#faq">FAQ</a><a href="/#visit">Visit</a></nav>
   <div class="sheet-foot"><p class="sheet-links"><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><a data-l="ig" href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a></p></div>
 </div>
 <main id="main">
   <section class="ohero" data-tone="232,182,185">
     <h1 class="h-xl">Pre-order</h1>
-    <p class="intro">Choose your day first, and we’ll show you what’s available. Orders need <span id="leadT">7 days</span>’ notice.</p>
+    <p class="intro">Choose your day first, and we’ll show you what’s available. Orders need <span id="leadT">7 days</span>’ notice. <span id="leadX"></span></p>
   </section>
   <div class="wrap">
     <div>
@@ -201,7 +201,7 @@ const pickDay=d=>{const was=day;day=d;picking=false;addWant();keep();box.set(car
   if(d!==was){const y=$('h-day').getBoundingClientRect().top+scrollY-92;scrollTo({top:y,behavior:RM?'auto':'smooth'})}};
 /* one row a week, Wednesday to Saturday */
 const sun=x=>BKQ.plus(x,-BKQ.day(x).getDay());
-const paintDays=()=>{$('leadT').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';const W={},t0=sun(BKQ.now().iso);const far=BKQ.days(LIM).findIndex(x=>x.iso===day);if(far>=nDays)nDays=Math.ceil((far+1)/4)*4;BKQ.days(nDays).forEach(x=>(W[sun(x.iso)]=W[sun(x.iso)]||[]).push(x));
+const paintDays=()=>{$('leadT').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days';$('leadX').textContent=BKQ.quick();const W={},t0=sun(BKQ.now().iso);const far=BKQ.days(LIM).findIndex(x=>x.iso===day);if(far>=nDays)nDays=Math.ceil((far+1)/4)*4;BKQ.days(nDays).forEach(x=>(W[sun(x.iso)]=W[sun(x.iso)]||[]).push(x));
   const nt=$('wantNote');nt.hidden=!want||!!day;if(want&&!day){const f=BKQ.first({[want.id]:1});nt.textContent=f?`${BKQ.name(want,2)} can be ready from ${BKQ.fmt(f,1)}.`:`${BKQ.name(want,2)} can’t be pre-ordered right now.`}
   $('days').innerHTML=Object.entries(W).map(([w,l])=>`<div class="wk"><p>${w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'long',day:'numeric'})}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day"${l.every(y=>BKQ.day(y.iso).getDay()>2)?` style="grid-column:${d.getDay()-2}"`:''} data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${BKQ.fmt(x.iso,1)}${no?', '+no.toLowerCase():''}"><b>${d.toLocaleDateString('en-US',{weekday:'short'})}</b><span>${x.open?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):no}</span></button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
 /* Add, or minus and plus once it is in the order */

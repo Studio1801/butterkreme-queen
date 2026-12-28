@@ -388,6 +388,16 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .fields input.bad{border-color:var(--rasp);box-shadow:0 0 0 4px rgba(163,48,75,.14);animation:nudge .4s var(--ez)}
 @keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
+/* ---------- FAQ ---------- */
+.dm{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-size:17px}.dm b{font-weight:700}.dm p{display:flex;gap:16px}.dm br{display:none}.dm a{font-weight:600;text-decoration:none;padding-bottom:2px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}.dm a:hover{color:var(--rasp)}
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px 4vw;padding:clamp(64px,7vw,112px) var(--gut) clamp(24px,3vw,48px);align-items:start}
+.faqs{border-bottom:1px solid var(--line)}.faqs details{border-top:1px solid var(--line)}
+.faqs summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;cursor:pointer;list-style:none;font:650 22px/1.25 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"";flex:none;width:15px;height:15px;margin-right:4px;background:linear-gradient(currentColor,currentColor) 50% 50%/15px 2px no-repeat,linear-gradient(currentColor,currentColor) 50% 50%/2px 15px no-repeat;transition:transform .35s var(--ez)}.faqs [open] summary::after{transform:rotate(135deg)}
+.faqs summary:hover{color:var(--rasp)}.faqs p{max-width:62ch;margin:-4px 0 24px;color:var(--ink-2)}.faqs p a{font-weight:600;color:var(--ganache)}
+@media(max-width:860px){.faq{grid-template-columns:1fr}.faqs summary{font-size:20px;padding:18px 0}}
+@media(prefers-reduced-motion:reduce){.faqs summary::after{transition:none}}
+
 /* ---------- visit ---------- */
 .visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px 4vw;padding:clamp(56px,6vw,96px) var(--gut) clamp(96px,10vw,168px);align-items:start}
 .addr{font-style:normal;font-size:clamp(28px,2.6vw,40px);font-weight:700;line-height:1.15;margin-top:36px}

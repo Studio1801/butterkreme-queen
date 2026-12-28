@@ -37,7 +37,7 @@ const DEF={
   {id:'biscuits',name:'Saturday biscuits',desc:'Square, craggy biscuits with bacon, jalapeño and sharp cheddar baked right in. Saturdays only, next to the sticky buns.',line:'Bacon, jalapeño, sharp cheddar, flaky layers',pic:'',day:6}],
  'pre.title':'Pre-order now','pre.text':'','pre.btn':'Pre-order now',
  'cake.title':'6-inch celebration cakes','cake.text':'Each one serves 6 to 8.','cake.btn':'Pre-order a cake','cake.pic':'',
- 'menu.title':'Menu','menu.text':'Small batch, baked to sell out every day. Sometimes things run out while you’re in line, so come early. Today’s flavors go up on Instagram.',
+ 'menu.title':'Menu','menu.text':'Small batch, baked to sell out every day. Sometimes things run out while you’re in line, so come early. We post the menu every day.',
  'menu.note':'Everyday prices are at the counter. Seasonal and limited-edition items are added through the year.',
  /* sold at the counter. Her prices for these are not known, so none are shown until she adds them */
  'menu.list':[
@@ -71,11 +71,25 @@ const DEF={
     from and to are dates, or empty. This one is ready to use, and off until she turns it on */
  pops:[
   {id:'how',title:'How pre-orders work',text:'',steps:['Choose your pickup day. We only show the days that are open.','Add your treats and pay in full online.','Pick up at the bakery, any time we’re open that day.'],btn:'Got it',go:'close',url:'',color:'sugar',size:'mid',lay:'top',pic:'',page:'order',when:'now',often:'once',from:'',to:'',off:1}],
+ /* what is under Menu & FAQs on her current website, which she asked to keep (Dec 27, 2026) */
+ 'faq.title':'FAQ',
+ 'faq.list':[
+  {id:'q-menu',q:'Where can I see today’s menu?',a:'We post it every day on Facebook, Instagram and TikTok. It changes often, so take a look before you come.'},
+  {id:'q-out',q:'What if you’re out of what I want?',a:'We’re a small-batch bakery and we bake to sell out every day. Things can run out even while you’re in line, so come early and have a second pick in mind.'},
+  {id:'q-lunch',q:'Do you have lunch?',a:'Yes. Sandwiches and other savory items change every week, and they’re on the daily menu we post. Each one is made to order, so expect a wait.'},
+  {id:'q-focaccia',q:'When do you have focaccia?',a:'Fridays and some Saturdays. Toppings change every week and we only make so many, so come early if you can.'},
+  {id:'q-sat',q:'When do you have sticky buns and biscuits?',a:'Saturdays only. If we’re running another special that day they may not be on the menu, so check Facebook or Instagram first.'},
+  {id:'q-dough',q:'When are doughnut days?',a:'About twice a quarter. We announce them on Facebook, Instagram and TikTok. Come early and be ready to wait: the line gets long, and we often sell out before closing.'},
+  {id:'q-slice',q:'Do you have whole cakes in the case?',a:'No, we sell our layer cakes by the slice. The current flavors are on Facebook and Instagram.'},
+  {id:'q-holiday',q:'How do holiday orders work?',a:'For Mother’s Day, Father’s Day, Thanksgiving and Christmas we have a set menu you order online. We post it here at least two weeks before. Pickup dates can’t be changed, and we can’t make changes to the menu.'},
+  {id:'q-pickup',q:'What should I know about pickup days?',a:'Everyone waits in the same line, even for pickups. The first hour is usually the busiest, so come later for a shorter wait. If someone else is picking up for you, make sure they know the name of the person who placed and paid for the order.'},
+  {id:'q-custom',q:'Do you take custom orders?',a:'Yes, but only a limited number, so ask early. Email butterkremequeen@gmail.com at least two weeks before your event. Custom cakes start at $150, and we don’t make cartoon or character cakes. Please don’t leave a voicemail about cake orders.'},
+  {id:'q-cater',q:'Do you cater events?',a:'Yes, with a $500 minimum. Email butterkremequeen@gmail.com for what we have right now and our rates.'}],
  'visit.title':'Visit',
  'visit.fine':'Picking up for someone else? Bring the name of the person who placed and paid for the order. Lines can’t be skipped, even for pickups.',
  'addr.1':'7703 St. Andrews Rd, Suite D','addr.2':'Irmo, SC 29063',
  phone:'(803) 862-0037',email:'butterkremequeen@gmail.com',
- ig:'https://www.instagram.com/butterkremequeen_bakes_bakery/',fb:'',tt:''};
+ ig:'https://www.instagram.com/butterkremequeen_bakes_bakery/',fb:'https://www.facebook.com/butterkremequeen/',tt:'https://www.tiktok.com/@butterkremequeen'};
 const PLACE='https://www.google.com/maps/search/?api=1&query=ButterKreme+Queen+Bakery+Irmo+SC&query_place_id=ChIJUaYzM6uZ-IgR6J18_ZAeMow';
 
 /* ---------- storage ---------- */
