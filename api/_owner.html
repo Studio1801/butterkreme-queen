@@ -1228,7 +1228,7 @@ const wTap=(t,x,id)=>{const l=W.sec&&wSec(W.sec)?.list;
   if(x.wxd){const o={...wv('dates')};delete o[x.wxd];wSet('dates',o);wDraw();return 1}
   if(x.wstar){wItemSet('s',+x.wstar);wDraw();document.querySelector(`[data-wstar="${x.wstar}"]`).focus({preventScroll:true});return 1}
   if(x.wcake){const k=x.wcake,P=r=>{const o={...wv('hero.pics')};r?o[k]=r:delete o[k];wSet('hero.pics',o)};if(x.back0){P('');wDraw()}else cropFrom({ratio:1,out:900,round:1,t:'Top of the page',key:'hero.pics',cb:P});return 1}
-  if(x.wbig){if(x.back0){wSet('cake.pic','');wDraw()}else cropFrom({ratio:984/752,out:1400,t:'Celebration cakes',key:'cake.pic',cb:r=>wSet('cake.pic',r)});return 1}
+  if(x.wbig){if(x.back0){wSet('cake.pic','');wDraw()}else cropFrom({ratio:1.06,out:1400,t:'Celebration cakes',key:'cake.pic',cb:r=>wSet('cake.pic',r)});return 1}
   if(x.wpan){const i=W.item;if(x.back0){wItemSet('pic','');wDraw()}else cropFrom({ratio:1.12,out:1300,t:'What we bake',cb:r=>wItemSet('pic',r,i)});return 1}
   if(x.witp){const i=W.item;if(x.back0){wItemSet('pic','');wDraw()}else cropFrom({...(W.sec==='pops'?{ratio:1.25,out:1300}:{ratio:1,out:760}),t:{menu:'Menu',catering:'Catering',pops:'Pop-up'}[W.sec],cb:r=>wItemSet('pic',r,i)});return 1}
   if(id==='wnop'){wItemSet('pic','');wDraw();return 1}

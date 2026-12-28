@@ -495,7 +495,7 @@ body.leaving{opacity:0}
   .search{width:100%}.search input{width:100%}
   .cakes{display:flex;flex-direction:column;align-items:stretch;min-height:0}
   .cakes-photo,.cakes.own .cakes-photo{position:static;order:2;z-index:auto}.cakes-photo img{width:160vw;max-width:none;height:auto;margin:-17vw 0 0 -60vw;-webkit-mask:linear-gradient(transparent 6%,#000 24%);mask:linear-gradient(transparent 6%,#000 24%)}
-  .cakes.own .cakes-photo img{width:100%;margin:0;-webkit-mask:none;mask:none}
+  .cakes.own .cakes-photo img{width:100%;margin:44px 0 0;-webkit-mask:none;mask:none}
   .cakes-body{order:1;position:relative;z-index:1;padding-bottom:0}.cakes-body .h-xl{font-size:clamp(48px,13vw,104px)}.cakes-body .intro{max-width:34ch}
   .foot-cols{grid-template-columns:1fr 1fr}
 }
