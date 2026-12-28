@@ -8,11 +8,11 @@ const vid=(id,cap)=>({id,cap,v:`assets/video/${id}.mp4`,p:`assets/video/${id}.we
 /* the cut-out pictures that come with the site, and where each one sits in its panel. span = the panel width it was placed for */
 const ART={
  slices:{src:'assets/img/slice.webp',w:690,h:820,alt:'Slice of red velvet layer cake with cream cheese frosting',low:1,span:7,t:{w:33,x:'9%',y:'9%',r:'-4deg'}},
- cinnamon:{src:'assets/img/cinnamon.webp',w:820,h:749,alt:'Cinnamon bun covered in thick white icing',span:5,t:{w:92,x:'-18%',y:'-14%',r:'9deg'}},
- chewies:{src:'assets/img/chewies.webp',w:731,h:820,alt:'Stack of a red velvet chewie, a Charleston chewie, a brownie and a chocolate chunk cookie',span:5,t:{w:58,x:'-12%',y:'-12%',r:'-8deg'}},
+ cinnamon:{src:'assets/img/cinnamon.webp',w:900,h:767,alt:'Cinnamon bun covered in thick white icing, on a small plate',span:5,t:{w:92,x:'-18%',y:'-14%',r:'9deg'}},
+ chewies:{src:'assets/img/chewies.webp',w:900,h:696,alt:'Four Charleston chewies with pecans, dusted with powdered sugar',span:5,t:{w:70,x:'-13%',y:'-7%',r:'-6deg'}},
  biscuits:{src:'assets/img/biscuit.webp',w:820,h:682,alt:'Square bacon jalapeño cheddar biscuits, one pulled open',span:7,t:{w:60,x:'-5%',px:'-12%',y:'-12%',r:'5deg'}}};
 /* the small pictures that come with the counter menu */
-const MART={'cinnamon': 'top-bun', 'chewies': 'top-chewie', 'brownies': 'top-brownie', 'cookies': 'top-cookie', 'pound': 'top-pound', 'pudding': 'top-pudding', 'cheesecake': 'top-cheesecake', 'focaccia': 'top-focaccia', 'sticky': 'top-sticky', 'biscuits': 'top-biscuit'};
+const MART={'cinnamon': 'top-bun', 'chewies': 'top-chewie', 'brownies': 'top-brownie', 'cookies': 'top-cookie', 'pound': 'half-pound', 'pudding': 'top-pudding', 'cheesecake': 'top-cheesecake', 'focaccia': 'top-focaccia', 'sticky': 'top-sticky', 'biscuits': 'top-biscuit'};
 const DEF={
  hours:{0:null,1:null,2:null,3:[11,18],4:[11,18],5:[11,18],6:[10,17]},
  /* one day with its own hours, like Christmas Eve: { '2027-12-24':[10,14] } */

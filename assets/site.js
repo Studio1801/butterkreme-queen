@@ -34,40 +34,29 @@ mb.addEventListener('click',()=>setSheet(mb.getAttribute('aria-expanded')!=='tru
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setSheet(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){setSheet(false);mb.focus()}});
 
-/* ---------- hero: a celebration cake on the turntable ---------- */
+/* ---------- hero: her four celebration cakes, one at a time ---------- */
 const CAKES={redvelvet:'cake-redvelvet',carrot:'cake-carrot',chocolate:'cake-chocolate',vanilla:'cake-vanilla'};
-const tt=$('tt'),spin=$('ttSpin');
-let ang=0,vel=0,scrollAng=0,scale=1,drag=null,lastT=0,intro=null,shown='';
-const render=()=>{const a=ang+scrollAng,s=`rotate(${a.toFixed(2)}deg) scale(${scale.toFixed(4)})`;if(s!==shown){spin.style.transform=s;shown=s}};
-const tick=t=>{const dt=Math.min(3,(t-(lastT||t))/16.67)||1;lastT=t;
-  if(intro){const p=Math.min(1,(t-intro.t0)/intro.dur),e=1-Math.pow(1-p,4);ang=intro.a0*(1-e);scale=.9+.1*e;if(p>=1)intro=null}
-  else if(!drag&&Math.abs(vel)>.01){ang+=vel*dt;vel*=Math.pow(.955,dt)}else if(!drag)vel=0;
-  render();if(!RM)lean();requestAnimationFrame(tick)};
-const center=()=>{const r=tt.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
-const angAt=(x,y,c)=>Math.atan2(y-c[1],x-c[0])*180/Math.PI;
-/* the cake tilts toward the pointer, and the name's shadow follows like a light */
+const tt=$('tt');
+/* the cake leans toward the pointer, and the name's shadow follows like a light */
 const tilt=$('ttTilt'),wm=document.querySelector('.wordmark'),heroEl=$('hero');let pt={x:0,y:0},cur={x:0,y:0};
+const lean=()=>{cur.x+=(pt.x-cur.x)*.07;cur.y+=(pt.y-cur.y)*.07;
+  tilt.style.setProperty('--ty',(cur.x*7).toFixed(2)+'deg');tilt.style.setProperty('--tx',(-cur.y*4).toFixed(2)+'deg');tt.style.setProperty('--lx',(-cur.x*20).toFixed(1)+'px');
+  if(wm&&document.body.classList.contains('ready')){wm.style.setProperty('--shx',(.055-cur.x*.04).toFixed(4)+'em');wm.style.setProperty('--shy',(.055-cur.y*.04).toFixed(4)+'em')}requestAnimationFrame(lean)};
 if(!RM&&matchMedia('(hover:hover)').matches){
   heroEl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=heroEl.getBoundingClientRect();pt.x=(e.clientX-r.left)/r.width-.5;pt.y=(e.clientY-r.top)/r.height-.5});
-  heroEl.addEventListener('pointerleave',()=>{pt.x=0;pt.y=0})}
-const lean=()=>{cur.x+=(pt.x-cur.x)*.07;cur.y+=(pt.y-cur.y)*.07;
-  tilt.style.setProperty('--ty',(cur.x*9).toFixed(2)+'deg');tilt.style.setProperty('--tx',(-cur.y*9).toFixed(2)+'deg');
-  tt.style.setProperty('--lx',(-cur.x*26).toFixed(1)+'px');tt.style.setProperty('--ly',(-cur.y*20).toFixed(1)+'px');
-  tt.style.setProperty('--hx',(28+cur.x*30).toFixed(1)+'%');tt.style.setProperty('--hy',(22+cur.y*30).toFixed(1)+'%');
-  if(wm&&document.body.classList.contains('ready')){wm.style.setProperty('--shx',(.055-cur.x*.04).toFixed(4)+'em');wm.style.setProperty('--shy',(.055-cur.y*.04).toFixed(4)+'em')}};
-tt.addEventListener('pointerdown',e=>{if(e.button)return;intro=null;const c=center();drag={c,a:angAt(e.clientX,e.clientY,c),id:e.pointerId,t:performance.now()};vel=0;tt.classList.add('grab');try{tt.setPointerCapture(e.pointerId)}catch(_){}});
-tt.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const a=angAt(e.clientX,e.clientY,drag.c);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;
-  const t=performance.now(),dtm=Math.max(1,t-drag.t)/16.67;ang+=d;vel=vel*.4+(d/dtm)*.6;drag.a=a;drag.t=t});
-const endDrag=()=>{if(!drag)return;if(performance.now()-drag.t>90)vel=0;vel=Math.max(-24,Math.min(24,vel));drag=null;tt.classList.remove('grab')};
-['pointerup','pointercancel','lostpointercapture'].forEach(k=>tt.addEventListener(k,endDrag));
-tt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vel+=e.key==='ArrowRight'?3.2:-3.2}});
+  heroEl.addEventListener('pointerleave',()=>{pt.x=0;pt.y=0});requestAnimationFrame(lean)}
+/* swipe the cake for the next one. The four small pictures do the same */
+let sw=null;const step=n=>{const bs=$$('[data-cake]'),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true');pickCake(bs[(i+n+bs.length)%bs.length].dataset.cake)};
+tt.addEventListener('pointerdown',e=>{if(!e.button)sw={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)});
+addEventListener('pointercancel',()=>{sw=null});
 const pickCake=k=>{const m=BKQ.item(CAKES[k])||BKQ.DEF.find(x=>x.id===CAKES[k]);$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>{const on=b.dataset.cake===k;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
-  const cap=$('ttCap');cap.innerHTML=`<b>${esc(m.n)}</b><span>6-inch cake</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');vel+=7}tt.setAttribute('aria-label',BKQ.name(m,1)+'. Drag, or use the arrow keys, to turn it.')};
+  const cap=$('ttCap');cap.innerHTML=`<b>${esc(m.n)}</b><span>6-inch cake</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap')}tt.setAttribute('aria-label',BKQ.name(m,1))};
 $$('[data-cake]').forEach((b,i)=>{b.tabIndex=i?-1:0;b.addEventListener('click',()=>pickCake(b.dataset.cake))});
 document.querySelector('.tt-pick').addEventListener('keydown',e=>{if(!/Arrow(Right|Left|Up|Down)/.test(e.key))return;e.preventDefault();const bs=$$('[data-cake]'),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true'),n=bs[(i+(/Right|Down/.test(e.key)?1:-1)+bs.length)%bs.length];n.focus();pickCake(n.dataset.cake)});
-/* first load: the name rises, the cake turns into place */
-const go=()=>{document.body.classList.add('ready');if(!RM)intro={t0:performance.now()+120,dur:1700,a0:-150};requestAnimationFrame(tick)};
-if(RM){document.body.classList.add('ready');document.documentElement.classList.remove('js');render()}
+/* first load: the name rises, the cake settles into place */
+const go=()=>document.body.classList.add('ready');
+if(RM){document.body.classList.add('ready');document.documentElement.classList.remove('js')}
 else (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(()=>requestAnimationFrame(go));
 
 /* ---------- what we bake: four poster panels ---------- */
@@ -126,7 +115,7 @@ let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;
   drawRevs=()=>{const n=C('rev.list').filter(r=>!r.off&&r.t),k=JSON.stringify(n);if(k===wasL)return;wasL=k;L=n;draw()};drawRevs()}
 
 /* ---------- pre-order now: a still picture of a full box ---------- */
-BKQBox($('nowBox')).set({'cake-redvelvet':1,'buns-4':1,'chewies-4':1});
+BKQBox($('nowBox')).set({'cake-redvelvet':1,'buns-4':1,'cookies-6':1,'chewies-4':1});
 
 /* ---------- menu ---------- */
 /* on the website the whole preorder menu is one section, one row for each heading on Jackie's list */
@@ -204,11 +193,11 @@ const onScroll=()=>{ticking=false;const y=scrollY;bar.classList.toggle('solid',y
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* ---------- live data from Jackie's dashboard ---------- */
-/* her words, pictures and hidden parts. Pictures on the turntable are round, with the corners cut away */
+/* her words, pictures and hidden parts. Pictures she adds at the top are round, with the corners cut away */
 const paintSite=()=>{BKQC.apply();const h=C('hide'),P=C('hero.pics');[['vids','videos'],['rev','reviews'],['bakes','bakes'],['pre','preorder'],['menu','menu'],['catering','catering']].forEach(([k,id])=>{$(id).hidden=!!h[k];$$(`.nav [href="#${id}"],.sheet [href="#${id}"],.hero .tlink[href="#${id}"]`).forEach(a=>a.hidden=!!h[k])});
   document.querySelector('.skip').href=h.bakes?(h.menu?'#visit':'#menu'):'#bakes';const hr=$('heroRate');hr.href=h.rev?BKQC.PLACE:'#reviews';hr.hidden=!!h.rate;$$('.stars').forEach(s=>{if(!s.closest('.rcard'))s.style.setProperty('--s',C('rev.rate'))});
   $$('.tt-cake').forEach(i=>{const r=P[i.dataset.k];BKQC.set(i,'src',r||`assets/img/hero-${i.dataset.k}.webp`)});$$('[data-cake] img').forEach(i=>{const k=i.parentElement.dataset.cake;BKQC.set(i,'src',P[k]||`assets/img/mini-${k}.webp`)});
-  const ci=$('cakeImg'),cp=C('cake.pic');if(cp){ci.removeAttribute('srcset');ci.removeAttribute('sizes');ci.alt='Celebration cakes from the bakery';BKQC.set(ci,'src',cp)}else if(!ci.hasAttribute('srcset')){ci.srcset='assets/img/cakes-photo-720.webp 720w, assets/img/cakes-photo.webp 984w';ci.sizes='(max-width: 860px) 100vw, 50vw';BKQC.set(ci,'src','assets/img/cakes-photo.webp')}
+  const ci=$('cakeImg'),cp=C('cake.pic');if(cp){ci.removeAttribute('srcset');ci.removeAttribute('sizes');ci.alt='Celebration cakes from the bakery';BKQC.set(ci,'src',cp)}else if(!ci.hasAttribute('srcset')){ci.srcset='assets/img/cakes-photo-720.webp 720w, assets/img/cakes-photo.webp 1200w';ci.sizes='(max-width: 860px) 100vw, 50vw';BKQC.set(ci,'src','assets/img/cakes-photo.webp')}
   drawVids();drawRevs();onScroll()};
 const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.shown);paintStatus();paintCase();drawMenu();paintMinis();paintCater();paintFaq();$('dm').hidden=!C('ig')&&!C('fb')&&!C('tt');paintHours();paintSite()};
 BKQ.watch(()=>{refresh();$$('.row').forEach(r=>r.classList.add('flash'))});

@@ -45,7 +45,7 @@
 /* treats */
 .grp{margin:34px 0 4px;font-size:15px;font-weight:600;color:var(--rasp)}
 .it{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.it img{width:84px;height:84px;filter:drop-shadow(0 6px 6px rgba(58,29,36,.24));transition:transform .7s var(--ez)}
+.it img{width:84px;height:84px;border-radius:12px;object-fit:cover}
 .it h3{font:650 22px/1.2 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}
 .it p{font-size:15.5px;line-height:1.45;color:var(--ink-2);margin-top:3px}
 .it .fl{font-weight:600;color:var(--ganache)}
@@ -56,7 +56,6 @@
 .it .act{display:grid;justify-items:end;gap:4px}
 .it .why{text-align:right;font-size:14.5px;line-height:1.45;color:var(--ink-2);max-width:170px}
 .it .why button{display:block;margin:2px 0 0 auto;border:0;background:none;padding:4px 0;font-weight:600;color:var(--ganache);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
-@media (hover:hover){.it:not(.no):hover img{transform:rotate(14deg) scale(1.04)}}
 .it .dz{border:0;background:none;padding:4px 6px;font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 .lim{margin:0;font-size:14.5px;font-weight:600;color:var(--rasp)}.it.so img{filter:grayscale(1);opacity:.45}.it.so h3,.it.so>div>p{opacity:.6}.sot{display:inline-block;border-radius:99px;padding:10px 18px;background:var(--rose-2);color:var(--rasp);font-weight:650;font-size:15px}
 .it .addb{background:var(--rose-2)}.it .addb:hover{background:var(--ganache)}
@@ -67,7 +66,7 @@
 .jump button{flex:none;border:0;background:none;padding:14px 0 12px;font-size:15.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;cursor:pointer;box-shadow:inset 0 -3px 0 transparent;transition:color .2s,box-shadow .2s}.jump button:hover{color:var(--ganache)}.jump button[aria-current]{color:var(--ganache);box-shadow:inset 0 -3px 0 var(--ganache)}
 .panel{position:sticky;top:88px;scroll-margin-top:14px}
 .panel{background:var(--white);border-radius:var(--r-lg);padding:26px;box-shadow:0 0 0 1px var(--line),0 24px 44px -34px rgba(58,29,36,.5)}
-.panel .bx{margin:0 0 22px;max-width:220px}
+.panel .bx{margin:0 0 22px}.done .bx{width:100%;max-width:460px;justify-self:center}.bx[hidden]{display:none}
 .lines{list-style:none;margin:14px 0 0;padding:0;max-height:max(140px,calc(100vh - 590px));overflow-y:auto;scrollbar-width:thin}
 .lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.lines li>div:first-child{line-height:1.35}.lines li small{display:block;margin-top:2px;font-size:15px;color:var(--ink-2)}.lines li small.no{color:var(--rasp);font-weight:600}
 .lines .stp{height:42px;background:var(--rose-2);color:var(--ganache)}.lines .stp button{width:38px;height:38px;font-size:21px}.lines .stp button:hover:not(:disabled){background:var(--rose)}.lines .stp output{min-width:22px;font-size:16px}
@@ -87,9 +86,9 @@
 .big-h{margin-top:40px;scroll-margin-top:62px;font:650 27px/1.2 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}
 #list>.sub{margin-top:6px;color:var(--ink-2);font-size:15.5px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-.it.card{grid-template-columns:96px minmax(0,1fr);grid-template-rows:1fr auto;gap:8px 18px;align-items:start;padding:16px 16px 14px;border:0;border-radius:18px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s var(--ez)}
+.it.card{grid-template-columns:136px minmax(0,1fr);grid-template-rows:1fr auto;gap:8px 18px;align-items:start;padding:12px 16px 12px 12px;border:0;border-radius:18px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s var(--ez)}
 .it.card.in{box-shadow:inset 0 0 0 2px var(--rose)}
-.it.card img{grid-column:1;grid-row:1/3;align-self:center;width:96px;height:96px}.it.card>div:not(.act){grid-column:2;grid-row:1}
+.it.card img{grid-column:1;grid-row:1/3;align-self:stretch;width:136px;height:100%;min-height:136px}.it.card>div:not(.act){grid-column:2;grid-row:1}
 .it.card h3{font-size:20px}.it.card .act{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:10px}.it.card .cost{font-weight:650;font-size:17px;font-variant-numeric:tabular-nums}.it.card .cost .few{display:block;font-size:14px;font-weight:600;color:var(--rasp)}
 .it.card .lim{grid-column:2}.it.card .lim .dz{padding:4px 0;color:var(--ganache)}.it.card .addb{padding-inline:26px}.it.card .stp{height:46px}.it.card .stp button{width:42px;height:42px}
 #boxSub a{font-weight:600;color:var(--ganache);text-underline-offset:.2em}
@@ -106,7 +105,7 @@
 @media (max-width:560px){
   .ohero{padding-top:92px;padding-bottom:32px}.ohero .intro{padding-bottom:0}
   .it{grid-template-columns:64px minmax(0,1fr);gap:4px 16px}.it img{width:64px;height:64px;align-self:start}
-  .it.card:not(.plain){grid-template-columns:84px minmax(0,1fr);column-gap:14px}.it.card{padding:14px}.it.card img{width:84px;height:84px}
+  .it.card:not(.plain){grid-template-columns:122px minmax(0,1fr);column-gap:14px}.it.card{padding:10px 14px 10px 10px}.it.card img{width:122px;min-height:122px}
   .chosen b{font-size:20px}.jump{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);gap:22px;top:60px}.sec>h2,.panel h2{font-size:26px}.wrap{padding-top:36px}
   .it:not(.card) .act{display:flex;align-items:center;gap:12px}.it:not(.card) .act,.it .why{grid-column:2;justify-self:start;justify-items:start;margin-top:8px;text-align:left}.it .why{max-width:none}.it .why button{margin:0}
   .day{border-radius:15px}.day span{font-size:18px}.wk div{gap:7px}
@@ -179,7 +178,7 @@
     <div data-e="visit"><h3>Talk to us</h3><p><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><br><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
     <div data-e="visit"><h3>Follow</h3><p><span data-c="follow"><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br></span><a href="/">Back to the website</a></p></div>
   </div>
-  <div class="foot-bot"><span>Sample order page by Studio 1801. Orders here are only tests. Photos are AI-generated stand-ins.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
+  <div class="foot-bot"><span>Sample order page by Studio 1801. Orders here are only tests. The red velvet chewie platter photo is an AI-generated stand-in for now. The others are the bakery’s own.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/api/state"></script>
@@ -260,7 +259,7 @@ const bad=()=>lines().filter(l=>!l.c.ok||l.q>l.c.left);
 const paint=()=>{paintDays();const fold=!!day&&!picking;$('days').hidden=$('h-day').hidden=fold;$('chosen').hidden=!fold;$('rules').hidden=!!day;$('who').hidden=!day||!count();$('chDay').textContent=day?BKQ.fmt(day,1):'';$('rest').hidden=$('panel').hidden=!day;if(!day){$('mbTxt').innerHTML='';bar();return}
   const L=lines(),b=L.filter(l=>!l.c.ok||l.q>l.c.left),n=count();paintList();$('openFor').textContent=cap(`${hours()}`);$('panel').classList.toggle('nada',!n);
   $('lines').innerHTML=L.map(l=>{const nm=esc(low(BKQ.name(l.m,1)));return`<li data-ln="${l.m.id}"><div>${esc(BKQ.name(l.m,l.q))}<small>${BKQ.money(l.q*l.m.price)}</small>${b.includes(l)?`<small class="no">${l.c.ok?`Only ${l.c.left} left`:gone(l.c)?'Sold out that day':'Not ready that day'}</small>`:''}</div><div class="stp"><button type="button" data-lb="-1" aria-label="One less ${nm}">&minus;</button><output>${l.q}</output><button type="button" data-lb="1" aria-label="One more ${nm}"${l.c.ok&&l.q<l.c.left?'':' disabled'}>+</button></div></li>`}).join('');
-  $('obox').hidden=!!L.length&&!L.some(l=>l.m.art);$('total').textContent=BKQ.money(total());$('when').textContent=`Pickup ${BKQ.fmt(day,1)}`;
+  $('obox').hidden=!L.some(l=>BKQ.src(l.m));$('total').textContent=BKQ.money(total());$('when').textContent=`Pickup ${BKQ.fmt(day,1)}`;
   const cl=$('clash'),c2=$('clash2');cl.hidden=c2.hidden=!b.length;if(b.length){const f=near(cart);
     const d=BKQ.fmt(day),nm=l=>`<b>${l.map(x=>esc(BKQ.name(x.m,2))).join(', ')}</b>`,out=b.filter(l=>gone(l.c)),few=b.filter(l=>l.c.ok),no=b.filter(l=>!l.c.ok&&!gone(l.c)),
       why=[out.length?`${nm(out)} are sold out for ${d}.`:'',...few.map(l=>`Only <b>${l.c.left} ${esc(BKQ.name(l.m,l.c.left))}</b> left for ${d}.`),no.length?`${nm(no)} can’t be ready on ${d}.`:''].filter(Boolean).join(' '),t=few.length===b.length?'take the extra out':`take ${b.length>1||b[0].q>1?'them':'it'} out`;
@@ -294,7 +293,7 @@ const done=(o,L,paid,hrs)=>{const day=o.day,h=BKQ.PHRS(day),had=Object.fromEntri
     <p class="more"><a href="/order">Start another order</a><a href="/">Back to the bakery</a></p>
     <p class="fine">${paid?o.test===false?`Questions about your order? Call <a href="tel:${BKQC.tel()}">${esc(BKQC.get('phone'))}</a>.`:'This was a test payment, so no real money was taken and nobody is baking it.':'This was a practice order, so nothing was charged and nobody is baking it.'}</p></div><div id="dbox"></div></section>`;
   $('cal').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  $('toast').classList.remove('on');$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true});window.bkqRoll&&document.querySelectorAll('.done .btn').forEach(window.bkqRoll);if(L.some(l=>l.m.art))BKQBox($('dbox')).set(had);else $('dbox').remove()};
+  $('toast').classList.remove('on');$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true});window.bkqRoll&&document.querySelectorAll('.done .btn').forEach(window.bkqRoll);if(L.some(l=>BKQ.src(l.m)))BKQBox($('dbox')).set(had);else $('dbox').remove()};
 /* ---------- paying on Square ----------
    The server checks the order and its prices, then sends them to Square's own page. They come back to /order?paid=ID, and the order only
    counts once Square itself says it is paid. The server says which checkout this is: real, test, practice (no Square at all, as on our own

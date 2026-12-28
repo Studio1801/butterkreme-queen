@@ -43,6 +43,17 @@ const setup = () => (ready = ready || (async () => {
     await c.query('insert into bkq_history (k, ver, data) values ($1, $2, $3)', [k, r.ver, JSON.stringify(r.data)]);
     await c.query('update bkq_docs set data = $2, ver = ver + 1, at = now() where k = $1', [k, JSON.stringify({ ...start, ...r.data })]);
   }
+  // changes we make to what is saved, each done one time only. They are in the history like any other change
+  await c.query('create table if not exists bkq_once (name text primary key, at timestamptz not null default now())');
+  // December 28: every pre-order price back to Jackie's 2027 menu, after testing
+  if ((await c.query(`insert into bkq_once (name) values ('2026-12-28 menu prices') on conflict do nothing`)).rowCount) {
+    const { rows: [r] } = await c.query(`select ver, data from bkq_docs where k = 'shop'`), menu = Object.fromEntries(require('./_shop.js').start().shop.items.map(m => [m.id, m.price]));
+    const items = (r.data.items || []).map(m => (m.id in menu ? { ...m, price: menu[m.id] } : m));
+    if (JSON.stringify(items) !== JSON.stringify(r.data.items)) {
+      await c.query(`insert into bkq_history (k, ver, data) values ('shop', $1, $2)`, [r.ver, JSON.stringify(r.data)]);
+      await c.query(`update bkq_docs set data = $1, ver = ver + 1, at = now() where k = 'shop'`, [JSON.stringify({ ...r.data, items })]);
+    }
+  }
   await c.query('commit');
   } catch (err) { await c.query('rollback').catch(() => {}); throw err; } finally { c.release(); }
 })().catch(err => { ready = null; throw err; }));
