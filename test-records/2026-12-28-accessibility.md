@@ -1,6 +1,7 @@
 # Accessibility test, December 28, 2026
 
 - **Site version:** branch `preorders`, the commit that adds this file. Tested on a local copy with a pretend Square and a test database.
+- **Tested again** after joining it with the approved devices work from the same day. The results below are from that joined version.
 - **Aim:** WCAG 2.1, Level AA
 - **Tested by:** Claude, with automatic tools and scripts, in Chromium. No person with a disability and no real screen reader has tested it yet.
 - **Tools:** axe-core (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practices), our own contrast check, and scripts that use only the keyboard. These are not WAVE results.
@@ -11,7 +12,7 @@ Kevin ran WAVE on the live home page: 0 errors, 7 contrast errors, 26 alerts, AI
 
 ## Pages tested, at 1440 and 390 pixels wide
 
-- Website: home, order page (empty, with an order, with form errors), accessibility, privacy, terms
+- Website: home, order page (empty, with an order, with form errors), accessibility, privacy, terms, approve a device, page not found
 - Dashboard: sign in with an error, choose a login, change login, reset login, Orders, Menu Items, Scheduling and Availability, Menu, Catering, Pop-up, Website, one order, change an order, one day
 
 ## Results after the fixes

@@ -336,6 +336,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 #gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:#f3dcdc;overflow:auto}#gate[hidden]{display:none}.locked{overflow:hidden}
 .gbox{width:min(400px,100%);padding:36px 32px 30px;border-radius:26px;background:#fff;text-align:center}.gbox img{display:block;margin:0 auto 14px}.gbox h1{font:900 34px/1.1 Fraunces,serif;margin:0 0 22px}.gbox p{margin:0 0 20px;color:var(--soft)}.gbox label{display:block;text-align:left;font-weight:600;margin-bottom:8px}
 .gf{margin:0 0 16px;text-align:left}.gf input{width:100%;height:54px;padding:0 16px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:17px}.gf input[aria-invalid]{border-color:var(--cherry)}.gf small{display:block;margin-top:6px;font-size:14.5px;color:var(--soft)}#gshow{min-height:44px;padding:0;border:0;background:none;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}.gbox:has(#g2){padding:24px 32px 20px}.gbox:has(#g2) img{width:76px;margin-bottom:8px}.gbox:has(#g2) h1{margin-bottom:10px}.gbox:has(#g2) p{margin-bottom:12px}.gbox:has(#g2) .gf{margin-bottom:10px}.gbox:has(#g2) .gf label{margin-bottom:4px}.gbox:has(#g2) .gf input{height:48px}.gbox:has(#g2) .gf small{margin-top:3px}.gbox:has(#g2) .gerr{margin-bottom:6px}.gback{width:100%;min-height:48px;margin-top:8px;border:0;background:none;font-weight:600;color:var(--soft)}
+.gdev{list-style:none;margin:0 0 20px;padding:0;text-align:left}.gdev li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}.gdev span{min-width:0;overflow-wrap:anywhere}.gdev small{display:block;font-size:14.5px;color:var(--soft)}.gdev button{flex:none;min-height:44px;padding:0 6px;border:0;background:none;font-weight:600;color:var(--cherry);text-decoration:underline;text-underline-offset:3px}
 .gbox .gerr{min-height:1.5em;margin:0 0 12px;text-align:left;color:var(--cherry);font-weight:600}.gbox .btn{width:100%;min-height:54px;font-size:17px;justify-content:center}.gbox .gfoot{margin:16px 0 0;font-size:14.5px}
 #dbs{margin-right:auto}.foot button+button{margin-left:14px}#dbs.bad{color:var(--cherry);font-weight:600}.foot button[hidden]{display:none}
 .its{display:grid;gap:3px;margin:4px 0 2px;font-size:14px;line-height:1.35}.its span{display:grid;grid-template-columns:1.7em 1fr;gap:6px}.its b{font-variant-numeric:tabular-nums;text-align:right}
@@ -498,7 +499,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
   <section class="view" id="v-site" hidden></section>
   <section class="view" id="v-schedule" hidden></section>
   <footer class="foot">
-    <span id="dbs">Practice version. Saved changes stay in this browser for now.</span><button type="button" id="acct" hidden>Change your login</button><button type="button" id="signout" hidden>Sign out</button>
+    <span id="dbs">Practice version. Saved changes stay in this browser for now.</span><button type="button" id="devs" hidden>Approved devices</button><button type="button" id="acct" hidden>Change your login</button><button type="button" id="signout" hidden>Sign out</button>
     <button type="button" id="reset">Reset demo</button>
   </footer>
 </main>
@@ -518,7 +519,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
    moment after she saves, and brings in what changed on another device. Without a database it does nothing and the dashboard works as before. */
 (()=>{
 const $=id=>document.getElementById(id),Y=BKQSync,K={shop:'bkq-shop-v1',site:'bkq-site-v1',notes:'bkq-dash-v1'},KO='bkq-orders-v1',N=Object.keys(K).concat('orders');
-const cp=x=>JSON.parse(JSON.stringify(x)),rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}},wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const cp=x=>JSON.parse(JSON.stringify(x)),at=k=>k===KO&&window.BKQ_OS||localStorage,rd=(k,f)=>{try{return JSON.parse(at(k).getItem(k))||f}catch(e){return f}},wr=(k,v)=>at(k).setItem(k,JSON.stringify(v));
 let B={},V={},raw=[],busy=false,late=false,began=false,T=0;
 const list=()=>rd(KO,[]);
 /* the database holds every word on the website. In this browser only what is different from how it started is kept, which is what the editor works with */
@@ -530,15 +531,21 @@ const tell=(key,was)=>{const e=new StorageEvent('storage',{key});if(was)e.was=wa
 /* puts a document into this browser. Says so to the screen when it is not what is there already */
 const show=k=>{if(k==='orders'){const l=Y.edited(raw,B.orders);if(!Y.same(l,list())){wr(KO,l);return KO}return''}
   const was=rd(K[k],{}),n=loc(k);if(Y.same(was,n))return'';wr(K[k],n);if(k==='site')BKQC.reload();return K[k]};
-const take=x=>{const old=slim(B.site);N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;if(x.me)me=x.me;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
-const ask=async(m,b)=>{const r=await fetch('/api/dash',{method:m||'GET',cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));if(r.status===404)return{on:false};if(r.status===401||x.need==='choose'){x.need==='choose'?$('g2')||choose():gate();throw Object.assign(new Error('in'),{out:1})}if(!r.ok)throw new Error(x.error||r.status);return x};
-const waiting=()=>N.filter(k=>Y.diff(B[k],mine(k)).length);
+const take=x=>{if(wiped)return;const old=slim(B.site);N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;if(x.me)me=x.me;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
+const ask=async(m,b)=>{const r=await fetch('/api/dash',{method:m||'GET',cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));if(r.status===404){if(!window.BKQ_GATED)return{on:false};lost();throw Object.assign(new Error('in'),{out:1})}if(r.status===401||x.need==='choose'){if(x.need==='choose'){wipe();$('g2')||choose()}else gate();throw Object.assign(new Error('in'),{out:1})}if(!r.ok)throw new Error(x.error||r.status);return x};
+/* once this browser's copy was taken out, here or in another tab, an empty copy must never look like "she deleted everything". bkq-db says the copy is there */
+let wiped=false;const none=()=>wiped||!localStorage.getItem('bkq-db');
+const waiting=()=>none()?[]:N.filter(k=>Y.diff(B[k],mine(k)).length);
+/* takes customers' details and her notes out of this browser: when she signs out, when her login runs out or is reset, and when the device is removed */
+const wipe=()=>{wiped=true;localStorage.removeItem('bkq-db');for(const s of[localStorage,sessionStorage])[...Object.values(K),KO].forEach(k=>{s.removeItem(k);s.removeItem('bkq-before-'+k)});document.querySelectorAll('.view,#pop,#toast').forEach(x=>x.replaceChildren());$('pwrap').hidden=true};
+/* changes that weren't sent yet when that happened wait here, in this open page only, and go out once she is signed in again */
+let held=[];const hold=()=>{if(began&&!held.length)held=waiting().map(k=>({k,ops:Y.diff(B[k],mine(k))}))};
 
 /* send what changed. If it doesn't get through it stays here and is tried again */
 const push=async()=>{if(busy||$('gate').hidden===false)return;const W=waiting();if(!W.length){if(late){late=false;say('Everything is saved.')}return}
   if(Date.now()<T)return;
   busy=true;if(!late)say('Saving…');
-  try{for(const k of W){const sent=cp(mine(k)),ops=Y.diff(B[k],sent),old=slim(B.site),x=await ask('POST',{k,ops}),more=Y.diff(sent,mine(k));B[k]=x.data;V[k]=x.ver;
+  try{for(const k of W){const sent=cp(mine(k)),ops=Y.diff(B[k],sent),old=slim(B.site),x=await ask('POST',{k,ops});if(none()){busy=false;return}const more=Y.diff(sent,mine(k));B[k]=x.data;V[k]=x.ver;
       if(k==='orders'){const l=Y.edited(raw,Y.apply(x.data,more));if(!Y.same(l,list())){wr(KO,l);tell(KO)}}else{const m=Y.apply(x.data,more),n=k==='site'?slim(m):m;if(!Y.same(n,rd(K[k],{}))){wr(K[k],n);if(k==='site')BKQC.reload();tell(K[k],k==='site'?old:null)}}}
     late=false;say('Everything is saved.')}
   catch(e){if(!e.out){late=true;say('Not saved yet. Check your internet and keep this page open. We’ll keep trying.',1)}}
@@ -562,25 +569,40 @@ const card=(inner,go,btn,busyT,back)=>{const g=$('gate');g.hidden=false;document
   if(back)$('gback').onclick=shut;
   f.onsubmit=async e=>{e.preventDefault();const none=[...f.querySelectorAll('input')].find(i=>!i.value.trim());if(none)return bad(`Fill in “${f.querySelector(`label[for=${none.id}]`).textContent}”.`,none.id);const b=$('gin');b.disabled=true;b.textContent=busyT;$('gerr').textContent='';let r;try{r=await go()}catch(x){r=['You’re not online. Try again.']}if(r){b.disabled=false;b.textContent=btn;bad(...r)}};
   (f.querySelector('input')||$('gin')).focus()};
-const shut=()=>{$('gate').hidden=true;$('gate').innerHTML='';document.body.classList.remove('locked')};
-const send=async(m,b)=>{const r=await fetch('/api/login',{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}),x=await r.json().catch(()=>({}));return{...x,good:r.ok,error:x.error||'That didn’t work. Try again.'}};
-const into=()=>{shut();began?push().then(pull):open()};
-const gate=()=>{if(!$('gate').hidden&&$('gu'))return;card(`<h1>Your dashboard</h1>${box('gu','Username','text','username')}${box('gp','Password','password','current-password')}`,async()=>{const r=await send('POST',{username:$('gu').value,password:$('gp').value});if(!r.good)return[r.error,'gp'];r.first?choose():into()},'Sign in','Signing in…');$('gin').insertAdjacentHTML('afterend','<p class="gfoot">Forgot it? Text Kevin at Studio 1801.</p>')};
+const shut=()=>{$('gate').hidden=true;$('gate').innerHTML='';document.body.classList.remove('locked');};
+/* this phone or computer was removed, or its approval ran out */
+const lost=()=>{if($('glost'))return;wipe();card('<h1 id="glost">This device needs an invite</h1><p>It can’t open the dashboard anymore. Text Kevin at Studio 1801 for a new invite.</p>',async()=>{location.reload();return new Promise(()=>{})},'Try again','One moment…')};
+const send=async(m,b)=>{const r=await fetch('/api/login',{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}),x=await r.json().catch(()=>({}));if(r.status===404&&window.BKQ_GATED){lost();return new Promise(()=>{})}return{...x,good:r.ok,error:x.error||'That didn’t work. Try again.'}};
+const into=async()=>{if(!began){shut();return open()}hold();while(held.length){await ask('POST',held[0]);held.shift()}location.reload();return new Promise(()=>{})};
+const gate=()=>{if(!$('gate').hidden&&$('gu'))return;hold();wipe();card(`<h1>Your dashboard</h1>${box('gu','Username','text','username')}${box('gp','Password','password','current-password')}`,async()=>{const r=await send('POST',{username:$('gu').value,password:$('gp').value});if(!r.good)return[r.error,'gp'];return r.first?choose():into()},'Sign in','Signing in…');$('gin').insertAdjacentHTML('afterend','<p class="gfoot">Forgot it? Text Kevin at Studio 1801.</p>')};
 /* the first time, and later when she wants to change it */
 const choose=again=>card(`<h1>${again?'Change your login':'Welcome, Jackie'}</h1><p>${again?'You’ll use the new ones from now on.':'Choose your own username and password. You’ll use these from now on.'}</p>${again?box('gn','Password you have now','password','current-password'):''}${box('gu',again?'New username':'Username','text','username','Letters and numbers, no spaces.')}${box('gp',again?'New password':'Password','password','new-password','At least 8 characters.')}${box('g2','Type the password again','password','new-password')}`,
-  async()=>{if($('gp').value!==$('g2').value)return['The two passwords don’t match.','g2'];const u=$('gu').value.trim().toLowerCase(),r=await send('PUT',{username:u,password:$('gp').value,...(again?{now:$('gn').value}:{})});if(!r.good)return[r.error,{name:'gu',pass:'gp',now:'gn'}[r.at]];me.name=u;into()},again?'Save my new login':'Save and open my dashboard','Saving…',again);
+  async()=>{if($('gp').value!==$('g2').value)return['The two passwords don’t match.','g2'];const u=$('gu').value.trim().toLowerCase(),r=await send('PUT',{username:u,password:$('gp').value,...(again?{now:$('gn').value}:{})});if(!r.good)return[r.error,{name:'gu',pass:'gp',now:'gn'}[r.at]];me.name=u;return into()},again?'Save my new login':'Save and open my dashboard','Saving…',again);
 /* Studio 1801 only: she forgot hers */
 const reset=()=>me.owner?card(`<h1>Jackie’s login</h1><p>Her username is <b></b>. Only she knows her password.</p><p>If she forgot it, reset it. Her login stops working right away. She signs in with the starter username and password, then chooses new ones.</p>`,async()=>{const r=await send('PATCH');if(!r.good)return[r.error];me.owner='';shut()},'Reset her login','Resetting…',1)
   :card(`<h1>Jackie’s login</h1><p>She hasn’t chosen her own yet. She signs in with the starter username and password, and then the dashboard asks her to choose.</p>`,async()=>shut(),'OK','OK');
+/* Studio 1801 only: which phones and computers can open the dashboard at all */
+const day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),ex=BKQ.esc;
+const dev=async(m,b)=>{const r=await fetch('/api/device',{method:m||'GET',cache:'no-store',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));return{...x,good:r.ok,error:x.error||(r.status===404?'Sign in as admin again.':'That didn’t work. Try again.')}};
+const devs=async()=>{let x;try{x=await dev()}catch(e){x={error:'You’re not online. Try again.'}}
+  if(!x.good)return card(`<h1>Approved devices</h1><p>${ex(x.error)}</p>`,async()=>shut(),'Close','Close');
+  const row=(d,k,s)=>`<li><span><b>${ex(d.name)}</b><small>${s}</small></span>${d.here?'':`<button type="button" data-${k}="${d.id}" data-n="${ex(d.name)}" aria-label="${k==='rid'?'Remove':'Cancel the invite for'} ${ex(d.name)}">${k==='rid'?'Remove':'Cancel'}</button>`}</li>`;
+  card(`<h1>Approved devices</h1><p>Only these can open the dashboard. Everyone else sees “Page not found”.</p><ul class="gdev">${x.devices.map(d=>row(d,'rid',d.here?'This device':`Last used ${day(d.seen)}`)).join('')}${x.invites.map(d=>row(d,'inv',`Invite not used yet, made ${day(d.at)}`)).join('')}</ul>${box('gn','Invite another device','text','off','Whose is it? For example, Jackie’s phone.')}`,
+    async()=>{const r=await dev('PUT',{name:$('gn').value});if(!r.good)return[r.error,'gn'];link(r)},'Make an invite link','Making it…',1);
+  $('gback').textContent='Close';$('gate').querySelectorAll('.gdev button').forEach(b=>b.onclick=()=>drop(b.dataset))};
+const link=r=>{card(`<h1>Invite for ${ex(r.name)}</h1><p>Send this link to them. It works once, within ${r.days} days. They should open it in the browser they’ll use for the dashboard.</p><div class="gf"><label for="glink">Invite link</label><input id="glink" type="text" readonly></div>`,async()=>{const i=$('glink');i.select();try{await navigator.clipboard.writeText(i.value);return['Copied. We can’t show this link again.']}catch(e){return['Press and hold the link to copy it.','glink']}},'Copy the link','Copying…',1);
+  $('glink').value=`${location.origin}/join#${r.code}`;$('gback').textContent='Back to devices';$('gback').onclick=devs};
+const drop=d=>{const inv=!!d.inv;card(`<h1>${inv?'Cancel this invite?':'Remove this device?'}</h1><p><b>${ex(d.n)}</b> ${inv?'won’t be able to use the link.':'stops working right away. To get back in, it needs a new invite.'}</p>`,async()=>{const r=await dev('DELETE',inv?{invite:d.inv}:{id:d.rid});if(!r.good)return[r.error];devs()},inv?'Yes, cancel it':'Yes, remove it','One moment…',1);$('gback').textContent='Keep it';$('gback').onclick=devs};
+$('devs').onclick=devs;
 $('acct').onclick=async()=>{if(me.who!=='a')return choose(1);try{me=(await ask()).me||me}catch(e){if(e.out)return}reset();const b=$('gate').querySelector('p b');if(b)b.textContent=me.owner};
 const open=async()=>{try{const x=await ask();if(!x.on)return start();window.BKQ_ON=1;
-    /* what this browser held before it had a database is put aside once, not used */
-    if(!localStorage.getItem('bkq-db'))[...Object.values(K),KO].forEach(k=>{const v=localStorage.getItem(k);if(v)localStorage.setItem('bkq-before-'+k,v)});
-    localStorage.setItem('bkq-db','1');if(!x.square)raw=list();take(x);BKQC.reload();$('reset').hidden=true;$('signout').hidden=false;$('acct').hidden=false;$('acct').textContent=me.who==='a'?'Jackie’s login':'Change your login';say(x.square?'Everything is saved.':'Square didn’t answer. New orders will show as soon as it does.',!x.square);start();setInterval(push,400);setInterval(pull,15000);document.addEventListener('visibilitychange',()=>document.hidden?push():pull())}
+    /* orders only live in this tab from here on, and older copies of them in this browser go */
+    window.BKQ_OS=sessionStorage;[...Object.values(K),KO].forEach(k=>localStorage.removeItem('bkq-before-'+k));localStorage.removeItem(KO);
+    wiped=false;if(!x.square)raw=list();take(x);localStorage.setItem('bkq-db','1');BKQC.reload();$('reset').hidden=true;$('signout').hidden=false;$('acct').hidden=false;$('devs').hidden=me.who!=='a';$('acct').textContent=me.who==='a'?'Jackie’s login':'Change your login';say(x.square?'Everything is saved.':'Square didn’t answer. New orders will show as soon as it does.',!x.square);start();setInterval(push,400);setInterval(pull,15000);document.addEventListener('visibilitychange',()=>document.hidden?push():pull())}
   catch(e){if(e.out)return;document.body.classList.add('locked');const g=$('gate');g.hidden=false;g.innerHTML=`<div class="gbox"><img src="logo.png" alt="ButterKreme Queen" width="150"><h1>One moment</h1><p>${/^Add OWNER/.test(e.message)?e.message:'The dashboard can’t reach your shop right now. Check your internet, then try again.'}</p><button type="button" class="btn" onclick="location.reload()">Try again</button></div>`}};
 const start=()=>{began=true;BKQ_START()};
-$('signout').onclick=async()=>{await push();await fetch('/api/login',{method:'DELETE'}).catch(()=>{});[...Object.values(K),KO].forEach(k=>localStorage.removeItem(k));location.reload()};
-addEventListener('beforeunload',e=>{if(window.BKQ_ON&&$('gate').hidden&&waiting().length){push();e.preventDefault();e.returnValue=''}});
+$('signout').onclick=async()=>{await push();await fetch('/api/login',{method:'DELETE'}).catch(()=>{});began=false;wipe();location.reload()};
+addEventListener('beforeunload',e=>{if(held.length){e.preventDefault();e.returnValue=''}else if(window.BKQ_ON&&$('gate').hidden&&waiting().length){push();e.preventDefault();e.returnValue=''}});
 addEventListener('DOMContentLoaded',open);
 })();
 

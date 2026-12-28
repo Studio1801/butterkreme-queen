@@ -30,7 +30,9 @@ const setup = () => (ready = ready || (async () => {
     create table if not exists bkq_history (id bigserial primary key, k text not null, ver integer not null, data json not null, at timestamptz not null default now());
     create index if not exists bkq_history_k on bkq_history (k, id desc);
     create table if not exists bkq_login (who text primary key, name text not null, pass text not null, at timestamptz not null default now());
-    create table if not exists bkq_tries (ip text not null, at timestamptz not null default now());`);
+    create table if not exists bkq_tries (ip text not null, at timestamptz not null default now());
+    create table if not exists bkq_devices (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now(), seen timestamptz not null default now());
+    create table if not exists bkq_invites (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now());`);
   await c.query(`insert into bkq_docs (k) select unnest($1::text[]) on conflict (k) do nothing`, [KEYS]);
   // whatever the site starts with and the database doesn't have yet goes in. What Jackie saved is never touched
   for (const [k, start] of Object.entries(require('./_shop.js').start())) {
@@ -68,14 +70,16 @@ async function change(k, ops) {
   } catch (err) { await c.query('rollback').catch(() => {}); throw err; } finally { c.release(); }
 }
 
-// wrong passwords in the last 15 minutes: from this address, and from everywhere
-async function tries(ip) {
+// wrong passwords in the last 15 minutes: from this address, and from everywhere.
+// what: '' for passwords, 'dev' for invites, 'mail' for emails sent. Each is counted by itself, so one can't use up another
+const tag = (ip, what) => (what ? `${what} ${ip}` : ip);
+async function tries(ip, what = '') {
   await setup();
   await db().query(`delete from bkq_tries where at < now() - interval '15 minutes'`);
-  const { rows: [r] } = await db().query('select count(*)::int as "all", count(*) filter (where ip = $1)::int as mine from bkq_tries', [ip]);
+  const { rows: [r] } = await db().query(`select count(*)::int as "all", count(*) filter (where ip = $1)::int as mine from bkq_tries where case when $2 = '' then position(' ' in ip) = 0 else ip like $2 || ' %' end`, [tag(ip, what), what]);
   return r;
 }
-const missed = ip => db().query('insert into bkq_tries (ip) values ($1)', [ip]);
+const missed = (ip, what = '') => db().query('insert into bkq_tries (ip) values ($1)', [tag(ip, what)]);
 const forgive = ip => db().query('delete from bkq_tries where ip = $1', [ip]);
 
 // the login Jackie chose for herself, or nothing when she still has the one we gave her
@@ -88,4 +92,28 @@ async function ownerSet({ name, pass }, only) {
 }
 const ownerClear = () => db().query(`delete from bkq_login where who = 'owner'`);
 
-module.exports = { KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear };
+// approved devices and invites (_device.js). Only scrambled codes are kept
+async function device(code) {
+  await setup();
+  const { rows: [d] } = await db().query('select id::text, name, seen < now() - interval \'1 hour\' as old from bkq_devices where code = $1', [code]);
+  if (d && d.old) await db().query('update bkq_devices set seen = now() where id = $1', [d.id]);
+  return d ? { id: d.id, name: d.name } : null;
+}
+const addDevice = (code, name) => db().query('insert into bkq_devices (code, name) values ($1, $2)', [code, name]);
+// one step in the database, so two people opening the same invite at once can't both get in
+async function useInvite(invite, code, days) {
+  await setup();
+  const r = await db().query(`with i as (delete from bkq_invites where code = $1 and at > now() - make_interval(days => $3) returning name) insert into bkq_devices (code, name) select $2, name from i`, [invite, code, days]);
+  return r.rowCount === 1;
+}
+const addInvite = (code, name) => db().query('insert into bkq_invites (code, name) values ($1, $2)', [code, name]);
+async function devices(days) {
+  await setup();
+  await db().query('delete from bkq_invites where at < now() - make_interval(days => $1)', [days]);
+  const [d, i] = await Promise.all([db().query('select id::text, name, at, seen from bkq_devices order by id'), db().query('select id::text, name, at from bkq_invites order by id')]);
+  return { devices: d.rows, invites: i.rows };
+}
+const dropDevice = id => db().query('delete from bkq_devices where id = $1', [id]);
+const dropInvite = id => db().query('delete from bkq_invites where id = $1', [id]);
+
+module.exports = { KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear, device, addDevice, useInvite, addInvite, devices, dropDevice, dropInvite };

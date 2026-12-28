@@ -54,4 +54,5 @@ const wrong = (name, p) => {
   if (p.toLowerCase() === n) return ['pass', 'Your password can’t be the same as your username.'];
   return '';
 };
-module.exports = { isSet, right, isIn, enter, leave, wrong, hide, same, low };
+const ip = req => String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim().slice(0, 60);
+module.exports = { isSet, right, isIn, enter, leave, wrong, hide, same, low, ip };
