@@ -6,22 +6,27 @@ const { randomInt } = require('node:crypto');
 const shop = require('./_shop.js');
 const square = require('./_square.js');
 const ours = require('./_orders.js');
+const db = require('./_db.js');
+const { edited } = require('../assets/sync.js');
 
 const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const makeId = () => 'BKQ-' + Array.from({ length: 6 }, () => CHARS[randomInt(CHARS.length)]).join('');
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
-const taken = async close => { const w = await square.webOrders(), S = shop(); if (close) await square.closeStale(w.stale).catch(err => console.error('close stale', err.message)); return [...ours(S, w.paid), ...ours(S, w.held).map(o => ({ ...o, held: 1 }))]; };
+// what Jackie saved, straight from the database: menu, prices, stock, and orders she moved or canceled
+const docs = async () => (db.isOn() ? db.read(['shop', 'site', 'orders']) : { data: {}, ver: {} });
+const paidNow = (S, w, d) => edited(ours(S, w.paid), d.data.orders).filter(o => o.st !== 'off');
+const taken = async close => { const [w, d] = await Promise.all([square.webOrders(), docs()]), S = shop([], d.data); if (close) await square.closeStale(w.stale).catch(err => console.error('close stale', err.message)); return { d, L: [...paidNow(S, w, d), ...ours(S, w.held).map(o => ({ ...o, held: 1 }))] }; };
 
 // Two people can press pay on the last one in the same second, and both pass the first check. So once the hold is in Square we look again:
 // everyone who paid, or whose hold was there first, goes ahead of this order. If it no longer fits, it is taken back before they see Square.
 const wait = ms => new Promise(r => setTimeout(r, ms));
-async function stillFits(sq, before, items, day) {
+async function stillFits(sq, before, items, day, d) {
   try {
     let w, me;
     for (let i = 0; i < 4 && !me; i++) { await wait(i ? 600 : 500); w = await square.webOrders(); me = w.held.find(o => o.id === sq); }
     const t = me && Date.parse(me.created_at), first = o => !me || Date.parse(o.created_at) < t || (Date.parse(o.created_at) === t && o.id < sq);
-    const plain = shop(), S = shop(ours(plain, [...w.paid, ...w.held.filter(o => o.id !== sq && o.reference_id !== before && first(o))]));
+    const plain = shop([], d.data), S = shop([...paidNow(plain, w, d), ...ours(plain, w.held.filter(o => o.id !== sq && o.reference_id !== before && first(o)))], d.data);
     return items.every(i => { const c = S.check(S.item(i.id), day); return c.ok && i.q <= c.left; });
   } catch (err) { console.error('second look', err.message); return true; } // it fitted a second ago, so Square being slow doesn't stop a sale
 }
@@ -32,7 +37,7 @@ module.exports = async (req, res) => {
     const { o, sq } = req.query || {};
     if ((req.query || {}).booked) {
       if (!square.isOn()) return res.status(200).json({ orders: [] });
-      try { return res.status(200).json({ orders: (await taken()).map(x => ({ id: x.id, day: x.day, ...(x.held ? { held: 1 } : {}), items: x.items.map(i => ({ id: i.id, q: i.q })) })) }); }
+      try { const { d, L } = await taken(); return res.status(200).json({ ...(db.isOn() ? { live: { ver: d.ver, shop: shop.open(d.data.shop), site: d.data.site } } : {}), orders: L.map(x => ({ id: x.id, day: x.day, ...(x.held ? { held: 1 } : {}), items: x.items.map(i => ({ id: i.id, q: i.q })) })) }); }
       catch (err) { console.error('booked', err.message); return res.status(502).json({ error: 'Square didn’t answer.' }); }
     }
     if (!o) return res.status(200).json({ on: square.isOn(), test: true, menu: shop().items().filter(m => m.pre).length });
@@ -47,13 +52,13 @@ module.exports = async (req, res) => {
 
   const no = (error, code = 400) => res.status(code).json({ error });
   const b = req.body && typeof req.body === 'object' ? req.body : {}, was = b.was && typeof b.was === 'object' ? b.was : {};
-  let S;
+  let S, D;
   try {
     // their own earlier try doesn't count against them, and its page is closed
-    const L = await taken(true), mine = L.find(x => x.id === was.id && x.sq === was.sq);
+    const { d, L } = await taken(true), mine = L.find(x => x.id === was.id && x.sq === was.sq);
     // already paid and never came back: show them that order instead of charging them a second time
     if (mine) { if (await square.isPaid(was.sq, was.id)) return res.status(200).json({ paid: mine.id }); if (was.link) await square.dropLink(String(was.link), was.sq).catch(err => console.error('drop link', err.message)); }
-    S = shop(L.filter(x => x !== mine));
+    S = shop(L.filter(x => x !== mine), d.data); D = d;
   } catch (err) { console.error('stock check', err.message); return no('We couldn’t check what’s left. Nothing was charged. Please try again.', 502); }
   const name = clean(b.name, 60), who = clean(b.who, 60), tel = clean(b.phone, 30), day = String(b.day || '');
   if (!/^\d{4}-\d\d-\d\d$/.test(day) || isNaN(new Date(day + 'T12:00'))) return no('Choose your pickup day again.');
@@ -70,20 +75,20 @@ module.exports = async (req, res) => {
   const items = [];
   for (const [id, q] of Object.entries(want)) {
     const m = S.item(id);
-    if (!m || id === '_all') return no('Something in your order was added in the dashboard. Test payments only know the starting menu, so take it out to try this.', 409);
+    if (!m || id === '_all') return no(db.isOn() ? 'Something in your order isn’t on the menu anymore. Please take it out and try again.' : 'Something in your order was added in the dashboard. Test payments only know the starting menu, so take it out to try this.', 409);
     const c = S.check(m, day);
     if (!c.ok) return no(/^Sold out/.test(c.why) ? `${S.name(m, 2)} just sold out for ${S.fmt(day)}.` : `${S.name(m, 2)} can’t be ready on ${S.fmt(day)}. ${c.why}.`, 409);
     if (q > c.left) return no(`Only ${c.left} ${S.name(m, c.left)} left for ${S.fmt(day)}.`, 409);
     items.push({ id, n: S.name(m, q), q, p: m.price });
   }
   const total = items.reduce((n, i) => n + i.q * i.p, 0);
-  if (Math.abs(total - Number(b.total)) > 0.001) return no(`The total here is ${S.money(total)}, not ${S.money(Number(b.total) || 0)}. A price was changed in the dashboard, and test payments only know the starting prices.`, 409);
+  if (Math.abs(total - Number(b.total)) > 0.001) return no(db.isOn() ? `A price just changed. The total is now ${S.money(total)}. Please check it, then try again.` : `The total here is ${S.money(total)}, not ${S.money(Number(b.total) || 0)}. A price was changed in the dashboard, and test payments only know the starting prices.`, 409);
 
   const h = S.PHRS(day), id = makeId();
   const note = [`Pickup any time from ${S.t12(h[0])} to ${S.t12(h[1])}`, who && `${who} is picking up`].filter(Boolean).join('. ');
   try {
     const l = await square.createLink({ id, day, name, phone: tel, who, open: h[0], note, items }, `https://${req.headers['x-forwarded-host'] || req.headers.host}`);
-    if (!(await stillFits(l.sq, was.id, items, day))) {
+    if (!(await stillFits(l.sq, was.id, items, day, D))) {
       if (l.link) await square.dropLink(l.link, l.sq).catch(err => console.error('drop link', err.message));
       return no('Someone else got there a second before you. Nothing was charged. Please check what’s left.', 409);
     }

@@ -59,6 +59,7 @@ h1{font:clamp(30px,4vw,42px)/1.05 Figtree,system-ui,sans-serif;font-weight:400;l
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nm{font-weight:600;font-size:15px;margin-top:4px}
+.wr{font:23px/1.1 Caveat,cursive;font-weight:600;margin:2px 0}
 .st{font-size:13px;margin-top:4px;flex-wrap:wrap}
 .who{color:var(--soft)}
 .s-new{--sc:var(--c-new)}.s-invoiced{--sc:var(--c-inv)}.s-paid{--sc:var(--c-paid)}.s-done{--sc:var(--c-done)}
@@ -156,6 +157,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .btn.danger{background:var(--cherry)}
 @media(max-width:900px){.ht{grid-row:1;grid-column:3}}
 @keyframes ring{from{stroke-dasharray:0 400}}
+.sent{font-size:13px;font-weight:600;color:var(--c-paid);white-space:nowrap}
 .prow a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
 .wkd{background:var(--rail);border-radius:20px;padding:16px;max-height:330px;overflow:auto}
 .pl2{stroke:#f2a3b6;stroke-width:2.5}
@@ -330,6 +332,11 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 @media(max-width:700px){.pvh{flex-wrap:wrap;gap:10px}}
 /* ---------- pre-orders: the parts the first dashboard did not have ---------- */
 .s-off{--sc:var(--mute)}
+#gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:#f3dcdc;overflow:auto}#gate[hidden]{display:none}.locked{overflow:hidden}
+.gbox{width:min(400px,100%);padding:36px 32px 30px;border-radius:26px;background:#fff;text-align:center}.gbox img{display:block;margin:0 auto 14px}.gbox h1{font:900 34px/1.1 Fraunces,serif;margin:0 0 22px}.gbox p{margin:0 0 20px;color:var(--soft)}.gbox label{display:block;text-align:left;font-weight:600;margin-bottom:8px}
+.gpw{position:relative}.gpw input{width:100%;height:54px;padding:0 74px 0 16px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:17px}.gpw button{position:absolute;right:6px;top:5px;height:44px;padding:0 12px;border:0;background:none;font-weight:600;color:var(--soft)}
+.gbox .gerr{min-height:1.5em;margin:10px 0 12px;text-align:left;color:var(--cherry);font-weight:600}.gbox .btn{width:100%;min-height:54px;font-size:17px;justify-content:center}.gbox .gfoot{margin:16px 0 0;font-size:14.5px}
+#dbs.bad{color:var(--cherry);font-weight:600}.foot button[hidden]{display:none}
 .its{display:grid;gap:3px;margin:4px 0 2px;font-size:14px;line-height:1.35}.its span{display:grid;grid-template-columns:1.7em 1fr;gap:6px}.its b{font-variant-numeric:tabular-nums;text-align:right}
 .step.sm input{width:64px;min-height:40px;text-align:center;padding:6px 4px;font-weight:600;background:#fff;border:0;border-radius:12px;font-size:16px}
 .dol{position:relative;display:block}.dol::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft)}.dol input{padding-left:28px}
@@ -486,19 +493,71 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
   <section class="view" id="v-site" hidden></section>
   <section class="view" id="v-schedule" hidden></section>
   <footer class="foot">
-    <span>Practice version. Saved changes stay in this browser for now.</span>
+    <span id="dbs">Practice version. Saved changes stay in this browser for now.</span><button type="button" id="signout" hidden>Sign out</button>
     <button type="button" id="reset">Reset demo</button>
   </footer>
 </main>
 
 <div id="pwrap" hidden><div class="pback"></div><div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="ptitle"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="gate" hidden></div>
 <div id="tipb" role="tooltip"></div>
 <script src="assets/reviews.js"></script>
+<script>window.BKQ_DASH=1</script>
 <script src="assets/content.js"></script>
 <script src="assets/shop.js"></script>
+<script src="assets/sync.js"></script>
 <script>
+/* ---------- the database ----------
+   The dashboard keeps working on the copy in this browser. This part fills that copy from the database when it opens, sends what Jackie changed a
+   moment after she saves, and brings in what changed on another device. Without a database it does nothing and the dashboard works as before. */
 (()=>{
+const $=id=>document.getElementById(id),Y=BKQSync,K={shop:'bkq-shop-v1',site:'bkq-site-v1',notes:'bkq-dash-v1'},KO='bkq-orders-v1',N=Object.keys(K).concat('orders');
+const cp=x=>JSON.parse(JSON.stringify(x)),rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}},wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let B={},V={},raw=[],busy=false,late=false,began=false,T=0;
+const list=()=>rd(KO,[]);
+/* her changes to orders, with the ones for old orders Square no longer lists left alone */
+const mine=k=>{if(k!=='orders')return rd(K[k],{});const e=Y.edits(list(),raw),has=new Set(raw.map(o=>o.id));Object.entries(B.orders||{}).forEach(([id,x])=>{if(!has.has(id))e[id]=x});return e};
+const say=(t,bad)=>{const s=$('dbs');s.textContent=t;s.classList.toggle('bad',!!bad)};
+const tell=(key,was)=>{const e=new StorageEvent('storage',{key});if(was)e.was=was;dispatchEvent(e)};
+/* puts a document into this browser. Says so to the screen when it is not what is there already */
+const show=k=>{if(k==='orders'){const l=Y.edited(raw,B.orders);if(!Y.same(l,list())){wr(KO,l);return KO}return''}
+  const was=rd(K[k],{});if(Y.same(was,B[k]))return'';wr(K[k],B[k]);if(k==='site')BKQC.reload();return K[k]};
+const take=x=>{const old=B.site;N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
+const ask=async(m,b)=>{const r=await fetch('/api/dash',{method:m||'GET',cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));if(r.status===404)return{on:false};if(r.status===401){gate();throw Object.assign(new Error('in'),{out:1})}if(!r.ok)throw new Error(x.error||r.status);return x};
+const waiting=()=>N.filter(k=>Y.diff(B[k],mine(k)).length);
+
+/* send what changed. If it doesn't get through it stays here and is tried again */
+const push=async()=>{if(busy||$('gate').hidden===false)return;const W=waiting();if(!W.length){if(late){late=false;say('Everything is saved.')}return}
+  if(Date.now()<T)return;
+  busy=true;if(!late)say('Saving…');
+  try{for(const k of W){const sent=cp(mine(k)),ops=Y.diff(B[k],sent),old=B[k],x=await ask('POST',{k,ops}),more=Y.diff(sent,mine(k));B[k]=x.data;V[k]=x.ver;
+      if(k==='orders'){const l=Y.edited(raw,Y.apply(x.data,more));if(!Y.same(l,list())){wr(KO,l);tell(KO)}}else{const n=Y.apply(x.data,more);if(!Y.same(n,rd(K[k],{}))){wr(K[k],n);if(k==='site')BKQC.reload();tell(K[k],k==='site'?old:null)}}}
+    late=false;say('Everything is saved.')}
+  catch(e){if(!e.out){late=true;say('Not saved yet. Check your internet and keep this page open. We’ll keep trying.',1)}}
+  T=late?Date.now()+4000:0;busy=false};
+/* what is new: orders from Square, and changes from her other device */
+const pull=async()=>{if(document.hidden||busy||!began||$('gate').hidden===false||waiting().length)return;busy=true;try{const x=await ask();if(!waiting().length)take(x)}catch(e){}busy=false};
+
+/* ---------- signing in ---------- */
+const gate=(msg='',setup)=>{const g=$('gate');if(!g.hidden&&!msg)return;g.hidden=false;document.body.classList.add('locked');
+  g.innerHTML=`<form class="gbox"><img src="logo.png" alt="ButterKreme Queen" width="150"><h1>Your dashboard</h1>${setup?`<p>${msg}</p>`:`<label for="gp">Password</label><div class="gpw"><input id="gp" type="password" autocomplete="current-password" required><button type="button" id="gshow">Show</button></div><p class="gerr" id="gerr" role="alert">${msg}</p><button class="btn" id="gin">Sign in</button><p class="gfoot">Forgot it? Text Kevin at Studio 1801.</p>`}</form>`;if(setup)return;
+  $('gshow').onclick=()=>{const p=$('gp'),h=p.type==='password';p.type=h?'text':'password';$('gshow').textContent=h?'Hide':'Show';p.focus()};
+  g.firstChild.onsubmit=async e=>{e.preventDefault();const b=$('gin');b.disabled=true;b.textContent='Signing in…';let t='';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('gp').value})});if(!r.ok)t=(await r.json().catch(()=>({}))).error||'That didn’t work. Try again.'}catch(x){t='You’re not online. Try again.'}
+    if(t){b.disabled=false;b.textContent='Sign in';$('gerr').textContent=t;$('gp').select();return}g.hidden=true;document.body.classList.remove('locked');began?push().then(pull):open()};
+  $('gp').focus()};
+const open=async()=>{try{const x=await ask();if(!x.on)return start();window.BKQ_ON=1;
+    /* what this browser held before it had a database is put aside once, not used */
+    if(!localStorage.getItem('bkq-db'))[...Object.values(K),KO].forEach(k=>{const v=localStorage.getItem(k);if(v)localStorage.setItem('bkq-before-'+k,v)});
+    localStorage.setItem('bkq-db','1');if(!x.square)raw=list();take(x);BKQC.reload();$('reset').hidden=true;$('signout').hidden=false;say(x.square?'Everything is saved.':'Square didn’t answer. New orders will show as soon as it does.',!x.square);start();setInterval(push,400);setInterval(pull,15000);document.addEventListener('visibilitychange',()=>document.hidden?push():pull())}
+  catch(e){if(e.out)return;document.body.classList.add('locked');const g=$('gate');g.hidden=false;g.innerHTML=`<div class="gbox"><img src="logo.png" alt="ButterKreme Queen" width="150"><h1>One moment</h1><p>${/^Add OWNER/.test(e.message)?e.message:'The dashboard can’t reach your shop right now. Check your internet, then try again.'}</p><button type="button" class="btn" onclick="location.reload()">Try again</button></div>`}};
+const start=()=>{began=true;BKQ_START()};
+$('signout').onclick=async()=>{await push();await fetch('/api/login',{method:'DELETE'}).catch(()=>{});[...Object.values(K),KO].forEach(k=>localStorage.removeItem(k));location.reload()};
+addEventListener('beforeunload',e=>{if(window.BKQ_ON&&$('gate').hidden&&waiting().length){push();e.preventDefault();e.returnValue=''}});
+addEventListener('DOMContentLoaded',open);
+})();
+
+window.BKQ_START=()=>{
 /* Jackie's dashboard: menu, website and days off. It all comes from assets/shop.js (BKQ), the same place the website reads.
    Orders are tracked in Square. The order board, log an order, all orders and financials are kept in git at commit 59f2567.
    Only her own notes and settings for this screen are kept here, in bkq-dash-v1. */
@@ -517,6 +576,8 @@ const openO=f=>BKQ.orders().filter(o=>o.st!=='off'&&o.st!=='done'&&o.day>=TODAY&
 /* ---------- her notes and settings for this screen ---------- */
 const KEY='bkq-dash-v1',S={note:{},...(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+/* saved on another device */
+addEventListener('storage',e=>{if(e.key===KEY){try{const n=JSON.parse(localStorage.getItem(KEY))||{};Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,{note:{},...n})}catch(x){}render()}});
 let cur='orders',cm=0,cw=0,undoFn=null;
 
 /* ---------- orders already in, against what she can make now ----------
@@ -851,6 +912,8 @@ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),cp=x=>JSON.parse(JSON.stri
 /* tabs that are one part of the website: tab → part, and part → tab */
 const ROOT={counter:'menu',catering:'catering',popups:'pops'},OWN={menu:'counter',catering:'catering',pops:'popups'},wRoot=()=>ROOT[cur]||'',inW=()=>cur==='site'||!!ROOT[cur];
 let WD=jr(WDK,null)||C.saved(),W={sec:'',item:'',add:0,mo:''};
+/* the website was changed on another device: her own unsaved changes go on top of the new version */
+addEventListener('storage',e=>{if(e.key!=='bkq-site-v1'||!('was'in e))return;const n=C.saved();WD=jr(WDK,null)?BKQSync.apply(n,BKQSync.diff(e.was,WD)):n;if(BKQSync.same(WD,n)){WD=n;localStorage.removeItem(WDK)}else jw(WDK,WD);wPush()});
 const wv=k=>k in WD?WD[k]:C.DEF[k],sv=k=>{const s=C.saved();return k in s?s[k]:C.DEF[k]};
 /* what could sell out on the day the bakery is getting ready for */
 const outList=T=>BKQ.items().filter(m=>!m.pre&&!BKQ.CAT(m)&&!m.h&&m.id!=='holiday'&&BKQ.live(m)&&BKQ.inSeason(m,T.date)&&BKQ.inMonth(m,T.date)&&!(m.c==='Fridays'&&D(T.date).getDay()!==5)&&!(m.c==='Saturdays'&&D(T.date).getDay()!==6)&&!(m.id==='doughnuts'&&!T.doughnut));
@@ -1184,11 +1247,12 @@ BKQ.watch(()=>{const f=BKQ.orders().filter(o=>!known.has(o.id));known=new Set(BK
 /* paid orders straight from Square, so one still comes in when the customer never returns to the site. Each order is added once, by its number.
    Practice orders from before Square was connected were never paid, so they go */
 let sqT=0;const sqPull=async()=>{if(document.hidden)return;try{const r=await fetch('/api/orders',{cache:'no-store'});if(!r.ok)return;const x=await r.json();if(!x.on){clearInterval(sqT);return}const R=x.refunded||[],was=BKQ.orders(),L=was.filter(o=>o.paid).map(o=>{const r=R.some(y=>y.id===o.id);return r&&!o.refunded?{...o,refunded:1,was:o.st,st:'off'}:!r&&o.refunded&&x.orders.some(y=>y.id===o.id)?{...o,refunded:0,st:o.was||'seen'}:o}),n=[...x.orders,...R].filter(o=>!L.some(y=>y.id===o.id)),l=[...L,...n];if(JSON.stringify(l)!==JSON.stringify(was)&&BKQ.saveOrders(l))dispatchEvent(new StorageEvent('storage',{key:'bkq-orders-v1'}))}catch(e){}};
-sqT=setInterval(sqPull,15000);setTimeout(sqPull,600);document.addEventListener('visibilitychange',()=>document.hidden||sqPull());
+/* with the database on, dash_d.js brings the orders */
+if(!window.BKQ_ON){sqT=setInterval(sqPull,15000);setTimeout(sqPull,600);document.addEventListener('visibilitychange',()=>document.hidden||sqPull());}
 /* sample orders and orders added by hand, from when that was possible */
 if(BKQ.orders().some(o=>o.sample||o.demo||o.by==='you'))BKQ.saveOrders(BKQ.orders().filter(o=>!o.sample&&!o.demo&&o.by!=='you'));
 route();
-})();
+};
 </script>
 </body>
 </html>

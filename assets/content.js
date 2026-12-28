@@ -93,7 +93,9 @@ const DEF={
 const PLACE='https://www.google.com/maps/search/?api=1&query=ButterKreme+Queen+Bakery+Irmo+SC&query_place_id=ChIJUaYzM6uZ-IgR6J18_ZAeMow';
 
 /* ---------- storage ---------- */
-const saved=()=>{try{const o=JSON.parse(localStorage.getItem(KS));return o&&typeof o==='object'?o:{}}catch(e){return{}}};
+/* with the database on, customers' pages use what was saved there (BKQ_DB, from /api/state). The dashboard and its preview work on the copy in this browser, which the dashboard keeps in step */
+let LV=window.BKQ_DB&&!window.BKQ_DASH&&!(parent!==self&&/[?&]edit\b/.test(location.search))?BKQ_DB.site||{}:null;const setLive=o=>{if(LV)LV=o||{}};
+const saved=()=>{if(LV)return LV;try{const o=JSON.parse(localStorage.getItem(KS));return o&&typeof o==='object'?o:{}}catch(e){return{}}};
 /* what this page is showing: what is saved, or the draft inside the dashboard's preview */
 let view={...DEF,...saved()};
 const use=o=>{view={...DEF,...o}},reload=()=>use(saved());
@@ -145,5 +147,5 @@ const apply=(r=document)=>{
  const m=r.querySelector('.map iframe');if(m&&(m.dataset.a||'')!==whole()){if(m.dataset.a||!same('addr.1')||!same('addr.2'))m.src=`https://www.google.com/maps?q=${encodeURIComponent(whole())}&output=embed`;m.dataset.a=whole()}};
 /* another tab saved something */
 addEventListener('storage',e=>{if((!e.key||e.key===KS)&&!window.BKQ_DRAFT)reload()});
-return{KS,DEF,ART,MART,DN,WK,saved,save,use,reload,get,put,now,url,set,tidy,hours,range,openDays,lines,t,apply,tel,whole,PLACE};
+return{setLive,KS,DEF,ART,MART,DN,WK,saved,save,use,reload,get,put,now,url,set,tidy,hours,range,openDays,lines,t,apply,tel,whole,PLACE};
 })();

@@ -1,0 +1,12 @@
+{
+  "name": "butterkreme-queen",
+  "private": true,
+  "description": "ButterKreme Queen website, pre-orders and dashboard",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.8",
+    "pg": "^8.13.1"
+  }
+}

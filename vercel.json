@@ -2,6 +2,9 @@
   "cleanUrls": true,
   "functions": {
     "api/pay.js": { "includeFiles": "assets/{content,shop}.js" },
-    "api/orders.js": { "includeFiles": "assets/{content,shop}.js" }
+    "api/orders.js": { "includeFiles": "assets/{content,shop}.js" },
+    "api/dash.js": { "includeFiles": "assets/{content,shop}.js" },
+    "api/state.js": { "includeFiles": "assets/{content,shop}.js" },
+    "api/login.js": { "includeFiles": "assets/{content,shop}.js" }
   }
 }

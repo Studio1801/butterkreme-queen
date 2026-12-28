@@ -181,6 +181,7 @@
   <div class="foot-bot"><span>Sample order page by Studio 1801. Practice orders stay in this browser. Photos are AI-generated stand-ins.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/api/state"></script>
 <script src="assets/content.js"></script>
 <script src="assets/shop.js"></script>
 <script>window.BKQ_DRAFT=parent!==self&&/[?&]edit\b/.test(location.search);BKQC.apply()</script>
@@ -302,7 +303,7 @@ const pay=async(o,L)=>{if(busy)return;busy=true;const b=$('place'),t=b.textConte
   try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total(),...(w?{was:{id:w.id,sq:w.sq,link:w.link}}:{})})}),x=await r.json().catch(()=>({}));if(x.paid)return paidBack(x.paid);if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
     payKeep({id:x.id,sq:x.sq,link:x.link,o});addEventListener('pageshow',e=>{if(e.persisted){back();paidYet()}},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
 /* what other people bought, or are paying for right now. Not their own try from a moment ago */
-let webS='';const stockIn=async()=>{if(document.hidden)return;try{const r=await fetch('/api/pay?booked=1',{cache:'no-store'});if(!r.ok)return;const x=await r.json(),w=payGet(),l=(x.orders||[]).filter(o=>!(o.held&&w&&o.id===w.id)),k=JSON.stringify(l);if(k===webS)return;webS=k;BKQ.setWeb(l);if($('list')&&!busy)paint()}catch(e){}};
+let webS='';const stockIn=async()=>{if(document.hidden)return;try{const r=await fetch('/api/pay?booked=1',{cache:'no-store'});if(!r.ok)return;const x=await r.json(),w=payGet(),l=(x.orders||[]).filter(o=>!(o.held&&w&&o.id===w.id)),k=JSON.stringify(l),v=x.live;if(v&&window.BKQ_DB&&(v.ver.shop!==BKQ_DB.ver.shop||v.ver.site!==BKQ_DB.ver.site)){BKQ_DB.ver=v.ver;BKQ.setLive(v.shop);BKQC.setLive(v.site);if(!busy)dispatchEvent(new StorageEvent('storage',{key:'bkq-shop-v1'}))}if(k===webS)return;webS=k;BKQ.setWeb(l);if($('list')&&!busy)paint()}catch(e){}};
 if(!window.BKQ_DRAFT){stockIn();setInterval(()=>payOn&&stockIn(),20000);document.addEventListener('visibilitychange',()=>payOn&&stockIn())}
 const screen=(h,p,a='')=>{$('main').innerHTML=`<section class="done one" data-tone="232,182,185"><div><h1 class="h-xl" tabindex="-1" id="dh">${h}</h1><p class="sum" role="status">${p}</p>${a?`<div class="acts">${a}</div>`:''}</div></section>`;$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true})};
 const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BKQC.tel()}">Call ${esc(BKQC.get('phone'))}</a>`,known=BKQ.orders().find(o=>o.id===id);

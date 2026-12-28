@@ -46,7 +46,9 @@ const t12=n=>{const h=Math.floor(n),m=Math.round((n-h)*60);return(h%12||12)+(m?'
 /* ---------- storage ---------- */
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const raw=()=>read(KS,{});
+/* with the database on, customers' pages use what was saved there (BKQ_DB, from /api/state). The dashboard and its preview work on the copy in this browser, which the dashboard keeps in step */
+let LV=window.BKQ_DB&&!window.BKQ_DASH&&!(parent!==self&&/[?&]edit\b/.test(location.search))?BKQ_DB.shop||{}:null;
+const raw=()=>LV||read(KS,{}),setLive=s=>{if(LV)LV=s||{}};
 const num=(v,f)=>{const n=+v;return isFinite(n)&&n>=0?n:f};
 const VER=6,CAT=m=>/^Catering/.test(m.c);
 /* 5 = Jackie's 2027 preorder menu. A menu saved in a browser before that is replaced, keeping only the items added by hand */
@@ -163,5 +165,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO,BKQC.KS].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO||e.key===BKQC.KS)f(e)})};
 
-return{setWeb,quick,short,early,PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{setLive,setWeb,quick,short,early,PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();
