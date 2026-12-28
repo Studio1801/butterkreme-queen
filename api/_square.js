@@ -68,12 +68,26 @@ function paidUp(o) {
   return total > 0 && o.state !== 'CANCELED' && (due === 0 || (o.tenders || []).reduce((n, t) => n + money(t.amount_money), 0) >= total);
 }
 
+// Money given back in Square, per payment. Square keeps a refund apart from the order it belongs to. We only read these: nothing here,
+// and nothing in the dashboard, can refund anyone.
+async function refunded(since) {
+  const sum = {};
+  let cursor;
+  for (let page = 0; page < 10; page++) {
+    const r = await call('GET', `/v2/refunds?limit=100&location_id=${encodeURIComponent(process.env.SQUARE_LOCATION_ID)}&begin_time=${encodeURIComponent(since)}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+    for (const x of r.refunds || []) if (!/FAILED|REJECTED/.test(x.status)) sum[x.payment_id] = (sum[x.payment_id] || 0) + money(x.amount_money);
+    cursor = r.cursor;
+    if (!cursor) break;
+  }
+  return sum;
+}
+
 // Website orders from the last four months, straight from Square: paid = the money is in, held = someone is paying right now
 // (for 15 minutes, so two people can't both buy the last cake). This is how an order reaches the dashboard when the customer
 // pays and never comes back to the site. Sales made in the shop have no BKQ number and are left alone.
 const HOLD = 15 * 60000;
 async function webOrders() {
-  if (MOCK()) return { paid: [], held: [], stale: [] };
+  if (MOCK()) return { paid: [], refunded: [], held: [], stale: [] };
   const out = [], since = new Date(Date.now() - 120 * 86400000).toISOString();
   let cursor;
   for (let page = 0; page < 10; page++) {
@@ -85,10 +99,15 @@ async function webOrders() {
     cursor = r.cursor;
     if (!cursor) break;
   }
+  const back = await refunded(since), whole = o => {
+    const inOrder = (o.refunds || []).filter(r => !/FAILED|REJECTED/.test(r.status)).reduce((n, r) => n + money(r.amount_money), 0);
+    return Math.max(inOrder, (o.tenders || []).reduce((n, t) => n + (back[t.payment_id || t.id] || 0), 0)) >= money(o.total_money);
+  };
   const ours = out.filter(o => /^BKQ-[A-Z0-9]{6}$/.test(o.reference_id || ''));
   const open = ours.filter(o => !paidUp(o) && o.state === 'DRAFT'), fresh = o => Date.now() - Date.parse(o.created_at) < HOLD;
   return {
-    paid: ours.filter(o => paidUp(o) && (o.refunds || []).filter(r => !/FAILED|REJECTED/.test(r.status)).reduce((n, r) => n + money(r.amount_money), 0) < money(o.total_money)),
+    paid: ours.filter(o => paidUp(o) && !whole(o)),
+    refunded: ours.filter(o => paidUp(o) && whole(o)),
     held: open.filter(fresh),
     stale: open.filter(o => !fresh(o))
   };

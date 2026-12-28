@@ -13,6 +13,19 @@ const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g,
 
 const taken = async close => { const w = await square.webOrders(), S = shop(); if (close) await square.closeStale(w.stale).catch(err => console.error('close stale', err.message)); return [...ours(S, w.paid), ...ours(S, w.held).map(o => ({ ...o, held: 1 }))]; };
 
+// Two people can press pay on the last one in the same second, and both pass the first check. So once the hold is in Square we look again:
+// everyone who paid, or whose hold was there first, goes ahead of this order. If it no longer fits, it is taken back before they see Square.
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function stillFits(sq, before, items, day) {
+  try {
+    let w, me;
+    for (let i = 0; i < 4 && !me; i++) { await wait(i ? 600 : 500); w = await square.webOrders(); me = w.held.find(o => o.id === sq); }
+    const t = me && Date.parse(me.created_at), first = o => !me || Date.parse(o.created_at) < t || (Date.parse(o.created_at) === t && o.id < sq);
+    const plain = shop(), S = shop(ours(plain, [...w.paid, ...w.held.filter(o => o.id !== sq && o.reference_id !== before && first(o))]));
+    return items.every(i => { const c = S.check(S.item(i.id), day); return c.ok && i.q <= c.left; });
+  } catch (err) { console.error('second look', err.message); return true; } // it fitted a second ago, so Square being slow doesn't stop a sale
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') {
@@ -70,6 +83,10 @@ module.exports = async (req, res) => {
   const note = [`Pickup any time from ${S.t12(h[0])} to ${S.t12(h[1])}`, who && `${who} is picking up`].filter(Boolean).join('. ');
   try {
     const l = await square.createLink({ id, day, name, phone: tel, who, open: h[0], note, items }, `https://${req.headers['x-forwarded-host'] || req.headers.host}`);
+    if (!(await stillFits(l.sq, was.id, items, day))) {
+      if (l.link) await square.dropLink(l.link, l.sq).catch(err => console.error('drop link', err.message));
+      return no('Someone else got there a second before you. Nothing was charged. Please check what’s left.', 409);
+    }
     return res.status(200).json({ id, ...l });
   } catch (err) {
     console.error('square link', err.message);
