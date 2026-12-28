@@ -11,9 +11,10 @@ module.exports = async (req, res) => {
   try {
     const n = await db.tries(ip);
     if (n.mine >= 8 || n.all >= 60) return res.status(429).json({ error: 'Too many tries. Wait 15 minutes, then try again.' });
-    if (!login.right((req.body || {}).password)) { await db.missed(ip); return res.status(401).json({ error: 'That password isn’t right. Try again.' }); }
+    const who = login.right((req.body || {}).password);
+    if (!who) { await db.missed(ip); return res.status(401).json({ error: 'That password isn’t right. Try again.' }); }
     await db.forgive(ip);
-    login.enter(res);
+    login.enter(res, who);
     return res.status(200).json({ ok: true });
   } catch (err) { console.error('login', err.message); return res.status(502).json({ error: 'That didn’t work. Try again in a minute.' }); }
 };
