@@ -29,6 +29,7 @@ const setup = () => (ready = ready || (async () => {
     create table if not exists bkq_docs (k text primary key, ver integer not null default 0, data json not null default '{}', at timestamptz not null default now());
     create table if not exists bkq_history (id bigserial primary key, k text not null, ver integer not null, data json not null, at timestamptz not null default now());
     create index if not exists bkq_history_k on bkq_history (k, id desc);
+    create table if not exists bkq_login (who text primary key, name text not null, pass text not null, at timestamptz not null default now());
     create table if not exists bkq_tries (ip text not null, at timestamptz not null default now());`);
   await c.query(`insert into bkq_docs (k) select unnest($1::text[]) on conflict (k) do nothing`, [KEYS]);
   // whatever the site starts with and the database doesn't have yet goes in. What Jackie saved is never touched
@@ -77,4 +78,14 @@ async function tries(ip) {
 const missed = ip => db().query('insert into bkq_tries (ip) values ($1)', [ip]);
 const forgive = ip => db().query('delete from bkq_tries where ip = $1', [ip]);
 
-module.exports = { KEYS, isOn, read, change, tries, missed, forgive };
+// the login Jackie chose for herself, or nothing when she still has the one we gave her
+async function owner() { await setup(); return (await db().query(`select name, pass from bkq_login where who = 'owner'`)).rows[0] || null; }
+// only: she is choosing for the first time, so it must not replace one that is there already
+async function ownerSet({ name, pass }, only) {
+  await setup();
+  const r = await db().query(only ? `insert into bkq_login (who, name, pass) values ('owner', $1, $2) on conflict (who) do nothing` : `update bkq_login set name = $1, pass = $2, at = now() where who = 'owner'`, [name, pass]);
+  return r.rowCount === 1;
+}
+const ownerClear = () => db().query(`delete from bkq_login where who = 'owner'`);
+
+module.exports = { KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear };

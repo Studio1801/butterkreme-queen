@@ -12,12 +12,14 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!db.isOn()) return res.status(200).json({ on: false });
   if (!login.isSet()) return res.status(503).json({ on: true, need: 'setup', error: 'Add OWNER_PASSWORD in Vercel (8 letters or more), then deploy again.' });
-  if (!login.isIn(req)) return res.status(401).json({ on: true, need: 'password' });
   try {
+    const me = await login.isIn(req);
+    if (!me) return res.status(401).json({ on: true, need: 'password' });
+    if (me.first) return res.status(403).json({ on: true, need: 'choose' });
     if (req.method === 'GET') {
       const [d, w] = await Promise.all([db.read(), square.isOn() ? square.webOrders().catch(err => { console.error('dash square', err.message); return null; }) : { paid: [], refunded: [] }]);
       const S = shop([], d.data);
-      return res.status(200).json({ on: true, ...d, square: w && { orders: [...ours(S, w.paid), ...ours(S, w.refunded).map(o => ({ ...o, st: 'off', refunded: 1 }))] } });
+      return res.status(200).json({ on: true, me, ...d, square: w && { orders: [...ours(S, w.paid), ...ours(S, w.refunded).map(o => ({ ...o, st: 'off', refunded: 1 }))] } });
     }
     if (req.method === 'POST') {
       const { k, ops } = req.body || {};

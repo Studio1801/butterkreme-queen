@@ -127,6 +127,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .f{display:grid;gap:4px;font-size:14px;color:var(--soft);margin-bottom:10px}
 .f input,.f select,.f textarea{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);width:100%}
 .f textarea{min-height:90px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .err{color:var(--cherry);font-weight:600}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .opt{display:flex;align-items:center;gap:10px;background:var(--rail);border-radius:12px;padding:10px 12px;min-height:48px;font-size:15px;cursor:pointer}
@@ -182,7 +183,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 @media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"needs" "board" "side"}.day{min-height:0}.split{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table.t{font-size:14px}.cell{min-height:64px;padding:5px;font-size:12px}.cell em{display:none}}
-@media(max-width:480px){.board{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.board,.g2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- motion polish ---------- */
 .tabs{position:relative}.tabs a{border-bottom-color:transparent!important;transition:color .25s ease}
@@ -334,9 +335,9 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .s-off{--sc:var(--mute)}
 #gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:#f3dcdc;overflow:auto}#gate[hidden]{display:none}.locked{overflow:hidden}
 .gbox{width:min(400px,100%);padding:36px 32px 30px;border-radius:26px;background:#fff;text-align:center}.gbox img{display:block;margin:0 auto 14px}.gbox h1{font:900 34px/1.1 Fraunces,serif;margin:0 0 22px}.gbox p{margin:0 0 20px;color:var(--soft)}.gbox label{display:block;text-align:left;font-weight:600;margin-bottom:8px}
-.gpw{position:relative}.gpw input{width:100%;height:54px;padding:0 74px 0 16px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:17px}.gpw button{position:absolute;right:6px;top:5px;height:44px;padding:0 12px;border:0;background:none;font-weight:600;color:var(--soft)}
-.gbox .gerr{min-height:1.5em;margin:10px 0 12px;text-align:left;color:var(--cherry);font-weight:600}.gbox .btn{width:100%;min-height:54px;font-size:17px;justify-content:center}.gbox .gfoot{margin:16px 0 0;font-size:14.5px}
-#dbs.bad{color:var(--cherry);font-weight:600}.foot button[hidden]{display:none}
+.gf{margin:0 0 16px;text-align:left}.gf input{width:100%;height:54px;padding:0 16px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:17px}.gf input[aria-invalid]{border-color:var(--cherry)}.gf small{display:block;margin-top:6px;font-size:14.5px;color:var(--soft)}#gshow{min-height:44px;padding:0;border:0;background:none;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}.gbox:has(#g2){padding:24px 32px 20px}.gbox:has(#g2) img{width:76px;margin-bottom:8px}.gbox:has(#g2) h1{margin-bottom:10px}.gbox:has(#g2) p{margin-bottom:12px}.gbox:has(#g2) .gf{margin-bottom:10px}.gbox:has(#g2) .gf label{margin-bottom:4px}.gbox:has(#g2) .gf input{height:48px}.gbox:has(#g2) .gf small{margin-top:3px}.gbox:has(#g2) .gerr{margin-bottom:6px}.gback{width:100%;min-height:48px;margin-top:8px;border:0;background:none;font-weight:600;color:var(--soft)}
+.gbox .gerr{min-height:1.5em;margin:0 0 12px;text-align:left;color:var(--cherry);font-weight:600}.gbox .btn{width:100%;min-height:54px;font-size:17px;justify-content:center}.gbox .gfoot{margin:16px 0 0;font-size:14.5px}
+#dbs{margin-right:auto}.foot button+button{margin-left:14px}#dbs.bad{color:var(--cherry);font-weight:600}.foot button[hidden]{display:none}
 .its{display:grid;gap:3px;margin:4px 0 2px;font-size:14px;line-height:1.35}.its span{display:grid;grid-template-columns:1.7em 1fr;gap:6px}.its b{font-variant-numeric:tabular-nums;text-align:right}
 .step.sm input{width:64px;min-height:40px;text-align:center;padding:6px 4px;font-weight:600;background:#fff;border:0;border-radius:12px;font-size:16px}
 .dol{position:relative;display:block}.dol::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft)}.dol input{padding-left:28px}
@@ -493,7 +494,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
   <section class="view" id="v-site" hidden></section>
   <section class="view" id="v-schedule" hidden></section>
   <footer class="foot">
-    <span id="dbs">Practice version. Saved changes stay in this browser for now.</span><button type="button" id="signout" hidden>Sign out</button>
+    <span id="dbs">Practice version. Saved changes stay in this browser for now.</span><button type="button" id="acct" hidden>Change your login</button><button type="button" id="signout" hidden>Sign out</button>
     <button type="button" id="reset">Reset demo</button>
   </footer>
 </main>
@@ -525,8 +526,8 @@ const tell=(key,was)=>{const e=new StorageEvent('storage',{key});if(was)e.was=wa
 /* puts a document into this browser. Says so to the screen when it is not what is there already */
 const show=k=>{if(k==='orders'){const l=Y.edited(raw,B.orders);if(!Y.same(l,list())){wr(KO,l);return KO}return''}
   const was=rd(K[k],{}),n=loc(k);if(Y.same(was,n))return'';wr(K[k],n);if(k==='site')BKQC.reload();return K[k]};
-const take=x=>{const old=slim(B.site);N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
-const ask=async(m,b)=>{const r=await fetch('/api/dash',{method:m||'GET',cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));if(r.status===404)return{on:false};if(r.status===401){gate();throw Object.assign(new Error('in'),{out:1})}if(!r.ok)throw new Error(x.error||r.status);return x};
+const take=x=>{const old=slim(B.site);N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;if(x.me)me=x.me;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
+const ask=async(m,b)=>{const r=await fetch('/api/dash',{method:m||'GET',cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));if(r.status===404)return{on:false};if(r.status===401||x.need==='choose'){x.need==='choose'?$('g2')||choose():gate();throw Object.assign(new Error('in'),{out:1})}if(!r.ok)throw new Error(x.error||r.status);return x};
 const waiting=()=>N.filter(k=>Y.diff(B[k],mine(k)).length);
 
 /* send what changed. If it doesn't get through it stays here and is tried again */
@@ -542,16 +543,32 @@ const push=async()=>{if(busy||$('gate').hidden===false)return;const W=waiting();
 const pull=async()=>{if(document.hidden||busy||!began||$('gate').hidden===false||waiting().length)return;busy=true;try{const x=await ask();if(!waiting().length)take(x)}catch(e){}busy=false};
 
 /* ---------- signing in ---------- */
-const gate=(msg='',setup)=>{const g=$('gate');if(!g.hidden&&!msg)return;g.hidden=false;document.body.classList.add('locked');
-  g.innerHTML=`<form class="gbox"><img src="logo.png" alt="ButterKreme Queen" width="150"><h1>Your dashboard</h1>${setup?`<p>${msg}</p>`:`<label for="gp">Password</label><div class="gpw"><input id="gp" type="password" autocomplete="current-password" required><button type="button" id="gshow">Show</button></div><p class="gerr" id="gerr" role="alert">${msg}</p><button class="btn" id="gin">Sign in</button><p class="gfoot">Forgot it? Text Kevin at Studio 1801.</p>`}</form>`;if(setup)return;
-  $('gshow').onclick=()=>{const p=$('gp'),h=p.type==='password';p.type=h?'text':'password';$('gshow').textContent=h?'Hide':'Show';p.focus()};
-  g.firstChild.onsubmit=async e=>{e.preventDefault();const b=$('gin');b.disabled=true;b.textContent='Signing in…';let t='';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('gp').value})});if(!r.ok)t=(await r.json().catch(()=>({}))).error||'That didn’t work. Try again.'}catch(x){t='You’re not online. Try again.'}
-    if(t){b.disabled=false;b.textContent='Sign in';$('gerr').textContent=t;$('gp').select();return}g.hidden=true;document.body.classList.remove('locked');began?push().then(pull):open()};
-  $('gp').focus()};
+let me={};
+const LOGO='<img src="logo.png" alt="ButterKreme Queen" width="150">';
+const box=(id,label,type,ac,tip)=>`<div class="gf"><label for="${id}">${label}</label><input id="${id}" type="${type}" autocomplete="${ac}" ${type==='text'?'autocapitalize="none" autocorrect="off" spellcheck="false" ':''}${tip?`aria-describedby="${id}t" `:''}required>${tip?`<small id="${id}t">${tip}</small>`:''}</div>`;
+/* one card for every login screen. go(form) returns nothing when it worked, or [what to say, which box] */
+const card=(inner,go,btn,busyT,back)=>{const g=$('gate');g.hidden=false;document.body.classList.add('locked');
+  g.innerHTML=`<form class="gbox" novalidate>${LOGO}${inner}<p class="gerr" id="gerr" role="alert"></p><button class="btn" id="gin">${btn}</button>${back?'<button type="button" class="gback" id="gback">Cancel</button>':''}</form>`;
+  const f=g.firstChild,P=[...f.querySelectorAll('[type=password]')],bad=(t,id)=>{$('gerr').textContent=t;const x=id&&$(id);f.querySelectorAll('input').forEach(i=>i.toggleAttribute('aria-invalid',i===x));if(x){x.focus();x.select()}};
+  if(P.length){const s=document.createElement('button');s.type='button';s.id='gshow';s.textContent=P.length>1?'Show passwords':'Show password';P[P.length-1].closest('.gf').append(s);s.onclick=()=>{const h=P[0].type==='password';P.forEach(p=>p.type=h?'text':'password');s.textContent=s.textContent.replace(/Show|Hide/,h?'Hide':'Show')}}
+  if(back)$('gback').onclick=shut;
+  f.onsubmit=async e=>{e.preventDefault();const none=[...f.querySelectorAll('input')].find(i=>!i.value.trim());if(none)return bad(`Fill in “${f.querySelector(`label[for=${none.id}]`).textContent}”.`,none.id);const b=$('gin');b.disabled=true;b.textContent=busyT;$('gerr').textContent='';let r;try{r=await go()}catch(x){r=['You’re not online. Try again.']}if(r){b.disabled=false;b.textContent=btn;bad(...r)}};
+  (f.querySelector('input')||$('gin')).focus()};
+const shut=()=>{$('gate').hidden=true;$('gate').innerHTML='';document.body.classList.remove('locked')};
+const send=async(m,b)=>{const r=await fetch('/api/login',{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}),x=await r.json().catch(()=>({}));return{...x,good:r.ok,error:x.error||'That didn’t work. Try again.'}};
+const into=()=>{shut();began?push().then(pull):open()};
+const gate=()=>{if(!$('gate').hidden&&$('gu'))return;card(`<h1>Your dashboard</h1>${box('gu','Username','text','username')}${box('gp','Password','password','current-password')}`,async()=>{const r=await send('POST',{username:$('gu').value,password:$('gp').value});if(!r.good)return[r.error,'gp'];r.first?choose():into()},'Sign in','Signing in…');$('gin').insertAdjacentHTML('afterend','<p class="gfoot">Forgot it? Text Kevin at Studio 1801.</p>')};
+/* the first time, and later when she wants to change it */
+const choose=again=>card(`<h1>${again?'Change your login':'Welcome, Jackie'}</h1><p>${again?'You’ll use the new ones from now on.':'Choose your own username and password. You’ll use these from now on.'}</p>${again?box('gn','Password you have now','password','current-password'):''}${box('gu',again?'New username':'Username','text','username','Letters and numbers, no spaces.')}${box('gp',again?'New password':'Password','password','new-password','At least 8 characters.')}${box('g2','Type the password again','password','new-password')}`,
+  async()=>{if($('gp').value!==$('g2').value)return['The two passwords don’t match.','g2'];const u=$('gu').value.trim().toLowerCase(),r=await send('PUT',{username:u,password:$('gp').value,...(again?{now:$('gn').value}:{})});if(!r.good)return[r.error,{name:'gu',pass:'gp',now:'gn'}[r.at]];me.name=u;into()},again?'Save my new login':'Save and open my dashboard','Saving…',again);
+/* Studio 1801 only: she forgot hers */
+const reset=()=>me.owner?card(`<h1>Jackie’s login</h1><p>Her username is <b></b>. Only she knows her password.</p><p>If she forgot it, reset it. Her login stops working right away. She signs in with the starter username and password, then chooses new ones.</p>`,async()=>{const r=await send('PATCH');if(!r.good)return[r.error];me.owner='';shut()},'Reset her login','Resetting…',1)
+  :card(`<h1>Jackie’s login</h1><p>She hasn’t chosen her own yet. She signs in with the starter username and password, and then the dashboard asks her to choose.</p>`,async()=>shut(),'OK','OK');
+$('acct').onclick=async()=>{if(me.who!=='a')return choose(1);try{me=(await ask()).me||me}catch(e){if(e.out)return}reset();const b=$('gate').querySelector('p b');if(b)b.textContent=me.owner};
 const open=async()=>{try{const x=await ask();if(!x.on)return start();window.BKQ_ON=1;
     /* what this browser held before it had a database is put aside once, not used */
     if(!localStorage.getItem('bkq-db'))[...Object.values(K),KO].forEach(k=>{const v=localStorage.getItem(k);if(v)localStorage.setItem('bkq-before-'+k,v)});
-    localStorage.setItem('bkq-db','1');if(!x.square)raw=list();take(x);BKQC.reload();$('reset').hidden=true;$('signout').hidden=false;say(x.square?'Everything is saved.':'Square didn’t answer. New orders will show as soon as it does.',!x.square);start();setInterval(push,400);setInterval(pull,15000);document.addEventListener('visibilitychange',()=>document.hidden?push():pull())}
+    localStorage.setItem('bkq-db','1');if(!x.square)raw=list();take(x);BKQC.reload();$('reset').hidden=true;$('signout').hidden=false;$('acct').hidden=false;$('acct').textContent=me.who==='a'?'Jackie’s login':'Change your login';say(x.square?'Everything is saved.':'Square didn’t answer. New orders will show as soon as it does.',!x.square);start();setInterval(push,400);setInterval(pull,15000);document.addEventListener('visibilitychange',()=>document.hidden?push():pull())}
   catch(e){if(e.out)return;document.body.classList.add('locked');const g=$('gate');g.hidden=false;g.innerHTML=`<div class="gbox"><img src="logo.png" alt="ButterKreme Queen" width="150"><h1>One moment</h1><p>${/^Add OWNER/.test(e.message)?e.message:'The dashboard can’t reach your shop right now. Check your internet, then try again.'}</p><button type="button" class="btn" onclick="location.reload()">Try again</button></div>`}};
 const start=()=>{began=true;BKQ_START()};
 $('signout').onclick=async()=>{await push();await fetch('/api/login',{method:'DELETE'}).catch(()=>{});[...Object.values(K),KO].forEach(k=>localStorage.removeItem(k));location.reload()};
