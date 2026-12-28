@@ -38,9 +38,9 @@ module.exports = async (req, res) => {
   try {
     // their own earlier try doesn't count against them, and its page is closed
     const L = await taken(true), mine = L.find(x => x.id === was.id && x.sq === was.sq);
-    let paidAlready = false;
-    if (mine) { paidAlready = await square.isPaid(was.sq, was.id); if (!paidAlready && was.link) await square.dropLink(String(was.link), was.sq).catch(err => console.error('drop link', err.message)); }
-    S = shop(L.filter(x => x !== mine || paidAlready));
+    // already paid and never came back: show them that order instead of charging them a second time
+    if (mine) { if (await square.isPaid(was.sq, was.id)) return res.status(200).json({ paid: mine.id }); if (was.link) await square.dropLink(String(was.link), was.sq).catch(err => console.error('drop link', err.message)); }
+    S = shop(L.filter(x => x !== mine));
   } catch (err) { console.error('stock check', err.message); return no('We couldn’t check what’s left. Nothing was charged. Please try again.', 502); }
   const name = clean(b.name, 60), who = clean(b.who, 60), tel = clean(b.phone, 30), day = String(b.day || '');
   if (!/^\d{4}-\d\d-\d\d$/.test(day) || isNaN(new Date(day + 'T12:00'))) return no('Choose your pickup day again.');

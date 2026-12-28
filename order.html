@@ -255,8 +255,8 @@ const finish=(o,L,paid)=>{const day=o.day,h=BKQ.PHRS(day),hours=()=>`any time be
 let payOn=false,busy=false;const PK='bkq-pay-v1',payKeep=v=>{try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch(e){}},payGet=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
 if(!window.BKQ_DRAFT)fetch('/api/pay').then(r=>r.ok?r.json():{}).then(r=>{if(!r.on||!$('place'))return;payOn=true;$('place').textContent='Continue to payment';$('payNote').textContent='Test mode. You’ll pay on Square’s page, and no real money is taken.'}).catch(()=>{});
 const pay=async(o,L)=>{if(busy)return;busy=true;const b=$('place'),t=b.textContent,back=m=>{busy=false;b.disabled=false;b.textContent=t;if(m){toast(m);stockIn()}},w=payGet();b.disabled=true;b.textContent='Opening Square…';
-  try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total(),...(w?{was:{id:w.id,sq:w.sq,link:w.link}}:{})})}),x=await r.json().catch(()=>({}));if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
-    payKeep({id:x.id,sq:x.sq,link:x.link,o});addEventListener('pageshow',e=>{if(e.persisted)back()},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
+  try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total(),...(w?{was:{id:w.id,sq:w.sq,link:w.link}}:{})})}),x=await r.json().catch(()=>({}));if(x.paid)return paidBack(x.paid);if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
+    payKeep({id:x.id,sq:x.sq,link:x.link,o});addEventListener('pageshow',e=>{if(e.persisted){back();paidYet()}},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
 /* what other people bought, or are paying for right now. Not their own try from a moment ago */
 let webS='';const stockIn=async()=>{if(document.hidden)return;try{const r=await fetch('/api/pay?booked=1',{cache:'no-store'});if(!r.ok)return;const x=await r.json(),w=payGet(),l=(x.orders||[]).filter(o=>!(o.held&&w&&o.id===w.id)),k=JSON.stringify(l);if(k===webS)return;webS=k;BKQ.setWeb(l);if($('list')&&!busy)paint()}catch(e){}};
 if(!window.BKQ_DRAFT){stockIn();setInterval(()=>payOn&&stockIn(),20000);document.addEventListener('visibilitychange',()=>payOn&&stockIn())}
@@ -267,6 +267,8 @@ const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BK
   screen('One moment','We’re checking your payment with Square.');
   for(let i=0;i<30;i++){try{const r=await fetch(`/api/pay?o=${id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'}),x=await r.json();if(r.status===404)break;if(x.paid){const o={...p.o,id,st:'new',at:Date.now(),paid:1,sq:p.sq};if(!BKQ.orders().some(y=>y.id===id))BKQ.saveOrders([...BKQ.orders(),o]);payKeep();return show(o)}}catch(e){}await new Promise(r=>setTimeout(r,i<8?1500:3000))}
   screen('We don’t see a payment yet','If you paid, don’t pay again. Call us and we’ll find it. If you didn’t finish, your order is still here.',`<a class="btn" href="/order">Back to your order</a>${call}`)};
+/* they paid, closed the page, and opened this one again: show that order, not the full cart */
+const paidYet=async()=>{const p=payGet();if(!p)return;try{const x=await(await fetch(`/api/pay?o=${p.id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'})).json();if(x.paid)paidBack(p.id)}catch(e){}};
 const wrong=(el,msg)=>{el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(el.matches('input')){el.classList.add('bad');el.focus({preventScroll:true})}toast(msg)};
 $('fwc').addEventListener('change',()=>{$('fwl').hidden=!$('fwc').checked;if($('fwc').checked)$('fw').focus()});
 ['fn','fp'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('bad')));
@@ -282,7 +284,7 @@ $('place').addEventListener('click',()=>{
   finish(o,L)});
 
 addWant();keep();box.set(cart);paint();
-const paid=qs.get('paid');if(/^BKQ-[A-Z0-9]{6}$/.test(paid||''))paidBack(paid);
+const paid=qs.get('paid');if(/^BKQ-[A-Z0-9]{6}$/.test(paid||''))paidBack(paid);else if(!window.BKQ_DRAFT)paidYet();
 /* if Jackie closes the chosen day while someone is ordering, ask them to choose again */
 BKQ.watch(()=>{BKQC.apply();if(!$('list'))return;if(day&&!BKQ.days(LIM).some(x=>x.open&&x.iso===day)){toast(`Pickup on ${BKQ.fmt(day)} is no longer available. Choose another day.`);day='';keep()}paint()});
 })();
