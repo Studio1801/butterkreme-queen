@@ -74,7 +74,8 @@
 .panel .fine{margin-top:14px}
 /* placed */
 .done{padding:150px var(--gut) clamp(96px,9vw,140px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 6vw;align-items:center;min-height:86svh;background:var(--rose)}
-.done h1{font-size:clamp(54px,6.8vw,112px)}
+.done h1{outline:none;font-size:clamp(54px,6.8vw,112px)}
+.done.one{grid-template-columns:1fr}
 .done .sum{margin-top:30px;font-size:19px;line-height:1.55;max-width:44ch}
 .done .ref{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:999px;background:var(--sugar);font-weight:700;letter-spacing:.04em}
 .done .acts{margin-top:30px}.done .fine{margin-top:26px;color:#5d3a41}
@@ -239,6 +240,29 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(t.id==='chBtn'){picking=true;paint();document.querySelector(`[data-day="${day}"]`)?.focus({preventScroll:true})}
   else if(t.hasAttribute('data-drop')){bad().forEach(l=>{const k=l.c.ok?l.c.left:0;if(k)cart[l.m.id]=k;else delete cart[l.m.id]});keep();box.set(cart);paint()}});
 
+const reset=()=>{cart={};day='';keep()};
+/* the finished screen. L = what they bought, o = the order, paid = through Square's test checkout */
+const finish=(o,L,paid)=>{const day=o.day,h=BKQ.PHRS(day),hours=()=>`any time between ${BKQ.t12(h[0])} and ${BKQ.t12(h[1])}`,had=Object.fromEntries(L.map(l=>[l.m.id,l.q]));reset();
+  $('main').innerHTML=`<section class="done" data-tone="232,182,185"><div><h1 class="h-xl" tabindex="-1" id="dh">See you ${BKQ.DN[BKQ.day(day).getDay()]}</h1>
+    <p class="sum">${esc(o.name.split(' ')[0])}, your order will be ready ${BKQ.fmt(day,1)}. Come by ${hours()}. ${L.map(l=>l.q+' '+esc(low(BKQ.name(l.m,l.q)))).join(', ')}. ${paid?'Paid':'Total'} ${BKQ.money(o.items.reduce((n,i)=>n+i.q*i.p,0))}.</p>
+    <p class="ref">${o.id}</p><div class="acts"><a class="btn" href="/">Back to the bakery</a><a class="tlink" href="/order">Start another order</a></div>
+    <p class="fine">${o.who?esc(o.who)+' should give the name '+esc(o.name)+' at the counter. ':'Give your name at the counter. '}${esc(BKQC.get('addr.1'))}, ${esc(BKQC.get('addr.2').split(',')[0])}. ${paid?'This was a test payment, so no real money was taken and nobody is baking it.':'This was a practice order, so nothing was charged and nobody is baking it.'}</p></div><div id="dbox"></div></section>`;
+  $('toast').classList.remove('on');$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true});window.bkqRoll&&document.querySelectorAll('.done .btn').forEach(window.bkqRoll);if(L.some(l=>l.m.art))BKQBox($('dbox')).set(had);else $('dbox').remove()};
+/* ---------- paying on Square ----------
+   The server checks the order and its prices, then sends them to Square's own page. They come back to /order?paid=ID, and the order only
+   counts once Square itself says it is paid. Without the Square settings on the server, the page takes practice orders as before */
+let payOn=false,busy=false;const PK='bkq-pay-v1',payKeep=v=>{try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch(e){}},payGet=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
+if(!window.BKQ_DRAFT)fetch('/api/pay').then(r=>r.ok?r.json():{}).then(r=>{if(!r.on||!$('place'))return;payOn=true;$('place').textContent='Continue to payment';$('payNote').textContent='Test mode. You’ll pay on Square’s page, and no real money is taken.'}).catch(()=>{});
+const pay=async(o,L)=>{if(busy)return;busy=true;const b=$('place'),t=b.textContent,back=m=>{busy=false;b.disabled=false;b.textContent=t;if(m)toast(m)};b.disabled=true;b.textContent='Opening Square…';
+  try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total()})}),x=await r.json().catch(()=>({}));if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
+    payKeep({id:x.id,sq:x.sq,o});addEventListener('pageshow',e=>{if(e.persisted)back()},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
+const screen=(h,p,a='')=>{$('main').innerHTML=`<section class="done one" data-tone="232,182,185"><div><h1 class="h-xl" tabindex="-1" id="dh">${h}</h1><p class="sum" role="status">${p}</p>${a?`<div class="acts">${a}</div>`:''}</div></section>`;$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true})};
+const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BKQC.tel()}">Call ${esc(BKQC.get('phone'))}</a>`,known=BKQ.orders().find(o=>o.id===id);
+  const show=o=>finish(o,o.items.map(i=>({m:BKQ.item(i.id),q:i.q})).filter(l=>l.m),1);if(known)return show(known);
+  if(!p||p.id!==id)return screen('Check your receipt','This order was started on another phone or computer. If you paid, Square has your receipt and we have your order.',`<a class="btn" href="/">Back to the bakery</a>${call}`);
+  screen('One moment','We’re checking your payment with Square.');
+  for(let i=0;i<30;i++){try{const r=await fetch(`/api/pay?o=${id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'}),x=await r.json();if(r.status===404)break;if(x.paid){const o={...p.o,id,st:'new',at:Date.now(),paid:1,sq:p.sq};if(!BKQ.orders().some(y=>y.id===id))BKQ.saveOrders([...BKQ.orders(),o]);payKeep();return show(o)}}catch(e){}await new Promise(r=>setTimeout(r,i<8?1500:3000))}
+  screen('We don’t see a payment yet','If you paid, don’t pay again. Call us and we’ll find it. If you didn’t finish, your order is still here.',`<a class="btn" href="/order">Back to your order</a>${call}`)};
 const wrong=(el,msg)=>{el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(el.matches('input')){el.classList.add('bad');el.focus({preventScroll:true})}toast(msg)};
 ['fn','fp'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('bad')));
 $('fp').addEventListener('blur',()=>{const d=$('fp').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)$('fp').value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
@@ -247,16 +271,13 @@ $('place').addEventListener('click',()=>{
   if(bad().length)return wrong($('clash'),'Something in your order can’t be ready that day.');
   if(!$('fn').value.trim())return wrong($('fn'),'Add your name so we know whose order it is.');
   if($('fp').value.replace(/\D/g,'').length<10)return wrong($('fp'),'Add your mobile number, with the area code.');
-  const L=lines(),o=BKQ.place({day,name:$('fn').value.trim().slice(0,60),phone:$('fp').value.trim(),who:$('fw').value.trim().slice(0,60),items:L.map(l=>({id:l.m.id,n:BKQ.name(l.m,2),q:l.q,p:l.m.price}))});
+  const L=lines(),q={day,name:$('fn').value.trim().slice(0,60),phone:$('fp').value.trim(),who:$('fw').value.trim().slice(0,60),items:L.map(l=>({id:l.m.id,n:BKQ.name(l.m,2),q:l.q,p:l.m.price}))};if(payOn)return pay(q,L);
+  const o=BKQ.place(q);
   if(!o)return toast('This browser is blocking storage, so the practice order can’t be saved.');
-  const had={...cart},on=day;cart={};day='';keep();day=on;
-  $('main').innerHTML=`<section class="done" data-tone="232,182,185"><div><h1 class="h-xl" tabindex="-1" id="dh">See you ${BKQ.DN[BKQ.day(day).getDay()]}</h1>
-    <p class="sum">${esc(o.name.split(' ')[0])}, your order will be ready ${BKQ.fmt(day,1)}. Come by ${hours()}. ${L.map(l=>l.q+' '+esc(low(BKQ.name(l.m,l.q)))).join(', ')}. Total ${BKQ.money(L.reduce((n,l)=>n+l.q*l.m.price,0))}.</p>
-    <p class="ref">${o.id}</p><div class="acts"><a class="btn" href="/">Back to the bakery</a><a class="tlink" href="/order">Start another order</a></div>
-    <p class="fine">${o.who?esc(o.who)+' should give the name '+esc(o.name)+' at the counter. ':'Give your name at the counter. '}${esc(BKQC.get('addr.1'))}, ${esc(BKQC.get('addr.2').split(',')[0])}. This was a practice order, so nothing was charged and nobody is baking it.</p></div><div id="dbox"></div></section>`;
-  $('toast').classList.remove('on');$('mbar').remove();scrollTo(0,0);$('dh').focus({preventScroll:true});window.bkqRoll&&document.querySelectorAll('.done .btn').forEach(window.bkqRoll);if(L.some(l=>l.m.art))BKQBox($('dbox')).set(had);else $('dbox').remove()});
+  finish(o,L)});
 
 addWant();keep();box.set(cart);paint();
+const paid=qs.get('paid');if(/^BKQ-[A-Z0-9]{6}$/.test(paid||''))paidBack(paid);
 /* if Jackie closes the chosen day while someone is ordering, ask them to choose again */
 BKQ.watch(()=>{BKQC.apply();if(!$('list'))return;if(day&&!BKQ.days(LIM).some(x=>x.open&&x.iso===day)){toast(`Pickup on ${BKQ.fmt(day)} is no longer available. Choose another day.`);day='';keep()}paint()});
 })();

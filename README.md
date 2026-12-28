@@ -26,3 +26,11 @@ Preview link that never changes: https://butterkreme-queen-git-preorders-studio1
 
 ## Pre-order menu
 The pre-order menu in `assets/shop.js` (`PRE` sections in `DEF`) follows Jackie's "2027 Online Preorder Menu" (Dec 27, 2026): names, counts, prices and 7 days' notice for everything. The red velvet chewie platter price ($48) is marked "proposed" on her list. Order slots per day (10) and the stock numbers are samples until she sets them. Everything else on the website menu is sold at the counter only.
+
+## Square test checkout (preview only, sandbox only)
+
+Same method as Grandma Vera's, without the item and stock sync. `api/pay.js` checks the order against her own menu and rules (`api/_shop.js` reads `assets/content.js` and `assets/shop.js`), `api/_square.js` makes Square's checkout page, and customers come back to `/order?paid=ID`. An order only counts once Square itself says it is paid.
+
+- Vercel settings, Preview only: `SQUARE_ACCESS_TOKEN` (secret) and `SQUARE_LOCATION_ID`, both from the app's Sandbox side. Without them the order page keeps taking practice orders. It never switches on for the live site.
+- Until there is a database, paid test orders are saved in the browser that paid, and the server only knows the starting menu and prices, not changes made in the dashboard.
+- Still to do, once orders are stored: the webhook, 15-minute holds on unpaid orders, and the private link Jackie uses to connect her own Square (`api/square-connect.js` in Studio1801/grandma-veras).

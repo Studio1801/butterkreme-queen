@@ -1,0 +1,61 @@
+// GET  /api/pay                   is online payment switched on here?
+// GET  /api/pay?o=BKQ-XXXX&sq=…   is this order paid?
+// POST /api/pay                   checks the order, then makes Square's checkout page for it
+const { randomInt } = require('node:crypto');
+const shop = require('./_shop.js');
+const square = require('./_square.js');
+
+const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const makeId = () => 'BKQ-' + Array.from({ length: 6 }, () => CHARS[randomInt(CHARS.length)]).join('');
+const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {
+    const { o, sq } = req.query || {};
+    if (!o) return res.status(200).json({ on: square.isOn(), test: true, menu: shop().items().filter(m => m.pre).length });
+    if (!square.isOn() || !/^BKQ-[A-Z0-9]{6}$/.test(o) || !/^[\w-]{6,80}$/.test(sq || '')) return res.status(404).json({ error: 'We can’t find that order.' });
+    try {
+      const paid = await square.isPaid(sq, o);
+      return paid === null ? res.status(404).json({ error: 'We can’t find that order.' }) : res.status(200).json({ paid });
+    } catch (err) { console.error('pay status', err.message); return res.status(502).json({ error: 'Square didn’t answer. Trying again.' }); }
+  }
+  if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'Use GET or POST.' }); }
+  if (!square.isOn()) return res.status(503).json({ error: 'Online payment isn’t switched on yet.' });
+
+  const no = (error, code = 400) => res.status(code).json({ error });
+  const b = req.body && typeof req.body === 'object' ? req.body : {}, S = shop();
+  const name = clean(b.name, 60), who = clean(b.who, 60), tel = clean(b.phone, 30), day = String(b.day || '');
+  if (!/^\d{4}-\d\d-\d\d$/.test(day) || isNaN(new Date(day + 'T12:00'))) return no('Choose your pickup day again.');
+  if (!name) return no('Add your name so we know whose order it is.');
+  if (tel.replace(/\D/g, '').length < 10) return no('Add your mobile number, with the area code.');
+
+  const want = {};
+  for (const i of Array.isArray(b.items) ? b.items.slice(0, 40) : []) {
+    const q = Number(i && i.q), id = String(i && i.id);
+    if (!Number.isInteger(q) || q < 1 || q > 99) return no('Check how many you’d like.');
+    want[id] = (want[id] || 0) + q;
+  }
+  if (!Object.keys(want).length) return no('Add something to your order first.');
+  const items = [];
+  for (const [id, q] of Object.entries(want)) {
+    const m = S.item(id);
+    if (!m || id === '_all') return no('Something in your order was added in the dashboard. Test payments only know the starting menu, so take it out to try this.', 409);
+    const c = S.check(m, day);
+    if (!c.ok) return no(`${S.name(m, 2)} can’t be ready that day. ${c.why}.`, 409);
+    if (q > c.left) return no(`We can only make ${c.left} ${S.low(S.name(m, c.left))} that day.`, 409);
+    items.push({ id, n: S.name(m, q), q, p: m.price });
+  }
+  const total = items.reduce((n, i) => n + i.q * i.p, 0);
+  if (Math.abs(total - Number(b.total)) > 0.001) return no(`The total here is ${S.money(total)}, not ${S.money(Number(b.total) || 0)}. A price was changed in the dashboard, and test payments only know the starting prices.`, 409);
+
+  const h = S.PHRS(day), id = makeId();
+  const note = [`Pickup any time from ${S.t12(h[0])} to ${S.t12(h[1])}`, who && `${who} is picking up`].filter(Boolean).join('. ');
+  try {
+    const l = await square.createLink({ id, day, name, phone: tel, who, open: h[0], note, items }, `https://${req.headers['x-forwarded-host'] || req.headers.host}`);
+    return res.status(200).json({ id, ...l });
+  } catch (err) {
+    console.error('square link', err.message);
+    return res.status(502).json({ error: 'Payment isn’t working right now. Nothing was charged. Please try again, or call the bakery.', detail: err.message });
+  }
+};
