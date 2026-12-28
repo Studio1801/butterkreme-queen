@@ -15,3 +15,7 @@ Tested by Claude for Studio 1801, on a private copy with a throwaway database, a
 **Not tested yet**
 - The real Allow page, a real card, a real refund, and Vercel's daily check on the live site.
 - VoiceOver, WAVE, Safari and a real iPhone.
+
+**Tested again after joining it with the accessibility work (same day)**
+- 97 of 97 login, device, database, order and Square connection checks passed, with a pretend Square. The order page, dashboard and website editor checks passed too.
+- Accessibility wasn't fully rechecked after joining. The full check is done before handing the site over.
