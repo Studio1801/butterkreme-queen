@@ -59,8 +59,8 @@ module.exports = async (req, res) => {
     const m = S.item(id);
     if (!m || id === '_all') return no('Something in your order was added in the dashboard. Test payments only know the starting menu, so take it out to try this.', 409);
     const c = S.check(m, day);
-    if (!c.ok) return no(`${S.name(m, 2)} can’t be ready that day. ${c.why}.`, 409);
-    if (q > c.left) return no(`We can only make ${c.left} ${S.low(S.name(m, c.left))} that day.`, 409);
+    if (!c.ok) return no(/^Sold out/.test(c.why) ? `${S.name(m, 2)} just sold out for ${S.fmt(day)}.` : `${S.name(m, 2)} can’t be ready on ${S.fmt(day)}. ${c.why}.`, 409);
+    if (q > c.left) return no(`Only ${c.left} ${S.name(m, c.left)} left for ${S.fmt(day)}.`, 409);
     items.push({ id, n: S.name(m, q), q, p: m.price });
   }
   const total = items.reduce((n, i) => n + i.q * i.p, 0);

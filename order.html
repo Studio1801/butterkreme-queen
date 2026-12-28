@@ -55,7 +55,7 @@
 .it .why button{display:block;margin:2px 0 0 auto;border:0;background:none;padding:4px 0;font-weight:600;color:var(--ganache);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 @media (hover:hover){.it:not(.no):hover img{transform:rotate(14deg) scale(1.04)}}
 .it .dz{border:0;background:none;padding:4px 6px;font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
-.it.so img{filter:grayscale(1);opacity:.45}.it.so h3,.it.so p{opacity:.6}.sot{display:inline-block;border-radius:99px;padding:10px 18px;background:var(--rose-2);color:var(--rasp);font-weight:650;font-size:15px}
+.lim{margin:0;font-size:14.5px;font-weight:600;color:var(--rasp)}.it.so img{filter:grayscale(1);opacity:.45}.it.so h3,.it.so p{opacity:.6}.sot{display:inline-block;border-radius:99px;padding:10px 18px;background:var(--rose-2);color:var(--rasp);font-weight:650;font-size:15px}
 .it .addb{background:var(--rose-2)}.it .addb:hover{background:var(--ganache)}
 /* time and name */
 .sec .fields{margin-top:28px}.fields .whock{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:500}.fields .whock input{width:22px;height:22px;padding:0;margin:0;accent-color:var(--ganache);box-shadow:none}.fields label[hidden]{display:none}.fields .wide{grid-column:1/-1}.fields small{font-weight:500;color:var(--ink-2)}
@@ -213,8 +213,8 @@ const paintDays=()=>{$('leadT').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' 
 const ctl=(m,c)=>{const q=cart[m.id]||0,nm=esc(low(BKQ.name(m,1)));return q?`<div class="stp"><button type="button" data-by="-1" aria-label="One less ${nm}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${nm}"${q<c.left?'':' disabled'}>+</button></div>`:`<button type="button" class="addb" data-by="1" aria-label="Add ${nm}">Add</button>`};
 const gone=c=>!c.ok&&/^Sold out/.test(c.why||'');
 const row=(m,card)=>{const c=BKQ.check(m,day),so=gone(c),q=cart[m.id]||0,next=c.ok?null:BKQ.first({[m.id]:1}),img=BKQ.src(m);card=card===true;
-  return`<div class="it${card?' card':''}${card&&so?' so':''}${card&&!img?' plain':''}" data-id="${m.id}">${img?`<img src="${img}" alt="" width="84" height="84">`:card?'':'<span></span>'}<div><h3>${esc(card&&m.sn?m.sn:card?m.n:cap(BKQ.name(m,2)))}</h3><p>${esc(m.d)}</p>${m.fl?`<p class="fl">Right now: ${esc(m.fl)}</p>`:''}${c.ok||card?`<p class="meta">${BKQ.money(m.price)}${card?'':' each'}${c.ok&&c.left<=3?`<span class="few">${c.left-q>0?(c.left-q)+' left':'That’s all of them'}</span>`:''}</p>`:''}</div>
-    ${c.ok?`<div class="act">${ctl(m,c)}</div>`
+  return`<div class="it${card?' card':''}${card&&so?' so':''}${card&&!img?' plain':''}" data-id="${m.id}">${img?`<img src="${img}" alt="" width="84" height="84">`:card?'':'<span></span>'}<div><h3>${esc(card&&m.sn?m.sn:card?m.n:cap(BKQ.name(m,2)))}</h3><p>${esc(m.d)}</p>${m.fl?`<p class="fl">Right now: ${esc(m.fl)}</p>`:''}${c.ok||card?`<p class="meta">${BKQ.money(m.price)}${card?'':' each'}${c.ok&&c.left<=3&&c.left>q?`<span class="few">${c.left-q} left</span>`:''}</p>`:''}</div>
+    ${c.ok?`<div class="act">${ctl(m,c)}${q&&q>=c.left?`<p class="lim">Only ${c.left} left for ${BKQ.fmt(day)}.</p>`:''}</div>`
     :card?`<div class="act"><b class="sot">Sold out</b>${next?`<button type="button" class="dz" data-go="${next}">Get it ${BKQ.fmt(next)}</button>`:''}</div>`:`<div class="why">${c.why}${next?`<button type="button" data-go="${next}">First day: ${BKQ.fmt(next)}</button>`:''}</div>`}</div>`};
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 let showLater=false;
@@ -232,7 +232,9 @@ const paint=()=>{paintDays();const fold=!!day&&!picking;$('days').hidden=$('rule
   $('lines').innerHTML=L.map(l=>`<li class="${b.includes(l)?'bad':''}"><b>${l.q}</b><span>${esc(BKQ.name(l.m,l.q))}</span><span>${BKQ.money(l.q*l.m.price)}</span></li>`).join('');
   $('obox').hidden=!!L.length&&!L.some(l=>l.m.art);$('total').textContent=BKQ.money(total());$('when').textContent=`Pickup ${BKQ.fmt(day,1)}`;
   const cl=$('clash');cl.hidden=!b.length;if(b.length){const f=BKQ.first(cart);
-    cl.innerHTML=`<b>${b.map(l=>esc(BKQ.name(l.m,2))).join(', ')}</b> can’t be ready that day. ${f?`<button type="button" data-go="${f}">Move to ${BKQ.fmt(f)}</button> or `:''}<button type="button" data-drop>${f?'take':'Take'} ${b.length>1||b[0].q>1?'them':'it'} out</button>.`}
+    const d=BKQ.fmt(day),nm=l=>`<b>${l.map(x=>esc(BKQ.name(x.m,2))).join(', ')}</b>`,out=b.filter(l=>gone(l.c)),few=b.filter(l=>l.c.ok),no=b.filter(l=>!l.c.ok&&!gone(l.c)),
+      why=[out.length?`${nm(out)} are sold out for ${d}.`:'',...few.map(l=>`Only <b>${l.c.left} ${esc(BKQ.name(l.m,l.c.left))}</b> left for ${d}.`),no.length?`${nm(no)} can’t be ready on ${d}.`:''].filter(Boolean).join(' '),t=few.length===b.length?'take the extra out':`take ${b.length>1||b[0].q>1?'them':'it'} out`;
+    cl.innerHTML=`<span>${why}</span> ${f?`<button type="button" data-go="${f}">Move to ${BKQ.fmt(f)}</button> or `:''}<button type="button" data-drop>${f?t:t[0].toUpperCase()+t.slice(1)}</button>.`}
   $('mbTxt').innerHTML=n?`<b>${n} ${n===1?'item':'items'}, ${BKQ.money(total())}</b>${BKQ.fmt(day)}`:'';bar()};
 let seen=false;const bar=()=>$('mbar')?.classList.toggle('on',!!day&&count()>0&&!seen);
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting;bar()},{rootMargin:'0px 0px -80px'}).observe($('panel'));
@@ -280,7 +282,7 @@ $('fwc').addEventListener('change',()=>{$('fwl').hidden=!$('fwc').checked;if($('
 $('fp').addEventListener('blur',()=>{const d=$('fp').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)$('fp').value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
 $('place').addEventListener('click',()=>{
   if(!count())return wrong($('list'),'Add something to your order first.');
-  if(bad().length)return wrong($('clash'),'Something in your order can’t be ready that day.');
+  if(bad().length)return wrong($('clash'),$('clash').querySelector('span').textContent);
   if(!$('fn').value.trim())return wrong($('fn'),'Add your name so we know whose order it is.');
   if($('fp').value.replace(/\D/g,'').length<10)return wrong($('fp'),'Add your mobile number, with the area code.');
   const L=lines(),q={day,name:$('fn').value.trim().slice(0,60),phone:$('fp').value.trim(),who:$('fwc').checked?$('fw').value.trim().slice(0,60):'',items:L.map(l=>({id:l.m.id,n:BKQ.name(l.m,2),q:l.q,p:l.m.price}))};if(payOn)return pay(q,L);
