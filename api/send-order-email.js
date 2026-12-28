@@ -1,7 +1,7 @@
 // POST /api/send-order-email
 // Sends one email to a customer about their order, through Resend.
 // Body: { orderId, to, subject, text }
-// Env: RESEND_API_KEY, MAIL_FROM, MAIL_REPLY_TO (optional), DASHBOARD_TOKEN (optional but recommended)
+// Env: RESEND_API_KEY, MAIL_FROM, MAIL_REPLY_TO (optional), DASHBOARD_TOKEN (needed, nothing is sent without it)
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
 
   // Only the dashboard should be able to send. Send this token in the x-dashboard-token header.
   const token = process.env.DASHBOARD_TOKEN;
-  if (token && req.headers['x-dashboard-token'] !== token) return res.status(401).json({ error: 'Not allowed.' });
+  if (!token || req.headers['x-dashboard-token'] !== token) return res.status(401).json({ error: 'Not allowed.' });
 
   const { orderId = '', to = '', subject = '', text = '' } = req.body || {};
   if (!EMAIL.test(to)) return res.status(400).json({ error: 'That email address does not look right.' });
