@@ -492,7 +492,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
       <div><b>ButterKreme Queen</b><br><span>Jackie's dashboard</span></div>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <span class="tgl">Your shop</span><a href="#orders">Pre-order Menu <em class="nb" id="attNb" aria-label="orders need attention" hidden></em></a><a href="#site">Website <em class="nb" id="soldNb" hidden></em></a><i class="tabind" aria-hidden="true"></i>
+      <span class="tgl">Your shop</span><a href="#orders">Pre-order Menu <em class="nb" id="attNb" aria-label="orders need attention" hidden></em></a><a href="#counter">Menu</a><a href="#catering">Catering</a><a href="#site">Website <em class="nb" id="soldNb" hidden></em></a><i class="tabind" aria-hidden="true"></i>
     </nav>
     <div class="sbl"><a href="/" target="_blank" rel="noopener">Your website &#8599;</a><a href="/order" target="_blank" rel="noopener">Your order page &#8599;</a></div>
   </div>
@@ -576,6 +576,8 @@ const TIP={
  stock:'The most you can make on a usual pickup day. You can still change one day by itself on the calendar.',
  sea:'For things you only sell part of the year, like a pumpkin or Valentine’s item. It shows up on your website by itself when its time comes, and comes off by itself after. It goes by the pickup day, not the day someone orders.',
  note:'A reminder just for you, like “order extra boxes” or “ask about pecans”. Customers never see it.',
+ counter:'What you sell at the bakery, and how it looks on your website. Pre-orders are separate: those are under Pre-order Menu.',
+ catering:'Your platters and add-ons, and how they look on your website. People call or text to order them.',
  site:'Your real website, ready to change. Tap a part of it, or pick one from the list. You see every change right away. Customers only see it after you save.',
  today:'For surprises, like snow or closing early. It only counts for one day, then goes back to normal by itself.',
  told:'One short line at the front of your website. It comes down by itself at the end of the day.',
@@ -893,6 +895,8 @@ const SAYS=['Fresh cake slices just went in','Running low, come soon','Focaccia 
 const DEV={pc:[1280,800],tab:[820,1180],ph:[390,844]};let WM=null;
 const WDK='bkq-site-draft-v1',WHK='bkq-site-hist-v1',C=BKQC,jr=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}},jw=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){return 0}};
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),cp=x=>JSON.parse(JSON.stringify(x));
+/* tabs that are one part of the website: tab → part, and part → tab */
+const ROOT={counter:'menu',catering:'catering'},OWN={menu:'counter',catering:'catering'},wRoot=()=>ROOT[cur]||'',inW=()=>cur==='site'||!!ROOT[cur];
 let WD=jr(WDK,null)||C.saved(),W={sec:'',item:'',add:0,mo:''};
 const wv=k=>k in WD?WD[k]:C.DEF[k],sv=k=>{const s=C.saved();return k in s?s[k]:C.DEF[k]};
 /* what could sell out on the day the bakery is getting ready for */
@@ -961,8 +965,8 @@ const PAN={
  bakes(){const L=wv('bake.list');return`<div class="wc">${wf('bake.title','Title',20,{h:'It’s also the link at the top of your website.'})}${wf('bake.text','Words next to it',260,{rows:4})}</div><div class="wc"><h3>Your panels<span>${on(L).length} showing</span></h3><p class="wp0">Drag to change the order, or tap one to change its picture and words.</p>${wList(L,bPic,x=>x.name||'New panel',x=>x.desc)}${L.length<8?'<button type="button" class="btn wadd" data-wnew="bakes">Add a panel</button>':''}</div>`},
  pre(){return`<div class="wc">${wf('pre.title','Title',28)}<div class="wn in"><p>“Order at least ${pl(BKQ.lead(),'day')} ahead and pick it up at the bakery, ${dayList(BKQ.week())}.” This part writes itself from your Scheduling page.</p></div>${wf('pre.text','Anything to add?',160,{rows:2,ph:'Like: Easter orders close April 1',h:'You can leave it empty.'})}${wf('pre.btn','Button',24)}</div>`},
  mini(){const p=wv('cake.pic');return`<div class="wc" id="wpics">${wPic(p||'assets/img/cakes-photo-720.webp',0,'data-wbig="1"',p,'The big picture')}</div><div class="wc">${wf('cake.title','Title',34)}<div class="wn in"><p>The flavors and the price come from your Menu Items by themselves.</p></div>${wf('cake.text','Words after the price',120,{rows:2})}${wf('cake.btn','Button',24)}</div>`},
- menu(){const L=wv('menu.list'),G=['Every day','Fridays','Saturdays','Now and then'];return`<div class="wn"><p><b>This is what you sell at the counter.</b> Pre-orders are separate. Those come from Menu Items by themselves.</p><button type="button" class="medb" data-go="menu">Go to Menu Items</button></div>
-   ${G.map(g=>{const l=L.filter(x=>x.cat===g);return`<div class="wc"><h3>${g}<span>${pl(on(l).length,'item')}</span></h3>${l.length?wList(l,mPic,x=>x.name||'New item',mSub):'<p class="wp0">Nothing here right now.</p>'}<button type="button" class="medb wadd2" data-wnew="menu" data-cat="${g}">Add to ${g==='Every day'?'every day':g}</button></div>`}).join('')}
+ menu(){const L=wv('menu.list'),G=['Every day','Fridays','Saturdays','Now and then'];return`${G.map(g=>{const l=L.filter(x=>x.cat===g);return`<div class="wc"><h3>${g}<span>${pl(on(l).length,'item')}</span></h3>${l.length?wList(l,mPic,x=>x.name||'New item',mSub):'<p class="wp0">Nothing here right now.</p>'}<button type="button" class="medb wadd2" data-wnew="menu" data-cat="${g}">Add an item</button></div>`}).join('')}
+   <div class="wn"><p><b>Pre-orders are separate.</b> They show on your website’s menu by themselves, from Menu Items.</p><button type="button" class="medb" data-go="menu">Go to Menu Items</button></div>
    <div class="wc">${wf('menu.title','Title',12,{h:'It’s also the link at the top of your website.'})}${wf('menu.text','Words next to it',220,{rows:4})}${wf('menu.note','Small line at the bottom',150,{rows:2,h:'If you add prices, change this line too.'})}</div>`},
  catering(){const L=wv('cater.list');return`${[['Platters',0],['Add-ons',1]].map(([t,a])=>{const l=L.filter(x=>!!x.add===!!a);return`<div class="wc"><h3>${t}<span>${pl(on(l).length,'item')}</span></h3>${l.length?wList(l,x=>x.pic?wi(x.pic):`<i class="wic" aria-hidden="true">${esc((x.name||'?')[0])}</i>`,x=>x.name||'New item',mSub):'<p class="wp0">Nothing here right now.</p>'}<button type="button" class="medb wadd2" data-wnew="catering" data-cat="${a}">Add ${a?'an add-on':'a platter'}</button></div>`}).join('')}
    <div class="wc">${wf('cater.title','Title',20,{h:'It’s also the link at the top of your website.'})}${wf('cater.text','Words under it',160,{rows:2})}${wf('cater.fine','How to order',260,{rows:4})}</div>`},
@@ -982,16 +986,19 @@ const wHist=()=>{const H=jr(WHK,[]),f=n=>new Date(n).toLocaleString('en-US',{mon
 const wPanel=()=>{
   if(W.sec==='hist')return wHist();
   if(!W.sec){const row=s=>{const ch=wChg(s),hid=s.hide&&wv('hide')[s.id];return`<button type="button" class="wrow${hid?' off':''}" data-ws="${s.id}">${s.p()}<span><b>${s.t}</b><small>${hid?'Hidden from your website':esc(s.s())}</small></span>${ch?'<em>Changed</em>':''}<i class="wgo" aria-hidden="true">&#8250;</i></button>`};
-    return`<div class="wgrp"><h2>Change these most</h2>${WS.filter(s=>!s.g).map(row).join('')}</div><div class="wgrp"><h2>Your website, top to bottom</h2>${WS.filter(s=>s.g).map(row).join('')}</div>`}
+    return`<div class="wgrp"><h2>Change these most</h2>${WS.filter(s=>!s.g).map(row).join('')}</div><div class="wgrp"><h2>Your website, top to bottom</h2>${WS.filter(s=>s.g&&!OWN[s.id]).map(row).join('')}</div>`}
   const s=wSec(W.sec),x=wItem();
   if(x)return`<div class="wtop"><button type="button" class="wback" data-ws="${s.id}">${s.t}</button><h2>${esc(ANAME[s.id](x))}</h2></div>${wsw('wshow',!x.off,`Show this ${ONE[s.id]}`,x.off?'Customers don’t see it right now':'Customers see it on your website')}${PIT[s.id](x)}<p class="wdel"><button type="button" class="lk red" data-wdel="1">Remove this ${ONE[s.id]}</button></p>`;
   const cus=s.keys.some(k=>k in WD);
-  return`<div class="wtop"><button type="button" class="wback" data-ws="">All parts</button><h2>${s.t}</h2></div>${s.hide?wsw('wshow',!wv('hide')[s.id],'Show this part',wv('hide')[s.id]?'Customers don’t see it right now':'Customers see it on your website'):''}${PAN[s.id]()}${cus?`<p class="wdel"><button type="button" class="lk" data-wreset="1">Put this part back to how it started</button></p>`:''}`};
-const wDraw=()=>{const e=$('wed');if(!e)return;e.innerHTML=wPanel();e.querySelectorAll('textarea').forEach(grow);e.querySelectorAll('[data-late]').forEach(i=>C.url(i.dataset.late).then(u=>{if(u)i.src=u}));
+  return`${wRoot()?'':`<div class="wtop"><button type="button" class="wback" data-ws="">All parts</button><h2>${s.t}</h2></div>`}${s.hide&&!wRoot()?wsw('wshow',!wv('hide')[s.id],'Show this part',wv('hide')[s.id]?'Customers don’t see it right now':'Customers see it on your website'):''}${PAN[s.id]()}${s.hide&&wRoot()?wsw('wshow',!wv('hide')[s.id],`Show ${s.t} on your website`,wv('hide')[s.id]?'Customers don’t see it right now':'Customers see it on your website'):''}${cus?`<p class="wdel"><button type="button" class="lk" data-wreset="1">Put ${wRoot()?s.t:'this part'} back to how it started</button></p>`:''}`};
+/* which part is drawn right now */
+let wNow='';const wKey=()=>[cur,W.sec,W.item].join();
+const wDraw=()=>{const e=$('wed');if(!e)return;wNow=wKey();e.innerHTML=wPanel();e.querySelectorAll('textarea').forEach(grow);e.querySelectorAll('[data-late]').forEach(i=>C.url(i.dataset.late).then(u=>{if(u)i.src=u}));
   const v=$('wvid');if(v){if(v.dataset.latev)C.url(v.dataset.latev).then(u=>{v.src=u});const p=()=>{const q=v.play();q&&q.catch(()=>{})};if(!RM())p()}wBar()};
 const FK={'rev.line':'rev.rate','rev.r':'rev.rate','rev.n':'rev.rate',call:'phone',addr:'addr.1','addr.short':'addr.1',follow:'ig'};
 /* open a part (or one video, review, panel in it), from the list or from a tap on the page */
-const wOpen=(sec,item='',key='',quiet)=>{if(sec==='preitem'){toast('Pre-orders are changed under Menu Items.');return}W={...W,sec,item,add:0};wFull(0);wDraw();const top=$('wed');if(top){const y=top.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)scrollTo({top:scrollY+y-16,behavior:'auto'})}fadeIn(top);
+const wOpen=(sec,item='',key='',quiet)=>{if(sec==='preitem'){toast('Pre-orders are changed under Menu Items.');return}/* a part that lives in another tab: go there first */
+  {const h=sec==='hist'?'site':OWN[sec]||'site';if(h!==cur){W={...W,sec,item,add:0};history.pushState(null,'','#'+h);route()}}W={...W,sec,item,add:0};wFull(0);wDraw();const top=$('wed');if(top){const y=top.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)scrollTo({top:scrollY+y-16,behavior:'auto'})}fadeIn(top);
   if(!quiet)wGo({key,quiet:sec==='today'?1:0});const k=FK[key]||key,f=k&&(document.querySelector(`#wed [data-wk="${k}"]`)||(/pic/.test(k)&&$('wpics')));if(f){f.scrollIntoView({block:'center'});if(f.focus&&f.matches('input,textarea')){f.focus({preventScroll:true});f.closest('.wf').classList.add('hit');setTimeout(()=>f.closest('.wf')?.classList.remove('hit'),1400)}}else document.querySelector('#wed .wback')?.focus({preventScroll:true})};
 
 /* ---------- the preview ---------- */
@@ -1000,12 +1007,13 @@ const sScale=()=>{const s=$('wstage'),f=$('pvf'),b=$('pvdev');if(!s||!f||!s.clie
 const setDev=k=>{try{localStorage.setItem('bkq-pvdev',k)}catch(e){}$('pvdev').dataset.dev=k;document.querySelectorAll('#v-site button[data-dev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.dev===k));sScale();setTimeout(()=>wGo({quiet:1}),200)};
 const wFull=on=>{const p=$('wpv');if(!p||p.classList.contains('full')===!!on)return;p.classList.toggle('full',!!on);document.body.classList.toggle('wfull',!!on);$('wbig').textContent=on?'Close':'Bigger';sScale();on&&$('wbig').focus({preventScroll:true})};
 const renderSite=()=>{const v=$('v-site');if(!v.dataset.built){v.dataset.built=1;
-  v.innerHTML=`<div class="vhead"><div>${ht('<h1>Website</h1>','site')}<p class="sub">Tap any part of your website to change it. Customers see nothing until you save.</p></div><div class="ctl"><button type="button" class="medb" data-ws="hist">Earlier versions</button><a class="btn soft" href="/" target="_blank" rel="noopener">Open your website &#8599;</a></div></div>
+  v.innerHTML=`<div class="vhead" id="wvh"></div>
    <div class="wb"><div id="wed"></div><div class="wpv" id="wpv"><div class="pvh"><span>Tap to change${tip('prev')}</span><div class="pvt" role="radiogroup" aria-label="Preview size">${[['pc','Computer'],['tab','Tablet'],['ph','Phone']].map(([k,t])=>`<button type="button" role="radio" data-dev="${k}" aria-checked="${pvDev()===k}">${t}</button>`).join('')}</div><button type="button" class="medb" id="wbig">Bigger</button></div>
     <div class="wstage" id="wstage"><div class="pvdev" id="pvdev" data-dev="${pvDev()}"><div class="pvchrome"><i></i><i></i><i></i><span>Your website</span></div><div class="vp"><iframe id="pvf" title="Your website. Tap a part to change it" src="/?edit"></iframe></div></div></div></div></div>
    <div class="wbar" id="wbar"><button type="button" class="btn soft" id="wsee">See your website</button><p id="wbt" aria-live="polite"></p><button type="button" class="lk" id="wdrop">Throw away</button><button type="button" class="btn" id="wsave">Save changes</button></div>`;
   addEventListener('resize',sScale);new ResizeObserver(sScale).observe($('wstage'))}
-  const a=document.activeElement;if(a&&a.closest&&a.closest('#wed')&&a.matches('input,textarea,select')&&W.sec!=='today')return wBar();const keep=a&&a.id==='ssay'?[a.selectionStart,a.selectionEnd]:0;wDraw();if(keep){const i=$('ssay');i&&(i.focus(),i.setSelectionRange(...keep))}sScale()};
+  if($('wvh').dataset.t!==cur){$('wvh').dataset.t=cur;const[t,s]={site:['Website','Tap any part of your website to change it. Customers see nothing until you save.'],counter:['Menu','What you sell at the bakery. Tap an item to change its name, price or photo.'],catering:['Catering','Your platters and add-ons. Tap one to change its name, price or photo.']}[cur];$('wvh').innerHTML=`<div>${ht(`<h1>${t}</h1>`,cur)}<p class="sub">${s}</p></div><div class="ctl">${cur==='site'?'<button type="button" class="medb" data-ws="hist">Earlier versions</button>':''}<a class="btn soft" href="/${cur==='site'?'':'#'+wRoot()}" target="_blank" rel="noopener">${cur==='site'?'Open your website':'See it on your website'} &#8599;</a></div>`}
+  const a=document.activeElement;if(a&&a.closest&&a.closest('#wed')&&a.matches('input,textarea,select')&&W.sec!=='today'&&wNow===wKey())return wBar();const keep=a&&a.id==='ssay'?[a.selectionStart,a.selectionEnd]:0;wDraw();if(keep){const i=$('ssay');i&&(i.focus(),i.setSelectionRange(...keep))}sScale()};
 addEventListener('message',e=>{const f=$('pvf');if(e.origin!==location.origin||!f||e.source!==f.contentWindow||!e.data||e.data.bkq!=='edit')return;if(e.data.ready){f.contentWindow.postMessage({bkq:'draft',d:WD},location.origin);if(W.sec)setTimeout(()=>wGo({quiet:1}),150);return}
   if(popD)return;const s=wSec(e.data.sec);wOpen(e.data.sec,s&&s.list?e.data.item:'',e.data.key,1)});
 
@@ -1026,7 +1034,7 @@ const wRows=()=>{const R=[],P=(s,l,a,b)=>R.push([l,a,b,s]),h=wv('hide'),h0=sv('h
         b.forEach(x=>{const o=A[x.id];if(!o)return;if(!!o.off!==!!x.off)P(s.id,n(x),o.off?'Hidden':'Showing',x.off?'Hidden':'Showing');LF[s.id].forEach(([f,l,t])=>{const p=o[f]??'',q=x[f]??'';if(eq(p,q))return;if(t>2){P(s.id,`${n(o)}: ${l}`,val(t,p),val(t,q));return}P(s.id,`${n(o)}: ${l}`,t===1?im(f==='pic'?art(o):p):t===2?'The old video':f==='day'?p===''?'Every day':DN[p]+'s only':esc(String(p))||'None',t===1?im(f==='pic'?art(x):q):t===2?'Your new video':f==='day'?q===''?'Every day':DN[q]+'s only':esc(String(q))||'None')})});
         const oa=a.filter(x=>B[x.id]).map(x=>x.id),ob=b.filter(x=>A[x.id]).map(x=>x.id);if(!eq(oa,ob)){const t=L=>L.slice(0,4).map((x,i)=>`${i+1}. ${n(x)}`).join('<br>')+(L.length>4?`<br>and ${L.length-4} more`:'');P(s.id,`Order of ${{vids:'your videos',rev:'your reviews',bakes:'What we bake',menu:'your menu',catering:'your catering'}[s.id]}`,t(a),t(b))}}
       else P(s.id,KL[k]||k,esc(String(a))||'None',esc(String(b))||'None')})});return R};
-const wBar=()=>{const b=$('wbar');if(!b)return;const n=wRows().length;b.classList.toggle('on',!!n);document.body.classList.toggle('wdirty',!!n&&cur==='site');$('wbt').textContent=n?`${pl(n,'change')} not saved yet`:''};
+const wBar=()=>{const b=$('wbar');if(!b)return;const n=wRows().length;b.classList.toggle('on',!!n);document.body.classList.toggle('wdirty',!!n&&inW());$('wbt').textContent=n?`${pl(n,'change')} not saved yet`:''};
 /* anything that has to be filled in or fixed before saving: [part, item, field, what to say] */
 const wBad=()=>{const e=(s,k,m,i='')=>[s,i,k,m],need=[['hero','hero.text'],['hero','hero.btn'],['vids','vid.title'],['rev','rev.title'],['bakes','bake.title'],['pre','pre.title'],['pre','pre.btn'],['mini','cake.title'],['mini','cake.btn'],['menu','menu.title'],['catering','cater.title'],['visit','visit.title'],['visit','addr.1'],['visit','addr.2']].find(([,k])=>!String(wv(k)).trim());if(need)return e(...need,'This can’t be empty.');
   const h=wv('hours'),dt=wv('dates');if(!C.WK.some(d=>h[d]))return e('hours','hours','Keep at least one day open. If you’re going away, use Going away under Scheduling.');const b=C.WK.find(d=>h[d]&&h[d][1]<=h[d][0]);if(b!=null)return e('hours','hours',`${DN[b]} closes before it opens.`);const c=Object.keys(dt).find(d=>dt[d][1]<=dt[d][0]);if(c)return e('hours','hours',`${BKQ.fmt(c)} closes before it opens.`);
@@ -1045,7 +1053,7 @@ const wSave=async()=>{wTidyUp();const bad=wBad();if(bad){wErr(bad);return}const 
   ask({title:'Update your website?',yes:'Yes, update my website',rows:R.map(r=>r.slice(0,3)),avail:lost,try:doH,
    fx:[['Your customers','They see the new version as soon as you save.'],['What changes on the page',`${T.join(', ')}. Everything else stays the same.`],...(hrs?[['Your opening hours','They change everywhere: your website, the order page and what it says under Today.']]:[]),...(lost?[['Your pre-orders',`People can’t pick up on ${C.range(shutD)} anymore, because you’re closed.`]]:[]),...(openD.length?[[lost?'Your new day':'Your pre-orders',`${C.range(openD)} ${openD.length>1?'aren’t pickup days':'isn’t a pickup day'} yet. If you want ${openD.length>1?'them':'it'} to be, turn ${openD.length>1?'them':'it'} on under Scheduling and Availability.`]]:[]),...(con?[['Your contact details','They change on every page, with the map and the call and text buttons.']]:[])],
    warn:lost&&!wk1.length?['That leaves no pickup days, so nobody can pre-order.']:[],back:'Tap Undo right after you save. Later, open Earlier versions to bring back the one before.',done:'Your website is updated.',
-   run(){const H=jr(WHK,[]);H.unshift({at:Date.now(),d:was,t:T.join(', ')});jw(WHK,H.slice(0,12));doH();localStorage.removeItem(WDK);WD=C.saved();W={...W,item:'',sec:''};wPush();C.tidy([...refsIn(WD),...refsIn(jr(WHK,[]))])},
+   run(){const H=jr(WHK,[]);H.unshift({at:Date.now(),d:was,t:T.join(', ')});jw(WHK,H.slice(0,12));doH();localStorage.removeItem(WDK);WD=C.saved();W={...W,item:'',sec:wRoot()};wPush();C.tidy([...refsIn(WD),...refsIn(jr(WHK,[]))])},
    undo(){const H=jr(WHK,[]);H.shift();jw(WHK,H);C.save(was);if(lost)BKQ.saveSched({week:wk0});WD=next;jw(WDK,WD);wPush();render();toast('Back to how it was. Your changes are still here, not saved.')}},'#wsave')};
 
 /* ---------- adding pictures and videos ---------- */
@@ -1111,14 +1119,15 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
   h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
 
 /* ---------- moving around ---------- */
-const VIEWS={orders:renderOrders,menu:renderMenu,site:renderSite,schedule:renderSched};
+/* Menu and Catering are the website editor too, opened on their own part */
+const VIEWS={counter:renderSite,catering:renderSite,orders:renderOrders,menu:renderMenu,site:renderSite,schedule:renderSched};
 const render=()=>{tipHide();sBadge();VIEWS[cur]()};
 const slideIn=(el,dir)=>{if(el&&!RM())el.animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:420,easing:EZ})},fadeIn=el=>{if(el&&!RM())el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZ})};
 const moveInd=an=>{const a=document.querySelector('.tabs a[aria-current=page]'),i=document.querySelector('.tabind'),n=a&&a.parentElement;if(!a)return;i.style.transition=an&&!RM()?'transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1)':'none';i.style.width=a.offsetWidth+'px';i.style.transform=`translateX(${a.offsetLeft}px)`;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:an&&!RM()?'smooth':'auto'})};
 let firstR=true;
-const route=()=>{let h=location.hash.slice(1);if(h==='calendar')h='schedule';if(!VIEWS[h])h='orders';cur=h;if(h==='orders')newCut=S.seen||0;if(popD){popD=DR=SURE=null;$('pwrap').hidden=true}WM=null;document.body.classList.remove('wfull','wdirty');
-  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+h);document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+(h==='site'?h:'orders')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  render();scrollTo(0,0);moveInd(!firstR);if(!firstR)fadeIn($('v-'+h));firstR=false};
+const route=()=>{let h=location.hash.slice(1);if(h==='calendar')h='schedule';if(!VIEWS[h])h='orders';cur=h;if(ROOT[h]){if(W.sec!==ROOT[h])W={...W,sec:ROOT[h],item:'',add:0}}else if(h==='site'&&OWN[W.sec])W={...W,sec:'',item:''};if(h==='orders')newCut=S.seen||0;if(popD){popD=DR=SURE=null;$('pwrap').hidden=true}WM=null;document.body.classList.remove('wfull','wdirty');
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+(ROOT[h]?'site':h));document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+(h==='site'||ROOT[h]?h:'orders')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  render();scrollTo(0,0);moveInd(!firstR);if(!firstR)fadeIn($('v-'+(ROOT[h]?'site':h)));if(ROOT[h]||h==='site')setTimeout(()=>wGo(h==='site'&&!W.sec?{sec:'hero',quiet:1}:{}),60);firstR=false};
 let ttt;const toast=(msg,undo)=>{undoFn=undo||null;$('toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;$('toast').classList.add('on');clearTimeout(ttt);ttt=setTimeout(()=>$('toast').classList.remove('on'),undo?7000:4000)};
 
 const site=()=>{const T=BKQ.today(),td=T.date===TODAY,w=td?'today':'on '+wd(T.date),end=`It goes back by itself after ${td?'today':wd(T.date)}. ${LIVE}`;return{T,w,end}};
@@ -1145,7 +1154,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))return;
     if(id==='edel'){const m=BKQ.item(DR.id);SURE={title:`Remove ${esc(m.n)}?`,rows:[[esc(m.n),'On your menu','Removed']],fx:[['Your customers','They won’t see it anymore, and nobody can order it.'],['When','As soon as you save. It’s gone for good. If you only want to hide it for a while, go back and check “Hide it for now”.']],back:'Tap Undo right after you save. Later on, you’d have to add it again.',warn:[],avail:1,yes:'Yes, remove it',done:`${m.n} is removed.`,run(){BKQ.saveItems(BKQ.items().filter(y=>y.id!==m.id))}};redraw('#pyes');return}
     return}
   if(x.ok){const was=BKQ.orders(),o=was.find(y=>y.id===x.ok),w=conf().filter(y=>y.o.id===x.ok).map(y=>y.w);BKQ.saveOrders(was.map(y=>y.id===x.ok?{...y,ok:[...(y.ok||[]),...w]}:y));render();toast(`${String(o.name).split(' ')[0]}’s order is sorted.`,()=>{BKQ.saveOrders(was);render()});return}
-  if(cur==='orders'&&oTap(t,x,id))return;if(cur==='site'&&wTap(t,x,id))return;
+  if(cur==='orders'&&oTap(t,x,id))return;if((cur==='site'||ROOT[cur])&&wTap(t,x,id))return;
   /* schedule */
   if(x.day){const d=x.day;DR={d,mode:modeOf(d),stock:{},note:S.note[d]||'',noteOn:!!S.note[d]};openPop('day',t,`[data-day="${d}"]`);return}
   if(x.cv){S.cv=x.cv;save();render();document.querySelector(`[data-cv="${x.cv}"]`).focus({preventScroll:true});fadeIn(document.querySelector('.cal'));return}
