@@ -17,7 +17,7 @@ Before launch: a login for `/owner` (it shows customer names and phone numbers),
 
 The earlier version with custom cake orders is kept on the branch `custom-cakes-archive`.
 
-All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item: `/order?for=cinnamon`. There are no pickup times: people come any time the bakery is open that day.
+All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item: `/order?for=cinnamon`. It opens clean every time, with no day chosen and nothing added; only someone who steps back from Square's payment page gets their order back. There are no pickup times: people come any time the bakery is open that day.
 
 Catering is shown on the homepage and ordered by call or text. An online version (flavors, a week's notice) was built in commit f1fee50 and taken out for now.
 

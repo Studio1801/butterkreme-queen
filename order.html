@@ -179,7 +179,10 @@ const qs=new URLSearchParams(location.search),DK='bkq-day-v1';
 const LIM=400;let nDays=12;
 let picking=false,want=BKQ.item(qs.get('for'));if(want&&(!want.pre||want.h))want=null;
 let cart=BKQ.cart(),day='';
-try{day=sessionStorage.getItem(DK)||''}catch(e){}
+/* everyone starts clean: no day, nothing in the box. Only someone who stepped back from Square's payment page gets their order back */
+let stay=qs.has('back');try{stay=stay||(performance.getEntriesByType('navigation')[0]||{}).type==='back_forward'&&!!localStorage.getItem('bkq-pay-v1')}catch(e){}
+if(stay)try{day=sessionStorage.getItem(DK)||''}catch(e){}
+if(!stay)addEventListener('pageshow',e=>{if(!e.persisted&&!day)['fn','fp','fw'].forEach(i=>{if($(i))$(i).value=''})});
 if(!BKQ.days(LIM).some(x=>x.open&&x.iso===day))day='';
 if(location.search)history.replaceState(null,'',location.pathname);
 const keep=()=>{BKQ.saveCart(cart);try{sessionStorage.setItem(DK,day)}catch(e){}};
@@ -266,7 +269,7 @@ const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BK
   if(!p||p.id!==id)return screen('Check your receipt','This order was started on another phone or computer. If you paid, Square has your receipt and we have your order.',`<a class="btn" href="/">Back to the bakery</a>${call}`);
   screen('One moment','We’re checking your payment with Square.');
   for(let i=0;i<30;i++){try{const r=await fetch(`/api/pay?o=${id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'}),x=await r.json();if(r.status===404)break;if(x.paid){const o={...p.o,id,st:'new',at:Date.now(),paid:1,sq:p.sq};if(!BKQ.orders().some(y=>y.id===id))BKQ.saveOrders([...BKQ.orders(),o]);payKeep();return show(o)}}catch(e){}await new Promise(r=>setTimeout(r,i<8?1500:3000))}
-  screen('We don’t see a payment yet','If you paid, don’t pay again. Call us and we’ll find it. If you didn’t finish, your order is still here.',`<a class="btn" href="/order">Back to your order</a>${call}`)};
+  screen('We don’t see a payment yet','If you paid, don’t pay again. Call us and we’ll find it. If you didn’t finish, your order is still here.',`<a class="btn" href="/order?back=1">Back to your order</a>${call}`)};
 /* they paid, closed the page, and opened this one again: show that order, not the full cart */
 const paidYet=async()=>{const p=payGet();if(!p)return;try{const x=await(await fetch(`/api/pay?o=${p.id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'})).json();if(x.paid)paidBack(p.id)}catch(e){}};
 const wrong=(el,msg)=>{el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(el.matches('input')){el.classList.add('bad');el.focus({preventScroll:true})}toast(msg)};
