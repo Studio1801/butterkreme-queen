@@ -1,9 +1,9 @@
 /* Only loaded inside the dashboard's Website tab. The page stays the real page, but tapping a part opens it in the editor
    instead of doing what it normally does. Talks to the dashboard with postMessage, and only on this same site. */
 (()=>{
-const N={today:'Today’s message',hours:'Opening hours',hero:'Top of the page',vids:'Videos',rev:'Reviews',bakes:'What we bake',pre:'Pre-order sign',menu:'Menu',mini:'Celebration cakes',catering:'Catering',visit:'Visit and contact'};
+const N={today:'Today’s message',hours:'Opening hours',hero:'Top of the page',vids:'Videos',rev:'Reviews',bakes:'What we bake',pre:'Pre-order sign',menu:'Menu',mini:'Celebration cakes',catering:'Catering',visit:'Visit and contact',pops:'Pop-ups'};
 const F={'hero.text':'these words','hero.btn':'this button','vid.title':'this title','rev.title':'this title','rev.line':'your rating','rev.r':'your rating','rev.n':'your rating','bake.title':'this title','bake.text':'these words','pre.title':'this title','pre.text':'these words','pre.btn':'this button','menu.title':'this title','menu.text':'these words','menu.note':'these words','cake.title':'this title','cake.text':'these words','cake.btn':'this button','cake.pic':'this picture','cater.title':'this title','cater.text':'these words','cater.fine':'these words',call:'your number',phone:'your number',email:'your email',addr:'your address','addr.short':'your address','visit.title':'this title','visit.fine':'these words',follow:'your links'};
-const I={vids:'this video',rev:'this review',bakes:'this panel',menu:'this item',catering:'this item'};
+const I={vids:'this video',rev:'this review',bakes:'this panel',menu:'this item',catering:'this item',pops:'this pop-up'};
 const css=document.createElement('style');css.textContent=`
 html{scroll-behavior:auto!important}.hero{min-height:760px!important}body.home{cursor:default}
 .bkq-edit a,.bkq-edit button,.bkq-edit .tt,.bkq-edit input{cursor:pointer!important}
@@ -20,7 +20,7 @@ const post=o=>parent.postMessage({bkq:'edit',...o},location.origin);
 const look=t=>{if(!t||!t.closest)return null;const s=t.closest('[data-e]');if(!s){const h=t.closest('.top,.sheet');return h?{sec:'hero',el:document.getElementById('hero'),big:1}:null}
   const sec=s.dataset.e,it=t.closest('[data-item]'),f=t.closest('[data-c],[data-f]'),k=f&&(f.dataset.f||f.dataset.c),ck=t.closest('[data-cake]')||t.closest('.tt-wrap');
   const po=sec==='menu'&&t.closest('.row[data-m]:not([data-item])');if(po)return{sec:'preitem',el:po,n:'pre-orders under Menu Items'};
-  if(it&&I[sec])return{sec,item:it.dataset.item,el:it,n:I[sec]};
+  if(it&&I[sec])return{sec,item:it.dataset.item,key:(t.closest('[data-pk]')||{dataset:{}}).dataset.pk,el:it,n:I[sec]};
   if(ck)return{sec:'hero',key:'hero.pics',el:ck,n:'these pictures'};
   if(f&&F[k]&&s.contains(f))return{sec:/^(phone|call|email|addr|follow)/.test(k)?'visit':sec,key:k,el:f,n:F[k]};
   return{sec,el:s,big:s.matches('section')}};

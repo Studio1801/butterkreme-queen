@@ -208,7 +208,7 @@ const paintSite=()=>{BKQC.apply();const h=C('hide'),P=C('hero.pics');[['vids','v
   drawVids();drawRevs();onScroll()};
 const refresh=()=>{S=BKQ.today();MENU=BKQ.items().filter(BKQ.shown);paintStatus();paintCase();drawMenu();paintMinis();paintCater();paintHours();paintSite()};
 BKQ.watch(()=>{refresh();$$('.row').forEach(r=>r.classList.add('flash'))});
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.bkq==='refresh')refresh();else if(EDIT&&e.data.bkq==='draft'){BKQC.use(e.data.d);refresh();dispatchEvent(new Event('bkq-drawn'))}});
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.bkq==='refresh')refresh();else if(EDIT&&e.data.bkq==='draft'){BKQC.use(e.data.d);window.BKQ_POP=e.data.pop||'';refresh();dispatchEvent(new Event('bkq-drawn'))}});
 refresh();setInterval(paintStatus,60000);
 if(EDIT){const s=document.createElement('script');s.src='assets/edit.js';document.body.append(s)}
 })();

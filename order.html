@@ -165,7 +165,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/content.js"></script>
 <script src="assets/shop.js"></script>
-<script>BKQC.apply()</script>
+<script>window.BKQ_DRAFT=parent!==self&&/[?&]edit\b/.test(location.search);BKQC.apply()</script>
+<script src="assets/popup.js"></script>
 <script src="assets/box.js"></script>
 <script>
 (()=>{
@@ -261,5 +262,9 @@ BKQ.watch(()=>{BKQC.apply();if(!$('list'))return;if(day&&!BKQ.days(LIM).some(x=>
 })();
 </script>
 <script src="assets/ui.js"></script>
+<script>
+/* inside the dashboard's preview: show Jackie's draft, and nothing can be ordered */
+if(window.BKQ_DRAFT){addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||e.data.bkq!=="draft")return;BKQC.use(e.data.d);window.BKQ_POP=e.data.pop||"";BKQC.apply();dispatchEvent(new Event("bkq-drawn"))});const s=document.createElement("script");s.src="assets/edit.js";document.body.append(s)}
+</script>
 </body>
 </html>

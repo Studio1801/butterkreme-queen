@@ -67,6 +67,10 @@ const DEF={
   {id:'cat-carafe',name:'Coffee carafe',desc:'Serves about 10 to 12.',price:25,add:1,pic:''},
   {id:'cat-cups',name:'Coffee cups, stirrers and condiments',desc:'Serves 24.',price:25,add:1,pic:''},
   {id:'cat-plates',name:'Plates, napkins and forks',desc:'Serves 24.',price:20,add:1,pic:''}],
+ /* pop-ups, first one that fits wins. page: home, order or both. when: now, wait (8 seconds) or scroll. often: visit, day or once.
+    from and to are dates, or empty. This one is ready to use, and off until she turns it on */
+ pops:[
+  {id:'how',title:'How pre-orders work',text:'',steps:['Choose your pickup day. We only show the days that are open.','Add your treats and pay in full online.','Pick up at the bakery, any time we’re open that day.'],btn:'Got it',go:'close',url:'',color:'sugar',size:'mid',lay:'top',pic:'',page:'order',when:'now',often:'once',from:'',to:'',off:1}],
  'visit.title':'Visit',
  'visit.fine':'Picking up for someone else? Bring the name of the person who placed and paid for the order. Lines can’t be skipped, even for pickups.',
  'addr.1':'7703 St. Andrews Rd, Suite D','addr.2':'Irmo, SC 29063',
