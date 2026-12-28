@@ -1197,6 +1197,9 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>moveInd
 addEventListener('hashchange',route);
 /* something changed in another tab: draw again, and say so when a new order came in */
 BKQ.watch(()=>{const f=BKQ.orders().filter(o=>!known.has(o.id));known=new Set(BKQ.orders().map(o=>o.id));sBadge();VIEWS[cur]();if(f.length)toast(f.length===1?`New order from ${f[0].name} for ${BKQ.fmt(f[0].day)}.`:`${f.length} new orders came in.`)});
+/* paid orders straight from Square, so one still comes in when the customer never returns to the site. Each order is added once, by its number */
+let sqT=0;const sqPull=async()=>{if(document.hidden)return;try{const r=await fetch('/api/orders',{cache:'no-store'});if(!r.ok)return;const x=await r.json();if(!x.on){clearInterval(sqT);return}const L=BKQ.orders(),n=x.orders.filter(o=>!L.some(y=>y.id===o.id));if(n.length&&BKQ.saveOrders([...L,...n]))dispatchEvent(new StorageEvent('storage',{key:'bkq-orders-v1'}))}catch(e){}};
+sqT=setInterval(sqPull,15000);setTimeout(sqPull,600);document.addEventListener('visibilitychange',()=>document.hidden||sqPull());
 /* sample orders from the version with the order board don't belong here any more */
 if(BKQ.orders().some(o=>o.sample))BKQ.saveOrders(BKQ.orders().filter(o=>!o.sample));
 route();

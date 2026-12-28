@@ -42,7 +42,8 @@ async function createLink(o, origin) {
     order: {
       location_id: process.env.SQUARE_LOCATION_ID,
       reference_id: o.id,
-      line_items: o.items.map(i => ({ name: i.n, quantity: String(i.q), base_price_money: { amount: Math.round(i.p * 100), currency: 'USD' } })),
+      metadata: { day: o.day, ...(o.who ? { who: o.who } : {}) },
+      line_items: o.items.map(i => ({ metadata: { id: i.id }, name: i.n, quantity: String(i.q), base_price_money: { amount: Math.round(i.p * 100), currency: 'USD' } })),
       fulfillments: [{
         type: 'PICKUP', state: 'PROPOSED',
         pickup_details: { recipient: { display_name: o.name, ...(phone(o.phone) ? { phone_number: phone(o.phone) } : {}) }, schedule_type: 'SCHEDULED', pickup_at: irmoTime(o.day, o.open), note: o.note }
@@ -54,14 +55,37 @@ async function createLink(o, origin) {
   return { url: l.url || l.long_url, sq: l.order_id };
 }
 
+const money = m => (m ? m.amount : 0);
+function paidUp(o) {
+  const total = money(o.total_money), due = o.net_amount_due_money ? o.net_amount_due_money.amount : null;
+  return total > 0 && o.state !== 'CANCELED' && (due === 0 || (o.tenders || []).reduce((n, t) => n + money(t.amount_money), 0) >= total);
+}
+
+// Every paid website order from the last four months, straight from Square. This is how an order reaches the dashboard
+// when the customer pays and never comes back to the site. Sales made in the shop have no BKQ number and are left alone.
+async function paidOrders() {
+  if (MOCK()) return [];
+  const out = [], since = new Date(Date.now() - 120 * 86400000).toISOString();
+  let cursor;
+  for (let page = 0; page < 10; page++) {
+    const r = await call('POST', '/v2/orders/search', {
+      location_ids: [process.env.SQUARE_LOCATION_ID], limit: 200, ...(cursor ? { cursor } : {}),
+      query: { filter: { state_filter: { states: ['OPEN', 'COMPLETED'] }, date_time_filter: { created_at: { start_at: since } } }, sort: { sort_field: 'CREATED_AT', sort_order: 'DESC' } }
+    });
+    out.push(...(r.orders || []));
+    cursor = r.cursor;
+    if (!cursor) break;
+  }
+  return out.filter(o => /^BKQ-[A-Z0-9]{6}$/.test(o.reference_id || '') && paidUp(o)
+    && (o.refunds || []).filter(r => !/FAILED|REJECTED/.test(r.status)).reduce((n, r) => n + money(r.amount_money), 0) < money(o.total_money));
+}
+
 // Is this order paid? Square is always asked, so nobody can say "paid" from their own browser.
 async function isPaid(sq, id) {
   if (MOCK()) return sq === 'mock-' + id;
   const { order: o } = await call('GET', `/v2/orders/${encodeURIComponent(sq)}`);
   if (!o || o.reference_id !== id) return null;
-  const total = o.total_money ? o.total_money.amount : 0, due = o.net_amount_due_money ? o.net_amount_due_money.amount : null;
-  const got = (o.tenders || []).reduce((n, t) => n + (t.amount_money ? t.amount_money.amount : 0), 0);
-  return total > 0 && o.state !== 'CANCELED' && (due === 0 || got >= total);
+  return paidUp(o);
 }
 
-module.exports = { isOn, createLink, isPaid, irmoTime };
+module.exports = { isOn, createLink, isPaid, paidOrders, irmoTime };

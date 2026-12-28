@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "functions": { "api/pay.js": { "includeFiles": "assets/{content,shop}.js" } }
+  "functions": {
+    "api/pay.js": { "includeFiles": "assets/{content,shop}.js" },
+    "api/orders.js": { "includeFiles": "assets/{content,shop}.js" }
+  }
 }
