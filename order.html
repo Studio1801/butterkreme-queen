@@ -111,6 +111,7 @@
   .it:not(.card) .act{display:flex;align-items:center;gap:12px}.it:not(.card) .act,.it .why{grid-column:2;justify-self:start;justify-items:start;margin-top:8px;text-align:left}.it .why{max-width:none}.it .why button{margin:0}
   .day{border-radius:15px}.day span{font-size:18px}.wk div{gap:7px}
 }
+#shut{max-width:560px;margin:18px 0 0;padding:14px 18px;border:2px solid #9e3b4d;border-radius:16px;background:#fff;color:#24161a;font-weight:600}#shut a{color:inherit}
 </style>
 </head>
 <body>
@@ -164,8 +165,8 @@
         <label class="wide" id="fwl" hidden>Who’s picking it up?<input id="fw" placeholder="Their name" autocomplete="off"></label>
       </div>
       <p class="fine" style="margin-top:18px">Our kitchen uses nuts, dairy, eggs and wheat. If you have an allergy, call <a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a> before you order.</p>
-      <div id="payM"><div id="pay"><button type="button" class="btn" id="place">Place practice order</button>
-      <p class="fine" id="payNote">Practice version. No money is taken. At launch you pay in full here by card or Apple Pay, through Square.</p></div></div>
+      <div id="payM"><div id="pay"><button type="button" class="btn" id="place">Continue to payment</button>
+      <p class="fine" id="payNote">You pay by card on Square’s page.</p></div></div>
     </section>
   </div>
 </main>
@@ -291,17 +292,22 @@ const done=(o,L,paid,hrs)=>{const day=o.day,h=BKQ.PHRS(day),had=Object.fromEntri
     <dl><dt>Pickup</dt><dd>${BKQ.fmt(day,1)}<span>${cap(hrs)}</span></dd><dt>Where</dt><dd>${esc(BKQC.get('addr.1'))}<span>${esc(BKQC.get('addr.2'))}</span></dd><dt>Order</dt><dd>${what.map(w=>`<span>${esc(w)}</span>`).join('')}</dd><dt>${paid?'Paid':'Total'}</dt><dd>${BKQ.money(o.items.reduce((n,i)=>n+i.q*i.p,0))}</dd><dt>Name</dt><dd>${esc(o.name)}<span>${who?esc(who)+' is picking up and gives this name':'Give this at the counter'}</span></dd><dt>Number</dt><dd class="ref">${o.id}</dd></dl>
     <div class="acts"><a class="btn" id="cal" download="butterkreme-queen-pickup.ics">Add to calendar</a><a class="tlink" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('ButterKreme Queen Bakery, '+where)}" target="_blank" rel="noopener">Get directions</a></div>
     <p class="more"><a href="/order">Start another order</a><a href="/">Back to the bakery</a></p>
-    <p class="fine">${paid?'This was a test payment, so no real money was taken and nobody is baking it.':'This was a practice order, so nothing was charged and nobody is baking it.'}</p></div><div id="dbox"></div></section>`;
+    <p class="fine">${paid?o.test===false?`Questions about your order? Call <a href="tel:${BKQC.tel()}">${esc(BKQC.get('phone'))}</a>.`:'This was a test payment, so no real money was taken and nobody is baking it.':'This was a practice order, so nothing was charged and nobody is baking it.'}</p></div><div id="dbox"></div></section>`;
   $('cal').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   $('toast').classList.remove('on');$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true});window.bkqRoll&&document.querySelectorAll('.done .btn').forEach(window.bkqRoll);if(L.some(l=>l.m.art))BKQBox($('dbox')).set(had);else $('dbox').remove()};
 /* ---------- paying on Square ----------
    The server checks the order and its prices, then sends them to Square's own page. They come back to /order?paid=ID, and the order only
-   counts once Square itself says it is paid. Without the Square settings on the server, the page takes practice orders as before */
-let payOn=false,busy=false;const PK='bkq-pay-v1',payKeep=v=>{try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch(e){}},payGet=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
-if(!window.BKQ_DRAFT)fetch('/api/pay').then(r=>r.ok?r.json():{}).then(r=>{if(!r.on||!$('place'))return;payOn=true;$('place').textContent='Continue to payment';$('payNote').textContent='You pay by card on Square’s page. We hold your order for 15 minutes while you do. This is a test version, so please don’t use a real card.'}).catch(()=>{});
+   counts once Square itself says it is paid. The server says which checkout this is: real, test, practice (no Square at all, as on our own
+   computers) or closed. Until it answers nobody can order, and no answer means closed: a real customer must never leave with a practice order */
+let payOn=false,test=true,shut='',busy=false;const PK='bkq-pay-v1',payKeep=v=>{try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch(e){}},payGet=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
+const payAsk=async()=>{const b=$('place'),n=$('payNote');if(!b)return;b.disabled=true;let r;try{const q=await fetch('/api/pay',{cache:'no-store'});r=q.status===404||q.status===501?{}:q.ok?await q.json():{down:1}}catch(e){r={down:1}}if(!$('place'))return;
+  payOn=!!r.on;test=r.test!==false;shut=r.down?r.error||'We can’t take online orders right now. Please try again in a few minutes, or call us.':'';b.disabled=false;
+  b.textContent=shut?'Try again':payOn?'Continue to payment':'Place practice order';
+  n.textContent=shut||(payOn?'You pay by card on Square’s page. We hold your order for 15 minutes while you do.'+(test?' This is a test version, so please don’t use a real card.':''):'Practice version. No money is taken.');$('shut')?.remove();if(shut){n.insertAdjacentHTML('beforeend',` <a href="tel:${BKQC.tel()}">${esc(BKQC.get('phone'))}</a>`);document.querySelector('.ohero .intro')?.insertAdjacentHTML('afterend',`<p id="shut" role="status">${n.innerHTML}</p>`)}};
+if(!window.BKQ_DRAFT)payAsk();
 const pay=async(o,L)=>{if(busy)return;busy=true;const b=$('place'),t=b.textContent,back=m=>{busy=false;b.disabled=false;b.textContent=t;if(m){toast(m);stockIn()}},w=payGet();b.disabled=true;b.textContent='Opening Square…';
-  try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total(),...(w?{was:{id:w.id,sq:w.sq,link:w.link}}:{})})}),x=await r.json().catch(()=>({}));if(x.paid)return paidBack(x.paid);if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
-    payKeep({id:x.id,sq:x.sq,link:x.link,o});addEventListener('pageshow',e=>{if(e.persisted){back();paidYet()}},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
+  try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,items:L.map(l=>({id:l.m.id,q:l.q})),total:total(),test,...(w?{was:{id:w.id,sq:w.sq,link:w.link}}:{})})}),x=await r.json().catch(()=>({}));if(x.paid)return paidBack(x.paid);if(!r.ok||!x.url)return back(x.error||'Payment isn’t working right now. Nothing was charged. Please try again.');
+    payKeep({id:x.id,sq:x.sq,link:x.link,o:{...o,test:x.test!==false}});addEventListener('pageshow',e=>{if(e.persisted){back();paidYet()}},{once:true});location.href=x.url}catch(e){back('You seem to be offline. Nothing was charged.')}};
 /* what other people bought, or are paying for right now. Not their own try from a moment ago */
 let webS='';const stockIn=async()=>{if(document.hidden)return;try{const r=await fetch('/api/pay?booked=1',{cache:'no-store'});if(!r.ok)return;const x=await r.json(),w=payGet(),l=(x.orders||[]).filter(o=>!(o.held&&w&&o.id===w.id)),k=JSON.stringify(l),v=x.live;if(v&&window.BKQ_DB&&(v.ver.shop!==BKQ_DB.ver.shop||v.ver.site!==BKQ_DB.ver.site)){BKQ_DB.ver=v.ver;BKQ.setLive(v.shop);BKQC.setLive(v.site);if(!busy)dispatchEvent(new StorageEvent('storage',{key:'bkq-shop-v1'}))}if(k===webS)return;webS=k;BKQ.setWeb(l);if($('list')&&!busy)paint()}catch(e){}};
 if(!window.BKQ_DRAFT){stockIn();setInterval(()=>payOn&&stockIn(),20000);document.addEventListener('visibilitychange',()=>payOn&&stockIn())}
@@ -324,6 +330,7 @@ $('fwc').addEventListener('change',()=>{$('fwl').hidden=!$('fwc').checked;if($('
 $('fn').addEventListener('keydown',e=>{if(e.key==='Enter')$('fp').focus()});$('fp').addEventListener('keydown',e=>{if(e.key==='Enter')$('fp').blur()});
 $('fp').addEventListener('blur',()=>{const d=$('fp').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)$('fp').value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
 $('place').addEventListener('click',()=>{
+  if(shut)return payAsk();
   if(!count())return wrong($('list'),'Add something to your order first.');
   if(bad().length)return wrong($('clash2'),$('clash').querySelector('span').textContent);
   const a=need('fn',$('fn').value.trim()?'':'Add your name.'),z=need('fp',$('fp').value.replace(/\D/g,'').length<10?'Add your mobile number, with the area code.':'');if(a||z)return wrong($(a?'fn':'fp'));

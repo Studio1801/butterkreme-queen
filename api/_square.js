@@ -2,26 +2,42 @@
 // - Our site checks every rule and uses our own menu and prices. Square only gets the finished order.
 // - It adds orders and takes payments. It never reads or changes the client's items, stock or settings.
 //
-// Vercel settings (never in code):
-//   SQUARE_ACCESS_TOKEN   sandbox access token (secret)
-//   SQUARE_LOCATION_ID    sandbox location the orders belong to
-//   SQUARE_MOCK=1         local testing only: a pretend Square that is always paid
-// Sandbox only on purpose. For the real thing, Jackie connects her own Square with the private link (OAuth), and that token is used here.
+// Which Square:
+//   real    Jackie's own, connected with the Allow page (_square-auth.js), once "real payments" is switched on in the dashboard. Only on the live site
+//   test    Square's sandbox, with SQUARE_ACCESS_TOKEN (secret) and SQUARE_LOCATION_ID in Vercel. Everywhere else, and on the live site until the switch
+//   SQUARE_MOCK=1   local testing only: a pretend Square that is always paid
+// Once real payments were on, it never goes back to test by itself. If her Square can't be reached, the checkout is closed.
+const { AsyncLocalStorage } = require('node:async_hooks');
+const db = require('./_db.js');
+const auth = require('./_square-auth.js');
 const VERSION = '2025-10-16';
-const BASE = 'https://connect.squareupsandbox.com';
 const MOCK = () => process.env.SQUARE_MOCK === '1' && !process.env.VERCEL;
 
-// On wherever the two Square settings are. BASE is Square's test side, so this can't take real money, on the live site either.
-const isOn = () => MOCK() || Boolean(process.env.SQUARE_ACCESS_TOKEN && process.env.SQUARE_LOCATION_ID);
+// one answer to "which Square?" for a whole request, so it can't change halfway through somebody's order
+const now = new AsyncLocalStorage();
+const once = go => (req, res) => now.run({}, () => go(req, res));
+const SHUT = { none: true, paused: true, live: true };
+async function pick() {
+  if (MOCK()) return { live: false, room: 'test' };
+  if (process.env.VERCEL && !db.isOn()) return SHUT; // without the database nobody knows whether real payments were on
+  const a = db.isOn() && !auth.missing() ? await auth.get() : null;
+  if (a && a.location && (a.mode === 'on' || a.mode === 'paused')) return { base: auth.BASE(), token: await auth.access(a), at: a.location, live: auth.real(), paused: a.mode === 'paused', room: auth.room() };
+  // the live site after real payments, with her Square disconnected or an app setting gone: closed. Real customers must never get a test checkout
+  if (process.env.VERCEL_ENV === 'production' && /^(on|paused)$/.test(await db.squareMode('live'))) return SHUT;
+  return process.env.SQUARE_ACCESS_TOKEN && process.env.SQUARE_LOCATION_ID ? { base: 'https://connect.squareupsandbox.com', token: process.env.SQUARE_ACCESS_TOKEN, at: process.env.SQUARE_LOCATION_ID, live: false, room: 'test' } : null;
+}
+const conn = () => { const s = now.getStore() || {}; return (s.c = s.c || pick()); };
+const isOn = async () => { const c = await conn(); return Boolean(c && !c.none); };
 
 async function call(method, url, body) {
-  const r = await fetch(BASE + url, {
+  const c = await conn();
+  const r = await fetch(c.base + url, {
     method,
-    headers: { Authorization: `Bearer ${process.env.SQUARE_ACCESS_TOKEN}`, 'Square-Version': VERSION, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${c.token}`, 'Square-Version': VERSION, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined
   });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`Square ${method} ${url.split('?')[0]}: ${(data.errors || []).map(e => `${e.code} ${e.detail || ''}`).join('; ') || r.status}`);
+  if (!r.ok) throw Object.assign(new Error(`Square ${method} ${url.split('?')[0]}: ${(data.errors || []).map(e => `${e.code} ${e.detail || ''}`).join('; ') || r.status}`), { status: r.status });
   return data;
 }
 
@@ -37,10 +53,11 @@ const phone = p => { const d = String(p).replace(/\D/g, '').replace(/^1(?=\d{10}
 async function createLink(o, origin) {
   const back = `${origin}/order?paid=${o.id}`;
   if (MOCK()) return { url: back, sq: 'mock-' + o.id };
+  const c = await conn();
   const { payment_link: l } = await call('POST', '/v2/online-checkout/payment-links', {
     idempotency_key: o.id,
     order: {
-      location_id: process.env.SQUARE_LOCATION_ID,
+      location_id: c.at,
       reference_id: o.id,
       metadata: { day: o.day, ...(o.who ? { who: o.who } : {}) },
       line_items: o.items.map(i => ({ metadata: { id: i.id }, name: i.n, quantity: String(i.q), base_price_money: { amount: Math.round(i.p * 100), currency: 'USD' } })),
@@ -52,6 +69,8 @@ async function createLink(o, origin) {
     checkout_options: { redirect_url: back, ask_for_shipping_address: false },
     payment_note: `Website pre-order ${o.id}`
   });
+  // an order we couldn't note down would never reach the dashboard, so then the page is closed again before anyone can pay
+  if (db.isOn()) try { await db.webSave(c.room, { sq: l.order_id, id: o.id, link: l.id, day: o.day }); } catch (err) { await call('DELETE', `/v2/online-checkout/payment-links/${encodeURIComponent(l.id)}`).catch(e => console.error('drop link', e.message)); throw err; }
   return { url: l.url || l.long_url, sq: l.order_id, link: l.id };
 }
 
@@ -71,10 +90,10 @@ function paidUp(o) {
 // Money given back in Square, per payment. Square keeps a refund apart from the order it belongs to. We only read these: nothing here,
 // and nothing in the dashboard, can refund anyone.
 async function refunded(since) {
-  const sum = {};
+  const sum = {}, c = await conn();
   let cursor;
   for (let page = 0; page < 10; page++) {
-    const r = await call('GET', `/v2/refunds?limit=100&location_id=${encodeURIComponent(process.env.SQUARE_LOCATION_ID)}&begin_time=${encodeURIComponent(since)}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+    const r = await call('GET', `/v2/refunds?limit=100&location_id=${encodeURIComponent(c.at)}&begin_time=${encodeURIComponent(since)}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
     for (const x of r.refunds || []) if (!/FAILED|REJECTED/.test(x.status)) sum[x.payment_id] = (sum[x.payment_id] || 0) + money(x.amount_money);
     cursor = r.cursor;
     if (!cursor) break;
@@ -82,24 +101,35 @@ async function refunded(since) {
   return sum;
 }
 
-// Website orders from the last four months, straight from Square: paid = the money is in, held = someone is paying right now
+// Website orders with a pickup day from four months ago on, straight from Square: paid = the money is in, held = someone is paying right now
 // (for 15 minutes, so two people can't both buy the last cake). This is how an order reaches the dashboard when the customer
 // pays and never comes back to the site. Sales made in the shop have no BKQ number and are left alone.
 const HOLD = 15 * 60000;
 async function webOrders() {
   if (MOCK()) return { paid: [], refunded: [], held: [], stale: [] };
-  const out = [], since = new Date(Date.now() - 120 * 86400000).toISOString();
+  const c = await conn(), out = [], four = new Date(Date.now() - 120 * 86400000).toISOString(), links = {};
+  if (db.isOn()) {
+    const L = await db.webList(c.room, four.slice(0, 10)), gone = [];
+    L.forEach(x => { links[x.sq] = x.link; });
+    for (let i = 0; i < L.length; i += 100) {
+      const ids = L.slice(i, i + 100).map(x => x.sq), { orders = [] } = await call('POST', '/v2/orders/batch-retrieve', { order_ids: ids });
+      out.push(...orders);
+      gone.push(...orders.filter(o => o.state === 'CANCELED' && !(o.tenders || []).length).map(o => o.id));
+    }
+    if (gone.length) await db.webShut(gone).catch(err => console.error('web orders', err.message));
+  }
+  // test orders from before we kept their numbers. Never in her real Square: that is every sale in the shop
   let cursor;
-  for (let page = 0; page < 10; page++) {
+  for (let page = 0; page < 10 && !c.live; page++) {
     const r = await call('POST', '/v2/orders/search', {
-      location_ids: [process.env.SQUARE_LOCATION_ID], limit: 200, ...(cursor ? { cursor } : {}),
-      query: { filter: { state_filter: { states: ['OPEN', 'COMPLETED', 'DRAFT'] }, date_time_filter: { created_at: { start_at: since } } }, sort: { sort_field: 'CREATED_AT', sort_order: 'DESC' } }
+      location_ids: [c.at], limit: 200, ...(cursor ? { cursor } : {}),
+      query: { filter: { state_filter: { states: ['OPEN', 'COMPLETED', 'DRAFT'] }, date_time_filter: { created_at: { start_at: four } } }, sort: { sort_field: 'CREATED_AT', sort_order: 'DESC' } }
     });
-    out.push(...(r.orders || []));
+    out.push(...(r.orders || []).filter(o => !out.some(x => x.id === o.id)));
     cursor = r.cursor;
     if (!cursor) break;
   }
-  const back = await refunded(since), whole = o => {
+  const paidAny = out.filter(paidUp), back = paidAny.length ? await refunded(paidAny.map(o => o.created_at).sort()[0]) : {}, whole = o => {
     const inOrder = (o.refunds || []).filter(r => !/FAILED|REJECTED/.test(r.status)).reduce((n, r) => n + money(r.amount_money), 0);
     return Math.max(inOrder, (o.tenders || []).reduce((n, t) => n + (back[t.payment_id || t.id] || 0), 0)) >= money(o.total_money);
   };
@@ -109,16 +139,16 @@ async function webOrders() {
     paid: ours.filter(o => paidUp(o) && !whole(o)),
     refunded: ours.filter(o => paidUp(o) && whole(o)),
     held: open.filter(fresh),
-    stale: open.filter(o => !fresh(o))
+    stale: open.filter(o => !fresh(o)).map(o => ({ ...o, link: links[o.id] || '' }))
   };
 }
 
 // Checkout pages left open past their 15 minutes. They are closed before the next person buys, because their treats are free to sell again.
 async function closeStale(stale) {
   if (MOCK() || !stale.length) return;
-  const { payment_links: links = [] } = await call('GET', '/v2/online-checkout/payment-links?limit=1000');
+  const { payment_links: links = [] } = stale.some(o => !o.link) ? await call('GET', '/v2/online-checkout/payment-links?limit=1000') : {};
   for (const o of stale.slice(0, 20)) {
-    const l = links.find(x => x.order_id === o.id);
+    const l = o.link ? { id: o.link } : links.find(x => x.order_id === o.id);
     if (l && !(await isPaid(o.id, o.reference_id))) await call('DELETE', `/v2/online-checkout/payment-links/${encodeURIComponent(l.id)}`);
   }
 }
@@ -126,9 +156,9 @@ async function closeStale(stale) {
 // Is this order paid? Square is always asked, so nobody can say "paid" from their own browser.
 async function isPaid(sq, id) {
   if (MOCK()) return sq === 'mock-' + id;
-  const { order: o } = await call('GET', `/v2/orders/${encodeURIComponent(sq)}`);
+  const { order: o } = await call('GET', `/v2/orders/${encodeURIComponent(sq)}`).catch(err => { if (err.status === 404) return {}; throw err; });
   if (!o || o.reference_id !== id) return null;
   return paidUp(o);
 }
 
-module.exports = { isOn, createLink, isPaid, webOrders, dropLink, closeStale, irmoTime };
+module.exports = { once, conn, isOn, createLink, isPaid, webOrders, dropLink, closeStale, irmoTime };
