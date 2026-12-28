@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf7f5">
+<title>Accessibility, ButterKreme Queen</title>
+<meta name="description" content="How we make the ButterKreme Queen website work for everyone, and who to contact if something doesn’t work for you.">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#doc">Skip to the page</a>
+<header class="top top-simple" id="top-bar">
+  <a class="brand" href="/" aria-label="ButterKreme Queen home"><img src="assets/img/logo-crown.webp" alt="" width="380" height="355"></a>
+  <nav class="nav" aria-label="Main"><a href="/#bakes">What we bake</a><a href="/#menu">Menu</a><a href="/#mini">Cakes</a><a href="/#catering">Catering</a><a href="/#faq">FAQ</a><a href="/#visit">Visit</a></nav>
+  <a class="btn btn-sm" href="/order">Pre-order</a>
+</header>
+<main class="doc" id="doc">
+  <h1 class="h-xl">Accessibility</h1>
+  <p class="intro">We want everyone to be able to use this website and order from the bakery.</p>
+  <h2>Need help?</h2>
+  <p>If something on this website doesn’t work for you, tell us and we’ll help you. Call <a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a> or email <a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a>. It helps to say which page you were on and what went wrong.</p>
+  <h2>What we do</h2>
+  <ul>
+    <li>You can use the website and order with only a keyboard.</li>
+    <li>Headings, buttons, forms and photos are labeled for screen readers.</li>
+    <li>Text is checked for contrast, and the pages still work when you zoom in.</li>
+    <li>If you make a mistake in the order form, it tells you what to fix.</li>
+    <li>Our videos have no sound, and you can pause them. If your device is set to reduce motion, they don’t play by themselves.</li>
+  </ul>
+  <h2>The standard we follow</h2>
+  <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. We last checked this website on December 28, 2026.</p>
+  <h2>Other websites</h2>
+  <p>You pay on a page run by Square, and our map and reviews are from Google. We don’t control how those work. If one of them gives you trouble, contact us.</p>
+  <a class="tlink back" href="/">Back to the website</a>
+</main>
+<footer class="foot">
+  <div class="foot-mark" aria-hidden="true">ButterKreme Queen</div>
+  <div class="foot-cols">
+    <div data-e="visit"><h3>Find us</h3><p data-c="addr">7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</p></div>
+    <div data-e="hours"><h3>Hours</h3><p data-c="hours.lines">Wednesday to Friday, 11am to 6pm<br>Saturday, 10am to 5pm</p></div>
+    <div data-e="visit"><h3>Talk to us</h3><p><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><br><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
+    <div data-e="visit"><h3>Follow</h3><p><span data-c="follow"><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br></span><a href="/">Back to the website</a></p></div>
+  </div>
+  <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
+</footer>
+<script src="/api/state"></script>
+<script src="assets/content.js"></script>
+<script src="assets/shop.js"></script>
+<script>BKQC.apply();BKQ.watch(()=>BKQC.apply())</script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

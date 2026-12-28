@@ -169,16 +169,16 @@
     </section>
   </div>
 </main>
-<div class="mbar" id="mbar"><p id="mbTxt" aria-live="polite"></p><a class="btn" href="#panel">Review order</a></div>
+<div class="mbar" id="mbar" role="region" aria-label="Your order so far"><p id="mbTxt" aria-live="polite"></p><a class="btn" href="#panel">Review order</a></div>
 <footer class="foot">
-  <p class="foot-mark" aria-hidden="true">ButterKreme Queen</p>
+  <div class="foot-mark" aria-hidden="true">ButterKreme Queen</div>
   <div class="foot-cols">
     <div data-e="visit"><h3>Find us</h3><p data-c="addr">7703 St. Andrews Rd, Suite D<br>Irmo, SC 29063</p></div>
     <div data-e="hours"><h3>Hours</h3><p data-c="hours.lines">Wednesday to Friday, 11am to 6pm<br>Saturday, 10am to 5pm</p></div>
     <div data-e="visit"><h3>Talk to us</h3><p><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><br><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
     <div data-e="visit"><h3>Follow</h3><p><span data-c="follow"><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br></span><a href="/">Back to the website</a></p></div>
   </div>
-  <div class="foot-bot"><span>Sample order page by Studio 1801. Orders here are only tests. Photos are AI-generated stand-ins.</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
+  <div class="foot-bot"><span>Sample order page by Studio 1801. Orders here are only tests. Photos are AI-generated stand-ins.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/api/state"></script>
@@ -227,7 +227,7 @@ const paintDays=()=>{$('leadT').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' 
   const nt=$('wantNote');nt.hidden=!want||!!day;if(want&&!day){const f=BKQ.first({[want.id]:1});nt.textContent=f?`${BKQ.name(want,2)} can be ready from ${BKQ.fmt(f,1)}.`:`${BKQ.name(want,2)} can’t be pre-ordered right now.`}
   /* a week is split where the notice runs out: "Cinnamon buns and chewies only", then "Everything" */
   const parts=[];Object.entries(W).forEach(([w,a])=>{let k0;a.forEach(x=>{const k=x.open?BKQ.early(x.iso):k0??BKQ.early(x.iso);if(k!==k0)parts.push([w,[],k,k0!==undefined]);parts[parts.length-1][1].push(x);k0=k})});
-  $('days').innerHTML=parts.map(([w,l,k,rest])=>`<div class="wk"><p>${rest?`<em>${k?k+' only':'Everything'}</em>`:(w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'long',day:'numeric'}))+(k?`: <em>${low(k)} only</em>`:'')}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day"${l.every(y=>BKQ.day(y.iso).getDay()>2)?` style="grid-column:${d.getDay()-2}"`:''} data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${BKQ.fmt(x.iso,1)}${no?', '+no.toLowerCase():k?', '+k.toLowerCase()+' only':''}"><b>${d.toLocaleDateString('en-US',{weekday:'short'})}</b><span>${x.open?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):no}</span></button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
+  $('days').innerHTML=parts.map(([w,l,k,rest])=>`<div class="wk"><p>${rest?`<em>${k?k+' only':'Everything'}</em>`:(w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'long',day:'numeric'}))+(k?`: <em>${low(k)} only</em>`:'')}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day"${l.every(y=>BKQ.day(y.iso).getDay()>2)?` style="grid-column:${d.getDay()-2}"`:''} data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${d.toLocaleDateString('en-US',{weekday:'short'})} ${x.open?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):no+', '+BKQ.fmt(x.iso)}${no?'':k?', '+k.toLowerCase()+' only':''}"><b>${d.toLocaleDateString('en-US',{weekday:'short'})}</b> <span>${x.open?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):no}</span></button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
 /* Add, or minus and plus once it is in the order */
 const ctl=(m,c)=>{const q=cart[m.id]||0,nm=esc(low(BKQ.name(m,1)));return q?`<div class="stp"><button type="button" data-by="-1" aria-label="One less ${nm}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${nm}"${q<c.left?'':' disabled'}>+</button></div>`:`<button type="button" class="addb" data-by="1" aria-label="Add ${nm}">Add</button>`};
 /* the closest day to the chosen one that works for all of it, a later day before an earlier one. fits = what is in the order now and can be ready */
