@@ -270,6 +270,8 @@ const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BK
 /* they paid, closed the page, and opened this one again: show that order, not the full cart */
 const paidYet=async()=>{const p=payGet();if(!p)return;try{const x=await(await fetch(`/api/pay?o=${p.id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'})).json();if(x.paid)paidBack(p.id)}catch(e){}};
 const wrong=(el,msg)=>{el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});if(el.matches('input')){el.classList.add('bad');el.focus({preventScroll:true})}toast(msg)};
+/* going back in the browser can bring the check mark back */
+addEventListener('pageshow',()=>{if($('fwl'))$('fwl').hidden=!$('fwc').checked});
 $('fwc').addEventListener('change',()=>{$('fwl').hidden=!$('fwc').checked;if($('fwc').checked)$('fw').focus()});
 ['fn','fp'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('bad')));
 $('fp').addEventListener('blur',()=>{const d=$('fp').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)$('fp').value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
