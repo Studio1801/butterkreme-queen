@@ -106,9 +106,10 @@
       <h2 id="rev-h" class="h-xl" data-c="rev.title">Reviews</h2>
       <p class="rev-sub"><span class="stars" aria-hidden="true"></span><span data-c="rev.line">4.9 stars from 193 reviews on Google</span></p>
     </div>
-    <a class="btn btn-out" href="https://www.google.com/maps/search/?api=1&amp;query=ButterKreme+Queen+Bakery+Irmo+SC&amp;query_place_id=ChIJUaYzM6uZ-IgR6J18_ZAeMow" target="_blank" rel="noopener">Read more on Google</a>
+    <a class="btn btn-out rmore" href="https://www.google.com/maps/search/?api=1&amp;query=ButterKreme+Queen+Bakery+Irmo+SC&amp;query_place_id=ChIJUaYzM6uZ-IgR6J18_ZAeMow" target="_blank" rel="noopener">Read more on Google</a>
   </div>
   <div class="rwall" id="rWall"></div>
+  <div class="rctl" id="rCtl" role="group" aria-label="Move through the reviews" hidden><button type="button" id="rPrev" aria-label="Previous review"></button><button type="button" id="rPlay"><i aria-hidden="true"></i><span id="rNo"></span></button><button type="button" id="rNext" aria-label="Next review"></button></div>
   <button type="button" class="btn rbtn" id="rBtn" aria-expanded="false" aria-controls="rWall" hidden>Show more reviews</button>
 </section>
 
@@ -151,6 +152,7 @@
   </div>
   <div class="mlist" id="mlist" aria-live="polite"></div>
   <div class="peek" id="peek" aria-hidden="true"></div>
+  <a class="btn btn-lg mgo" id="mGo" href="/order" hidden>Start a pre-order</a>
   <p class="mnote" id="mnote" data-c="menu.note"></p>
 </section>
 
@@ -181,7 +183,8 @@
 <!-- FAQ: Jackie's own answers, from her current website -->
 <section class="faq" id="faq" data-e="faq" data-tone="252,247,245" aria-labelledby="faq-h">
   <h2 id="faq-h" class="h-xl" data-c="faq.title">FAQ</h2>
-  <div class="faqs" id="faqs"></div>
+  <div class="faqs some" id="faqs"></div>
+  <button type="button" class="btn btn-out fqb" id="fqB">Show all questions</button>
 </section>
 
 <!-- VISIT -->
@@ -208,7 +211,7 @@
     <div data-e="visit"><h3>Talk to us</h3><p><a data-l="tel" data-c="phone" href="tel:+18038620037">(803) 862-0037</a><br><a data-l="mail" data-c="email" href="mailto:butterkremequeen@gmail.com">butterkremequeen@gmail.com</a></p></div>
     <div data-e="visit"><h3>Follow</h3><p><span data-c="follow"><a href="https://www.instagram.com/butterkremequeen_bakes_bakery/" target="_blank" rel="noopener">Instagram</a><br></span><a href="/order">Pre-order</a></p></div>
   </div>
-  <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery. The cake slice, biscuit, pre-order and celebration cakes photos are AI-generated stand-ins for now. The other photos and the videos are the bakery’s own.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
+  <div class="foot-bot"><span>Sample site by Studio 1801 for ButterKreme Queen Bakery. The cake slice, biscuit, pre-order, celebration cakes and some menu photos are AI-generated stand-ins for now. The other photos and the videos are the bakery’s own.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -117,6 +117,20 @@
   .row{grid-template-columns:56px minmax(0,1fr)}.row img{width:56px;height:56px;align-self:start}.why{grid-column:2;text-align:left;max-width:none}.why button{margin:0}
   .panel .fields{grid-template-columns:1fr}.panel{margin-inline:-6px;padding:24px 18px 0}#pay{margin-inline:-18px;padding-inline:18px}
 }
+/* phones: everything in the middle, and less scrolling */
+@media (max-width:860px){
+  .chosen{text-align:center}.chosen h1{font-size:clamp(38px,11vw,62px)}.ch{justify-content:center}
+  .sect h3,.tz h2,.know h2{text-align:center}.sect h3{font-size:clamp(25px,7vw,34px)}
+}
+@media (max-width:700px){
+  .chosen{padding-top:80px;padding-bottom:24px}.chosen .k{font-size:16px}.chosen h1{margin:4px 0 10px}.ch{gap:8px 16px}.chosen .ch p{font-size:16px}
+  .sect{padding-top:18px}.sect+.sect{margin-top:22px;border-top:1px solid var(--line);padding-top:26px}
+  .card{text-align:center}.card h4{margin-top:10px}.card .act{gap:8px;padding-top:4px}.cards{gap:22px 12px;margin-top:14px}
+  .cards[data-n="3"] .card:last-child>div{align-self:end}.cards[data-n="3"] .card:last-child .act{align-self:start}
+  .feat>img{aspect-ratio:2/1;margin-bottom:14px}.opts{margin-top:10px}.opt{padding:12px 0}
+  .later{margin-top:34px}.panel{margin-top:40px}.panel h2,.panel .when{text-align:center}
+  .know{margin-top:36px;margin-bottom:56px}.know dl{gap:16px;text-align:center}
+}
 </style>
 </head>
 <body>

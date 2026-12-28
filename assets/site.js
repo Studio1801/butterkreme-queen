@@ -85,7 +85,7 @@ const reveal=()=>{if(RM||EDIT||!('IntersectionObserver' in window))return;$('cas
 const leanT=t=>{const im=t.querySelector('img');if(RM||!im||t.classList.contains('photo'))return;
   t.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=t.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;im.style.setProperty('--mx',(dx*22).toFixed(1)+'px');im.style.setProperty('--my',(dy*18).toFixed(1)+'px');im.style.setProperty('--mr',(dx*4).toFixed(2)+'deg')});
   t.addEventListener('pointerleave',()=>{im.style.setProperty('--mx','0px');im.style.setProperty('--my','0px');im.style.setProperty('--mr','0deg')})};
-const paintCase=()=>{drawCase();C('bake.list').filter(p=>!p.off).forEach(p=>{const el=document.querySelector(`[data-st="${CSS.escape(p.id)}"]`),s=pStatus(p);el.className='tst '+s.k;el.querySelector('span').textContent=s.t})};
+const paintCase=()=>{drawCase();C('bake.list').filter(p=>!p.off).forEach(p=>{const el=document.querySelector(`[data-st="${CSS.escape(p.id)}"]`),s=pStatus(p);el.className='tst '+(s.k||(p.day!=null&&p.day!==''?'':'std'));el.querySelector('span').textContent=s.t})};
 
 /* ---------- videos: silent, play while on screen, tap one to pause it ---------- */
 let drawVids;{const tr=$('vTrack'),pv=$('vPrev'),nx=$('vNext'),held=new Set();let was='';
@@ -103,8 +103,22 @@ let drawVids;{const tr=$('vTrack'),pv=$('vPrev'),nx=$('vNext'),held=new Set();le
 let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;let open=false;
   const card=(r,i)=>`<article class="rcard" data-item="${esc(r.id)}"><header><i class="t${i%4}" aria-hidden="true">${esc(r.n.charAt(0).toUpperCase())}</i><div><h3>${esc(r.n)}</h3><p>Google review</p></div></header><div class="rrow"><span class="stars" role="img" aria-label="${r.s} out of 5 stars" style="--s:${r.s}"></span><b aria-hidden="true">${r.s.toFixed(1)}</b>${r.tag?`<em>${esc(r.tag)}</em>`:''}</div><p class="rt">${esc(r.t)}${r.cut?` … <a href="${G}" target="_blank" rel="noopener">More<span class="sr"> of ${esc(r.n)}’s review on Google</span></a>`:''}</p></article>`;
   /* every card is always laid out the same way. Closed only shows the top half of the first row, fading out */
-  const cols=()=>innerWidth>1000?3:innerWidth>640?2:1;let was=0;
-  const draw=()=>{const c=was=cols(),C=Array.from({length:c},()=>({h:0,s:''}));
+  const cols=()=>matchMedia('(max-width:760px)').matches?1:matchMedia('(max-width:1000px)').matches?2:3;let was=0;
+  /* on a phone they sit side by side. They move on by themselves, stop while someone is touching or reading them, and have a pause button */
+  const ctl=$('rCtl'),pl=$('rPlay');let at=0,run=!RM&&!EDIT,seen=false,hold=0,timer=0;
+  const kids=()=>[...wall.children],go=i=>{const k=kids();if(!k.length)return;at=(i+k.length)%k.length;wall.scrollTo({left:k[at].offsetLeft-(wall.clientWidth-k[at].offsetWidth)/2,behavior:RM?'auto':'smooth'})};
+  const say=()=>{$('rNo').textContent=`${at+1} of ${L.length}`;pl.classList.toggle('off',!run);pl.setAttribute('aria-label',`${run?'Pause':'Play'} the reviews. Showing ${at+1} of ${L.length}`)};
+  const wait=t=>{hold=Date.now()+t},tick=()=>{if(was===1&&run&&seen&&!document.hidden&&Date.now()>hold&&!wall.querySelector('.full'))go(at+1)};
+  wall.addEventListener('scroll',()=>{if(was!==1)return;const m=wall.scrollLeft+wall.clientWidth/2,k=kids(),i=k.reduce((b,x,n)=>Math.abs(x.offsetLeft+x.offsetWidth/2-m)<Math.abs(k[b].offsetLeft+k[b].offsetWidth/2-m)?n:b,0);if(i!==at){at=i;say()}},{passive:true});
+  ['pointerdown','touchstart','touchmove','wheel','focusin'].forEach(e=>wall.addEventListener(e,()=>wait(9000),{passive:true}));
+  $('rPrev').addEventListener('click',()=>{wait(9000);go(at-1)});$('rNext').addEventListener('click',()=>{wait(9000);go(at+1)});pl.addEventListener('click',()=>{run=!run;hold=0;say();if(run)go(at+1)});
+  wall.addEventListener('click',e=>{const b=e.target.closest('.rall');if(!b)return;const c=b.closest('.rcard'),f=c.classList.toggle('full');b.setAttribute('aria-expanded',f);b.firstChild.textContent=f?'Show less':'Read it all'});
+  if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.5}).observe(wall);
+  const strip=()=>{was=1;at=0;wall.className='rwall strip';wall.inert=false;wall.tabIndex=0;wall.setAttribute('role','group');wall.setAttribute('aria-label','Google reviews');wall.innerHTML=L.map(card).join('');wall.hidden=ctl.hidden=!L.length;btn.hidden=true;
+    /* a long one is cut to the same height as the others, with a button to read the rest */
+    kids().forEach((c,i)=>{const p=c.querySelector('.rt');if(p.scrollHeight>p.clientHeight+4)p.insertAdjacentHTML('afterend',`<button type="button" class="rall" aria-expanded="false">Read it all<span class="sr">, ${esc(L[i].n)}’s review</span></button>`)});
+    say();clearInterval(timer);timer=setInterval(tick,4800)};
+  const draw=()=>{if(cols()===1)return strip();if(wall.classList.contains('strip')){wall.className='rwall'+(open?'':' shut');wall.inert=!open;['tabindex','role','aria-label'].forEach(a=>wall.removeAttribute(a));clearInterval(timer)}ctl.hidden=true;const c=was=cols(),C=Array.from({length:c},()=>({h:0,s:''}));
     L.forEach((r,i)=>{const k=C.reduce((a,b)=>b.h<a.h?b:a);k.s+=card(r,i);k.h+=5+r.t.split('\n').reduce((n,p)=>n+Math.max(1,Math.ceil(p.length/40)),0)});
     wall.innerHTML=C.map(k=>`<div>${k.s}</div>`).join('');wall.hidden=btn.hidden=!L.length};
   const label=()=>{const w=open?'Show fewer reviews':'Show all reviews';btn.setAttribute('aria-expanded',open);if(btn.querySelector('.bl'))btn.querySelectorAll('.bl span').forEach(x=>x.textContent=w);else btn.textContent=w};
@@ -118,7 +132,7 @@ let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;
 /* ---------- menu ---------- */
 /* on the website the whole preorder menu is one section, one row for each heading on Jackie's list */
 const PO='Pre-order',grp=m=>BKQ.PRE.includes(m.c)?PO:m.c,GRPS=[PO,...SECS.filter(c=>!BKQ.PRE.includes(c))];
-const CATS=['All',...GRPS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
+let was1=false;const CATS=['All',...GRPS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
   if(m.names)return{t:'Pre-order',k:''};
   if(m.when&&!BKQ.inSeason(m,S.date))return{t:BKQ.whenT(m.when),k:''};
@@ -131,17 +145,20 @@ const WIDE=matchMedia('(min-width:761px)');WIDE.addEventListener('change',()=>dr
 const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!BKQ.PRE.includes(m.c))return out.push(m);const k=m.on||m.c;if(seen[k])return seen[k].all.push(m);out.push(seen[k]={all:[m],on:m.on})});
   return out.map(x=>{if(!x.all)return x;const a=x.all,m=a[0],one=a.length===1,P=[...new Set(a.map(y=>y.price))],same=P.length===1,nm=y=>y.sn||y.n,L=a.map((y,i)=>{const t=i?BKQ.low(nm(y)):nm(y);return same?t:t+' '+BKQ.money(y.price)}),d=[...new Set(a.map(y=>y.d))];
     return{id:one?m.id:'pre-'+BKQ.PRE.indexOf(m.c),n:one?m.n:x.on?BKQ.occasion(x.on):m.c,c:m.c,on:x.on,pre:1,go:'/order',names:L,ok:same&&a.every(y=>y.ok),price:P[0],each:!one&&same,notice:Math.min(...a.map(y=>y.notice)),d:one?m.d:L.slice(0,-1).join(', ')+(same?' and ':', ')+L[L.length-1]+'.'+(d.length===1?' '+d[0]:'')}})};
-const drawMenu=()=>{const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
+/* on a phone: one part of the menu at a time, each with a small picture */
+const pic=m=>{const x=m.names?MENU.find(y=>y.c===m.c&&(y.on||'')===(m.on||'')&&BKQ.src(y)):m;return x?BKQ.src(x):''};
+const drawMenu=()=>{const one=!WIDE.matches;if(one&&cat==='All'&&!q||!one&&was1){cat=one?PO:'All';if(one&&!MENU.some(m=>BKQ.PRE.includes(m.c)))cat='Every day';$$('[data-cat]').forEach(x=>x.setAttribute('aria-selected',x.dataset.cat===cat));setTimeout(()=>moveInd())}was1=one;$('mlist').classList.toggle('one',one);$('mGo').hidden=!one||cat!==PO;const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
   let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||grp(m)===cat)&&(!q||(m.n+' '+m.d+' '+m.fl+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(!q)list=fold(list);const groups=GRPS.filter(g=>list.some(m=>grp(m)===g));
   const row=m=>{const s=mStatus(m);
+    if(one){const u=!m.pic&&pic(m),st=m.ok&&m.price?`${BKQ.money(m.price)}${m.each?' each':''}`:/^(out|ok)$/.test(s.k)||m.low?s.t:'';return`<div class="row${s.k==='out'?' sold':''}" data-m="${esc(m.id)}"${m.pre||m.id==='catering'?'':` data-item="${esc(m.id)}"`}${m.id==='catering'?' data-e="catering"':''}>${m.pic?`<img class="mpic" data-pic="${esc(m.pic)}" alt="" width="68" height="68">`:u?`<img class="mpic" src="${u}" alt="" width="68" height="68" loading="lazy">`:`<i class="mpic" aria-hidden="true">${esc(m.n.charAt(0))}</i>`}<h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}</h4>${st?`<span class="mst ${s.k}">${st}</span>`:''}<p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}</p></div>`}
     return`<div class="row${s.k==='out'?' sold':''}${m.pic?' pic':''}" data-m="${esc(m.id)}"${m.pre||m.id==='catering'?'':` data-item="${esc(m.id)}"`}${m.id==='catering'?' data-e="catering"':''}>${m.pic?`<img class="mpic" data-pic="${esc(m.pic)}" alt="" width="76" height="76">`:''}<h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}${m.each?' each':''}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" >Pre-order<span class="sr"> ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}</span>${m.notice&&!m.on?`<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:''}</a>`:''}</p></div>`};
   const head=g=>`<h3 class="mgrp">${g}</h3>`,its=g=>list.filter(m=>grp(m)===g);
   /* two columns on a computer or tablet: whole sections go to whichever side is shorter, and a section on its own is split down the middle */
   let cols=[];
-  if(!WIDE.matches)cols=[groups.map(g=>head(g)+its(g).map(row).join('')).join('')];
+  if(one)cols=[groups.map(g=>(groups.length>1?head(g):'')+its(g).map(row).join('')).join('')];
   else if(groups.length===1){const l=its(groups[0]),h=Math.ceil(l.length/2);cols=[l.slice(0,h),l.slice(h)].map(x=>x.map(row).join(''))}
   else{const n=[0,0];cols=['',''];groups.forEach(g=>{const l=its(g),c=n[1]<n[0]?1:0;cols[c]+=head(g)+l.map(row).join('');n[c]+=l.length+.6})}
-  const had=$('mlist');had.innerHTML=list.length?(WIDE.matches&&groups.length===1?head(groups[0]):'')+cols.map(c=>`<div class="mcol">${c}</div>`).join(''):`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`;$$('.mpic',had).forEach(i=>BKQC.set(i,'src',i.dataset.pic))};
+  const had=$('mlist');had.innerHTML=list.length?(WIDE.matches&&groups.length===1?head(groups[0]):'')+cols.map(c=>`<div class="mcol">${c}</div>`).join(''):`<p class="empty">Nothing by that name. Try "bun" or "cake".</p>`;$$('.mpic[data-pic]',had).forEach(i=>BKQC.set(i,'src',i.dataset.pic))};
 /* a sliding ink pill marks the chosen section */
 const cats=$('cats'),ind=document.createElement('i');ind.className='ind still';ind.setAttribute('aria-hidden','true');cats.prepend(ind);cats.classList.add('has-ind');
 const moveInd=(scroll)=>{const b=cats.querySelector('[aria-selected=true]');if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
@@ -176,8 +193,10 @@ const paintCater=()=>{const p=MENU.filter(m=>m.c==='Catering'),a=MENU.filter(m=>
 const caterRow=()=>{const p=MENU.filter(m=>m.c==='Catering');return p.length&&!C('hide').catering?[{id:'catering',n:'Catering platters',c:'Catering',d:'For meetings, showers and birthdays, with coffee and tableware to add.',href:'#catering',low:Math.min(...p.map(m=>m.price)),k:MENU.filter(BKQ.CAT).map(m=>m.n).join(' ')}]:[]};
 
 /* ---------- FAQ: the names of her pages and any email address become links ---------- */
+/* on a phone the first five questions show, the rest are one tap away */
+$('fqB').addEventListener('click',()=>{$('faqs').classList.remove('some');$('fqB').hidden=true;document.querySelector('#faqs details:nth-child(6) summary')?.focus({preventScroll:true})});if(EDIT){$('faqs').classList.remove('some');$('fqB').hidden=true}
 let fq='';const paintFaq=()=>{const L=C('faq.list').filter(x=>!x.off&&x.q&&x.a),N={Instagram:'ig',Facebook:'fb',TikTok:'tt'},ln=t=>esc(t).replace(/\b(Instagram|Facebook|TikTok)\b/g,n=>C(N[n])?`<a href="${esc(C(N[n]))}" target="_blank" rel="noopener">${n}</a>`:n).replace(/[\w.+-]+@[\w-]+\.\w+(?:\.\w+)*/g,m=>`<a href="mailto:${m}">${m}</a>`).replace(/\n+/g,'<br>');
-  $('faq').hidden=!L.length||!!C('hide').faq;$$('[href="#faq"]').forEach(a=>a.hidden=$('faq').hidden);const h=L.map(x=>`<details data-item="${esc(x.id)}"><summary><span>${esc(x.q)}</span></summary><p>${ln(x.a)}</p></details>`).join('');if(h===fq)return;const o=new Set($$('#faqs details[open]').map(d=>d.dataset.item));if(!fq&&L[0])o.add(L[0].id);fq=h;$('faqs').innerHTML=h;$$('#faqs details').forEach(d=>d.open=EDIT||o.has(d.dataset.item))};
+  $('faq').hidden=!L.length||!!C('hide').faq;$$('[href="#faq"]').forEach(a=>a.hidden=$('faq').hidden);const h=L.map(x=>`<details data-item="${esc(x.id)}"><summary><span>${esc(x.q)}</span></summary><p>${ln(x.a)}</p></details>`).join('');if(h===fq)return;const o=new Set($$('#faqs details[open]').map(d=>d.dataset.item));if(!fq&&L[0]&&!matchMedia('(max-width:860px)').matches)o.add(L[0].id);fq=h;$('faqs').innerHTML=h;if(L.length<7){$('faqs').classList.remove('some');$('fqB').hidden=true}$$('#faqs details').forEach(d=>d.open=EDIT||o.has(d.dataset.item))};
 
 /* ---------- visit: hours with today ---------- */
 const paintHours=()=>{const{d,iso:td}=now(),tt=h=>BKQC.t(h[0])+' to '+BKQC.t(h[1]),soon=Object.entries(C('dates')).filter(([k])=>k>=td&&BKQ.gap(td,k)<=21).sort();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><th scope="row">${DN[i]}</th><td>${t?tt(t):'Closed'}</td></tr>`}).join('')+soon.map(([k,h])=>`<tr class="sp"><th scope="row">${fmt(k)}</th><td>${tt(h)}</td></tr>`).join('')};

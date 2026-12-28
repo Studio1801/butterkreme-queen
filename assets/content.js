@@ -12,7 +12,7 @@ const ART={
  chewies:{src:'assets/img/chewies.webp',w:900,h:696,alt:'Four Charleston chewies with pecans, dusted with powdered sugar',span:5,t:{w:70,x:'-13%',y:'-7%',r:'-6deg'}},
  biscuits:{src:'assets/img/biscuit.webp',w:820,h:682,alt:'Square bacon jalapeño cheddar biscuits, one pulled open',span:7,t:{w:60,x:'-5%',px:'-12%',y:'-12%',r:'5deg'}}};
 /* the small pictures that come with the counter menu */
-const MART={'cinnamon': 'top-bun', 'chewies': 'top-chewie', 'brownies': 'top-brownie', 'cookies': 'top-cookie', 'pound': 'half-pound', 'pudding': 'top-pudding', 'cheesecake': 'top-cheesecake', 'focaccia': 'top-focaccia', 'sticky': 'top-sticky', 'biscuits': 'top-biscuit'};
+const MART={'cinnamon': 'top-bun', 'slices': 'top-slice', 'chewies': 'top-chewie', 'brownies': 'top-brownie', 'cookies': 'top-cookie', 'pound': 'half-pound', 'pudding': 'top-pudding', 'cheesecake': 'top-cheesecake', 'focaccia': 'top-focaccia', 'sticky': 'top-sticky', 'biscuits': 'top-biscuit'};
 const DEF={
  hours:{0:null,1:null,2:null,3:[11,18],4:[11,18],5:[11,18],6:[10,17]},
  /* one day with its own hours, like Christmas Eve: { '2027-12-24':[10,14] } */
