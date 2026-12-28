@@ -1,18 +1,21 @@
-// The dashboard's data. Only for someone who is signed in.
+// The dashboard's data. Only for someone who is signed in, on an approved device (_device.js).
 // GET  /api/dash                     everything it shows: menu, website, notes, and the orders from Square with her changes on top
 // POST /api/dash { k, ops }          save what changed (see assets/sync.js)
 const { dangerouslyDeleteByTag } = require('@vercel/functions');
 const db = require('./_db.js');
 const login = require('./_login.js');
+const device = require('./_device.js');
 const shop = require('./_shop.js');
 const square = require('./_square.js');
 const ours = require('./_orders.js');
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (!db.isOn()) return res.status(200).json({ on: false });
-  if (!login.isSet()) return res.status(503).json({ on: true, need: 'setup', error: 'Add OWNER_PASSWORD in Vercel (8 letters or more), then deploy again.' });
+  // no database: the practice version on our own computer, and closed on Vercel
+  if (!db.isOn()) return process.env.VERCEL ? device.gone(res) : res.status(200).json({ on: false });
   try {
+    if (!(await device.ok(req))) return device.gone(res);
+    if (!login.isSet()) return res.status(503).json({ on: true, need: 'setup', error: 'Add OWNER_PASSWORD in Vercel (8 letters or more), then deploy again.' });
     const me = await login.isIn(req);
     if (!me) return res.status(401).json({ on: true, need: 'password' });
     if (me.first) return res.status(403).json({ on: true, need: 'choose' });

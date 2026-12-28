@@ -95,6 +95,6 @@ module.exports = async (req, res) => {
     return res.status(200).json({ id, ...l });
   } catch (err) {
     console.error('square link', err.message);
-    return res.status(502).json({ error: 'Payment isn’t working right now. Nothing was charged. Please try again, or call the bakery.', detail: err.message });
+    return res.status(502).json({ error: 'Payment isn’t working right now. Nothing was charged. Please try again, or call the bakery.' });
   }
 };

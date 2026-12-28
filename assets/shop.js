@@ -107,8 +107,11 @@ const shown=m=>{if(!live(m)||!inMonth(m,target()))return false;if(!m.when)return
 const saveItems=l=>write(KS,{...raw(),items:l.filter(m=>PRE.includes(m.c)).map(({own,...m})=>({...m,notice:own===undefined?null:own})),v:VER});
 const saveToday=p=>write(KS,{...raw(),today:{...today(),...p}});
 const saveOff=o=>write(KS,{...raw(),off:o});
-const orders=()=>read(KO,[]).filter(o=>o&&o.id&&o.day);
-const saveOrders=l=>write(KO,l);
+/* orders hold names and phone numbers. With the database on, the dashboard keeps them in sessionStorage (BKQ_OS), which the browser empties when the tab
+   closes, and its preview reads the same copy */
+const OS=()=>{try{return window.BKQ_OS||(typeof parent!=='undefined'&&parent.BKQ_OS)||localStorage}catch(e){return localStorage}};
+const orders=()=>{let l;try{l=JSON.parse(OS().getItem(KO))}catch(e){}return(l||[]).filter(o=>o&&o.id&&o.day)};
+const saveOrders=l=>{try{OS().setItem(KO,JSON.stringify(l));return true}catch(e){return false}};
 
 /* ---------- the rules ---------- */
 /* the order page also counts what other people bought or are paying for right now, which it gets from the server. An order that is also saved here goes by the version here */
