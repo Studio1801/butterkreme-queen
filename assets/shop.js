@@ -141,6 +141,10 @@ const first=box=>{const l=Object.entries(box||{}).filter(([,q])=>q>0).map(([id,q
 /* "Cinnamon buns and chewies only need 2 days." Whole sections that need less time than the rest, in words */
 const quick=()=>{const L=items().filter(m=>m.pre&&live(m)),G={};PRE.forEach(c=>{const l=L.filter(m=>m.c===c),n=l.length&&l[0].notice;if(l.length&&n<lead()&&l.every(m=>m.notice===n))(G[n]=G[n]||[]).push(c.replace(/^OG |^Charleston /,''))});
  return Object.entries(G).map(([n,c])=>{const t=c.map((x,i)=>i?low(x):x[0].toUpperCase()+x.slice(1)),s=t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0];return+n?`${s} only need ${n} day${n>1?'s':''}.`:`${s} can be ordered the same day.`}).join(' ')};
+/* short section names, for the row of links on the order page */
+const short=c=>c===CAKES?'Cakes':/cookie/i.test(c)?'Cookies':c.replace(/^OG |^Charleston /,'').replace(/^./,x=>x.toUpperCase());
+/* a day that is too soon for part of the menu: "Cinnamon buns and chewies". Empty when everything can be ready */
+const early=s=>{const g=gap(now().iso,s),L=items().filter(m=>m.pre&&live(m)),all=PRE.filter(c=>L.some(m=>m.c===c)),ok=all.filter(c=>L.some(m=>m.c===c&&g>=m.notice)),t=ok.map((c,i)=>i?low(short(c)):short(c));return t.length&&t.length<all.length?t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0]:''};
 const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
 const code=()=>'BKQ-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 const place=o=>{const l=orders(),x={st:'new',...o,id:code(),at:Date.now()};l.push(x);return saveOrders(l)?x:null};
@@ -159,5 +163,5 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reset=()=>{[KS,KO,BKQC.KS].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})};
 const watch=f=>{addEventListener('storage',e=>{if(!e.key||e.key===KS||e.key===KO||e.key===BKQC.KS)f(e)})};
 
-return{setWeb,quick,PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
+return{setWeb,quick,short,early,PRE,CAKES,slots,full,MN,inSeason,whenT,lead,far,week,picks,stock,canPick,PHRS,stockOf,saveSched,months,saveMonths,mname,inMonth,shown,CAT,live,occasion,SECS,DN,HRS,DEF,iso,day,now,plus,gap,fmt,t12,items,item,off,isOpen,nextOpen,doors,target,today,saveItems,saveToday,saveOff,orders,saveOrders,booked,check,days,first,money,place,cart,saveCart,name,low,src,esc,reset,watch};
 })();

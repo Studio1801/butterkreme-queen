@@ -17,7 +17,7 @@ Before launch: a login for `/owner` (it shows customer names and phone numbers),
 
 The earlier version with custom cake orders is kept on the branch `custom-cakes-archive`.
 
-All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item: `/order?for=cinnamon`. It opens clean every time, with no day chosen and nothing added; only someone who steps back from Square's payment page gets their order back. There are no pickup times: people come any time the bakery is open that day.
+All ordering happens on `/order`, and it starts with the pickup day. Links there can name an item: `/order?for=cinnamon`. The steps run in one line: day, treats, the order, name and number, pay (on a computer the order and the pay button stay on the right). Days that are too soon for part of the menu say so (`BKQ.early`), every limit is explained where it happens, and "Switch to" offers the closest day that works for the whole order. The thank-you page has a calendar file and directions. It opens clean every time, with no day chosen and nothing added; only someone who steps back from Square's payment page gets their order back. There are no pickup times: people come any time the bakery is open that day.
 
 Catering is shown on the homepage and ordered by call or text. An online version (flavors, a week's notice) was built in commit f1fee50 and taken out for now.
 
