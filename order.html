@@ -262,7 +262,7 @@ let webS='';const stockIn=async()=>{if(document.hidden)return;try{const r=await 
 if(!window.BKQ_DRAFT){stockIn();setInterval(()=>payOn&&stockIn(),20000);document.addEventListener('visibilitychange',()=>payOn&&stockIn())}
 const screen=(h,p,a='')=>{$('main').innerHTML=`<section class="done one" data-tone="232,182,185"><div><h1 class="h-xl" tabindex="-1" id="dh">${h}</h1><p class="sum" role="status">${p}</p>${a?`<div class="acts">${a}</div>`:''}</div></section>`;$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true})};
 const paidBack=async id=>{const p=payGet(),call=`<a class="tlink" href="tel:${BKQC.tel()}">Call ${esc(BKQC.get('phone'))}</a>`,known=BKQ.orders().find(o=>o.id===id);
-  const show=o=>finish(o,o.items.map(i=>({m:BKQ.item(i.id),q:i.q})).filter(l=>l.m),1);if(known)return show(known);
+  const show=o=>finish(o,o.items.map(i=>({m:BKQ.item(i.id),q:i.q})).filter(l=>l.m),1);if(known){if(p&&p.id===id)payKeep();return show(known)}
   if(!p||p.id!==id)return screen('Check your receipt','This order was started on another phone or computer. If you paid, Square has your receipt and we have your order.',`<a class="btn" href="/">Back to the bakery</a>${call}`);
   screen('One moment','We’re checking your payment with Square.');
   for(let i=0;i<30;i++){try{const r=await fetch(`/api/pay?o=${id}&sq=${encodeURIComponent(p.sq)}`,{cache:'no-store'}),x=await r.json();if(r.status===404)break;if(x.paid){const o={...p.o,id,st:'new',at:Date.now(),paid:1,sq:p.sq};if(!BKQ.orders().some(y=>y.id===id))BKQ.saveOrders([...BKQ.orders(),o]);payKeep();return show(o)}}catch(e){}await new Promise(r=>setTimeout(r,i<8?1500:3000))}
