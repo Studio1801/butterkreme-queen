@@ -13,45 +13,36 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* Pre-order. One pink stage to choose the day, then her menu in big photos, then one card that holds the order, the name and the pay button. */
-.serif,.cal h2,.sect h3,.opt h4,.card h4,.panel h2,.tz h2,.know h2,.day span,.tot b,.tcard b{font-family:var(--serif);font-weight:650;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;letter-spacing:-.01em}
+.serif,.sect h3,.opt h4,.card h4,.panel h2,.know h2,.day span,.tot b{font-family:var(--serif);font-weight:650;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;letter-spacing:-.01em}
 /* the stage */
 .nb{white-space:nowrap}
 .ohero{position:relative;background:var(--rose);overflow:hidden;isolation:isolate}
-#start{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:auto auto;gap:0 clamp(28px,4vw,72px);align-items:start;padding:clamp(104px,9vw,136px) var(--gut) clamp(48px,5vw,76px)}
-#start h1{font-size:clamp(56px,7.6vw,124px)}
-#start .intro{margin-top:20px;color:#4e2e35;max-width:42ch}
-.st-say,.cal{grid-column:1}.st-pic{grid-column:2;grid-row:1/3;align-self:center;justify-self:end;width:min(116%,clamp(560px,55vw,1040px));max-width:none;margin-right:-3vw;height:auto}
-.cal{margin-top:30px;padding:26px 28px 20px;border-radius:26px;background:var(--white);box-shadow:0 30px 60px -36px rgba(88,30,42,.7)}
-.cal h2{font-size:25px;line-height:1.2}
-.want{margin-top:6px;color:var(--rasp);font-weight:600;font-size:16px}
-/* one row a week. The weekday is said once, on top */
-.weeks{display:grid;margin-top:14px}
-.wkd,.wk div{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.wkd{font-size:15px;font-weight:600;color:var(--ink-2);text-align:center;padding-bottom:2px}
-.wk{padding:10px 0 12px}.wk+.wk{border-top:1px solid var(--line)}
-.wk p{margin-bottom:7px;font-size:15px;font-weight:600;color:var(--ink-2)}.wk p em{font-style:normal;color:var(--rasp)}
-.day{border:0;border-radius:14px;min-height:52px;padding:6px 4px;background:var(--rose-2);cursor:pointer;display:grid;place-items:center;transition:background .3s var(--ez),color .3s,transform .25s var(--ez)}
-.day span{font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
-.day:not(:disabled):hover{background:var(--rose)}
-.day[aria-pressed=true]{background:var(--ganache);color:var(--sugar)}
-.day:disabled{cursor:default;background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-3)}.day:disabled span{font:600 15px/1.2 var(--sans)}
+#start{display:grid;justify-items:center;text-align:center;padding:clamp(112px,9vw,140px) var(--gut) clamp(56px,5.5vw,84px)}
+#start h1{font-size:clamp(56px,7.4vw,120px)}
+#start .intro{margin-top:18px;font-size:clamp(20px,1.6vw,23px);color:#4e2e35;max-width:none}
+.want{margin-top:10px;color:var(--ganache);font-weight:600}
+.note{margin-top:26px;color:#4e2e35;font-size:16px;max-width:52ch}
+/* the calendar: one row a week, one round button a day. Filled = the whole menu, a ring = only what can be ready that soon */
+.weeks{width:min(100%,860px);margin-top:clamp(28px,3vw,44px);--cols:minmax(0,1fr) repeat(var(--n,4),clamp(84px,8.4vw,104px))}
+.wkd,.wk{display:grid;grid-template-columns:var(--cols);gap:0 clamp(10px,1.6vw,24px);align-items:center}
+.wkd{font-size:16px;font-weight:600;color:#4e2e35;padding-bottom:12px}.wkd span:first-child{grid-column:2}
+.wk{padding:14px 0;border-top:1px solid rgba(58,29,36,.16)}.wk>div{display:contents}
+.wk p{grid-column:1;grid-row:1;text-align:left;line-height:1.3}.wk p b{display:block;font:650 25px/1.15 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;letter-spacing:-.01em}.wk p span{display:block;margin-top:5px;font-size:16px;color:#4e2e35}
+.day{grid-row:1;grid-column:calc(var(--at) + 1);justify-self:center;width:clamp(76px,7.2vw,92px);aspect-ratio:1;border:0;border-radius:50%;padding:0;background:var(--sugar);cursor:pointer;display:grid;align-content:center;justify-items:center;transition:background .3s var(--ez),color .3s,box-shadow .3s,transform .35s var(--ez-pop)}
+.day i{font:600 14px/1 var(--sans)}.day span{font-size:32px;line-height:1.08;font-variant-numeric:lining-nums tabular-nums}
+.day.few{background:rgba(252,247,245,.26);box-shadow:inset 0 0 0 2px var(--sugar)}
+.day:not(:disabled):hover{background:var(--ganache);color:var(--sugar);box-shadow:none;transform:scale(1.06)}
+.day[aria-pressed=true],.day.few[aria-pressed=true]{background:var(--ganache);color:var(--sugar);box-shadow:none}
+.day:disabled{cursor:default;background:none;color:#5d3a41;box-shadow:none}.day:disabled em{font:600 15px/1.2 var(--sans);max-width:8ch}
 .day:not(:disabled):active{transform:scale(.96)}
-.lk{justify-self:start;border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+.lk{margin-top:22px;border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
 /* the stage once a day is chosen: the day is the headline */
-.chosen{position:relative;padding:clamp(100px,8.4vw,124px) var(--gut) clamp(34px,3.4vw,50px)}
-.chosen>p{font-size:18px;color:#4e2e35}.chosen .k{font-weight:600;color:var(--ganache)}
+.chosen{padding:clamp(96px,7.6vw,112px) var(--gut) clamp(28px,2.6vw,38px)}
+.chosen p{font-size:18px;color:#4e2e35}.ch{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}.chosen .k{font-weight:600;color:var(--ganache)}
 .chosen h1{font-size:clamp(44px,5.6vw,92px);margin:8px 0 14px;outline:none}
-.chosen .btn{margin-top:20px;background:var(--sugar);color:var(--ganache);box-shadow:none}.chosen .btn:hover{background:var(--white)}
-.chosen img{position:absolute;right:var(--gut);bottom:-34%;width:clamp(300px,29vw,480px);height:auto}
-/* or start with a treat */
-.tz{padding:clamp(52px,5vw,80px) var(--gut) 0}.tz h2{font-size:clamp(28px,2.6vw,38px);line-height:1.15}.tz>p{margin-top:8px;color:var(--ink-2)}
-.tcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:24px}
-.tcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer;border-radius:22px;line-height:1.4}
-.tcard i{display:block;overflow:hidden;border-radius:22px;aspect-ratio:1;background:var(--rose-2)}
-.tcard img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ez)}.tcard:hover img{transform:scale(1.045)}
-.tcard b{display:block;margin-top:14px;font-size:20px;line-height:1.2}.tcard span{display:block;margin-top:4px;font-size:16px;color:var(--ink-2)}.tcard .rd span{display:inline;margin:0;font:inherit;color:inherit;white-space:nowrap}.tcard .rd{font-weight:600;color:var(--rasp)}
+.chosen .btn{background:var(--sugar);color:var(--ganache);box-shadow:none}.chosen .btn:hover{background:var(--white)}
 /* good to know */
-.know{margin:clamp(48px,5vw,76px) var(--gut) clamp(72px,7vw,110px);padding-top:28px;border-top:1px solid var(--line)}.know h2{font-size:25px}
+.know{margin:clamp(48px,5vw,72px) var(--gut) clamp(72px,7vw,104px)}.know h2{font-size:25px}
 .know dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(24px,3vw,48px);margin:18px 0 0}.know dt{font-weight:650}.know dd{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2)}.know dd a{font-weight:600;color:var(--ganache);text-underline-offset:.2em;white-space:nowrap}
 /* the menu and the order beside it */
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:0 clamp(32px,4vw,64px);align-items:start;padding:0 var(--gut) clamp(96px,9vw,140px)}
@@ -109,20 +100,18 @@
 @media (max-width:1100px) and (min-width:981px){.feat{grid-template-columns:1fr}.feat>img{aspect-ratio:16/9;margin-bottom:18px}}
 @media (max-width:980px){
   .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none;overflow:visible;margin-top:60px}#pay{position:static}
-  .jump{margin-right:calc(var(--gut)*-1);padding-right:var(--gut)}.cards{--c:4}.tcards{grid-template-columns:repeat(3,minmax(0,1fr))}.know dl{grid-template-columns:1fr 1fr}
+  .jump{margin-right:calc(var(--gut)*-1);padding-right:var(--gut)}.cards{--c:4}.know dl{grid-template-columns:1fr 1fr}
   .done{grid-template-columns:1fr;padding-top:120px}.done-pic{width:100%;max-width:560px}.foot{padding-bottom:110px}
 }
-/* on a phone the treats sit on top of the calendar */
-@media (max-width:860px){
-  #start{grid-template-columns:minmax(0,1fr);padding-top:96px;padding-bottom:36px}.st-say,.cal,.st-pic{grid-column:1;grid-row:auto}
-  .st-say{order:0}.st-pic{order:1;justify-self:center;width:min(84%,440px);margin:14px 0 -34px}.cal{order:2;margin-top:0;position:relative;width:100%;max-width:640px;justify-self:center}
+@media (max-width:700px){
+  .weeks{--cols:repeat(var(--n,4),minmax(0,1fr))}.wkd span:first-child{grid-column:auto}.wk p{grid-column:1/-1;margin-bottom:12px}.wk p b{font-size:22px;display:inline}.wk p span{margin-top:3px}.day{grid-row:2;grid-column:var(--at);width:min(100%,76px)}.day span{font-size:27px}.day:disabled em{font-size:14px}
 }
 @media (max-width:700px){.cards.cards.cards{--c:2}.cards[data-n="3"] .card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:center}.cards[data-n="3"] .card:last-child .act{grid-column:2;margin:0}.cards[data-n="3"] .card:last-child>img{grid-row:1/4}
   .feat{grid-template-columns:1fr}.feat>img{aspect-ratio:3/2;margin-bottom:18px}}
 @media (max-width:560px){
-  #start{padding-top:84px}#start h1{font-size:min(17.4vw,76px)}#start .intro{margin-top:12px}.cal{padding:20px 16px 12px;border-radius:24px}.cal h2{font-size:22px}.wkd,.wk div{gap:6px}.day span{font-size:17.5px}
-  .chosen{padding-top:86px;padding-bottom:28px}.chosen img{display:none}.chosen h1{font-size:min(12.4vw,56px)}.chosen .btn{margin-top:16px;height:48px}
-  .tcards{grid-template-columns:1fr 1fr;gap:26px 14px}.tcard:first-child{grid-column:1/-1}.tcard:first-child i{aspect-ratio:16/10}.know dl{grid-template-columns:1fr}
+  #start{padding-top:88px;padding-bottom:40px}#start h1{font-size:min(17.4vw,76px)}#start .intro{margin-top:12px;font-size:19px}
+  .chosen{padding-top:86px;padding-bottom:28px}.chosen h1{font-size:min(12.4vw,56px)}.chosen .btn{height:46px}
+  .know dl{grid-template-columns:1fr}
   .jump{top:60px;padding-block:9px;gap:4px}.jump button{height:46px;font-size:15.5px;padding-right:15px}.jump img{width:34px;height:34px}.sect{scroll-margin-top:44px}
   .cards{gap:26px 14px}.card>img{border-radius:18px}.card h4,.opt h4{font-size:19px}.feat>img{border-radius:20px}.opt{gap:0 14px}.opt .addb,.opt .stp{width:112px}
   .row{grid-template-columns:56px minmax(0,1fr)}.row img{width:56px;height:56px;align-self:start}.why{grid-column:2;text-align:left;max-width:none}.why button{margin:0}
@@ -146,16 +135,13 @@
 <main id="main">
   <section class="ohero" id="sday" data-tone="232,182,185">
     <div id="start">
-      <div class="st-say"><h1 class="h-xl">Pre-order</h1>
-      <p class="intro">Choose the day you’ll pick it up, and we’ll show you what’s available. Orders need <span id="leadT">7 days</span>’ notice. <span id="leadX"></span></p></div>
-      <div class="cal"><h2 id="h-day">Choose your pickup day</h2><p class="want" id="wantNote" hidden></p>
-        <div class="weeks" id="days" role="group" aria-labelledby="h-day"></div></div>
-      <img class="st-pic" src="assets/img/order-treats.webp" srcset="assets/img/order-treats-760.webp 760w, assets/img/order-treats.webp 1300w" sizes="(max-width:860px) 84vw, 50vw" width="1300" height="1010" alt="Red velvet and carrot cakes, a cinnamon bun, cookies and Charleston chewies from the bakery">
+      <h1 class="h-xl">Pre-order</h1>
+      <p class="intro" id="h-day">Choose your pickup day</p><p class="want" id="wantNote" hidden></p>
+      <div class="weeks" id="days" role="group" aria-labelledby="h-day"></div>
+      <p class="note">Orders need <span id="leadT">7 days</span>’ notice. <span id="leadX"></span></p>
     </div>
-    <div class="chosen" id="chosen" hidden><p class="k">Your pickup day</p><h1 class="h-xl" id="chDay" tabindex="-1"></h1><p id="openFor"></p><button type="button" class="btn btn-sm" id="chBtn">Change day</button>
-      <img src="assets/img/order-treats-760.webp" width="760" height="590" alt=""></div>
+    <div class="chosen" id="chosen" hidden><p class="k">Your pickup day</p><h1 class="h-xl" id="chDay" tabindex="-1"></h1><div class="ch"><p id="openFor"></p><button type="button" class="btn btn-sm" id="chBtn">Change day</button></div></div>
   </section>
-  <section class="tz" id="tz" aria-labelledby="h-tz"><h2 id="h-tz">Or start with a treat</h2><p>Tap one and we’ll choose the first day it can be ready.</p><div class="tcards" id="tcards"></div></section>
   <aside class="know" id="rules" aria-labelledby="h-know"><h2 id="h-know">Good to know</h2>
     <dl><div><dt>Pickup only, at the bakery</dt><dd>Come any time we’re open that day. There’s no time slot to choose.</dd></div>
     <div><dt>Paid in full online</dt><dd>You pay on Square’s secure page.</dd></div>
@@ -245,10 +231,9 @@ const paintDays=()=>{$('leadT').textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' 
   const parts=[];Object.entries(W).forEach(([w,a])=>{let k0;a.forEach(x=>{const k=x.open?BKQ.early(x.iso):k0??BKQ.early(x.iso);if(k!==k0)parts.push([w,[],k,k0!==undefined]);parts[parts.length-1][1].push(x);k0=k})});
   /* a column for each weekday she has pickup on, named once on top */
   const cols=[...new Set(BKQ.days(nDays).map(x=>BKQ.day(x.iso).getDay()))].sort(),wd=n=>BKQ.DN[n].slice(0,3);$('days').style.setProperty('--n',cols.length);
-  $('days').innerHTML=`<div class="wkd" aria-hidden="true">${cols.map(n=>`<span>${wd(n)}</span>`).join('')}</div>`+parts.map(([w,l,k,rest])=>`<div class="wk"><p>${rest?`<em>${k?k+' only':'Everything'}</em>`:(w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'long',day:'numeric'}))+(k?`: <em>${low(k)} only</em>`:'')}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),md=d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day" style="grid-column:${cols.indexOf(d.getDay())+1}" data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${wd(d.getDay())} ${x.open?md:no+', '+BKQ.fmt(x.iso)}${no?'':k?', '+k.toLowerCase()+' only':''}"><span>${x.open?md:no}</span></button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
-/* or start with a treat: each part of her menu, and the first day it can be ready */
-const paintTreats=()=>{const M=menu(),L=BKQ.PRE.map(c=>{const l=M.filter(m=>m.c===c),im=l.find(m=>BKQ.src(m)),f=l.map(m=>BKQ.first({[m.id]:1})).filter(Boolean).sort()[0],p=l.map(m=>m.price);return f&&im?{c,l,im:BKQ.src(im),f,p:Math.min(...p),same:Math.min(...p)===Math.max(...p)}:null}).filter(Boolean);
-  $('tz').hidden=!!day||!L.length;if(day)return;const h=L.map(x=>`<button type="button" class="tcard" data-start="${x.f}" data-cat="${esc(x.c)}"><i><img src="${x.im}" alt="" width="640" height="640"></i><b>${esc(x.c)}</b><span>${x.same?BKQ.money(x.p)+(x.l.length>1?' each':''):'From '+BKQ.money(x.p)}</span><span class="rd">Ready from <span>${BKQ.fmt(x.f)}</span></span></button>`).join('');if($('tcards')._h!==h){$('tcards')._h=h;$('tcards').innerHTML=h}};
+  /* a week: its name, what can be ready, and a round button for each day */
+  const some=parts.some(x=>x[2]);
+  $('days').innerHTML=`<div class="wkd" aria-hidden="true">${cols.map(n=>`<span>${wd(n)}</span>`).join('')}</div>`+parts.map(([w,l,k,rest])=>`<div class="wk"><p><b>${rest?'From '+BKQ.fmt(l[0].iso):w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b>${k?` <span>${k} only</span>`:some?' <span>The full menu</span>':''}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),mo=d.toLocaleDateString('en-US',{month:'short'}),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day${k&&x.open?' few':''}" style="--at:${cols.indexOf(d.getDay())+1}" data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${wd(d.getDay())} ${x.open?mo+' '+d.getDate():no+', '+BKQ.fmt(x.iso)}${no?'':k?', '+k.toLowerCase()+' only':''}">${no?`<em>${no}</em>`:`<i>${mo}</i> <span>${d.getDate()}</span>`}</button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'')};
 /* Add, or minus and plus once it is in the order */
 const ctl=(m,c)=>{const q=cart[m.id]||0,nm=esc(low(BKQ.name(m,1)));return q?`<div class="stp"><button type="button" data-by="-1" aria-label="One less ${nm}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${nm}"${q<c.left?'':' disabled'}>+</button></div>`:`<button type="button" class="addb" data-by="1" aria-label="Add ${nm}">Add</button>`};
 /* the closest day to the chosen one that works for all of it, a later day before an earlier one. fits = what is in the order now and can be ready */
@@ -282,7 +267,7 @@ let sp=0;addEventListener('scroll',()=>{if(!sp)sp=requestAnimationFrame(()=>{sp=
 /* no time to choose: they come by whenever the bakery is open that day */
 const hours=()=>{const h=BKQ.PHRS(day);return`any time, ${BKQ.t12(h[0])} to ${BKQ.t12(h[1])}`.replace(/(\d) (am|pm)/g,'$1\u00a0$2')};
 const bad=()=>lines().filter(l=>!l.c.ok||l.q>l.c.left);
-const paint=()=>{paintDays();const fold=!!day&&!picking;paintTreats();$('start').hidden=fold;$('chosen').hidden=!fold;$('rules').hidden=!!day;$('who').hidden=!day||!count();$('chDay').textContent=day?BKQ.fmt(day,1):'';$('rest').hidden=!day;if(!day){$('mbTxt').innerHTML='';bar();return}
+const paint=()=>{paintDays();const fold=!!day&&!picking;$('start').hidden=fold;$('chosen').hidden=!fold;$('rules').hidden=!!day;$('who').hidden=!day||!count();$('chDay').textContent=day?BKQ.fmt(day,1):'';$('rest').hidden=!day;if(!day){$('mbTxt').innerHTML='';bar();return}
   const L=lines(),b=L.filter(l=>!l.c.ok||l.q>l.c.left),n=count();paintList();$('openFor').textContent=cap(`${hours()}`);$('panel').classList.toggle('nada',!n);
   $('lines').innerHTML=L.map(l=>{const nm=esc(low(BKQ.name(l.m,1)));return`<li data-ln="${l.m.id}">${BKQ.src(l.m)?`<img src="${BKQ.src(l.m)}" alt="" width="52" height="52">`:'<i></i>'}<div>${esc(BKQ.name(l.m,l.q)).replace('6-inch','<span class="nb">6-inch</span>')}<small>${BKQ.money(l.q*l.m.price)}</small>${b.includes(l)?`<small class="no">${l.c.ok?`Only ${l.c.left} left`:gone(l.c)?'Sold out that day':'Not ready that day'}</small>`:''}</div><div class="stp"><button type="button" data-lb="-1" aria-label="One less ${nm}">&minus;</button><output>${l.q}</output><button type="button" data-lb="1" aria-label="One more ${nm}"${l.c.ok&&l.q<l.c.left?'':' disabled'}>+</button></div></li>`}).join('');
   $('total').textContent=BKQ.money(total());$('when').textContent=`Pickup ${BKQ.fmt(day,1)}`;
@@ -296,7 +281,6 @@ if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isInte
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.day||t.dataset.go){pickDay(t.dataset.day||t.dataset.go,!!t.dataset.go);$('h-box').focus({preventScroll:true})}
-  else if(t.dataset.start){const c=t.dataset.cat;pickDay(t.dataset.start);const h=[...document.querySelectorAll('#list .big-h')].find(x=>x.textContent===c);toast(`Pickup is ${BKQ.fmt(day,1)}. You can change it at the top.`);h?.closest('.sect').scrollIntoView({behavior:RM?'auto':'smooth'});$('h-box').focus({preventScroll:true})}
   else if(t.dataset.by){const r=t.closest('[data-id]'),id=r.dataset.id,by=t.dataset.by;change(id,+by);const f=document.querySelector(`[data-id="${id}"] [data-by="${by}"]`);f&&!f.disabled?f.focus({preventScroll:true}):document.querySelector(`[data-id="${id}"] button`)?.focus({preventScroll:true})}
   else if(t.dataset.lb){const id=t.closest('[data-ln]').dataset.ln,by=t.dataset.lb;change(id,+by);const f=document.querySelector(`[data-ln="${id}"] [data-lb="${by}"]`);(f&&!f.disabled?f:document.querySelector(`[data-ln="${id}"] button`)||$('h-box')).focus({preventScroll:true})}
   else if(t.dataset.j){document.querySelectorAll('#list .sect')[t.dataset.j]?.scrollIntoView({behavior:RM?'auto':'smooth'})}

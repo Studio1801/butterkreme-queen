@@ -1,8 +1,8 @@
 # Pictures
 
-**The bakery's own photos** (Jackie's email, December 27, 2026), some cut out from their pink background: the four 6-inch cakes (`hero-*`, `mini-*`, `cakes-photo*`), `half-pound`, `top-cookie`, `top-bun`, `cinnamon`, `top-chewie`, `chewies`, `plat-chewie`, `og.jpg`. The carrot cake photo shows walnuts.
+**The bakery's own photos** (Jackie's email, December 27, 2026), some cut out from their pink background: the four 6-inch cakes (`hero-*`, `mini-*`), `half-pound`, `top-cookie`, `top-bun`, `cinnamon`, `top-chewie`, `chewies`, `plat-chewie`, `og.jpg`. The carrot cake photo shows walnuts.
 
-**Still AI-generated stand-ins**: `preorder` (the big photo in Pre-order now, made December 28), `slice` (made December 28 to look like the slices in her video), `biscuit`, `top-biscuit`, `plat-redvelvet`, `top-brownie`, `top-cheesecake`, `top-focaccia`, `top-pudding`, `top-sticky`. Swap these when she sends photos. `top-pound` isn't used anymore.
+**Still AI-generated stand-ins**: `cakes-four` (the four celebration cakes together, made December 28), `preorder` (the big photo in Pre-order now, made December 28), `slice` (made December 28 to look like the slices in her video), `biscuit`, `top-biscuit`, `plat-redvelvet`, `top-brownie`, `top-cheesecake`, `top-focaccia`, `top-pudding`, `top-sticky`. Swap these when she sends photos. `top-pound` isn't used anymore.
 
 The notes below are from the first version, when every picture was a stand-in.
 
@@ -17,7 +17,6 @@ Every food photo is an AI-generated stand-in (GPT Image 2, Vercel AI Gateway), a
 | `top-*` (.webp) | Each treat from straight above, cut out, square |
 | `hero-redvelvet`, `hero-carrot`, `hero-vanilla`, `hero-chocolate` (.webp) | The same cakes, larger (about 900px), for the top of the homepage |
 | `slice`, `cinnamon`, `chewies`, `biscuit` (.webp) | The four "What we bake" photos, cut out |
-| `cakes-photo` (.webp, plus `-720`) | A red velvet and a carrot cake on a stand |
 | `half-pound` (.webp) | Half of the pound cake picture, for the half lemon pound cake |
 | `og.jpg` | 1200 by 630 picture shown when the link is shared |
 
