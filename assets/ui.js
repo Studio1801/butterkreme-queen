@@ -36,5 +36,5 @@ addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
 /* the footer name fills the width exactly */
 const fm=document.querySelector('.foot-mark');
 const fit=()=>{if(!fm)return;fm.style.fontSize='';const k=fm.clientWidth/fm.scrollWidth;if(k<1||k>1.01)fm.style.fontSize=(parseFloat(getComputedStyle(fm).fontSize)*k*.995)+'px'};
-(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);addEventListener('load',fit);
 })();
