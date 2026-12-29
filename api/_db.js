@@ -32,7 +32,6 @@ const setup = () => (ready = ready || (async () => {
     create table if not exists bkq_login (who text primary key, name text not null, pass text not null, at timestamptz not null default now());
     create table if not exists bkq_tries (ip text not null, at timestamptz not null default now());
     create table if not exists bkq_devices (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now(), seen timestamptz not null default now());
-    create table if not exists bkq_invites (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now());
     create table if not exists bkq_square (room text primary key, data jsonb not null default '{}');
     create table if not exists bkq_weborders (sq text primary key, id text not null, room text not null, link text not null default '', day text not null, shut boolean not null default false, at timestamptz not null default now());
     create table if not exists bkq_media (id text primary key, type text not null, data bytea not null, size integer not null, at timestamptz not null default now());`);
@@ -101,7 +100,7 @@ async function change(k, ops) {
 }
 
 // wrong passwords in the last 15 minutes: from this address, and from everywhere.
-// what: '' for passwords, 'dev' for invites, 'mail' for emails sent. Each is counted by itself, so one can't use up another
+// what: '' for passwords, 'dev' for the device code, 'mail' for emails sent. Each is counted by itself, so one can't use up another
 const tag = (ip, what) => (what ? `${what} ${ip}` : ip);
 async function tries(ip, what = '') {
   await setup();
@@ -122,7 +121,7 @@ async function ownerSet({ name, pass }, only) {
 }
 const ownerClear = () => db().query(`delete from bkq_login where who = 'owner'`);
 
-// approved devices and invites (_device.js). Only scrambled codes are kept
+// approved devices (_device.js). Only scrambled codes are kept
 async function device(code) {
   await setup();
   const { rows: [d] } = await db().query('select id::text, name, seen < now() - interval \'1 hour\' as old from bkq_devices where code = $1', [code]);
@@ -130,21 +129,8 @@ async function device(code) {
   return d ? { id: d.id, name: d.name } : null;
 }
 const addDevice = (code, name) => db().query('insert into bkq_devices (code, name) values ($1, $2)', [code, name]);
-// one step in the database, so two people opening the same invite at once can't both get in
-async function useInvite(invite, code, days) {
-  await setup();
-  const r = await db().query(`with i as (delete from bkq_invites where code = $1 and at > now() - make_interval(days => $3) returning name) insert into bkq_devices (code, name) select $2, name from i`, [invite, code, days]);
-  return r.rowCount === 1;
-}
-const addInvite = (code, name) => db().query('insert into bkq_invites (code, name) values ($1, $2)', [code, name]);
-async function devices(days) {
-  await setup();
-  await db().query('delete from bkq_invites where at < now() - make_interval(days => $1)', [days]);
-  const [d, i] = await Promise.all([db().query('select id::text, name, at, seen from bkq_devices order by id'), db().query('select id::text, name, at from bkq_invites order by id')]);
-  return { devices: d.rows, invites: i.rows };
-}
+const devices = async () => { await setup(); return (await db().query('select id::text, name, at, seen from bkq_devices order by id')).rows; };
 const dropDevice = id => db().query('delete from bkq_devices where id = $1', [id]);
-const dropInvite = id => db().query('delete from bkq_invites where id = $1', [id]);
 
 // Jackie's Square (_square-auth.js), one for the live site and one for previews. A change is added to what is there, so two at once don't undo each other
 const square = async room => { await setup(); const { rows: [r] } = await db().query('select data from bkq_square where room = $1', [room]); return r && r.data.access ? r.data : null; };
@@ -165,4 +151,4 @@ async function mediaSize() { await setup(); return Number((await db().query('sel
 // the ones nothing uses anymore, not now and not in an earlier version. Two weeks, so one in a draft she hasn't saved yet stays
 async function mediaSweep() { await setup(); return (await db().query(`delete from bkq_media m where at < now() - interval '14 days' and not exists (select 1 from bkq_docs d where position(m.id in d.data::text) > 0) and not exists (select 1 from bkq_history h where position(m.id in h.data::text) > 0)`)).rowCount; }
 
-module.exports = { media, mediaAdd, mediaSize, mediaSweep, square, squareSet, squareDrop, squareMode, webSave, webList, webShut, KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear, device, addDevice, useInvite, addInvite, devices, dropDevice, dropInvite };
+module.exports = { media, mediaAdd, mediaSize, mediaSweep, square, squareSet, squareDrop, squareMode, webSave, webList, webShut, KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear, device, addDevice, devices, dropDevice };

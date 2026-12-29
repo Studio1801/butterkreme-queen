@@ -20,8 +20,16 @@ const keep = (res, c) => { const v = `${NAME}=${c}; Path=/; Max-Age=${DAYS * 864
 // each visit starts the 400 days again, so a device in use doesn't run out
 const renew = (req, res) => keep(res, mine(req));
 
-// our way back in when no device is approved: DEVICE_KEY in Vercel, 20 characters or more. Shorter ones are ignored
+// what the list calls it: "iPhone, Safari"
+const label = req => {
+  const u = String(req.headers['user-agent'] || ''), has = r => r.test(u);
+  const what = has(/iPhone/) ? 'iPhone' : has(/iPad/) ? 'iPad' : has(/Android/) ? 'Android' : has(/Macintosh/) ? 'Mac' : has(/Windows/) ? 'Windows computer' : has(/CrOS/) ? 'Chromebook' : has(/Linux/) ? 'Linux computer' : 'Unknown device';
+  const app = has(/Edg(e|A|iOS)?\//) ? 'Edge' : has(/Firefox|FxiOS/) ? 'Firefox' : has(/SamsungBrowser/) ? 'Samsung Internet' : has(/Chrome|CriOS/) ? 'Chrome' : has(/Safari/) ? 'Safari' : '';
+  return app ? `${what}, ${app}` : what;
+};
+
+// the one code for everybody: DEVICE_KEY in Vercel, 20 characters or more. Shorter ones are ignored
 const isKey = s => { const k = process.env.DEVICE_KEY || ''; return k.length >= 20 && timingSafeEqual(createHash('sha256').update(k).digest(), createHash('sha256').update(String(s)).digest()); };
 
 const gone = res => { res.setHeader('Cache-Control', 'no-store'); return res.status(404).json({ error: 'Not found.' }); };
-module.exports = { ok, keep, renew, isKey, scramble, code, gone, has: req => !!mine(req) };
+module.exports = { ok, keep, renew, isKey, label, scramble, code, gone, has: req => !!mine(req) };

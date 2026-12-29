@@ -1,11 +1,18 @@
-// POST   /api/device { invite }     let this device in: an invite from us (works once), or DEVICE_KEY from Vercel
-// GET    /api/device                 admin only: approved devices and invites nobody used yet
-// PUT    /api/device { name }        admin only: make an invite. The code is shown once and never kept
-// DELETE /api/device { id | invite } admin only: remove a device or cancel an invite. It stops working right away
+// One link and one code for everybody: /join asks for DEVICE_KEY from Vercel, once per browser. Neither runs out.
+// POST   /api/device { code }   let this browser in, when the code is DEVICE_KEY exactly
+// GET    /api/device?here=1     is this browser in already? For /join, so nobody types the code twice. Says nothing else
+// GET    /api/device            admin only: the approved devices, and the link to send
+// DELETE /api/device { id }     admin only: remove a device. It stops working right away
 const db = require('./_db.js');
 const login = require('./_login.js');
 const device = require('./_device.js');
-const DAYS = 7;
+
+// the test site is behind Vercel's own sign-in. PREVIEW_SHARE (Vercel, this branch only) is the key of a Vercel shareable link that lets people past it
+const link = req => {
+  const test = process.env.VERCEL_ENV === 'preview', share = test ? process.env.PREVIEW_SHARE || '' : '';
+  const host = (test && process.env.VERCEL_BRANCH_URL) || req.headers.host;
+  return { link: `${process.env.VERCEL ? 'https' : 'http'}://${host}/join${share ? `?_vercel_share=${encodeURIComponent(share)}` : ''}`, test, shared: !!share };
+};
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -13,35 +20,24 @@ module.exports = async (req, res) => {
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   try {
     const here = await device.ok(req);
+    if (req.method === 'GET' && req.query && req.query.here) return res.status(200).json({ here: !!here });
     if (req.method === 'POST') {
-      if (here) return res.status(200).json({ ok: true }); // already in: the invite isn't used up
-      const s = typeof b.invite === 'string' ? b.invite.trim().slice(0, 200) : '', c = device.code();
-      if (s && await db.useInvite(device.scramble(s), device.scramble(c), DAYS)) { device.keep(res, c); return res.status(200).json({ ok: true }); }
+      if (here) return res.status(200).json({ ok: true }); // already in
       const ip = login.ip(req), n = await db.tries(ip, 'dev');
       if (n.mine >= 8 || n.all >= 60) return res.status(429).json({ error: 'Too many tries. Wait 15 minutes, then try again.' });
-      if (!device.isKey(s)) { await db.missed(ip, 'dev'); return res.status(401).json({ error: 'This invite doesn’t work. It may be used already or out of date. Text Kevin at Studio 1801 for a new one.' }); }
-      await db.addDevice(device.scramble(c), 'Studio 1801 (backup key)');
+      if (!device.isKey(typeof b.code === 'string' ? b.code.trim().slice(0, 200) : '')) { await db.missed(ip, 'dev'); return res.status(401).json({ error: 'That code isn’t right. Check the dashes and capital letters.' }); }
+      const c = device.code();
+      await db.addDevice(device.scramble(c), device.label(req));
       device.keep(res, c);
       return res.status(200).json({ ok: true });
     }
     const me = here && await login.isIn(req);
     if (!me || me.who !== 'a') return device.gone(res);
-    if (req.method === 'GET') {
-      const l = await db.devices(DAYS);
-      return res.status(200).json({ devices: l.devices.map(d => ({ ...d, here: d.id === here.id })), invites: l.invites });
-    }
-    if (req.method === 'PUT') {
-      const name = String(b.name == null ? '' : b.name).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
-      if (!name) return res.status(400).json({ error: 'Say whose device it is.' });
-      const c = device.code();
-      await db.addInvite(device.scramble(c), name);
-      return res.status(200).json({ ok: true, name, code: c, days: DAYS });
-    }
+    if (req.method === 'GET') return res.status(200).json({ devices: (await db.devices()).map(d => ({ ...d, here: d.id === here.id })), ...link(req) });
     if (req.method === 'DELETE') {
       if (String(b.id || '') === here.id) return res.status(400).json({ error: 'You’re using this device. Remove it from another one.' });
-      if (/^\d{1,18}$/.test(String(b.id || ''))) await db.dropDevice(String(b.id));
-      else if (/^\d{1,18}$/.test(String(b.invite || ''))) await db.dropInvite(String(b.invite));
-      else return res.status(400).json({ error: 'Choose a device.' });
+      if (!/^\d{1,18}$/.test(String(b.id || ''))) return res.status(400).json({ error: 'Choose a device.' });
+      await db.dropDevice(String(b.id));
       return res.status(200).json({ ok: true });
     }
     return device.gone(res);
