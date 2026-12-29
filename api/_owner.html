@@ -315,7 +315,7 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .pvdev .pvchrome i{width:10px;height:10px;border-radius:50%;background:#5a3a42}
 .pvdev .pvchrome span{flex:1;max-width:420px;margin:0 auto 0 10px;background:#46282f;color:#e9d3cf;border-radius:99px;font-size:11.5px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pvdev .pvchrome a{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:#e9d3cf;text-decoration:none;font-size:14px;transition:background .2s}.pvdev .pvchrome a:hover{background:#46282f}
-.vp{position:relative;overflow:hidden;background:#fbefe0}
+.vp{position:relative;overflow:hidden;background:#fbefe0;isolation:isolate}
 .vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fcf7f5}
 .pvdev .vp{aspect-ratio:1280/800}
 .pvdev[data-dev=tab]{width:min(100%,520px);padding:14px;border-radius:32px;background:#1d1013}
@@ -1043,6 +1043,8 @@ const WDK='bkq-site-draft-v1',WHK='bkq-site-hist-v1',C=BKQC,jr=(k,f)=>{try{retur
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),cp=x=>JSON.parse(JSON.stringify(x));
 /* tabs that are one part of the website: tab → part, and part → tab */
 const ROOT={counter:'menu',catering:'catering',popups:'pops'},OWN={menu:'counter',catering:'catering',pops:'popups'},wRoot=()=>ROOT[cur]||'',inW=()=>cur==='site'||!!ROOT[cur];
+/* once: an empty list of reviews that was kept by mistake in this browser's draft and earlier versions */
+try{if(!localStorage.getItem('bkq-fix-rev')){const f=d=>{if(d&&Array.isArray(d['rev.list'])&&!d['rev.list'].length)delete d['rev.list'];return d},d=jr(WDK,null),h=jr(WHK,null);if(d)jw(WDK,f(d));if(h)jw(WHK,h.map(x=>({...x,d:f(x.d)})));localStorage.setItem('bkq-fix-rev','1')}}catch(e){}
 let WD=jr(WDK,null)||C.saved(),W={sec:'',item:'',add:0,mo:''};
 /* the website was changed on another device: her own unsaved changes go on top of the new version */
 addEventListener('storage',e=>{if(e.key!=='bkq-site-v1'||!('was'in e))return;const n=C.saved();WD=jr(WDK,null)?BKQSync.apply(n,BKQSync.diff(e.was,WD)):n;if(BKQSync.same(WD,n)){WD=n;localStorage.removeItem(WDK)}else jw(WDK,WD);wPush()});

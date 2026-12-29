@@ -112,10 +112,10 @@ let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;
   /* every card is always laid out the same way. Closed only shows the top half of the first row, fading out */
   const cols=()=>matchMedia('(max-width:760px)').matches?1:matchMedia('(max-width:1000px)').matches?2:3;let was=0;
   /* on a phone they sit side by side. They move on by themselves, stop while someone is touching or reading them, and have a pause button */
-  const ctl=$('rCtl'),pl=$('rPlay');let at=0,run=!RM&&!EDIT,seen=false,hold=0,timer=0;
+  const ctl=$('rCtl'),pl=$('rPlay');let at=0,run=!RM,seen=false,hold=0,timer=0;
   const kids=()=>[...wall.children],go=i=>{const k=kids();if(!k.length)return;at=(i+k.length)%k.length;wall.scrollTo({left:k[at].offsetLeft-(wall.clientWidth-k[at].offsetWidth)/2,behavior:RM?'auto':'smooth'})};
   const say=()=>{$('rNo').textContent=`${at+1} of ${L.length}`;pl.classList.toggle('off',!run);pl.setAttribute('aria-label',`${run?'Pause':'Play'} the reviews. Showing ${at+1} of ${L.length}`)};
-  const wait=t=>{hold=Date.now()+t},tick=()=>{if(was===1&&run&&seen&&!document.hidden&&Date.now()>hold&&!wall.querySelector('.full'))go(at+1)};
+  const wait=t=>{hold=Date.now()+t},tick=()=>{if(was===1&&document.documentElement.dataset.on!=='rev'&&run&&seen&&!document.hidden&&Date.now()>hold&&!wall.querySelector('.full'))go(at+1)};
   wall.addEventListener('scroll',()=>{if(was!==1)return;const m=wall.scrollLeft+wall.clientWidth/2,k=kids(),i=k.reduce((b,x,n)=>Math.abs(x.offsetLeft+x.offsetWidth/2-m)<Math.abs(k[b].offsetLeft+k[b].offsetWidth/2-m)?n:b,0);if(i!==at){at=i;say()}},{passive:true});
   ['pointerdown','touchstart','touchmove','wheel','focusin'].forEach(e=>wall.addEventListener(e,()=>wait(9000),{passive:true}));
   $('rPrev').addEventListener('click',()=>{wait(9000);go(at-1)});$('rNext').addEventListener('click',()=>{wait(9000);go(at+1)});pl.addEventListener('click',()=>{run=!run;hold=0;say();if(run)go(at+1)});
@@ -123,8 +123,11 @@ let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;
   if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.5}).observe(wall);
   const strip=()=>{was=1;at=0;wall.className='rwall strip';wall.inert=false;wall.tabIndex=0;wall.setAttribute('role','group');wall.setAttribute('aria-label','Google reviews');wall.innerHTML=L.map(card).join('');wall.hidden=ctl.hidden=!L.length;btn.hidden=true;
     /* a long one is cut to the same height as the others, with a button to read the rest */
-    kids().forEach((c,i)=>{const p=c.querySelector('.rt');if(p.scrollHeight>p.clientHeight+4)p.insertAdjacentHTML('afterend',`<button type="button" class="rall" aria-expanded="false">Read it all<span class="sr">, ${esc(L[i].n)}’s review</span></button>`)});
+    more();
     say();clearInterval(timer);timer=setInterval(tick,4800)};
+  const more=()=>kids().forEach((c,i)=>{const p=c.querySelector('.rt');if(!c.querySelector('.rall')&&p.scrollHeight>p.clientHeight+4)p.insertAdjacentHTML('afterend',`<button type="button" class="rall" aria-expanded="false">Read it all<span class="sr">, ${esc(L[i].n)}’s review</span></button>`)});
+  /* measured again once the lettering has arrived, since it changes how many lines there are */
+  document.fonts&&document.fonts.ready.then(()=>{if(was===1)more()});
   const draw=()=>{if(cols()===1)return strip();if(wall.classList.contains('strip')){wall.className='rwall'+(open?'':' shut');wall.inert=!open;['tabindex','role','aria-label'].forEach(a=>wall.removeAttribute(a));clearInterval(timer)}ctl.hidden=true;const c=was=cols(),C=Array.from({length:c},()=>({h:0,s:''}));
     L.forEach((r,i)=>{const k=C.reduce((a,b)=>b.h<a.h?b:a);k.s+=card(r,i);k.h+=5+r.t.split('\n').reduce((n,p)=>n+Math.max(1,Math.ceil(p.length/40)),0)});
     wall.innerHTML=C.map(k=>`<div>${k.s}</div>`).join('');wall.hidden=btn.hidden=!L.length};
@@ -201,9 +204,9 @@ const caterRow=()=>{const p=MENU.filter(m=>m.c==='Catering');return p.length&&!C
 
 /* ---------- FAQ: the names of her pages and any email address become links ---------- */
 /* on a phone the first five questions show, the rest are one tap away */
-$('fqB').addEventListener('click',()=>{$('faqs').classList.remove('some');$$('#faqs details:nth-child(n+6)').forEach((d,i)=>BKQM.run(d,[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],'glide',{delay:i*35,fill:'backwards'}));$('fqB').hidden=true;document.querySelector('#faqs details:nth-child(6) summary')?.focus({preventScroll:true})});if(EDIT){$('faqs').classList.remove('some');$('fqB').hidden=true}
+$('fqB').addEventListener('click',()=>{$('faqs').classList.remove('some');$$('#faqs details:nth-child(n+6)').forEach((d,i)=>BKQM.run(d,[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],'glide',{delay:i*35,fill:'backwards'}));$('fqB').hidden=true;document.querySelector('#faqs details:nth-child(6) summary')?.focus({preventScroll:true})})
 let fq='';const paintFaq=()=>{const L=C('faq.list').filter(x=>!x.off&&x.q&&x.a),N={Instagram:'ig',Facebook:'fb',TikTok:'tt'},ln=t=>esc(t).replace(/\b(Instagram|Facebook|TikTok)\b/g,n=>C(N[n])?`<a href="${esc(C(N[n]))}" target="_blank" rel="noopener">${n}</a>`:n).replace(/[\w.+-]+@[\w-]+\.\w+(?:\.\w+)*/g,m=>`<a href="mailto:${m}">${m}</a>`).replace(/\n+/g,'<br>');
-  $('faq').hidden=!L.length||!!C('hide').faq;$$('[href="#faq"]').forEach(a=>a.hidden=$('faq').hidden);const h=L.map(x=>`<details data-item="${esc(x.id)}"><summary><span>${esc(x.q)}</span></summary><p>${ln(x.a)}</p></details>`).join('');if(h===fq)return;const o=new Set($$('#faqs details[open]').map(d=>d.dataset.item));if(!fq&&L[0]&&!matchMedia('(max-width:860px)').matches)o.add(L[0].id);fq=h;$('faqs').innerHTML=h;if(L.length<7){$('faqs').classList.remove('some');$('fqB').hidden=true}$$('#faqs details').forEach(d=>d.open=EDIT||o.has(d.dataset.item))};
+  $('faq').hidden=!L.length||!!C('hide').faq;$$('[href="#faq"]').forEach(a=>a.hidden=$('faq').hidden);const h=L.map(x=>`<details data-item="${esc(x.id)}"><summary><span>${esc(x.q)}</span></summary><p>${ln(x.a)}</p></details>`).join('');if(h===fq)return;const o=new Set($$('#faqs details[open]').map(d=>d.dataset.item));if(!fq&&L[0]&&!matchMedia('(max-width:860px)').matches)o.add(L[0].id);fq=h;$('faqs').innerHTML=h;if(L.length<7){$('faqs').classList.remove('some');$('fqB').hidden=true}$$('#faqs details').forEach(d=>d.open=o.has(d.dataset.item))};
 
 /* ---------- visit: hours with today ---------- */
 const paintHours=()=>{const{d,iso:td}=now(),tt=h=>BKQC.t(h[0])+' to '+BKQC.t(h[1]),soon=Object.entries(C('dates')).filter(([k])=>k>=td&&BKQ.gap(td,k)<=21).sort();$('hours').innerHTML=[3,4,5,6,0,1,2].map(i=>{const t=HRS(i);return`<tr class="${i===d?'tday':''}${t?'':' off'}"><th scope="row">${DN[i]}</th><td>${t?tt(t):'Closed'}</td></tr>`}).join('')+soon.map(([k,h])=>`<tr class="sp"><th scope="row">${fmt(k)}</th><td>${tt(h)}</td></tr>`).join('')};

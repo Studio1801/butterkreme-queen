@@ -60,3 +60,7 @@ Same method as Grandma Vera's, without the item and stock sync. `api/pay.js` che
 - Dashboard: how many days ahead people order (7, or 2 for buns and chewies) can't be changed there for now. `LEADS=1` in `api/_owner.html` brings it back. Amounts can't go below what is already paid for.
 - Motion: `assets/motion.js` and `assets/motion.css` are shared by the website, order page and dashboard (presses, sliding tabs, pop-ups, dragging, numbers). The notes at the top of the file say what each part does. Everything stops for people whose device asks for less motion.
 - The guided tour: `/owner?tour`, about 5 minutes. It opens by itself the first time Jackie signs in with the login she chose, and any time from "Take the tour" at the bottom of the dashboard. It is a practice copy: made-up orders, kept in memory only, nothing reaches the database. Its steps are the list `S` in `BKQ_GUIDE` in `api/_owner.html`. When a part of the dashboard changes, change its step too.
+
+## The preview in the Website tab
+
+It is the real page in a frame (`/?edit`) and has to look exactly like it. Sizes that follow the screen's height use `--vh` in `assets/site.css`, because the computer frame is taller than a real screen. The Google reviews (`assets/reviews.js`) are loaded by the server too, so the database, the dashboard and the website all have the same list.

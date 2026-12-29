@@ -62,6 +62,14 @@ const setup = () => (ready = ready || (async () => {
       await c.query(`update bkq_docs set data = $1, ver = ver + 1, at = now() where k = 'site'`, [now]);
     }
   }
+  // December 28: the server didn't know the Google reviews, so an empty list was kept, and the dashboard and its preview showed none
+  if ((await c.query(`insert into bkq_once (name) values ('2026-12-28 reviews') on conflict do nothing`)).rowCount) {
+    const { rows: [r] } = await c.query(`select ver, data from bkq_docs where k = 'site'`), list = r.data['rev.list'];
+    if (Array.isArray(list) && !list.length) {
+      await c.query(`insert into bkq_history (k, ver, data) values ('site', $1, $2)`, [r.ver, JSON.stringify(r.data)]);
+      await c.query(`update bkq_docs set data = $1, ver = ver + 1, at = now() where k = 'site'`, [JSON.stringify({ ...r.data, 'rev.list': require('./_shop.js').start().site['rev.list'] })]);
+    }
+  }
   await c.query('commit');
   } catch (err) { await c.query('rollback').catch(() => {}); throw err; } finally { c.release(); }
 })().catch(err => { ready = null; throw err; }));

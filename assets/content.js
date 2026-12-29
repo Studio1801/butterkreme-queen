@@ -1,7 +1,8 @@
 /* Everything on the website that is not the menu: words, pictures, videos, reviews, opening hours and contact details.
    DEF is how the website starts out. Jackie's own version is kept on top of it, only the parts she changed, under bkq-site-v1.
    Pictures and videos she adds are kept in this browser (IndexedDB) and written as "m:…". Connecting a database means replacing
-   the storage functions in this file and in shop.js. Load this before shop.js, and after reviews.js where reviews are needed. */
+   the storage functions in this file and in shop.js. Load this before shop.js, and after reviews.js everywhere the reviews are
+   shown or saved, the server too (api/_shop.js). */
 window.BKQC=(()=>{
 const KS='bkq-site-v1';
 const vid=(id,cap)=>({id,cap,v:`assets/video/${id}.mp4`,p:`assets/video/${id}.webp`});
