@@ -899,7 +899,7 @@ const renderStop=()=>{const p=SURE,h=p.hit,n=h.length,one=n===1;POP().h=`<div cl
   <div class="pbtns two"><button type="button" class="btn" id="pback">Go back, don’t change it</button><button type="button" class="btn danger" id="pyes">I understand, save anyway</button></div>`};
 /* the same step is updated in place. A new step slides in while the window grows or shrinks to fit it */
 let popW='',popSame=false;const POP=()=>popSame?PUT($('pop')):{set h(x){$('pop').innerHTML=x}},STEP={order:0,sure:2,low:2,stop:3};
-const renderPop=()=>{tipHide();const p=$('pop'),k=SURE?SURE.low?'low':SURE.stop?'stop':'sure':popD,y=p.scrollTop,was=popW,open=!$('pwrap').hidden&&!!was,draw=()=>{p.classList.toggle('wide',popD==='day'&&!SURE);SURE?renderSure():POP().h=FORM[popD]();p.scrollTop=SURE||!popSame&&open?0:y};popSame=open&&was===k;popW=k;
+const renderPop=()=>{tipHide();const p=$('pop'),k=SURE?SURE.low?'low':SURE.stop?'stop':'sure':popD,y=p.scrollTop,was=popW,open=!$('pwrap').hidden&&!!was,draw=()=>{p.classList.toggle('wide',popD==='day'&&!SURE);SURE?renderSure():POP().h=FORM[popD]();p.scrollTop=SURE||!popSame&&open?0:y};popSame=open&&was===k;if(open&&!popSame)popY[was]=y;popW=k;
   popSame||!open?draw():MO.swap(p,draw,(STEP[k]??1)>=(STEP[was]??1)?1:-1);if(!popSame&&k===popD&&popY[k]!=null&&open)p.scrollTop=popY[k];popSame=false};
 /* where she was in a long window, for when she comes back from a check */
 let popY={};
