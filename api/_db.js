@@ -34,7 +34,8 @@ const setup = () => (ready = ready || (async () => {
     create table if not exists bkq_devices (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now(), seen timestamptz not null default now());
     create table if not exists bkq_invites (id bigserial primary key, code text not null unique, name text not null, at timestamptz not null default now());
     create table if not exists bkq_square (room text primary key, data jsonb not null default '{}');
-    create table if not exists bkq_weborders (sq text primary key, id text not null, room text not null, link text not null default '', day text not null, shut boolean not null default false, at timestamptz not null default now());`);
+    create table if not exists bkq_weborders (sq text primary key, id text not null, room text not null, link text not null default '', day text not null, shut boolean not null default false, at timestamptz not null default now());
+    create table if not exists bkq_media (id text primary key, type text not null, data bytea not null, size integer not null, at timestamptz not null default now());`);
   await c.query(`insert into bkq_docs (k) select unnest($1::text[]) on conflict (k) do nothing`, [KEYS]);
   // whatever the site starts with and the database doesn't have yet goes in. What Jackie saved is never touched
   for (const [k, start] of Object.entries(require('./_shop.js').start())) {
@@ -157,4 +158,11 @@ async function webSave(room, o) { await setup(); return db().query('insert into 
 async function webList(room, from) { await setup(); return (await db().query('select sq, link from bkq_weborders where room = $1 and not shut and day >= $2 order by at desc', [room, from])).rows; }
 const webShut = list => db().query('update bkq_weborders set shut = true where sq = any($1)', [list]);
 
-module.exports = { square, squareSet, squareDrop, squareMode, webSave, webList, webShut, KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear, device, addDevice, useInvite, addInvite, devices, dropDevice, dropInvite };
+// photos and videos from the dashboard (media.js)
+async function media(id) { await setup(); return (await db().query('select type, data from bkq_media where id = $1', [id])).rows[0] || null; }
+async function mediaAdd(id, type, data) { await setup(); return db().query('insert into bkq_media (id, type, data, size) values ($1, $2, $3, $4)', [id, type, data, data.length]); }
+async function mediaSize() { await setup(); return Number((await db().query('select coalesce(sum(size), 0) as n from bkq_media')).rows[0].n); }
+// the ones nothing uses anymore, not now and not in an earlier version. Two weeks, so one in a draft she hasn't saved yet stays
+async function mediaSweep() { await setup(); return (await db().query(`delete from bkq_media m where at < now() - interval '14 days' and not exists (select 1 from bkq_docs d where position(m.id in d.data::text) > 0) and not exists (select 1 from bkq_history h where position(m.id in h.data::text) > 0)`)).rowCount; }
+
+module.exports = { media, mediaAdd, mediaSize, mediaSweep, square, squareSet, squareDrop, squareMode, webSave, webList, webShut, KEYS, isOn, read, change, tries, missed, forgive, owner, ownerSet, ownerClear, device, addDevice, useInvite, addInvite, devices, dropDevice, dropInvite };

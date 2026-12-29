@@ -96,11 +96,12 @@ const paintCase=()=>{drawCase();C('bake.list').filter(p=>!p.off).forEach(p=>{con
 
 /* ---------- videos: silent, play while on screen, tap one to pause it ---------- */
 let drawVids;{const tr=$('vTrack'),pv=$('vPrev'),nx=$('vNext'),held=new Set();let was='';
-  const play=v=>{const p=v.play();if(p)p.catch(()=>{})},mark=v=>v.parentElement.classList.toggle('paused',v.paused);
+  /* one she added comes as a whole file, so Vercel can keep a copy close to the customer. It is only fetched once it is on screen */
+  const own=u=>/^\/api\/media\?/.test(u),play=v=>{const u=v.dataset.own;if(u){delete v.dataset.own;fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.src=URL.createObjectURL(b)},()=>{v.src=u}).then(()=>{if(v.isConnected&&!held.has(v))play(v)});return}const p=v.play();if(p)p.catch(()=>{})},mark=v=>v.parentElement.classList.toggle('paused',v.paused);
   const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting)v.pause();else if(!held.has(v)&&(!RM||v.dataset.on))play(v)}),{threshold:.45}):null;
   drawVids=()=>{const L=C('vid.list').filter(v=>!v.off),k=JSON.stringify(L);if(k===was)return;was=k;$$('video',tr).forEach(v=>{v.pause();io&&io.unobserve(v)});held.clear();
     tr.innerHTML=L.map(v=>`<li data-item="${esc(v.id)}"><button type="button" class="vid" aria-label="${esc(v.cap||'Video')}. Play or pause this video"><video width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>${esc(v.cap)}</p></li>`).join('');
-    $$('video',tr).forEach((v,i)=>{BKQC.set(v,'poster',L[i].p);const u=BKQC.now(L[i].v);if(u)v.src=/^assets\//.test(u)?u+'#t=0.7':u;else BKQC.url(L[i].v).then(x=>{if(x)v.src=x});v.muted=true;mark(v);v.addEventListener('play',()=>mark(v));v.addEventListener('pause',()=>mark(v));
+    $$('video',tr).forEach((v,i)=>{BKQC.set(v,'poster',L[i].p);const u=BKQC.now(L[i].v);if(own(u))v.dataset.own=u;else if(u)v.src=/^assets\//.test(u)?u+'#t=0.7':u;else BKQC.url(L[i].v).then(x=>{if(x)v.src=x});v.muted=true;mark(v);v.addEventListener('play',()=>mark(v));v.addEventListener('pause',()=>mark(v));
       v.parentElement.addEventListener('click',()=>{if(v.paused){held.delete(v);v.dataset.on=1;play(v)}else{held.add(v);v.pause()}});io&&io.observe(v)});ends()};
   const ends=()=>{pv.disabled=tr.scrollLeft<8;nx.disabled=tr.scrollLeft>tr.scrollWidth-tr.clientWidth-8};
   const step=d=>{if(tr.children.length<2)return;const w=tr.children[1].offsetLeft-tr.children[0].offsetLeft;tr.scrollBy({left:d*w*Math.max(1,Math.floor(tr.clientWidth/w)-1),behavior:RM?'auto':'smooth'})};

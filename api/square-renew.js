@@ -10,5 +10,7 @@ module.exports = async (req, res) => {
       if (a && auth.age(a) > 6.5 * auth.DAY && !(Date.now() - Date.parse(a.triedAt || 0) < 3600000)) { await db.squareSet(auth.room(), { triedAt: new Date().toISOString() }); await auth.renew(a); console.log('square renewed'); }
     }
   } catch (err) { console.error('square renew', err.message); }
+  // also once a day: photos and videos nothing uses anymore
+  try { if (db.isOn()) { const n = await db.mediaSweep(); if (n) console.log('photos removed', n); } } catch (err) { console.error('photos', err.message); }
   return res.status(200).json({ ok: true });
 };

@@ -64,3 +64,7 @@ Same method as Grandma Vera's, without the item and stock sync. `api/pay.js` che
 ## The preview in the Website tab
 
 It is the real page in a frame (`/?edit`) and has to look exactly like it. Sizes that follow the screen's height use `--vh` in `assets/site.css`, because the computer frame is taller than a real screen. The Google reviews (`assets/reviews.js`) are loaded by the server too, so the database, the dashboard and the website all have the same list.
+
+## Photos and videos she adds
+
+They go to `POST /api/media` and are kept in the database (`bkq_media`), so every customer sees them. Vercel and browsers keep a copy for a year, since a file never changes. Limits: 4.2 MB a file, 200 MB in all, so they can't crowd out orders. The daily job (`api/square-renew.js`) removes the ones nothing has used for two weeks. Videos are made small in her browser first (`tools/shrink.mjs`, built into `assets/shrink.js`): tall, no sound, 30 seconds at most. Vercel Blob wasn't used because the account had reached its free limit on Dec 28, 2026.

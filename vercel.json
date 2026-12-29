@@ -6,6 +6,7 @@
   ],
   "crons": [{ "path": "/api/square-renew", "schedule": "17 9 * * *" }],
   "functions": {
+    "api/media.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/pay.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/orders.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/dash.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
