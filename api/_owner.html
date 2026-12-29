@@ -395,6 +395,21 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:900!important;font-v
 .od-info{margin:6px 0 0}.od-info>div{display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}.od-info dt{flex:none;width:66px;font-size:14px;color:var(--soft)}.od-info dd{margin:0;flex:1;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}.od-info span{display:flex;gap:8px}.od-info a.medb{text-decoration:none;color:var(--ink)}
 .od-btns{display:grid;gap:10px;margin-top:18px}.od-btns .btn{width:100%;min-height:50px;font-size:16.5px}.od-btns .lk{justify-self:center;padding:8px}
 .od-info+.od-btns .lk{color:var(--soft)}.otk{display:flex;gap:8px;margin-top:10px}.otk .medb{margin:0!important;text-decoration:none}.ohow{margin:18px 0 14px;padding:0;list-style:none;counter-reset:s}.ohow li{counter-increment:s;position:relative;padding:0 0 16px 46px;line-height:1.45}.ohow li:before{content:counter(s);position:absolute;left:0;top:-3px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cocoa);color:#fff;font-weight:700;font-size:15px}.agr{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--cherry);font-weight:600;line-height:1.4;cursor:pointer}.agr input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cocoa)}.agre{margin:8px 0 0;color:var(--cherry);font-weight:600}.agre:empty{display:none}.od-form h3{font:700 18px/1.2 Figtree,sans-serif;margin:22px 0 10px}.od-form h3:first-child{margin-top:16px}.od-pd{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:16px;padding:12px 16px;box-shadow:inset 0 0 0 2px var(--c-paid);background:#eef6f0}.od-pd b{font-size:17px;font-weight:600}.od-form .wx.away{margin-top:0}.rcg .can{font-weight:600}
+/* ---------- the guided tour (/owner?tour) ---------- */
+#tour{position:fixed;inset:0;z-index:500;pointer-events:none}#tour>:is(.t-dim,.t-stop,.t-card){pointer-events:auto}.t-dim{position:absolute;inset:0;background:rgba(34,16,21,.66)}
+.t-ring{position:absolute;left:0;top:0;border-radius:18px;box-shadow:0 0 0 3px #f3c9cc,0 0 0 9px rgba(243,201,204,.28);pointer-events:none}.t-ping{position:absolute;left:0;top:0;border-radius:99px;pointer-events:none;box-shadow:0 0 0 3px #c98a1b}.t-ping::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px rgba(201,138,27,.75);animation:tpulse 1.6s cubic-bezier(.2,.6,.3,1) infinite}@keyframes tpulse{to{box-shadow:0 0 0 18px rgba(201,138,27,0)}}
+.t-stop{position:absolute;left:0;top:0;background:transparent}
+.t-card{position:absolute;left:0;top:0;width:min(388px,calc(100vw - 24px));background:#fff;border-radius:24px;padding:18px 22px 18px;box-shadow:0 40px 80px -24px rgba(20,6,10,.7);color:var(--ink);outline:none;overflow:hidden}
+.t-top{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:600;color:var(--soft)}.t-top span{flex:1}.t-top em{font-style:normal;padding:4px 11px;border-radius:99px;background:#fdf0d4;color:#5f3b00;font-weight:700}.t-top button{border:0;background:none;padding:8px 0;font-size:13.5px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.t-bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin:4px 0 16px}.t-bar i{height:5px;border-radius:9px;background:#efe3df;overflow:hidden}.t-bar i::after{content:"";display:block;height:100%;border-radius:9px;background:var(--cherry);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.t-in{position:relative}.t-in h2{font:900 25px/1.12 Fraunces,serif!important;font-variation-settings:"SOFT" 100;letter-spacing:-.015em!important;margin:0 0 8px;text-wrap:balance}.t-in .t-ch.t-ch{font-size:14px;font-weight:700;color:var(--cherry);margin:0 0 3px}.t-in p{margin:0;font-size:16.5px;line-height:1.48;text-wrap:pretty}.t-in p+p{margin-top:8px}
+.t-know{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:15px;background:#fbeff1;color:#7d2536;font-size:15.5px;font-weight:600;line-height:1.4}.t-know i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cherry);color:#fff;font:800 14px/1 Figtree,sans-serif}
+.t-do{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:15px;background:#fdf0d4;color:#5f3b00;font-size:16px;font-weight:700;line-height:1.3}.t-do i{flex:none;position:relative;width:24px;height:24px;border-radius:50%;background:#c98a1b;box-shadow:inset 0 0 0 6px #fdf0d4,inset 0 0 0 24px #c98a1b;animation:ttap 1.7s ease-in-out infinite}@keyframes ttap{0%,60%,100%{scale:1}30%{scale:.72}}.t-do.ok{background:#e3efe4;color:#2c5a34}.t-do.ok i{animation:none;box-shadow:none;background:var(--c-paid)}.t-do.ok i::after{content:"";position:absolute;left:9px;top:5px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.t-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.t-ft .btn{min-width:112px;min-height:46px}.t-ft .lk{font-size:15px;min-height:44px}
+.t-card.t-big{width:min(560px,calc(100vw - 24px));padding:30px 34px 28px;max-height:calc(100svh - 24px);overflow:auto}.t-card.t-big .t-in h2{font-size:clamp(30px,6vw,40px)!important}.t-card.t-big .t-in>p{font-size:18px}.t-card.t-big .t-in>img{display:block;width:92px;height:auto;margin:0 0 14px}.t-card.t-big .t-bar{display:none}.t-card.t-big .t-top:not(.show){display:none}
+.t-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}.t-list li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.42}.t-list b{display:block}.t-list li>i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f8e3e6;color:var(--cherry);font:900 17px/1 Fraunces,serif;font-style:normal}
+@media(max-width:760px){.t-card{width:calc(100vw - 20px);padding:14px 18px 14px;border-radius:22px}.t-in h2{font-size:22px!important;margin-bottom:5px}.t-in p{font-size:15.5px;line-height:1.42}.t-know,.t-do{font-size:14.5px;padding:10px 12px;margin-top:10px}.t-bar{margin:2px 0 11px}.t-ft{margin-top:12px}.t-ft .btn{min-height:44px}.t-card.t-big{padding:24px 22px 20px}.t-card.t-big .t-in>p{font-size:17px}.t-list li{font-size:15.5px;padding:10px 0}}
+@media(prefers-reduced-motion:reduce){.t-do i,.t-ping::after{animation:none}}
 @page{margin:13mm}/* the website editor. The page's entrance must not leave a transform behind, or the fixed bar and full preview stick to the page instead of the screen */
 .wb{display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);gap:26px;align-items:start}
 .wgrp{margin:0 0 24px}.wgrp h2{font:700 16px/1.2 Figtree,sans-serif;margin:0 0 10px;color:var(--soft)}
@@ -499,7 +514,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
   <section class="view" id="v-site" hidden></section>
   <section class="view" id="v-schedule" hidden></section>
   <footer class="foot">
-    <span id="dbs">Practice version. Saved changes stay in this browser for now.</span><button type="button" id="sqb" hidden>Square</button><button type="button" id="devs" hidden>Approved devices</button><button type="button" id="acct" hidden>Change your login</button><button type="button" id="signout" hidden>Sign out</button>
+    <span id="dbs">Practice version. Saved changes stay in this browser for now.</span><button type="button" id="tourb">Take the tour</button><button type="button" id="sqb" hidden>Square</button><button type="button" id="devs" hidden>Approved devices</button><button type="button" id="acct" hidden>Change your login</button><button type="button" id="signout" hidden>Sign out</button>
     <button type="button" id="reset">Reset demo</button>
   </footer>
 </main>
@@ -508,6 +523,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gate" role="dialog" aria-modal="true" aria-label="Your login" hidden></div>
 <div id="tipb" role="tooltip"></div>
+<script>
+/* /owner?tour is a practice copy of the dashboard. It starts from her real menu and website, but whatever is read or saved from here on stays in
+   this page's memory: not in the browser, not in the database */
+if(/[?&]tour\b/.test(location.search)){const real=localStorage,M=new Map(),get=k=>{try{return real.getItem(k)}catch(e){return null}},mem={getItem:k=>M.has(k)?M.get(k):null,setItem:(k,v)=>{M.set(k,String(v))},removeItem:k=>{M.delete(k)},clear:()=>M.clear(),key:i=>[...M.keys()][i]??null,get length(){return M.size}};
+  for(const k of['bkq-shop-v1','bkq-site-v1'])if(get(k)!=null)M.set(k,get(k));
+  window.BKQ_TOUR={real,from:+get('bkq-tour-at')||0};Object.defineProperty(window,'localStorage',{value:mem,configurable:true});document.documentElement.classList.add('tour')}
+</script>
 <script src="assets/motion.js"></script>
 <script src="assets/reviews.js"></script>
 <script>window.BKQ_DASH=1</script>
@@ -532,7 +554,7 @@ const tell=(key,was)=>{const e=new StorageEvent('storage',{key});if(was)e.was=wa
 /* puts a document into this browser. Says so to the screen when it is not what is there already */
 const show=k=>{if(k==='orders'){const l=Y.edited(raw,B.orders);if(!Y.same(l,list())){wr(KO,l);return KO}return''}
   const was=rd(K[k],{}),n=loc(k);if(Y.same(was,n))return'';wr(K[k],n);if(k==='site')BKQC.reload();return K[k]};
-const take=x=>{if(wiped)return;const old=slim(B.site);N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;if(x.me)me=x.me;const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
+const take=x=>{if(wiped)return;const old=slim(B.site);N.forEach(k=>{B[k]=x.data[k]||{};V[k]=x.ver[k]});if(x.square)raw=x.square.orders;if(x.me){me=x.me;window.BKQ_ME=me.who}const c=N.map(show).filter(Boolean);if(began)c.forEach(k=>tell(k,k===K.site?old:null))};
 const ask=async(m,b)=>{const r=await fetch('/api/dash',{method:m||'GET',cache:'no-store',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}),x=await r.json().catch(()=>({}));if(r.status===404){if(!window.BKQ_GATED)return{on:false};lost();throw Object.assign(new Error('in'),{out:1})}if(r.status===401||x.need==='choose'){if(x.need==='choose'){wipe();$('g2')||choose()}else gate();throw Object.assign(new Error('in'),{out:1})}if(!r.ok)throw new Error(x.error||r.status);return x};
 /* once this browser's copy was taken out, here or in another tab, an empty copy must never look like "she deleted everything". bkq-db says the copy is there */
 let wiped=false;const none=()=>wiped||!localStorage.getItem('bkq-db');
@@ -620,8 +642,13 @@ const open=async()=>{try{const x=await ask();if(!x.on)return start();window.BKQ_
 const start=()=>{began=true;BKQ_START()};
 $('signout').onclick=async()=>{await push();await fetch('/api/login',{method:'DELETE'}).catch(()=>{});began=false;wipe();location.reload()};
 addEventListener('beforeunload',e=>{if(held.length){e.preventDefault();e.returnValue=''}else if(window.BKQ_ON&&$('gate').hidden&&waiting().length){push();e.preventDefault();e.returnValue=''}});
-addEventListener('DOMContentLoaded',open);
+addEventListener('DOMContentLoaded',()=>window.BKQ_TOUR?start():open());
 })();
+
+/* the tour's orders: made up, on her own next pickup days */
+if(window.BKQ_TOUR){const O=BKQ.days(60).filter(x=>x.open&&!BKQ.early(x.iso)).map(x=>x.iso),wk=d=>BKQ.plus(d,-BKQ.day(d).getDay()),A=O.filter(d=>wk(d)===wk(O[0])),B=A.length>2?A:O.filter(d=>wk(d)===wk(O.find(x=>wk(x)!==wk(O[0]))||O[0])),day=B[Math.min(2,B.length-1)]||O[0],d0=B[0]||day,d9=B[B.length-1]||day,it=(id,q)=>{const m=BKQ.item(id);return m&&{id,n:m.n,q,p:m.price}},T0=Date.now(),
+  o=(id,d,name,phone,items,x)=>({id,day:d,name,phone,items:items.filter(Boolean),st:'seen',at:T0-864e5,...x});
+  window.BKQ_TOUR.day=day;localStorage.setItem('bkq-orders-v1',JSON.stringify([o('T1',day,'Dana Brooks','8035550142',[it('buns-4',2),it('cake-carrot',1)]),o('T2',day,'Marcus Lee','8035550117',[it('buns-4',1),it('cookies-12',1)],{who:'His sister'}),o('T3',d0,'Priya Nair','8035550163',[it('cake-redvelvet',1)]),o('T4',d9,'Tom Rivera','8035550198',[it('plat-chewie',1),it('cookies-6',2)],{note:'Birthday on Sunday'})]))}
 
 window.BKQ_START=()=>{
 /* Jackie's dashboard: menu, website and days off. It all comes from assets/shop.js (BKQ), the same place the website reads.
@@ -1299,7 +1326,7 @@ let firstR=true;
 const route=()=>{let h=location.hash.slice(1);if(h==='calendar')h='schedule';if(!VIEWS[h])h='orders';cur=h;if(ROOT[h]){if(W.sec!==ROOT[h])W={...W,sec:ROOT[h],item:'',add:0}}else if(h==='site'&&OWN[W.sec])W={...W,sec:'',item:''};if(h==='orders')newCut=S.seen||0;if(popD){popD=DR=SURE=null;$('pwrap').hidden=true}WM=null;document.body.classList.remove('wfull','wdirty');
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+(ROOT[h]?'site':h));document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+(h==='site'||ROOT[h]?h:'orders')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   render();scrollTo(0,0);moveInd(!firstR);if(!firstR&&curWas!==cur)enter($('v-'+(ROOT[h]?'site':h)));curWas=cur;if(ROOT[h]||h==='site')setTimeout(()=>h==='popups'?wGo({sec:'hero',quiet:1}):wGo(h==='site'&&!W.sec?{sec:'hero',quiet:1}:{}),60);firstR=false};
-let ttt;const toast=(msg,undo)=>{undoFn=undo||null;$('toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;$('toast').classList.add('on');clearTimeout(ttt);ttt=setTimeout(()=>$('toast').classList.remove('on'),undo?7000:4000)};
+let ttt;const toast=(msg,undo)=>{undoFn=undo||null;$('toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;$('toast').classList.add('on');clearTimeout(ttt);ttt=setTimeout(()=>$('toast').classList.remove('on'),undo?window.BKQ_TOUR?6e5:7000:4000)};
 
 const site=()=>{const T=BKQ.today(),td=T.date===TODAY,w=td?'today':'on '+wd(T.date),end=`It goes back by itself after ${td?'today':wd(T.date)}. ${LIVE}`;return{T,w,end}};
 document.addEventListener('click',e=>{if(e.target.closest('a'))return;
@@ -1359,10 +1386,104 @@ BKQ.watch(()=>{const f=BKQ.orders().filter(o=>!known.has(o.id));known=new Set(BK
    Practice orders from before Square was connected were never paid, so they go */
 let sqT=0;const sqPull=async()=>{if(document.hidden)return;try{const r=await fetch('/api/orders',{cache:'no-store'});if(!r.ok)return;const x=await r.json();if(!x.on){clearInterval(sqT);return}const R=x.refunded||[],was=BKQ.orders(),L=was.filter(o=>o.paid).map(o=>{const r=R.some(y=>y.id===o.id);return r&&!o.refunded?{...o,refunded:1,was:o.st,st:'off'}:!r&&o.refunded&&x.orders.some(y=>y.id===o.id)?{...o,refunded:0,st:o.was||'seen'}:o}),n=[...x.orders,...R].filter(o=>!L.some(y=>y.id===o.id)),l=[...L,...n];if(JSON.stringify(l)!==JSON.stringify(was)&&BKQ.saveOrders(l))dispatchEvent(new StorageEvent('storage',{key:'bkq-orders-v1'}))}catch(e){}};
 /* with the database on, dash_d.js brings the orders */
-if(!window.BKQ_ON){sqT=setInterval(sqPull,15000);setTimeout(sqPull,600);document.addEventListener('visibilitychange',()=>document.hidden||sqPull());}
+if(!window.BKQ_ON&&!window.BKQ_TOUR){sqT=setInterval(sqPull,15000);setTimeout(sqPull,600);document.addEventListener('visibilitychange',()=>document.hidden||sqPull());}
 /* sample orders and orders added by hand, from when that was possible */
 if(BKQ.orders().some(o=>o.sample||o.demo||o.by==='you'))BKQ.saveOrders(BKQ.orders().filter(o=>!o.sample&&!o.demo&&o.by!=='you'));
 route();
+/* ---------- the guided tour ---------- */
+$('tourb').onclick=()=>{location.href='/owner?tour'};
+if(window.BKQ_TOUR){const R=BKQ_TOUR.real,put=(k,v)=>{try{v==null?R.removeItem(k):R.setItem(k,v)}catch(e){}};
+  BKQ_GUIDE({shut:()=>{if(popD){DR=DR||{};SURE=null;shutPop()}},top:()=>{if(W.sec){W={...W,sec:'',item:''};wDraw()}},month:d=>{const n=CM.findIndex(f=>f.slice(0,7)===d.slice(0,7));if(n>=0&&(n!==cm||S.cv==='weeks')){cm=n;S.cv='month';render()}},keep:c=>put('bkq-tour-at',c>0?String(c):null),
+    leave:all=>{if(all)put('bkq-tour-at',null);put('bkq-tour-end','1');location.replace('/owner')}});return}
+/* back from it: remembered with her notes, so it doesn't open by itself again on any of her devices */
+{let end;try{end=localStorage.getItem('bkq-tour-end');localStorage.removeItem('bkq-tour-end')}catch(e){}const hers=window.BKQ_ON&&window.BKQ_ME!=='a';if(end&&hers){S.tour=1;save()}
+ if(end)setTimeout(()=>toast('You’re in your real dashboard now. The tour is always at the bottom of the page.'),500);
+ /* the first time Jackie is in with the login she chose */
+ else if(hers&&!S.tour)location.replace('/owner?tour')}
+};
+</script>
+<script>
+/* ---------- the guided tour: her own dashboard with made-up orders, about 5 minutes ----------
+   It opens by itself the first time Jackie signs in with the login she chose, and any time from "Take the tour" at the bottom.
+   The page is /owner?tour. Everything it reads and saves is kept in this page only (see the top of this file), so nothing she taps is real,
+   no real order shows, and nothing reaches the database. A step with "till" waits for her to do it. "at" gets the screen ready. */
+window.BKQ_GUIDE=U=>{
+const q=(s,r=document)=>[...r.querySelectorAll(s)].find(e=>!e.closest('.mo-old')&&(e.offsetWidth||e.offsetHeight))||null,MO=BKQM,esc=BKQ.esc,PH=()=>matchMedia('(max-width:760px)').matches,WIDE=()=>matchMedia('(min-width:1181px)').matches,T=BKQ_TOUR,D1=T.day,dn=BKQ.day(D1).toLocaleDateString('en-US',{weekday:'long'}),d3=dn.slice(0,3),md=BKQ.fmt(D1,1);
+const to=h=>{if(location.hash!=='#'+h)location.hash=h},shut=()=>U.shut(),pop=(k,s)=>{if(!q(k)){shut();setTimeout(()=>q(s)?.click(),420)}};
+const CH=['Orders','Menu items','Scheduling','Your website','Good to know'];
+const row=i=>`#pop [data-stk="${i}"]`,order=()=>[...document.querySelectorAll('#wed .wl')].map(x=>x.dataset.id).join();let was='';
+const S=[
+{big:1,c:0,s:12,h:'Welcome, Jackie',p:'<p>Let’s walk through your dashboard together. It takes about 5 minutes, and you’ll try things as we go.</p><p><b>This is practice.</b> The orders are made up, and nothing you tap changes your real shop.</p>',go:'Start'},
+/* orders */
+{c:0,s:11,at:()=>{shut();to('orders')},on:'#v-orders .ob-days',h:'Paid orders land here',p:'<p>When someone orders and pays on your website, it shows up by itself under its pickup day.</p>'},
+{c:0,s:9,at:()=>{shut();to('orders')},on:'.ob-pick',act:`[data-of="${D1}"]`,h:'What to bake',p:'<p>Everything ordered, added up for you. See the whole week or just one day.</p>',tap:`Tap ${d3}`,till:()=>q(`[data-of="${D1}"][aria-pressed=true]`)},
+{c:0,s:8,at:()=>{shut();to('orders')},on:'[data-oc=T1]',h:'Open an order',p:'<p>Each card is one customer.</p>',tap:'Tap Dana’s order',till:()=>q('#pop .od-full')},
+{c:0,s:9,at:()=>pop('#pop .od-full','[data-oid=T1]'),on:'#pop .od-info',h:'Everything about it',p:'<p>What they bought, their number and when they’re coming.</p>'},
+{c:0,s:6,at:()=>pop('#pop .od-full','[data-oid=T1]'),on:'#ocancel',h:'If someone wants to cancel',tap:'Tap “Need to cancel it?”',till:()=>q('#pop .ohow')},
+{c:0,s:13,at:()=>{},on:'#pop .ohow',h:'You cancel in Square, not here',p:'<p>They already paid, so you give the money back in Square. The order then leaves this list by itself in about a minute.</p>',know:'A partial refund doesn’t cancel it. You still have to make it.'},
+{c:0,s:7,at:()=>pop('#pop .od-full','[data-oid=T1]'),on:'#oedit',h:'If something needs to change',p:'<p>You can fix the name, number, pickup day or note.</p>',tap:'Tap Change this order',till:()=>q('#pop .od-form')},
+{c:0,s:10,at:()=>{if(!q('#pop .od-form')){pop('#pop .od-full','[data-oid=T1]');setTimeout(()=>q('#oedit')?.click(),1100)}},on:'#pop .warn2',h:'Talk to them first',p:'<p>Call or text the customer, then save the change.</p>',know:'We never tell customers about changes. You do.'},
+/* menu items */
+{c:1,s:6,at:()=>{shut();if(location.hash!=='#menu')to('orders')},on:'.mtab',act:'[data-go=menu]',h:'Your pre-order menu',tap:'Tap Menu Items',till:()=>q('#v-menu [data-edit]')},
+{c:1,s:6,at:()=>{shut();to('menu')},on:'.mitem:has([data-edit=buns-4])',act:'[data-edit]',h:'Change an item',tap:'Tap Edit',till:()=>q('#pop #eP')},
+{c:1,s:11,at:()=>pop('#pop #eP','[data-edit=buns-4]'),on:'#pop .pg2',h:'Name, words and price',p:'<p>Type the new one, then save. It changes on your website right away.</p>',know:'A new price is only for new orders. People who already paid keep the old price.'},
+{c:1,s:12,at:()=>pop('#pop #eP','[data-edit=buns-4]'),on:'#pop .cks',h:'Seasonal, or hidden',p:'<p><b>Seasonal</b> shows it only in the months or dates you pick. It comes and goes by itself.</p><p><b>Hide it for now</b> takes it off your website until you uncheck it.</p>'},
+/* scheduling */
+{c:2,s:6,at:()=>{shut();if(location.hash!=='#schedule')to('menu')},on:'.mtab',act:'[data-go=schedule]',h:'Your pickup days',tap:`Tap Scheduling`,till:()=>q('#v-schedule .cal')},
+{c:2,s:5,at:()=>{shut();to('schedule');U.month(D1)},on:`#v-schedule [data-day="${D1}"]`,h:'Your calendar',p:'<p><b>Open</b> means people can pre-order for that day. The small number is how many orders are in.</p>',tap:`Tap ${md}`,till:()=>q('#pop .opts')},
+{c:2,s:12,at:()=>pop('#pop .opts',`#v-schedule [data-day="${D1}"]`),on:'#pop .opts',h:'Open, walk-ins only, or closed',p:'<p>Pick what customers see for this one day. Your other days stay the same.</p>',know:'Closing doesn’t cancel orders that are already in. It shows you who they are.'},
+{c:2,s:12,at:()=>pop('#pop .opts',`#v-schedule [data-day="${D1}"]`),on:row('buns-4'),h:'How many you can sell',p:'<p><b>Ordered</b> is already paid for. <b>Left</b> is what you can still sell. <b>Quantity</b> is the most you’ll make that day.</p>'},
+{c:2,s:6,at:()=>pop('#pop .opts',`#v-schedule [data-day="${D1}"]`),on:row('buns-4'),act:'[data-dso]',h:'When you run out',tap:'Tap Mark sold out',till:()=>q('#pop .paid')||q('#pop .dr.out[data-stk=buns-4]')},
+{c:2,s:11,at:()=>{if(!q('#pop .paid')&&!q('#pop .dr.out[data-stk=buns-4]')){pop('#pop .opts',`#v-schedule [data-day="${D1}"]`);setTimeout(()=>q('[data-dso=buns-4]')?.click(),1100)}},on:'#pop',act:'#pyes',h:'It warns you first',p:'<p>People already paid for some. You still have to make those, so you can never go lower than that.</p>',tap:'Tap Mark it sold out',till:()=>!q('#pop .paid')&&q('#pop .dr.out[data-stk=buns-4]')},
+{c:2,s:8,at:()=>{},on:row('buns-4'),h:'Gray means sold out',p:'<p>Nobody else can order it for this day. <b>Set to default</b> brings it back.</p>'},
+{c:2,s:4,at:()=>{},on:'#pop .pfoot',act:'[type=submit]',h:'Now save it',tap:'Tap Save changes',till:()=>q('#pop #pyes')},
+{c:2,s:12,at:()=>{},on:'#pop',act:'#pyes',h:'Always read this check',p:'<p>It shows what it was, what it will be, and what that means.</p>',know:'Nothing is saved until you say yes here.',tap:'Tap Yes, save',till:()=>document.getElementById('pwrap').hidden},
+{c:2,s:7,at:()=>{},on:'#toast',act:'#undo',h:'Changed your mind?',p:'<p>Undo shows up for a few seconds after every save.</p>',tap:'Tap Undo',till:()=>!document.querySelector('#toast.on #undo')},
+{c:2,s:14,at:()=>{shut();to('schedule')},on:'#v-schedule .cside',h:'Rules for every week',p:'<p>How far ahead people can order, the most orders you’ll take in a day, your pickup days, and time off.</p><p>Going on vacation? Tap <b>Add days off</b> and your website says closed by itself.</p>'},
+{c:2,s:11,at:()=>{shut();to('schedule')},on:'#v-schedule .stkh',plus:'#v-schedule .mcols',h:'Your usual amounts',p:'<p>How many of each you make on a normal day. Change one and every day follows, except days you changed by hand.</p>'},
+/* the website */
+{c:3,s:6,at:()=>{shut();if(location.hash!=='#counter')to('schedule')},on:'.tabs',act:'[href="#counter"]',h:'What you sell at the counter',p:'<p>This menu is separate from pre-orders.</p>',tap:'Tap Menu',till:()=>location.hash==='#counter'&&q('#wed .wl')},
+{c:3,s:9,at:()=>{to('counter');was=''},on:'#wed .wls',act:'.wl',h:'Put things in order',p:'<p>Your website shows them in this order.</p>',tap:'Hold the dots and drag one, or tap an arrow',till:()=>{const o=order();if(!was)was=o;return o&&o!==was&&!q('.wls.moving')}},
+{c:3,s:11,at:()=>to('counter'),on:()=>WIDE()?'#wpv':'#wbar',h:'See it first, then save',p:()=>`<p>Tap an item to change its name, price or photo. ${WIDE()?'This is your real website, with your changes on it.':'<b>See your website</b> at the bottom shows it with your changes on it.'} The bar at the bottom lets you save or throw them away.</p>`,know:'Customers see nothing new until you save.'},
+{c:3,s:12,at:()=>to('counter'),on:'.tabs [href="#catering"]',plus:'.tabs [href="#popups"]',h:'Catering and Pop-up',p:'<p><b>Catering</b> works the same way.</p><p><b>Pop-up</b> is a little window on your website for news, a holiday or an offer. Give each one a last day.</p>'},
+{c:3,s:5,at:()=>{if(location.hash!=='#site')to('counter')},on:'.tabs',act:'[href="#site"]',h:'Everything else on your website',tap:'Tap Website',till:()=>q('#wed [data-ws=today]')},
+{c:3,s:13,at:()=>{U.top();to('site')},on:'#wed [data-ws=today]',h:'Surprises go under Today',p:'<p>Closing early, a snow day, or out of something at the counter. Your website says so right away, and goes back to normal by itself the next day.</p><p>Made a mess of something? <b>Earlier versions</b>, at the top, brings back how it looked before.</p>'},
+/* good to know */
+{big:1,c:4,s:32,top:1,at:()=>{shut();to('orders')},h:'Five things to remember',p:'<ul class="t-list"><li><i>1</i><span><b>Paid means you make it.</b> Even if you close that day or sell out.</span></li><li><i>2</i><span><b>Money is in Square.</b> Refunds, cancellations and payouts all happen there.</span></li><li><i>3</i><span><b>You tell the customer.</b> We don’t message them when something changes.</span></li><li><i>4</i><span><b>Nothing saves by accident.</b> There’s always a check, and Undo right after.</span></li><li><i>5</i><span><b>Keep your login to yourself.</b> It only opens on phones and computers we approved. Sign out if someone else uses yours.</span></li></ul>'},
+{big:1,c:4,s:12,end:1,at:()=>{},h:'You’re ready, Jackie',p:'<p>Not sure what something means? Tap the small <b>i</b> next to it.</p><p>To see this again, tap <b>Take the tour</b> at the bottom of your dashboard. If you’re stuck, text Kevin at Studio 1801.</p>',go:'Open my dashboard'}];
+const V=x=>typeof x==='function'?x():x;S.forEach(x=>{x.s=(`${x.h} ${V(x.p)||''} ${x.know||''} ${x.tap||''}`).replace(/<[^>]+>/g,' ').split(/\s+/).length/3.5+(x.tap?2.6:1.2)});const N=S.length,ALL=S.reduce((n,x)=>n+x.s,0);let i=0,done=false,stopAt=0,cur=null,raf=0,box=null,seen=0,okT=0;
+const el=document.createElement('div');el.id='tour';el.innerHTML='<div class="t-dim"></div><div class="t-stop"></div><div class="t-ring" hidden></div><div class="t-ping" hidden></div><section class="t-card" role="dialog" aria-modal="true" aria-labelledby="t-h" tabindex="-1"></section>';document.body.append(el);
+const[dim,stop,ring,ping,card]=el.children;
+const left=()=>{const s=S.slice(i).reduce((n,x)=>n+x.s,0),m=Math.round(s/60);return m<1?'Almost done':`About ${m} minute${m>1?'s':''} left`};
+const html=()=>{const s=S[i],c=S.filter(x=>x.c===s.c),k=c.indexOf(s);return`<div class="t-top${s.top?' show':''}"><em>Practice</em><span>${left()}</span><button type="button" data-t="leave">Leave the tour</button></div><div class="t-bar" aria-hidden="true">${CH.map((_,n)=>`<i style="--p:${n<s.c?1:n>s.c?0:(k+1)/c.length}"></i>`).join('')}</div>
+ <div class="t-in">${s.big&&(i===0||s.end)?'<img src="logo.png" alt="" width="120">':''}${s.big&&!s.top?'':`<p class="t-ch">${CH[s.c]}</p>`}<h2 id="t-h">${s.h}</h2>${V(s.p)||''}${s.know?`<div class="t-know"><i aria-hidden="true">!</i><span>${s.know}</span></div>`:''}${s.tap?`<div class="t-do"><i aria-hidden="true"></i><span>${s.tap}</span></div>`:''}</div>
+ <div class="t-ft">${i===0?'<button type="button" class="lk" data-t="later">Not now</button>':`<button type="button" class="lk" data-t="back">${s.end?'Back':'Back'}</button>`}${i===0&&T.from>0?`<button type="button" class="btn soft" data-t="resume">Continue: ${CH[T.from]}</button>`:''}${s.tap?'<button type="button" class="lk" data-t="mine">Do it for me</button>':`<button type="button" class="btn" data-t="next">${s.go||'Next'}</button>`}</div>`};
+/* the light on what we talk about: it follows its target, wherever that moves, on a spring */
+const goal=()=>{const s=S[i];if(s.big||!s.on)return null;const a=q(V(s.on));if(!a)return null;let r=a.getBoundingClientRect();r={l:r.left,t:r.top,r:r.right,b:r.bottom};if(s.plus){const b=q(s.plus);if(b){const z=b.getBoundingClientRect();r={l:Math.min(r.l,z.left),t:Math.min(r.t,z.top),r:Math.max(r.r,z.right),b:Math.max(r.b,z.bottom)}}}const g=s.on==='#pop'?0:7,H=innerHeight,W=innerWidth;r={l:Math.max(4,r.l-g),t:Math.max(4,r.t-g),r:Math.min(W-4,r.r+g),b:Math.min(H-4,r.b+g)};/* too tall for a phone: the card stays at the bottom and the light ends above it */if(PH()){const h=card.offsetHeight+28;if(H-r.b<h&&r.t<h)r.b=Math.max(r.t+60,H-h)}return r.r-r.l<8||r.b-r.t<8?null:r};
+const hole=b=>{const r=Math.min(20,(b.r-b.l)/2,(b.b-b.t)/2),W=innerWidth,H=innerHeight,{l,t,r:R,b:B}=b;return`path(evenodd,"M0 0H${W}V${H}H0Z M${l+r} ${t}H${R-r}A${r} ${r} 0 0 1 ${R} ${t+r}V${B-r}A${r} ${r} 0 0 1 ${R-r} ${B}H${l+r}A${r} ${r} 0 0 1 ${l} ${B-r}V${t+r}A${r} ${r} 0 0 1 ${l+r} ${t}Z")`};
+/* the card sits where there is room, and never on top of the thing itself */
+let cx=null,cy=null;const spot=g=>{const w=card.offsetWidth,h=card.offsetHeight,W=innerWidth,H=innerHeight,m=PH()?10:18;if(!g)return[(W-w)/2,Math.max(12,(H-h)/2)];if(PH()){const up=g.t-m-8,dn=H-g.b-m-8;return[(W-w)/2,dn>=h?H-h-m:up>=h?m:H-h-m]}
+  const x=Math.max(m,Math.min(W-w-m,(g.l+g.r-w)/2)),y=Math.max(m,Math.min(H-h-m,(g.t+g.b-h)/2));if(W-g.r-m*2>=w)return[g.r+m,y];if(g.l-m*2>=w)return[g.l-m-w,y];if(H-g.b-m*2>=h)return[x,g.b+m];if(g.t-m*2>=h)return[x,g.t-m-h];return[W-w-m,H-h-m]};
+let last=0;const tick=n=>{raf=requestAnimationFrame(tick);const dt=Math.min(.05,(n-last)/1000||.016);last=n;const s=S[i],g=goal(),k=MO.RM()?1:1-Math.exp(-dt*13);
+  if(g){if(!box)box={...g};for(const e of['l','t','r','b'])box[e]+=(g[e]-box[e])*(Math.abs(g[e]-box[e])<.4?1:k);dim.style.clipPath=hole(box);Object.assign(ring.style,{transform:`translate(${box.l}px,${box.t}px)`,width:box.r-box.l+'px',height:box.b-box.t+'px'});ring.hidden=false}else{if(box&&!s.big&&performance.now()-seen<900){}else{box=null;dim.style.clipPath='';ring.hidden=true}}
+  /* only the thing to tap can be tapped */
+  const a=g&&s.tap&&!done&&(s.act?q(V(s.on))?.querySelector(s.act):q(V(s.on)));stop.style.display=g&&(!s.tap||done)?'block':'none';if(g)Object.assign(stop.style,{transform:`translate(${g.l}px,${g.t}px)`,width:g.r-g.l+'px',height:g.b-g.t+'px'});el._a=a||null;{const z=a&&!a.matches('.wls,.wl')?a.getBoundingClientRect():null,on=z&&z.width&&(!box||Math.abs(box.l-g.l)+Math.abs(box.t-g.t)<8);ping.hidden=!on;if(on)Object.assign(ping.style,{transform:`translate(${z.left-2}px,${z.top-2}px)`,width:z.width+4+'px',height:z.height+4+'px',borderRadius:Math.max(12,parseFloat(getComputedStyle(a).borderTopLeftRadius)||0)+'px'})}
+  const[x,y]=spot(g||(!s.big&&box?box:null));if(cx===null){cx=x;cy=y}cx+=(x-cx)*(Math.abs(x-cx)<.4?1:k*.8);cy+=(y-cy)*(Math.abs(y-cy)<.4?1:k*.8);card.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
+  if(s.till&&!done&&performance.now()-seen>450&&s.till()){done=true;const d=card.querySelector('.t-do');if(d){d.classList.add('ok');d.lastElementChild.textContent='Nice';MO.buzz(10)}clearTimeout(okT);okT=setTimeout(()=>move(1),620)}};
+/* taps inside the light that aren't the thing we asked for do nothing */
+el.ownerDocument.addEventListener('click',e=>{if(el.contains(e.target))return;const s=S[i],a=el._a;if(!e.isTrusted||!a||s.act==='.wl'||a.contains(e.target))return;if(s.tap&&q(V(s.on))?.contains(e.target)){e.stopPropagation();e.preventDefault();MO.run(card.querySelector('.t-do'),{translate:['0 0','-6px 0','6px 0','-3px 0','0 0']},'soft',{duration:320,easing:'ease-out'})}},true);
+const show=dir=>{const s=S[i];done=false;seen=performance.now();clearTimeout(okT);card.classList.toggle('t-big',!!s.big);const draw=()=>{card.innerHTML=html()};card.firstChild&&!s.big&&!card._big?swapIn(draw,dir):draw();card._big=!!s.big;if(s.big)MO.run(card.querySelector('.t-in'),[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],'glide');
+  s.at&&s.at();setTimeout(()=>{if(S[i]!==s)return;const a=!s.big&&s.on&&q(V(s.on));if(a&&a.closest('.band')&&getComputedStyle(a.closest('.band')).position!=='fixed')scrollTo({top:0,behavior:MO.RM()?'auto':'smooth'});else if(a&&!a.closest('#toast,.wbar,.band')){const r=a.getBoundingClientRect(),tall=r.height>innerHeight*.5,p=a.closest('#pop'),ph=PH(),room=ph?card.offsetHeight+24:0;
+      if(p&&a!==p){const z=p.getBoundingClientRect();p.scrollTo({top:Math.max(0,p.scrollTop+r.top-z.top-(ph?r.height>innerHeight-room-z.top-20&&r.height>innerHeight*.3?16:Math.max(16,(z.height-r.height)/2):90)),behavior:MO.RM()?'auto':'smooth'})}else if(!p)scrollTo({top:Math.max(0,scrollY+r.top-(tall?(ph?16:40):Math.max(24,(innerHeight-room-r.height)/2))),behavior:MO.RM()?'auto':'smooth'})}},s.at?430:60);
+  setTimeout(()=>{if(S[i]===s)(card.querySelector('.btn')||card).focus({preventScroll:true})},60);if(!T.quiet)U.keep(s.end?-1:s.c)};
+const swapIn=(draw,dir)=>{const h0=card.offsetHeight;draw();const h1=card.offsetHeight;if(Math.abs(h1-h0)>1)MO.run(card,[{height:h0+'px'},{height:h1+'px'}],'soft');MO.run(card.querySelector('.t-in'),[{opacity:0,translate:`${dir*26}px 0`},{opacity:1,translate:'0 0'}],'soft')};
+const move=d=>{const n=i+d;if(n<0)return;if(n>=N){U.leave(1);return}i=n;show(d)};
+card.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(t==='next')move(1);else if(t==='mine'){const a=el._a,z=a&&(S[i].act==='.wl'?q('#wed .wl [data-wmv^="1:"]'):a.matches('button,a')?a:a.querySelector('button,a'));if(done)return;z?z.click():move(1)}else if(t==='back')move(-1);else if(t==='later')U.leave(1);else if(t==='resume'){i=S.findIndex(x=>x.c===T.from&&!x.big);show(1)}
+  else if(t==='leave'){if(b.dataset.sure)U.leave(0);else{b.dataset.sure=1;b.textContent='Tap again to leave';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Leave the tour'}},3500)}}});
+/* the keyboard stays with the card and the thing to tap */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();card.querySelector('[data-t=leave]')?.focus();return}if(e.key!=='Tab')return;const s=S[i],F=[...card.querySelectorAll('button')].filter(x=>x.offsetWidth),a=el._a;if(a&&!done)F.unshift(...(a.matches('button,a')?[a]:[...a.querySelectorAll('button:not(:disabled),a')]));if(!F.length)return;e.preventDefault();e.stopImmediatePropagation();const k=F.indexOf(document.activeElement);F[(k+(e.shiftKey?-1:1)+F.length)%F.length].focus()},true);
+document.body.classList.add('touring');show(1);raf=requestAnimationFrame(tick);
+window.BKQ_GUIDE_AT=()=>({i,n:N,s:ALL,h:S[i].h,done,tap:!!S[i].tap});
 };
 </script>
 </body>
