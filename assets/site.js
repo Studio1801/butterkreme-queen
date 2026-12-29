@@ -47,9 +47,16 @@ if(!RM&&matchMedia('(hover:hover)').matches){
   heroEl.addEventListener('pointerleave',()=>{pt.x=0;pt.y=0});requestAnimationFrame(lean)}
 /* swipe the cake for the next one. The four small pictures do the same */
 let sw=null;const step=n=>{const bs=$$('[data-cake]'),i=bs.findIndex(b=>b.getAttribute('aria-checked')==='true');pickCake(bs[(i+n+bs.length)%bs.length].dataset.cake)};
-tt.addEventListener('pointerdown',e=>{if(!e.button)sw={x:e.clientX,y:e.clientY}});
-addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1)});
-addEventListener('pointercancel',()=>{sw=null});
+const spin=$('ttSpin'),shade=tt.querySelector('.tt-shadow'),M=window.BKQM;let stopS=()=>{};
+const hang=x=>{spin.style.translate=x?`${x.toFixed(1)}px 0`:'';spin.style.rotate=x?`${(x*.028).toFixed(2)}deg`:'';shade.style.translate=x?`${(x*.8).toFixed(1)}px 0`:'';shade.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/500)):''};
+tt.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary)return;stopS();sw={x:e.clientX,y:e.clientY,id:e.pointerId,on:0,L:[[performance.now(),e.clientX]]}});
+addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x;if(!sw.on){if(Math.abs(dx)<6)return;sw.on=1;tt.classList.add('held')}sw.L.push([performance.now(),e.clientX]);if(sw.L.length>6)sw.L.shift();sw.d=dx;if(!RM)hang(dx*.72)},{passive:true});
+const letGo=e=>{if(!sw||e.pointerId!==sw.id)return;const s=sw;sw=null;tt.classList.remove('held');if(!s.on)return;const a=s.L[0],b=s.L[s.L.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0,go=e.type==='pointerup'&&(Math.abs(s.d)>70||Math.abs(s.d)>24&&Math.abs(v)>350&&v*s.d>0),x=s.d*.72;
+  const old=document.querySelector('.tt-cake.on'),side=-Math.sign(s.d)*Math.min(150,Math.abs(x)+40);if(go)step(s.d<0?1:-1);if(RM)return;
+  /* the old one leaves the way it was thrown, the new one swings in from the other side */
+  if(go){M.run(old,[{translate:`${x-side}px 0`,opacity:1},{translate:`${x-side+Math.sign(s.d)*110}px 0`,opacity:0}],'soft',{duration:190,easing:'ease-out'});const n=document.querySelector('.tt-cake.on');M.run(n,{opacity:[0,1]},'soft',{duration:240,delay:40,fill:'backwards',easing:'ease-out'})}
+  stopS=M.toss({from:go?side:x,to:0,v:go?Math.max(-1200,Math.min(1200,v))*.35:v*.72,d:.55,b:.24,on:hang,done:()=>hang(0)})};
+addEventListener('pointerup',letGo);addEventListener('pointercancel',letGo);
 const pickCake=k=>{const m=BKQ.item(CAKES[k])||BKQ.DEF.find(x=>x.id===CAKES[k]);$$('.tt-cake').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$$('[data-cake]').forEach(b=>{const on=b.dataset.cake===k;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
   const cap=$('ttCap');cap.innerHTML=`<b>${esc(m.n)}</b><span>6-inch cake</span>`;if(!RM){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap')}tt.setAttribute('aria-label',BKQ.name(m,1))};
 $$('[data-cake]').forEach((b,i)=>{b.tabIndex=i?-1:0;b.addEventListener('click',()=>pickCake(b.dataset.cake))});
@@ -71,7 +78,7 @@ const drawCase=()=>{const L=C('bake.list').filter(p=>!p.off),k=JSON.stringify(L)
   $('caseGrid').innerHTML=L.map((p,i)=>{const s=SPAN(i,L.length),a=!p.pic&&BKQC.ART[p.id],id=esc(p.id);return`<article class="tile p${i%4} s${s}${p.pic?' photo':''}${a&&a.low?' low':''}${!p.pic&&!a?' bare':''}" data-item="${id}" aria-labelledby="tn-${id}"${a?` style="--w:${(a.t.w*a.span/s).toFixed(1)}%;--mw:${a.t.w>=60?84:a.low?56:62}%;--x:${a.t.x};--y:${a.t.y};--r:${a.t.r}${a.t.px?`;--px:${a.t.px}`:''}"`:''}>
   <p class="tst" data-st="${id}"><i aria-hidden="true"></i><span></span></p>
   <h3 id="tn-${id}">${esc(p.name)}</h3>
-  ${p.desc?`<p class="tdesc">${esc(p.desc)}</p>`:''}
+  ${p.desc?`<p class="tdesc">${esc(p.desc).replace(/\b\d+-inch/g,'<span class="nb">$&</span>')}</p>`:''}
   ${p.line?`<p class="tin">${esc(p.line)}</p>`:''}
   ${a?`<img src="${a.src}" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}" loading="lazy" draggable="false">`:p.pic?`<img alt="${esc(p.name)}" draggable="false">`:''}
 </article>`}).join('');
@@ -93,11 +100,11 @@ let drawVids;{const tr=$('vTrack'),pv=$('vPrev'),nx=$('vNext'),held=new Set();le
   const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting)v.pause();else if(!held.has(v)&&(!RM||v.dataset.on))play(v)}),{threshold:.45}):null;
   drawVids=()=>{const L=C('vid.list').filter(v=>!v.off),k=JSON.stringify(L);if(k===was)return;was=k;$$('video',tr).forEach(v=>{v.pause();io&&io.unobserve(v)});held.clear();
     tr.innerHTML=L.map(v=>`<li data-item="${esc(v.id)}"><button type="button" class="vid" aria-label="${esc(v.cap||'Video')}. Play or pause this video"><video width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"></i></button><p>${esc(v.cap)}</p></li>`).join('');
-    $$('video',tr).forEach((v,i)=>{BKQC.set(v,'poster',L[i].p);const u=BKQC.now(L[i].v);if(u)v.src=u;else BKQC.url(L[i].v).then(x=>{if(x)v.src=x});v.muted=true;mark(v);v.addEventListener('play',()=>mark(v));v.addEventListener('pause',()=>mark(v));
+    $$('video',tr).forEach((v,i)=>{BKQC.set(v,'poster',L[i].p);const u=BKQC.now(L[i].v);if(u)v.src=/^assets\//.test(u)?u+'#t=0.7':u;else BKQC.url(L[i].v).then(x=>{if(x)v.src=x});v.muted=true;mark(v);v.addEventListener('play',()=>mark(v));v.addEventListener('pause',()=>mark(v));
       v.parentElement.addEventListener('click',()=>{if(v.paused){held.delete(v);v.dataset.on=1;play(v)}else{held.add(v);v.pause()}});io&&io.observe(v)});ends()};
   const ends=()=>{pv.disabled=tr.scrollLeft<8;nx.disabled=tr.scrollLeft>tr.scrollWidth-tr.clientWidth-8};
   const step=d=>{if(tr.children.length<2)return;const w=tr.children[1].offsetLeft-tr.children[0].offsetLeft;tr.scrollBy({left:d*w*Math.max(1,Math.floor(tr.clientWidth/w)-1),behavior:RM?'auto':'smooth'})};
-  pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));tr.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);drawVids()}
+  pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));tr.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);tr.classList.add('pull');BKQM.drag(tr);drawVids()}
 
 /* ---------- google reviews: a wall of cards in staggered columns, six first, the rest one tap away ---------- */
 let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;let open=false;
@@ -112,7 +119,7 @@ let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;
   wall.addEventListener('scroll',()=>{if(was!==1)return;const m=wall.scrollLeft+wall.clientWidth/2,k=kids(),i=k.reduce((b,x,n)=>Math.abs(x.offsetLeft+x.offsetWidth/2-m)<Math.abs(k[b].offsetLeft+k[b].offsetWidth/2-m)?n:b,0);if(i!==at){at=i;say()}},{passive:true});
   ['pointerdown','touchstart','touchmove','wheel','focusin'].forEach(e=>wall.addEventListener(e,()=>wait(9000),{passive:true}));
   $('rPrev').addEventListener('click',()=>{wait(9000);go(at-1)});$('rNext').addEventListener('click',()=>{wait(9000);go(at+1)});pl.addEventListener('click',()=>{run=!run;hold=0;say();if(run)go(at+1)});
-  wall.addEventListener('click',e=>{const b=e.target.closest('.rall');if(!b)return;const c=b.closest('.rcard'),f=c.classList.toggle('full');b.setAttribute('aria-expanded',f);b.firstChild.textContent=f?'Show less':'Read it all'});
+  wall.addEventListener('click',e=>{const b=e.target.closest('.rall');if(!b)return;const c=b.closest('.rcard'),h0=c.offsetHeight,f=c.classList.toggle('full');BKQM.run(c,[{height:h0+'px',overflow:'hidden'},{height:c.offsetHeight+'px',overflow:'hidden'}],'soft');b.setAttribute('aria-expanded',f);b.firstChild.textContent=f?'Show less':'Read it all'});
   if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.5}).observe(wall);
   const strip=()=>{was=1;at=0;wall.className='rwall strip';wall.inert=false;wall.tabIndex=0;wall.setAttribute('role','group');wall.setAttribute('aria-label','Google reviews');wall.innerHTML=L.map(card).join('');wall.hidden=ctl.hidden=!L.length;btn.hidden=true;
     /* a long one is cut to the same height as the others, with a button to read the rest */
@@ -134,7 +141,7 @@ let drawRevs;{let L=[],wasL='';const wall=$('rWall'),btn=$('rBtn'),G=BKQC.PLACE;
 const PO='Pre-order',grp=m=>BKQ.PRE.includes(m.c)?PO:m.c,GRPS=[PO,...SECS.filter(c=>!BKQ.PRE.includes(c))];
 let was1=false;const CATS=['All',...GRPS.filter(c=>c!=='Catering add-ons')];let cat='All',q='';
 const mStatus=m=>{const wd=BKQ.day(S.date).getDay(),open=isToday();if(S.sold[m.id])return{t:open?'Sold out today':'Sold out '+DN[wd],k:'out'};
-  if(m.names)return{t:'Pre-order',k:''};
+  if(m.names)return{t:m.ok?BKQ.money(m.price)+(m.each?' each':''):'From '+BKQ.money(m.from),k:'pr'};
   if(m.when&&!BKQ.inSeason(m,S.date))return{t:BKQ.whenT(m.when),k:''};
   if(m.low)return{t:'From '+BKQ.money(m.low),k:''};if(m.id==='holiday')return{t:'2 weeks ahead',k:''};if(BKQ.PRE.includes(m.c))return{t:m.on?BKQ.day(m.on).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' only':'Pre-order',k:''};
   if(m.c==='Now and then')return S.doughnut&&open?{t:'Today',k:'ok'}:{t:'Watch socials',k:''};
@@ -144,14 +151,14 @@ $('cats').innerHTML=CATS.map(c=>`<button type="button" role="tab" aria-selected=
 const WIDE=matchMedia('(min-width:761px)');WIDE.addEventListener('change',()=>drawMenu());
 const fold=l=>{const out=[],seen={};l.forEach(m=>{if(!BKQ.PRE.includes(m.c))return out.push(m);const k=m.on||m.c;if(seen[k])return seen[k].all.push(m);out.push(seen[k]={all:[m],on:m.on})});
   return out.map(x=>{if(!x.all)return x;const a=x.all,m=a[0],one=a.length===1,P=[...new Set(a.map(y=>y.price))],same=P.length===1,nm=y=>y.sn||y.n,L=a.map((y,i)=>{const t=i?BKQ.low(nm(y)):nm(y);return same?t:t+' '+BKQ.money(y.price)}),d=[...new Set(a.map(y=>y.d))];
-    return{id:one?m.id:'pre-'+BKQ.PRE.indexOf(m.c),n:one?m.n:x.on?BKQ.occasion(x.on):m.c,c:m.c,on:x.on,pre:1,go:'/order',names:L,ok:same&&a.every(y=>y.ok),price:P[0],each:!one&&same,notice:Math.min(...a.map(y=>y.notice)),d:one?m.d:L.slice(0,-1).join(', ')+(same?' and ':', ')+L[L.length-1]+'.'+(d.length===1?' '+d[0]:'')}})};
+    return{id:one?m.id:'pre-'+BKQ.PRE.indexOf(m.c),n:one?m.n:x.on?BKQ.occasion(x.on):m.c,c:m.c,on:x.on,pre:1,go:'/order',names:L,ok:same&&a.every(y=>y.ok),price:P[0],from:Math.min(...P),each:!one&&same,notice:Math.min(...a.map(y=>y.notice)),d:one?m.d:L.slice(0,-1).join(', ')+(same?' and ':', ')+L[L.length-1]+'.'+(d.length===1?' '+d[0]:'')}})};
 /* on a phone: one part of the menu at a time, each with a small picture */
 const pic=m=>{const x=m.names?MENU.find(y=>y.c===m.c&&(y.on||'')===(m.on||'')&&BKQ.src(y)):m;return x?BKQ.src(x):''};
 const drawMenu=()=>{const one=!WIDE.matches;if(one&&cat==='All'&&!q||!one&&was1){cat=one?PO:'All';if(one&&!MENU.some(m=>BKQ.PRE.includes(m.c)))cat='Every day';$$('[data-cat]').forEach(x=>x.setAttribute('aria-selected',x.dataset.cat===cat));setTimeout(()=>moveInd())}was1=one;$('mlist').classList.toggle('one',one);$('mGo').hidden=!one||cat!==PO;const o=openState();$('mtoday').textContent=o.line;$('mtoday').classList.toggle('open',o.open);
   let list=[...MENU.filter(m=>!BKQ.CAT(m)),...caterRow()].filter(m=>(cat==='All'||grp(m)===cat)&&(!q||(m.n+' '+m.d+' '+m.fl+' '+m.c+' '+(m.k||'')).toLowerCase().includes(q)));if(!q)list=fold(list);const groups=GRPS.filter(g=>list.some(m=>grp(m)===g));
   const row=m=>{const s=mStatus(m);
-    if(one){const u=!m.pic&&pic(m),st=m.ok&&m.price?`${BKQ.money(m.price)}${m.each?' each':''}`:/^(out|ok)$/.test(s.k)||m.low?s.t:'';return`<div class="row${s.k==='out'?' sold':''}" data-m="${esc(m.id)}"${m.pre||m.id==='catering'?'':` data-item="${esc(m.id)}"`}${m.id==='catering'?' data-e="catering"':''}>${m.pic?`<img class="mpic" data-pic="${esc(m.pic)}" alt="" width="68" height="68">`:u?`<img class="mpic" src="${u}" alt="" width="68" height="68" loading="lazy">`:`<i class="mpic" aria-hidden="true">${esc(m.n.charAt(0))}</i>`}<h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}</h4>${st?`<span class="mst ${s.k}">${st}</span>`:''}<p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}</p></div>`}
-    return`<div class="row${s.k==='out'?' sold':''}${m.pic?' pic':''}" data-m="${esc(m.id)}"${m.pre||m.id==='catering'?'':` data-item="${esc(m.id)}"`}${m.id==='catering'?' data-e="catering"':''}>${m.pic?`<img class="mpic" data-pic="${esc(m.pic)}" alt="" width="76" height="76">`:''}<h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price?` <span class="mprice">${BKQ.money(m.price)}${m.each?' each':''}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" >Pre-order<span class="sr"> ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}</span>${m.notice&&!m.on?`<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:''}</a>`:''}</p></div>`};
+    if(one){const u=!m.pic&&pic(m),st=m.ok&&m.price?BKQ.money(m.price):/^(out|ok)$/.test(s.k)||m.low?s.t:'';return`<div class="row${s.k==='out'?' sold':''}" data-m="${esc(m.id)}"${m.pre||m.id==='catering'?'':` data-item="${esc(m.id)}"`}${m.id==='catering'?' data-e="catering"':''}>${m.pic?`<img class="mpic" data-pic="${esc(m.pic)}" alt="" width="68" height="68">`:u?`<img class="mpic" src="${u}" alt="" width="68" height="68" loading="lazy">`:`<i class="mpic" aria-hidden="true">${esc(m.n.charAt(0))}</i>`}<h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}</h4>${st?`<span class="mst ${s.k}">${st}</span>`:''}<p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}</p></div>`}
+    return`<div class="row${s.k==='out'?' sold':''}${m.pic?' pic':''}" data-m="${esc(m.id)}"${m.pre||m.id==='catering'?'':` data-item="${esc(m.id)}"`}${m.id==='catering'?' data-e="catering"':''}>${m.pic?`<img class="mpic" data-pic="${esc(m.pic)}" alt="" width="76" height="76">`:''}<h4>${m.href?`<a href="${m.href}">${esc(m.n)}</a>`:esc(m.n)}${m.ok&&m.price&&!m.names?` <span class="mprice">${BKQ.money(m.price)}${m.each?' each':''}</span>`:''}</h4><span class="lead" aria-hidden="true"></span><span class="mst ${s.k}">${s.t}</span><p>${esc(m.d)}${m.fl?` <b class="mfl">Right now: ${esc(m.fl)}.</b>`:''}${m.pre?` <a class="mpre" href="${m.go||'/order?for='+m.id}" >Pre-order<span class="sr"> ${esc(m.go?m.n:BKQ.low(BKQ.name(m,2)))}</span>${m.notice&&!m.on?`<span>, ${m.notice} day${m.notice>1?'s':''} ahead</span>`:''}</a>`:''}</p></div>`};
   const head=g=>`<h3 class="mgrp">${g}</h3>`,its=g=>list.filter(m=>grp(m)===g);
   /* two columns on a computer or tablet: whole sections go to whichever side is shorter, and a section on its own is split down the middle */
   let cols=[];
@@ -167,7 +174,7 @@ moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.remo
 addEventListener('resize',()=>{ind.classList.add('still');moveInd();requestAnimationFrame(()=>ind.classList.remove('still'))});
 document.fonts&&document.fonts.ready.then(()=>{ind.classList.add('still');moveInd();requestAnimationFrame(()=>ind.classList.remove('still'))});
 const swapList=()=>{if(RM)return;const l=$('mlist');l.classList.remove('swap');$$('.row,.mgrp',l).forEach((r,i)=>r.style.setProperty('--i',Math.min(i,12)));void l.offsetWidth;l.classList.add('swap')};
-cats.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b||b.dataset.cat===cat)return;cat=b.dataset.cat;$$('[data-cat]').forEach(x=>x.setAttribute('aria-selected',x===b));drawMenu();moveInd(true);swapList()});
+cats.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b||b.dataset.cat===cat)return;const dir=CATS.indexOf(b.dataset.cat)>CATS.indexOf(cat)?1:-1,l=$('mlist'),h0=l.offsetHeight;cat=b.dataset.cat;$$('[data-cat]').forEach(x=>x.setAttribute('aria-selected',x===b));drawMenu();moveInd(true);l.style.setProperty('--dx',dir*34+'px');l.style.setProperty('--dy','0px');swapList();if(Math.abs(h0-l.offsetHeight)>2)BKQM.run(l,[{height:h0+'px',overflow:'clip'},{height:l.offsetHeight+'px',overflow:'clip'}],'soft')});
 $('cats').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=$$('[data-cat]'),i=bs.findIndex(b=>b.dataset.cat===cat),n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();n.click()});
 $('msearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawMenu()});
 /* hover peek: the treat follows the pointer, eased */
@@ -194,7 +201,7 @@ const caterRow=()=>{const p=MENU.filter(m=>m.c==='Catering');return p.length&&!C
 
 /* ---------- FAQ: the names of her pages and any email address become links ---------- */
 /* on a phone the first five questions show, the rest are one tap away */
-$('fqB').addEventListener('click',()=>{$('faqs').classList.remove('some');$('fqB').hidden=true;document.querySelector('#faqs details:nth-child(6) summary')?.focus({preventScroll:true})});if(EDIT){$('faqs').classList.remove('some');$('fqB').hidden=true}
+$('fqB').addEventListener('click',()=>{$('faqs').classList.remove('some');$$('#faqs details:nth-child(n+6)').forEach((d,i)=>BKQM.run(d,[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],'glide',{delay:i*35,fill:'backwards'}));$('fqB').hidden=true;document.querySelector('#faqs details:nth-child(6) summary')?.focus({preventScroll:true})});if(EDIT){$('faqs').classList.remove('some');$('fqB').hidden=true}
 let fq='';const paintFaq=()=>{const L=C('faq.list').filter(x=>!x.off&&x.q&&x.a),N={Instagram:'ig',Facebook:'fb',TikTok:'tt'},ln=t=>esc(t).replace(/\b(Instagram|Facebook|TikTok)\b/g,n=>C(N[n])?`<a href="${esc(C(N[n]))}" target="_blank" rel="noopener">${n}</a>`:n).replace(/[\w.+-]+@[\w-]+\.\w+(?:\.\w+)*/g,m=>`<a href="mailto:${m}">${m}</a>`).replace(/\n+/g,'<br>');
   $('faq').hidden=!L.length||!!C('hide').faq;$$('[href="#faq"]').forEach(a=>a.hidden=$('faq').hidden);const h=L.map(x=>`<details data-item="${esc(x.id)}"><summary><span>${esc(x.q)}</span></summary><p>${ln(x.a)}</p></details>`).join('');if(h===fq)return;const o=new Set($$('#faqs details[open]').map(d=>d.dataset.item));if(!fq&&L[0]&&!matchMedia('(max-width:860px)').matches)o.add(L[0].id);fq=h;$('faqs').innerHTML=h;if(L.length<7){$('faqs').classList.remove('some');$('fqB').hidden=true}$$('#faqs details').forEach(d=>d.open=EDIT||o.has(d.dataset.item))};
 

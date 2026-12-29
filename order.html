@@ -11,10 +11,20 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<script>["pageswap","pagereveal"].forEach(function(k){addEventListener(k,function(e){var v=e.viewTransition,q=function(){};if(!v)return;["ready","finished","updateCallbackDone"].forEach(function(p){v[p]&&v[p].catch(q)});if(k=="pagereveal")document.documentElement.classList.add("vt-in")})})</script>
 <style>
 /* Pre-order. Computers and tablets: a calendar, then her menu in big photos with the order beside it. Phones: a row of days to swipe and one list of treats. */
 /* the stage */
-.nb{white-space:nowrap}
+/* the calendar folds up into the chosen day: the old words leave first, the pink closes, then her menu rises in */
+.vt-day .ohero{view-transition-name:stage}.vt-day #rest{view-transition-name:rest}.vt-day .foot{view-transition-name:foot}
+::view-transition-group(stage){background:#e8b6b9;overflow:clip;animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(stage),::view-transition-new(stage){width:100%;height:auto;mix-blend-mode:normal}
+::view-transition-old(stage){animation:mo-out .13s ease-in both}::view-transition-new(stage){animation:mo-rise .5s cubic-bezier(.22,1,.36,1) .13s both}
+::view-transition-group(rest){animation:none}::view-transition-old(rest){animation:mo-out .13s ease-in both}::view-transition-new(rest){animation:mo-rise .55s cubic-bezier(.22,1,.36,1) .15s both}
+::view-transition-group(foot){animation:none}::view-transition-old(foot){animation:mo-out .13s ease-in both}::view-transition-new(foot){animation:mo-rise .5s cubic-bezier(.22,1,.36,1) .2s both}
+.vt-day::view-transition-old(root){animation:mo-out .13s ease-in both}.vt-day::view-transition-new(root){animation:none}
+@keyframes mo-rise{from{opacity:0;transform:translateY(24px)}}
 .ohero{position:relative;background:var(--rose);overflow:hidden;isolation:isolate}
 /* good to know */
 .know{margin:clamp(48px,5vw,72px) var(--gut) clamp(72px,7vw,104px)}.know h2{font-size:25px}
@@ -67,7 +77,6 @@
 .day:not(:disabled):hover{background:var(--ganache);color:var(--sugar);box-shadow:none;transform:scale(1.06)}
 .day[aria-pressed=true],.day.few[aria-pressed=true]{background:var(--ganache);color:var(--sugar);box-shadow:none}
 .day:disabled{cursor:default;background:none;color:#5d3a41;box-shadow:none}.day:disabled em{font:600 15px/1.2 var(--sans);max-width:8ch}
-.day:not(:disabled):active{transform:scale(.96)}
 .lk{margin-top:22px;border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
 /* the stage once a day is chosen: the day is the headline */
 .chosen{padding:clamp(96px,7.6vw,112px) var(--gut) clamp(28px,2.6vw,38px)}
@@ -132,7 +141,6 @@
 .day.few>b{background:rgba(252,247,245,.26);box-shadow:inset 0 0 0 2px var(--sugar)}
 .day:not(:disabled):hover>b,.day[aria-pressed=true]>b{background:var(--ganache);color:var(--sugar);box-shadow:none}
 .day:disabled{cursor:default}.day:disabled>b{background:none;color:#5d3a41;box-shadow:inset 0 0 0 1px rgba(58,29,36,.2)}.day:disabled b span{font-size:20px}.day:disabled em{font:600 14px/1.1 var(--sans);max-width:8ch}
-.day:not(:disabled):active>b{transform:scale(.95)}
 .know dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px clamp(24px,3vw,48px);margin:18px 0 0}.know dt{font-weight:650}.know dd{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2)}.know dd a{font-weight:600;color:var(--ganache);text-underline-offset:.2em;white-space:nowrap}
 .jump{display:flex;gap:6px;padding:16px 0 10px;overflow-x:auto;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}
 .jump button{flex:none;height:44px;padding:0 18px;border:0;border-radius:99px;background:none;font-size:16px;font-weight:600;color:var(--ink-2);white-space:nowrap;cursor:pointer;transition:background .25s,color .25s}
@@ -162,9 +170,9 @@
   /* the treats go up and down on a phone: small photo, name, price and Add on one line. Their names stay on top while scrolling */
   .jump{position:sticky;top:64px;z-index:6;background:var(--sugar);padding-top:10px;box-shadow:0 1px 0 var(--line)}
   #list{display:block;overflow:visible;margin:0;padding:4px 0 0}
-  .card{width:auto;min-width:0;display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:52px}.card:last-child{border-bottom:0}
-  .card>img,.card>i{width:88px;aspect-ratio:1;border-radius:18px}.card .kd{margin:0;font-size:14px}.card h4{margin-top:1px;font-size:20px}.it p{margin-top:2px;font-size:15px;line-height:1.35}
-  .card .act{margin:0;padding:0;display:grid;justify-items:end;gap:7px}.card .cost{text-align:right}.card .addb{min-width:86px;height:44px;padding:0 18px}.card .stp{height:44px}.card .stp button{width:40px;height:40px}.it.wait .addb{padding:0 12px;white-space:normal;line-height:1.2;max-width:112px;font-size:14px}.lim{margin-top:6px!important}
+  .card{width:auto;min-width:0;display:grid;grid-template-columns:82px minmax(0,1fr) 108px;gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:52px}.card:last-child{border-bottom:0}
+  .card>img,.card>i{width:82px;aspect-ratio:1;border-radius:18px}.card .kd{margin:0;font-size:14px}.card h4{margin-top:1px;font-size:20px}.it p{margin-top:2px;font-size:15px;line-height:1.35}
+  .card .act{margin:0;padding:0;display:grid;justify-items:end;gap:7px}.card .cost{text-align:right}.card .addb{width:108px;min-width:0;height:44px;padding:0 10px}.card .stp{width:108px;height:44px;justify-content:space-between}.card .stp button{width:40px;height:40px}.it.wait .addb{padding:0 12px;white-space:normal;line-height:1.2;max-width:112px;font-size:14px}.lim{margin-top:6px!important}
   .panel h2,.panel .when{text-align:center}.panel .fields{grid-template-columns:1fr}.panel{margin-inline:-6px;padding:24px 18px 0}#pay{margin-inline:-18px;padding-inline:18px}
   .know{margin-top:36px;margin-bottom:56px}.know h2{text-align:center}.know dl{grid-template-columns:1fr;gap:16px;text-align:center}
 }
@@ -215,8 +223,8 @@
       <div class="tot"><span>Total</span><b id="total">$0</b></div>
       <div class="who" id="who" hidden><h3>Your details</h3>
         <div class="fields">
-          <label>Name<input id="fn" autocomplete="name" enterkeyhint="next" aria-describedby="fnE"><small id="fnE">Give this name at the counter.</small></label>
-          <label>Mobile number<input id="fp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" aria-describedby="fpE"><small id="fpE">In case we have a question about your order.</small></label>
+          <label>Name<input id="fn" autocomplete="name" enterkeyhint="next" aria-describedby="fnE"><small id="fnE">Used at pickup.</small></label>
+          <label>Mobile number<input id="fp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" aria-describedby="fpE"><small id="fpE">Only for questions.</small></label>
           <label class="wide whock"><input type="checkbox" id="fwc">Someone else is picking it up</label>
           <label class="wide" id="fwl" hidden>Who’s picking it up?<input id="fw" placeholder="Their name" autocomplete="off"></label>
         </div>
@@ -239,6 +247,7 @@
   <div class="foot-bot"><span>Sample order page by Studio 1801. Orders here are only tests. The red velvet chewie platter photo is an AI-generated stand-in for now. The others are the bakery’s own.</span><span><a href="/accessibility">Accessibility</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/motion.js"></script>
 <script src="/api/state"></script>
 <script src="assets/content.js"></script>
 <script src="assets/shop.js"></script>
@@ -246,7 +255,7 @@
 <script src="assets/popup.js"></script>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),esc=BKQ.esc,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),esc=BKQ.esc,MO=BKQM,RM=MO.RM();
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3600)};
 /* the day comes first. "for" is the item they tapped Pre-order on, added once they have a day it can be ready */
 const qs=new URLSearchParams(location.search),DK='bkq-day-v1';
@@ -275,15 +284,23 @@ const low=BKQ.low;
 
 const change=(id,by)=>{const m=BKQ.item(id),c=BKQ.check(m,day),q=cart[id]||0;let n=Math.max(0,q+by);
   if(by>0&&n>c.left)n=Math.max(q,c.left);
-  if(n)cart[id]=n;else delete cart[id];keep();paint()};
+  if(n===q)return paint();if(n)cart[id]=n;else delete cart[id];keep();
+  /* the order makes room, the button opens into minus and plus, and the box grows with it */
+  const p=$('panel'),h0=p.offsetHeight;MO.flip(p,'.lines li,.tot,.who',()=>paint(1),{s:'soft',grow:'translateY(-10px) scale(.97)',gap:0});const h1=p.offsetHeight;if(Math.abs(h1-h0)>1)MO.run(p,[{height:h0+'px'},{height:h1+'px'}],'soft');
+  const a=document.querySelector(`#list [data-id="${id}"] .act`);if(!q&&a){const s=a.querySelector('.stp');MO.run(s,[{transform:'scale(.9)',opacity:.35},{transform:'none',opacity:1}],'pop');s&&[...s.children].forEach((c,i)=>MO.run(c,[{translate:`${[34,0,-34][i]}px 0`,opacity:0},{translate:'0 0',opacity:1}],'glide'))}else if(!n&&a)MO.run(a.querySelector('.addb'),[{transform:'scale(.92)',opacity:.35},{transform:'none',opacity:1}],'pop');
+  const im=document.querySelector(`#list [data-id="${id}"]>img`);if(by>0&&im)MO.run(im,{scale:['1','.97','1']},'soft',{duration:360,easing:'ease-in-out'});if(n)MO.run($('mbTxt'),[{translate:'0 7px',opacity:.2},{translate:'0 0',opacity:1}],'soft')};
+/* from the calendar to her menu: the title turns into the day, and the page follows. On a phone the menu rises in under the days */
+const stage=fn=>{const was=!$('rest').hidden;if(!RM&&!UP.matches&&document.startViewTransition&&!document.hidden){const c=document.documentElement.classList;c.add('vt-day');const v=document.startViewTransition(fn);MO.okv(v);v.finished.finally(()=>c.remove('vt-day')).catch(()=>{});return}
+  fn();if(!$('rest'))return;if(!was)[...$('rest').querySelectorAll('.jump,#list>*,.panel')].slice(0,10).forEach((e,i)=>MO.run(e,[{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],'glide',{delay:40+i*28,fill:'backwards'}));else MO.run($('list'),[{opacity:.25,translate:'0 6px'},{opacity:1,translate:'0 0'}],'soft')};
 const addWant=()=>{if(!want||!day)return;const c=BKQ.check(want,day),n=BKQ.name(want,2);if(c.ok){if(!cart[want.id])cart[want.id]=1}else{const f=BKQ.first({[want.id]:1});toast(`${n} can’t be ready that day.${f?' First day: '+BKQ.fmt(f)+'.':''}`)}want=null};
-const pickDay=(d,say)=>{day=d;picking=false;addWant();keep();paint();if(say)toast(`Pickup is now ${BKQ.fmt(d,1)}.`);
-  if(!UP.matches)scrollTo({top:0,behavior:RM?'auto':'smooth'});else if(say)showDay()};
+const pickDay=(d,say)=>{day=d;picking=false;addWant();keep();paint(1);if(say)toast(`Pickup is now ${BKQ.fmt(d,1)}.`);
+  if(!UP.matches)scrollTo({top:0,behavior:'instant'});else if(say)showDay()};
 /* bring the chosen day into the row's view */
 const showDay=()=>{if(!UP.matches)return;const b=document.querySelector(`[data-day="${day}"]`),w=b&&b.closest('.wk');if(w)$('days').scrollTo({left:w.offsetLeft-parseFloat(getComputedStyle($('days')).paddingLeft),behavior:RM?'auto':'smooth'})};
 /* one row a week, Wednesday to Saturday */
 const sun=x=>BKQ.plus(x,-BKQ.day(x).getDay());
-const paintDays=()=>{document.querySelectorAll('[data-lead]').forEach(e=>e.textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days');document.querySelectorAll('[data-quick]').forEach(e=>e.textContent=BKQ.quick());const W={},t0=sun(BKQ.now().iso);const at=$('days').scrollLeft,far=BKQ.days(LIM).findIndex(x=>x.iso===day);if(far>=nDays)nDays=Math.ceil((far+1)/4)*4;BKQ.days(UP.matches?LIM:nDays).forEach(x=>(W[sun(x.iso)]=W[sun(x.iso)]||[]).push(x));
+/* light = only the chosen day changed, so the calendar itself stays: working out every day again made a slow phone stutter */
+const paintDays=light=>{if(light&&document.querySelector('.day')){document.querySelectorAll('.day').forEach(b=>{const on=b.dataset.day===day;if((b.getAttribute('aria-pressed')==='true')!==on)b.setAttribute('aria-pressed',on)});$('wantNote').hidden=!want||!!day;return}document.querySelectorAll('[data-lead]').forEach(e=>e.textContent=BKQ.lead()===1?'1 day':BKQ.lead()+' days');document.querySelectorAll('[data-quick]').forEach(e=>e.textContent=BKQ.quick());const W={},t0=sun(BKQ.now().iso);const at=$('days').scrollLeft,far=BKQ.days(LIM).findIndex(x=>x.iso===day);if(far>=nDays)nDays=Math.ceil((far+1)/4)*4;BKQ.days(UP.matches?LIM:nDays).forEach(x=>(W[sun(x.iso)]=W[sun(x.iso)]||[]).push(x));
   const nt=$('wantNote');nt.hidden=!want||!!day;if(want&&!day){const f=BKQ.first({[want.id]:1});nt.textContent=f?`${BKQ.name(want,2)} can be ready from ${BKQ.fmt(f,1)}.`:`${BKQ.name(want,2)} can’t be pre-ordered right now.`}
   /* a week is split where the notice runs out: "Cinnamon buns and chewies only", then "Everything" */
   const parts=[];Object.entries(W).forEach(([w,a])=>{let k0;a.forEach(x=>{const k=x.open?BKQ.early(x.iso):k0??BKQ.early(x.iso);if(k!==k0)parts.push([w,[],k,k0!==undefined]);parts[parts.length-1][1].push(x);k0=k})});
@@ -292,8 +309,8 @@ const paintDays=()=>{document.querySelectorAll('[data-lead]').forEach(e=>e.textC
   const cols=[...new Set(BKQ.days(nDays).map(x=>BKQ.day(x.iso).getDay()))].sort(),wd=n=>BKQ.DN[n].slice(0,3);$('days').style.setProperty('--n',cols.length);
   /* a week: its name, what can be ready, and a round button for each day */
   const some=parts.some(x=>x[2]);
-  $('days').innerHTML=`<div class="wkd" aria-hidden="true">${cols.map(n=>`<span>${wd(n)}</span>`).join('')}</div>`+parts.map(([w,l,k,rest])=>`<div class="wk"><p><b>${rest?'From '+BKQ.fmt(l[0].iso):w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b>${k?` <span>${k} only</span>`:some?' <span>The full menu</span>':''}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),mo=d.toLocaleDateString('en-US',{month:'short'}),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day${k&&x.open?' few':''}" style="--at:${cols.indexOf(d.getDay())+1}" data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${wd(d.getDay())} ${x.open?mo+' '+d.getDate():no+', '+BKQ.fmt(x.iso)}${no?'':k?', '+k.toLowerCase()+' only':''}">${no?`<em>${no}</em>`:`<i>${mo}</i> <span>${d.getDate()}</span>`}</button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':'');return}
-  $('days').innerHTML=parts.map(([w,l,k,rest])=>`<div class="wk"><p><b>${rest?'From '+BKQ.fmt(l[0].iso):w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b>${k?` <span>${k} only</span>`:''}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),wd=BKQ.DN[d.getDay()].slice(0,3),mo=d.toLocaleDateString('en-US',{month:'short'}),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day${k&&x.open?' few':''}" data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${wd} ${x.open?mo+' '+d.getDate():no+', '+BKQ.fmt(x.iso)}${no?'':k?', '+k.toLowerCase()+' only':''}"><i>${wd}</i> <b>${no?`<span>${d.getDate()}</span> <em>${no}</em>`:`<i>${mo}</i> <span>${d.getDate()}</span>`}</b></button>`}).join('')}</div></div>`).join('');$('days').scrollLeft=at};
+  MO.put($('days'),`<div class="wkd" aria-hidden="true">${cols.map(n=>`<span>${wd(n)}</span>`).join('')}</div>`+parts.map(([w,l,k,rest])=>`<div class="wk"><p><b>${rest?'From '+BKQ.fmt(l[0].iso):w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b>${k?` <span>${k} only</span>`:some?' <span>The full menu</span>':''}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),mo=d.toLocaleDateString('en-US',{month:'short'}),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day${k&&x.open?' few':''}" style="--at:${cols.indexOf(d.getDay())+1}" data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${wd(d.getDay())} ${x.open?mo+' '+d.getDate():no+', '+BKQ.fmt(x.iso)}${no?'':k?', '+k.toLowerCase()+' only':''}">${no?`<em>${no}</em>`:`<i>${mo}</i> <span>${d.getDate()}</span>`}</button>`}).join('')}</div></div>`).join('')+(BKQ.days(nDays+1).length>nDays?'<button type="button" class="lk" id="later">Show later dates</button>':''));return}
+  MO.put($('days'),parts.map(([w,l,k,rest])=>`<div class="wk"><p><b>${rest?'From '+BKQ.fmt(l[0].iso):w===t0?'This week':w===BKQ.plus(t0,7)?'Next week':'Week of '+BKQ.day(l[0].iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b>${k?` <span>${k} only</span>`:''}</p><div>${l.map(x=>{const d=BKQ.day(x.iso),wd=BKQ.DN[d.getDay()].slice(0,3),mo=d.toLocaleDateString('en-US',{month:'short'}),no=x.open?'':BKQ.off()[x.iso]||(BKQ.today().closed&&BKQ.today().date===x.iso)?'Closed':x.full?'Full':x.sold?'Sold out':x.soon?'Too soon':'No pickup';return`<button type="button" class="day${k&&x.open?' few':''}" data-day="${x.iso}" aria-pressed="${x.iso===day}"${x.open?'':' disabled'} aria-label="${wd} ${x.open?mo+' '+d.getDate():no+', '+BKQ.fmt(x.iso)}${no?'':k?', '+k.toLowerCase()+' only':''}"><i>${wd}</i> <b>${no?`<span>${d.getDate()}</span> <em>${no}</em>`:`<i>${mo}</i> <span>${d.getDate()}</span>`}</b></button>`}).join('')}</div></div>`).join(''));$('days').scrollLeft=at};
 /* Add, or minus and plus once it is in the order */
 const ctl=(m,c)=>{const q=cart[m.id]||0,nm=esc(low(BKQ.name(m,1)));return q?`<div class="stp"><button type="button" data-by="-1" aria-label="One less ${nm}">&minus;</button><output>${q}</output><button type="button" data-by="1" aria-label="One more ${nm}"${q<c.left?'':' disabled'}>+</button></div>`:`<button type="button" class="addb" data-by="1" aria-label="Add ${nm}">Add</button>`};
 /* the closest day to the chosen one that works for all of it, a later day before an earlier one. fits = what is in the order now and can be ready */
@@ -315,9 +332,9 @@ const cap=t=>t[0].toUpperCase()+t.slice(1);
 const listD=()=>{const M=menu(),yes=M.filter(m=>{const c=BKQ.check(m,day);return c.ok||gone(c)}),no=M.filter(m=>!yes.includes(m)),w=BKQ.DN[BKQ.day(day).getDay()];
   /* her menu, section by section. A one-day special gets its own heading */
   const G=[];BKQ.PRE.forEach(c=>{const l=yes.filter(m=>m.c===c);[...new Set(l.map(m=>m.on||''))].forEach(o=>G.push([o?BKQ.occasion(o):c,l.filter(m=>(m.on||'')===o)]))});
-  $('list').innerHTML=G.map(part).join('')+(no.length?`<details class="later"${showLater?' open':''}><summary>Not available ${w} (${no.length})</summary>${no.map(row).join('')}</details>`:'');
+  MO.put($('list'),G.map(part).join('')+(no.length?`<details class="later"${showLater?' open':''}><summary>Not available ${w} (${no.length})</summary>${no.map(row).join('')}</details>`:''));
   const J=G.length>2?G.map(([t,l],i)=>{const p=l.map(m=>BKQ.src(m)).find(Boolean);return`<button type="button" data-j="${i}">${p?`<img src="${p}" alt="" width="38" height="38">`:''}${esc(BKQ.short(t))}</button>`}).join(''):'',jp=$('jump');if(jp._h!==J){jp._h=J;jp.innerHTML=J;jp.hidden=!J}spot();
-  const dt=$('list').querySelector('details');if(dt)dt.addEventListener('toggle',()=>{showLater=dt.open});
+  const dt=$('list').querySelector('details');if(dt)dt.ontoggle=()=>{showLater=dt.open};
   /* a day that is too soon for part of the menu says so, with the first day for all of it */
   const k=BKQ.early(day),f=k&&BKQ.days(LIM).find(x=>x.open&&!BKQ.early(x.iso)),h=k&&BKQ.PRE.filter(c=>M.some(m=>m.c===c)&&!yes.some(m=>m.c===c)).map(c=>low(BKQ.short(c)));
   $('boxSub').innerHTML=k&&h.length?`${BKQ.fmt(day)} is too soon for ${h.length>1?h.slice(0,-1).join(', ')+' and '+h[h.length-1]:h[0]}.${f?` For everything, <button type="button" data-go="${f.iso}">switch to ${BKQ.fmt(f.iso)}</button>.`:''}`:''};
@@ -328,19 +345,19 @@ const item=m=>{const c=BKQ.check(m,day),so=gone(c),wait=!c.ok&&!so,q=cart[m.id]|
     <div class="act"><span class="cost">${BKQ.money(m.price)}${c.ok&&c.left<=3&&c.left>q?`<span class="few">${c.left-q} left</span>`:''}</span>${c.ok?ctl(m,c):so?`<b class="sot">Sold out</b>`:next?`<button type="button" class="addb" data-go="${next}" aria-label="${esc(cap(BKQ.name(m,2)))} can be ready ${BKQ.fmt(next)}. Switch to that day">Ready ${BKQ.fmt(next)}</button>`:`<b class="sot">${c.why}</b>`}</div>${c.ok&&q>=c.left&&q?`<p class="lim" role="status">Only ${c.left} left for ${BKQ.fmt(day)}.</p>`:so&&next?`<p class="lim"><button type="button" class="dz" data-go="${next}">Switch to ${BKQ.fmt(next)}</button></p>`:''}</div>`};
 /* her menu in her order. What can be ready that day comes first */
 const paintList=()=>{if(!UP.matches){listD();return}$('boxSub').innerHTML='';const M=menu(),ok=m=>{const c=BKQ.check(m,day);return c.ok||gone(c)},G=[];[1,0].forEach(y=>BKQ.PRE.forEach(c=>{const l=M.filter(m=>m.c===c&&!!y===ok(m));[...new Set(l.map(m=>m.on||''))].forEach(o=>G.push([o||c,o?BKQ.occasion(o):BKQ.short(c),l.filter(m=>(m.on||'')===o)]))}));
-  $('list').innerHTML=G.flatMap(g=>g[2]).map(item).join('');
+  MO.put($('list'),G.flatMap(g=>g[2]).map(item).join(''));
   const seen=new Set(),J=G.filter(g=>!seen.has(g[0])&&seen.add(g[0])).map(g=>`<button type="button" data-j="${esc(g[0])}">${esc(g[1])}</button>`).join(''),jp=$('jump');if(jp._h!==J){jp._h=J;jp.innerHTML=J;jp.hidden=seen.size<2}spot()};
 /* the part they are looking at is marked */
 const spot=()=>{const jp=$('jump');if(!$('list')||!jp||jp.hidden)return;let on;if(UP.matches){const k=[...$('list').children],c=k.find(e=>e.getBoundingClientRect().bottom>170)||k[k.length-1];on=b=>c&&b.dataset.j===c.dataset.c}else{const i=Math.max(0,[...document.querySelectorAll('#list .sect')].findLastIndex(h=>h.getBoundingClientRect().top<190));on=(b,n)=>n===i}
-  [...jp.children].forEach((b,n)=>{if(on(b,n)&&!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');jp.scrollTo({left:b.offsetLeft-jp.offsetLeft-jp.clientWidth/2+b.offsetWidth/2,behavior:'auto'})}else if(!on(b,n))b.removeAttribute('aria-current')})};
+  [...jp.querySelectorAll('button')].forEach((b,n)=>{if(on(b,n)&&!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');jp.scrollTo({left:b.offsetLeft-jp.offsetLeft-jp.clientWidth/2+b.offsetWidth/2,behavior:'auto'})}else if(!on(b,n))b.removeAttribute('aria-current')})};
 let sp=0;addEventListener('scroll',()=>{if(!sp)sp=requestAnimationFrame(()=>{sp=0;spot()})},{passive:true});
 /* no time to choose: they come by whenever the bakery is open that day */
 const hours=()=>{const h=BKQ.PHRS(day);return`any time, ${BKQ.t12(h[0])} to ${BKQ.t12(h[1])}`.replace(/(\d) (am|pm)/g,'$1\u00a0$2')};
 const bad=()=>lines().filter(l=>!l.c.ok||l.q>l.c.left);
-const paint=()=>{const fold=!UP.matches&&!!day&&!picking;$('start').hidden=fold;$('chosen').hidden=!fold;$('chDay').textContent=day?BKQ.fmt(day,1):'';$('openFor').textContent=day?cap(`${hours()}`):'';paintDays();$('rules').hidden=!!day;$('who').hidden=!day||!count();$('rest').hidden=!day;$('dayNote').innerHTML=day?`<b>${BKQ.fmt(day,1)}</b>, ${hours()}`:'';if(!day){$('mbTxt').innerHTML='';bar();return}
+const paint=light=>{const fold=!UP.matches&&!!day&&!picking;$('start').hidden=fold;$('chosen').hidden=!fold;$('chDay').textContent=day?BKQ.fmt(day,1):'';$('openFor').textContent=day?cap(`${hours()}`):'';paintDays(light===1);$('rules').hidden=!!day;$('who').hidden=!day||!count();$('rest').hidden=!day;$('dayNote').innerHTML=day?`<b>${BKQ.fmt(day,1)}</b>, ${hours()}`:'';if(!day){$('mbTxt').innerHTML='';bar();return}
   const L=lines(),b=L.filter(l=>!l.c.ok||l.q>l.c.left),n=count();paintList();$('panel').classList.toggle('nada',!n);
-  $('lines').innerHTML=L.map(l=>{const nm=esc(low(BKQ.name(l.m,1)));return`<li data-ln="${l.m.id}">${BKQ.src(l.m)?`<img src="${BKQ.src(l.m)}" alt="" width="52" height="52">`:'<i></i>'}<div>${esc(BKQ.name(l.m,l.q)).replace('6-inch','<span class="nb">6-inch</span>')}<small>${BKQ.money(l.q*l.m.price)}</small>${b.includes(l)?`<small class="no">${l.c.ok?`Only ${l.c.left} left`:gone(l.c)?'Sold out that day':'Not ready that day'}</small>`:''}</div><div class="stp"><button type="button" data-lb="-1" aria-label="One less ${nm}">&minus;</button><output>${l.q}</output><button type="button" data-lb="1" aria-label="One more ${nm}"${l.c.ok&&l.q<l.c.left?'':' disabled'}>+</button></div></li>`}).join('');
-  $('total').textContent=BKQ.money(total());$('when').textContent=`Pickup ${BKQ.fmt(day,1)}`;
+  MO.put($('lines'),L.map(l=>{const nm=esc(low(BKQ.name(l.m,1)));return`<li data-ln="${l.m.id}">${BKQ.src(l.m)?`<img src="${BKQ.src(l.m)}" alt="" width="52" height="52">`:'<i></i>'}<div>${esc(BKQ.name(l.m,l.q)).replace('6-inch','<span class="nb">6-inch</span>')}<small>${BKQ.money(l.q*l.m.price)}</small>${b.includes(l)?`<small class="no">${l.c.ok?`Only ${l.c.left} left`:gone(l.c)?'Sold out that day':'Not ready that day'}</small>`:''}</div><div class="stp"><button type="button" data-lb="-1" aria-label="One less ${nm}">&minus;</button><output>${l.q}</output><button type="button" data-lb="1" aria-label="One more ${nm}"${l.c.ok&&l.q<l.c.left?'':' disabled'}>+</button></div></li>`}).join(''));
+  MO.num($('total'),BKQ.money(total()));$('when').textContent=`Pickup ${BKQ.fmt(day,1)}`;
   const cl=$('clash'),c2=$('clash2');cl.hidden=c2.hidden=!b.length;if(b.length){const f=near(cart);
     const d=BKQ.fmt(day),nm=l=>`<b>${l.map(x=>esc(BKQ.name(x.m,2))).join(', ')}</b>`,out=b.filter(l=>gone(l.c)),few=b.filter(l=>l.c.ok),no=b.filter(l=>!l.c.ok&&!gone(l.c)),
       why=[out.length?`${nm(out)} are sold out for ${d}.`:'',...few.map(l=>`Only <b>${l.c.left} ${esc(BKQ.name(l.m,l.c.left))}</b> left for ${d}.`),no.length?`${nm(no)} can’t be ready on ${d}.`:''].filter(Boolean).join(' '),t=few.length===b.length?'take the extra out':`take ${b.length>1||b[0].q>1?'them':'it'} out`;
@@ -350,18 +367,18 @@ let seen=false;const bar=()=>$('mbar')?.classList.toggle('on',!!day&&count()>0&&
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting||e[0].boundingClientRect.top<0;bar()},{rootMargin:'0px 0px -80px'}).observe($('panel'));
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.day||t.dataset.go){pickDay(t.dataset.day||t.dataset.go,!!t.dataset.go);(UP.matches&&document.querySelector(`[data-day="${day}"]`)||$('h-box')).focus({preventScroll:true})}
+  if(t.dataset.day||t.dataset.go)stage(()=>{pickDay(t.dataset.day||t.dataset.go,!!t.dataset.go);(UP.matches&&document.querySelector(`[data-day="${day}"]`)||$('h-box')).focus({preventScroll:true})});
   else if(t.dataset.by){const r=t.closest('[data-id]'),id=r.dataset.id,by=t.dataset.by;change(id,+by);const f=document.querySelector(`[data-id="${id}"] [data-by="${by}"]`);f&&!f.disabled?f.focus({preventScroll:true}):document.querySelector(`[data-id="${id}"] button`)?.focus({preventScroll:true})}
   else if(t.dataset.lb){const id=t.closest('[data-ln]').dataset.ln,by=t.dataset.lb;change(id,+by);const f=document.querySelector(`[data-ln="${id}"] [data-lb="${by}"]`);(f&&!f.disabled?f:document.querySelector(`[data-ln="${id}"] button`)||$('h-box')).focus({preventScroll:true})}
   else if(t.dataset.j){(UP.matches?[...$('list').children].find(x=>x.dataset.c===t.dataset.j):document.querySelectorAll('#list .sect')[t.dataset.j])?.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}
-  else if(t.id==='later'){const k=nDays;nDays=Math.min(LIM,nDays+12);paintDays();document.querySelectorAll('.day')[k]?.focus()}
-  else if(t.id==='chBtn'){picking=true;paint();scrollTo({top:0,behavior:RM?'auto':'smooth'});document.querySelector(`[data-day="${day}"]`)?.focus({preventScroll:true})}
-  else if(t.hasAttribute('data-drop')){bad().forEach(l=>{const k=l.c.ok?l.c.left:0;if(k)cart[l.m.id]=k;else delete cart[l.m.id]});keep();paint()}});
+  else if(t.id==='later'){const k=nDays;const w=document.querySelectorAll('.wk').length;nDays=Math.min(LIM,nDays+12);const o=$('sday'),h0=o.offsetHeight;paintDays();MO.run(o,[{height:h0+'px'},{height:o.offsetHeight+'px'}],'soft');[...document.querySelectorAll('.wk')].slice(w).forEach((e,i)=>MO.run(e,[{opacity:0,translate:'0 -14px'},{opacity:1,translate:'0 0'}],'glide',{delay:i*45,fill:'backwards'}));document.querySelectorAll('.day')[k]?.focus()}
+  else if(t.id==='chBtn')stage(()=>{picking=true;paint();scrollTo({top:0,behavior:'instant'});document.querySelector(`[data-day="${day}"]`)?.focus({preventScroll:true})})
+  else if(t.hasAttribute('data-drop')){bad().forEach(l=>{const k=l.c.ok?l.c.left:0;if(k)cart[l.m.id]=k;else delete cart[l.m.id]});const p=$('panel');keep();MO.flip(p,'.lines li,.tot,.who',paint,{s:'soft'})}});
 
 const reset=()=>{cart={};day='';keep()};
 /* the finished screen. L = what they bought, o = the order, paid = through Square's test checkout */
 const finish=(o,L,paid)=>{const day0=day;day=o.day;const hrs=hours();day=day0;return done(o,L,paid,hrs)};
-const done=(o,L,paid,hrs)=>{const day=o.day,h=BKQ.PHRS(day),who=o.who||'',where=`${BKQC.get('addr.1')}, ${BKQC.get('addr.2')}`,what=L.map(l=>l.q+' '+low(BKQ.name(l.m,l.q)));reset();
+const done=(o,L,paid,hrs)=>{const day=o.day,h=BKQ.PHRS(day),who=o.who||'',where=`${BKQC.get('addr.1')}, ${BKQC.get('addr.2')}`,what=L.map(l=>l.q+' × '+low(BKQ.name(l.m,l.q)));reset();
   /* a calendar file they can open on any phone or computer. The pickup is often a week or more away */
   const at=t=>day.replace(/-/g,'')+'T'+String(Math.floor(t)).padStart(2,'0')+String(Math.round(t%1*60)).padStart(2,'0')+'00',ic=t=>String(t).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),
     ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ButterKreme Queen//Pre-order//EN','BEGIN:VEVENT','UID:'+o.id+'@butterkremequeen','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;TZID=America/New_York:'+at(h[0]),'DTEND;TZID=America/New_York:'+at(h[1]),'SUMMARY:Pick up my ButterKreme Queen order','LOCATION:'+ic(where),'DESCRIPTION:'+ic(what.join('\n')+'\nName: '+o.name+'\nOrder: '+o.id),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Pick up my ButterKreme Queen order','TRIGGER:-PT1H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -372,7 +389,7 @@ const done=(o,L,paid,hrs)=>{const day=o.day,h=BKQ.PHRS(day),who=o.who||'',where=
     <p class="more"><a href="/order">Start another order</a><a href="/">Back to the bakery</a></p>
     <p class="fine">${paid?o.test===false?`Questions about your order? Call <a href="tel:${BKQC.tel()}">${esc(BKQC.get('phone'))}</a>.`:'This was a test payment, so no real money was taken and nobody is baking it.':'This was a practice order, so nothing was charged and nobody is baking it.'}</p></div><img class="done-pic" src="assets/img/order-treats.webp" alt="" width="1300" height="1010"></section>`;
   $('cal').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  $('toast').classList.remove('on');$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true});window.bkqRoll&&document.querySelectorAll('.done .btn').forEach(window.bkqRoll);};
+  $('toast').classList.remove('on');$('mbar')?.remove();scrollTo(0,0);$('dh').focus({preventScroll:true});[...document.querySelectorAll('.done>div>*,.done-pic')].forEach((e,i)=>MO.run(e,[{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],'big',{delay:60+i*55,fill:'backwards'}));window.bkqRoll&&document.querySelectorAll('.done .btn').forEach(window.bkqRoll);};
 /* ---------- paying on Square ----------
    The server checks the order and its prices, then sends them to Square's own page. They come back to /order?paid=ID, and the order only
    counts once Square itself says it is paid. The server says which checkout this is: real, test, practice (no Square at all, as on our own

@@ -1,0 +1,26 @@
+/* Goes with motion.js. --s-* are the springs and --t-* how long they take; the plain curves are for browsers that don't have them yet */
+button,a,summary,label,.stp,.step{touch-action:manipulation}
+button,summary,.btn,.pvt,.mtab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* the highlight behind the chosen tab */
+.mo-pill{position:absolute!important;left:0;top:0;z-index:0!important;margin:0!important;padding:0!important;pointer-events:none;will-change:transform}
+.pvt,.sg,.seg,.ob-pick{position:relative}
+.has-pill>:is(button,a){position:relative;z-index:1}
+.has-pill>:is([aria-pressed=true],[aria-checked=true],[aria-selected=true],[aria-current]){background:transparent!important;box-shadow:none!important}
+/* a number on its way out, and content on its way out. Only drawn: nothing reads them or taps them */
+.mo-n{position:absolute!important;z-index:1;display:flex!important;align-items:center;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;box-sizing:border-box;font-style:normal!important;white-space:nowrap;pointer-events:none}
+.mo-n::before{content:attr(data-t)!important;position:static!important;background:none!important}
+.mo-old{position:absolute;box-sizing:border-box;pointer-events:none;z-index:1}
+/* rows that can be pulled with a mouse */
+@media (hover:hover){.pull{cursor:grab}.pull button{cursor:inherit}}.pulling,.pulling *{cursor:grabbing!important}.pulling{scroll-snap-type:none!important;scroll-behavior:auto!important}
+details.shutting>summary::after{transform:none!important}
+/* going to another page: the header stays, the page under it changes */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .top{view-transition-name:bar}
+  ::view-transition-group(bar){z-index:10}
+  ::view-transition-old(root){animation:mo-out .2s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:mo-in .5s cubic-bezier(.22,1,.36,1) .06s both}
+  .vt-in.js .top{opacity:1!important;transition:none!important}
+}
+@keyframes mo-out{to{opacity:0}}
+@keyframes mo-in{from{opacity:0;transform:translateY(14px)}}

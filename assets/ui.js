@@ -29,6 +29,7 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{pas
 $$('a[href]').forEach(a=>{let u;try{u=new URL(a.getAttribute('href'),location.href)}catch(e){return}
   if(u.origin!==location.origin||a.target||a.hasAttribute('download'))return;
   if(u.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')===location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')&&u.hash)return;
+  if('onpagereveal'in window)return;/* the browser moves between our pages by itself (motion.css) */
   a.addEventListener('click',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||RM)return;
     e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>{location.href=a.href},280)})});
 addEventListener('pageshow',()=>document.body.classList.remove('leaving'));

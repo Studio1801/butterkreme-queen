@@ -36,8 +36,9 @@ const DEF=[
 /* ---------- time in Irmo ---------- */
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const day=s=>new Date(s+'T12:00');
-const now=()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',year:'numeric',month:'numeric',day:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>f.find(x=>x.type===t).value;
-  const date=new Date(+g('year'),+g('month')-1,+g('day'),12);return{d:date.getDay(),h:+g('hour')+(+g('minute'))/60,date,iso:iso(date)}};
+/* asked hundreds of times for one tap, so the answer is kept for the second it is true */
+let clk,nowS,nowV;const now=()=>{const t=Date.now(),sec=Math.floor(t/1000);if(sec===nowS)return{...nowV};clk=clk||new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',year:'numeric',month:'numeric',day:'numeric',hourCycle:'h23'});const f=clk.formatToParts(new Date(t)),g=t=>f.find(x=>x.type===t).value;
+  const date=new Date(+g('year'),+g('month')-1,+g('day'),12);nowS=sec;nowV={d:date.getDay(),h:+g('hour')+(+g('minute'))/60,date,iso:iso(date)};return{...nowV}};
 const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const gap=(a,b)=>Math.round((day(b)-day(a))/864e5);
 const fmt=(s,long)=>day(s).toLocaleDateString('en-US',long?{weekday:'long',month:'long',day:'numeric'}:{weekday:'short',month:'short',day:'numeric'});

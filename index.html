@@ -17,6 +17,8 @@
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-redvelvet.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<script>["pageswap","pagereveal"].forEach(function(k){addEventListener(k,function(e){var v=e.viewTransition,q=function(){};if(!v)return;["ready","finished","updateCallbackDone"].forEach(function(p){v[p]&&v[p].catch(q)});if(k=="pagereveal")document.documentElement.classList.add("vt-in")})})</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js");setTimeout(function(){document.body&&document.body.classList.add("ready")},2600)}</script>
 </head>
 <body class="home">
@@ -215,6 +217,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/motion.js"></script>
 <script src="assets/reviews.js"></script>
 <script src="/api/state"></script>
 <script src="assets/content.js"></script>
