@@ -1,11 +1,14 @@
 // GET /api/state   the saved menu and website, as a small script the pages load before anything else, so nobody sees old prices flash by.
 // It holds nothing private. Vercel keeps a copy for 10 minutes, so visitors don't wake the database, and api/dash.js throws that copy away
 // the moment something is saved.
+// GET /api/state?p=home   the website's pages themselves (api/_page.js). Same function, because Vercel's free plan allows 12 and we have exactly 12.
 const db = require('./_db.js');
 const shop = require('./_shop.js');
+const page = require('./_page.js');
 
 let last = null; // if the database doesn't answer, the last copy this server had
 module.exports = async (req, res) => {
+  if (req.query && req.query.p) return page(req, res);
   res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
   let d = null;
   if (db.isOn()) {

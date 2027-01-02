@@ -135,12 +135,15 @@ const whole=()=>`${view['addr.1']}, ${view['addr.2']}`;
 const MADE={
  'addr.short':()=>`${street()}, ${city()}`,'addr.line':()=>`${view['addr.1']}, ${city()}`,'addr.all':whole,
  'pick.days':()=>range(BKQ.week())||'Closed for now',
+ 'lead.n':()=>BKQ.lead()===1?'1 day':BKQ.lead()+' days','lead.x':()=>BKQ.quick(),
  'hours.and':()=>lines().map(l=>`${l.d} ${l.h}`).join(' and '),
  call:()=>`Call ${view.phone}`,'rev.line':()=>`${(+view['rev.rate']).toFixed(1)} stars from ${view['rev.count']} reviews on Google`,'rev.n':()=>`${view['rev.count']} Google reviews`,'rev.r':()=>(+view['rev.rate']).toFixed(1)};
 const HTML={addr:()=>`${esc(view['addr.1']).replace(/(Suite|Ste\.?|Unit) (?=\S+$)/i,'$1&nbsp;')}<br>${esc(view['addr.2'])}`,'hours.lines':()=>lines().map(l=>esc(`${l.d}, ${l.h}`)).join('<br>'),
  follow:()=>[['ig','Instagram'],['fb','Facebook'],['tt','TikTok']].filter(([k])=>view[k]).map(([k,n])=>`<a href="${esc(view[k])}" target="_blank" rel="noopener">${n}</a><br>`).join('')};
 const LINK={tel:()=>'tel:'+tel(),sms:()=>`sms:${tel()}?&body=${encodeURIComponent('Hi! I’d like to order catering for ')}`,mail:()=>'mailto:'+view.email,ig:()=>view.ig||view.fb||view.tt,google:()=>PLACE,
  map:()=>`https://maps.google.com/?q=${encodeURIComponent('ButterKreme Queen Bakery '+whole())}`};
+/* the same words as plain text, or ready for the page (html) */
+const out=k=>MADE[k]?MADE[k]():String(view[k]??''),html=k=>HTML[k]?HTML[k]():esc(out(k)),link=k=>LINK[k]();
 const say=(el,v)=>{const b=el.querySelectorAll(':scope>.bl>span');if(b.length)b.forEach(x=>{if(x.textContent!==v)x.textContent=v});else if(el.textContent!==v)el.textContent=v};
 const apply=(r=document)=>{
  r.querySelectorAll('[data-c]').forEach(e=>{const k=e.dataset.c;if(HTML[k]){const h=HTML[k]();if(e.dataset.was!==h){e.dataset.was=h;e.innerHTML=h}}else{const v=MADE[k]?MADE[k]():String(view[k]??'');say(e,v);if(!v||e.hidden)e.hidden=!v}});
@@ -148,5 +151,5 @@ const apply=(r=document)=>{
  const m=r.querySelector('.map iframe');if(m&&(m.dataset.a||'')!==whole()){if(m.dataset.a||!same('addr.1')||!same('addr.2'))m.src=`https://www.google.com/maps?q=${encodeURIComponent(whole())}&output=embed`;m.dataset.a=whole()}};
 /* another tab saved something */
 addEventListener('storage',e=>{if((!e.key||e.key===KS)&&!window.BKQ_DRAFT)reload()});
-return{setLive,KS,DEF,ART,MART,DN,WK,saved,save,use,reload,get,put,now,url,set,tidy,hours,range,openDays,lines,t,apply,tel,whole,PLACE};
+return{out,html,link,setLive,KS,DEF,ART,MART,DN,WK,saved,save,use,reload,get,put,now,url,set,tidy,hours,range,openDays,lines,t,apply,tel,whole,PLACE};
 })();

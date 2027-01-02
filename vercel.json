@@ -1,16 +1,28 @@
 {
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/", "destination": "/api/state?p=home" },
+    { "source": "/order", "destination": "/api/state?p=order" },
+    { "source": "/privacy", "destination": "/api/state?p=privacy" },
+    { "source": "/terms", "destination": "/api/state?p=terms" },
+    { "source": "/accessibility", "destination": "/api/state?p=accessibility" },
+    { "source": "/robots.txt", "destination": "/api/state?p=robots" },
+    { "source": "/sitemap.xml", "destination": "/api/state?p=sitemap" },
     { "source": "/owner", "destination": "/api/owner" },
     { "source": "/connect-square", "destination": "/api/square-connect" }
   ],
-  "crons": [{ "path": "/api/square-renew", "schedule": "17 9 * * *" }],
+  "crons": [
+    {
+      "path": "/api/square-renew",
+      "schedule": "17 9 * * *"
+    }
+  ],
   "functions": {
     "api/media.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/pay.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/orders.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/dash.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
-    "api/state.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
+    "api/state.js": { "includeFiles": "{404.html,api/_pages/*.html,assets/content.js,assets/reviews.js,assets/shop.js,assets/parts.js}" },
     "api/login.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/device.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/send-order-email.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
@@ -18,5 +30,30 @@
     "api/square-connect.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/square-renew.js": { "includeFiles": "assets/{content,reviews,shop}.js" },
     "api/owner.js": { "includeFiles": "{404.html,api/_owner.html,assets/content.js,assets/reviews.js,assets/shop.js}" }
-  }
+  },
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/order.html", "destination": "/order", "permanent": true },
+    { "source": "/privacy.html", "destination": "/privacy", "permanent": true },
+    { "source": "/terms.html", "destination": "/terms", "permanent": true },
+    { "source": "/accessibility.html", "destination": "/accessibility", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }

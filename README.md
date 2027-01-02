@@ -24,6 +24,14 @@ Catering is shown on the homepage and ordered by call or text. An online version
 Preview link that never changes: https://butterkreme-queen-git-preorders-studio1801.vercel.app (always the newest push to `preorders`).
 
 
+## The pages, and Google
+
+- The pages are in `api/_pages` and are sent by `api/_page.js` (through `/api/state?p=home`, because Vercel's free plan allows 12 functions and we have 12). Her newest menu, prices, words, reviews and hours are already in the page when it arrives, so Google reads what customers see. A save in the dashboard throws the old copy away.
+- `assets/parts.js` draws those parts, on the server and in the browser. Change a menu row, review card or question there, once.
+- If the database is away, the pages still open, with the words the site started with.
+- Each page names its own main address, and `/sitemap.xml` and `/robots.txt` list them. The address is the client's own domain as soon as Vercel has one. On vercel.app everything is marked noindex (`vercel.json`), and that stops by itself on her domain.
+- The bakery details for Google (address, phone, hours, days off) come from the dashboard. Never put a rating in them.
+
 ## Pre-order menu
 The pre-order menu in `assets/shop.js` (`PRE` sections in `DEF`) follows Jackie's "2027 Online Preorder Menu" (Dec 27, 2026): names, counts, prices and 7 days' notice for everything. The red velvet chewie platter price ($48) is marked "proposed" on her list. Order slots per day (10) and the stock numbers are samples until she sets them. Everything else on the website menu is sold at the counter only.
 

@@ -20,7 +20,7 @@ Every food photo is an AI-generated stand-in (GPT Image 2, Vercel AI Gateway), a
 | `half-pound` (.webp) | Half of the pound cake picture, for the half lemon pound cake |
 | `og.jpg` | 1200 by 630 picture shown when the link is shared |
 
-Google reviews live in `assets/reviews.js`: real ones only, word for word. The rating and count in the heading are in `index.html` (read Dec 27, 2026).
+Google reviews live in `assets/reviews.js`: real ones only, word for word. The rating and count in the heading are in `api/_pages/home.html` (read Dec 27, 2026).
 
 Type: Fraunces and Figtree, self-hosted in `assets/fonts` (SIL Open Font License).
 

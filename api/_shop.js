@@ -7,7 +7,7 @@ const vm = require('node:vm');
 
 const { same } = require('../assets/sync.js');
 
-let code, words;
+let code, words, parts;
 // orders = what is already booked, so the usual checks know what is left
 const make = (orders = [], docs = {}, saved = {}) => {
   code = code || ['reviews.js', 'content.js', 'shop.js'].map(f => new vm.Script(fs.readFileSync(path.join(process.cwd(), 'assets', f), 'utf8'), { filename: f }));
@@ -17,9 +17,17 @@ const make = (orders = [], docs = {}, saved = {}) => {
   vm.createContext(box);
   code.forEach(s => s.runInContext(box));
   words = words || box.BKQC.DEF;
+  make.box = box;
   return box.BKQ;
 };
 module.exports = make;
+// the same, with the code that draws the parts of the page (api/page.js)
+make.site = docs => {
+  make([], docs); const box = make.box;
+  parts = parts || new vm.Script(fs.readFileSync(path.join(process.cwd(), 'assets/parts.js'), 'utf8'), { filename: 'parts.js' });
+  parts.runInContext(box);
+  return box;
+};
 // everything the site starts with, so the database holds all of it and not only what she changed. The copy in the code is the backup.
 let first;
 make.start = () => {
