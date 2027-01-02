@@ -1052,7 +1052,7 @@ const outList=T=>BKQ.items().filter(m=>!m.pre&&!BKQ.CAT(m)&&!m.h&&m.id!=='holida
 const sBadge=()=>{const n=Object.keys(BKQ.today().sold).length,b=$('soldNb');b.hidden=!n;b.textContent=n+' out';const a=byO(conf()).length,c=$('attNb');const w=cur==='orders'?0:nNew();c.hidden=!a&&!w;c.textContent=a||w+' new'};
 
 /* the parts, in the order they come on the page. g 0 = the things she changes most */
-const SVG=p=>`<i class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`,wi=(r,c='')=>`<img class="wth ${c}" src="${C.now(r)}"${C.now(r)?'':` data-late="${esc(r)}"`} alt="" loading="lazy">`;
+const SVG=p=>`<i class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`,wi=(r,c='')=>`<img class="wth ${c}" src="${esc(C.now(r))}"${C.now(r)?'':` data-late="${esc(r)}"`} alt="" loading="lazy">`;
 const on=L=>L.filter(x=>!x.off),firstOf=L=>on(L)[0]||L[0];
 const mPic=p=>p.pic?wi(p.pic):C.MART[p.id]?wi(`assets/img/${C.MART[p.id]}.webp`,/^(cinnamon|chewies|cookies|pound)$/.test(p.id)?'':'cut'):`<i class="wic" aria-hidden="true">${esc((p.name||'?')[0])}</i>`,mSub=x=>[x.price?typeof x.price==='number'?money(x.price):x.price:'',x.desc].filter(Boolean).join('. ');
 const bPic=p=>p.pic?wi(p.pic):C.ART[p.id]?wi(C.ART[p.id].src,'cut'):`<i class="wic" aria-hidden="true">${esc((p.name||'?')[0])}</i>`;

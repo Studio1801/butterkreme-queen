@@ -9,6 +9,6 @@ module.exports = (S, list) => {
   return list.map(o => {
     const p = ((o.fulfillments || [])[0] || {}).pickup_details || {}, r = p.recipient || {}, m = o.metadata || {};
     const items = (o.line_items || []).map(i => { const id = idOf(i), x = M.find(y => y.id === id); return { id, n: x ? S.name(x, 2) : i.name, q: Number(i.quantity), p: (i.base_price_money ? i.base_price_money.amount : 0) / 100 }; });
-    return { id: o.reference_id, day: m.day || (p.pickup_at ? irmoDay(p.pickup_at) : ''), name: r.display_name || 'No name', phone: phone(r.phone_number), who: m.who || '', items, st: 'new', at: Date.parse(o.created_at), paid: 1, sq: o.id };
+    return { id: o.reference_id, day: m.day || (p.pickup_at ? irmoDay(p.pickup_at) : ''), name: r.display_name || 'No name', phone: phone(r.phone_number) || m.tel || '', who: m.who || '', items, st: 'new', at: Date.parse(o.created_at), paid: 1, sq: o.id };
   }).filter(o => o.day);
 };

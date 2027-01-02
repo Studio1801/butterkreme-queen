@@ -98,8 +98,10 @@ const PLACE='https://www.google.com/maps/search/?api=1&query=ButterKreme+Queen+B
 let LV=window.BKQ_DB&&!window.BKQ_DASH&&!(parent!==self&&/[?&]edit\b/.test(location.search))?BKQ_DB.site||{}:null;const setLive=o=>{if(LV)LV=o||{}};
 const saved=()=>{if(LV)return LV;try{const o=JSON.parse(localStorage.getItem(KS));return o&&typeof o==='object'?o:{}}catch(e){return{}}};
 /* what this page is showing: what is saved, or the draft inside the dashboard's preview */
-let view={...DEF,...saved()};
-const use=o=>{view={...DEF,...o}},reload=()=>use(saved());
+/* her links only ever go to a web page, whatever is saved */
+const ODD=/^[\u0000-\u0020]*(?!https?:)[a-z][a-z0-9+.\u0000-\u0020-]*:/i,safe=o=>{['ig','fb','tt'].forEach(k=>{if(typeof o[k]!=='string'||ODD.test(o[k]))o[k]=''});return o};
+let view=safe({...DEF,...saved()});
+const use=o=>{view=safe({...DEF,...o})},reload=()=>use(saved());
 const save=o=>{try{Object.keys(o).length?localStorage.setItem(KS,JSON.stringify(o)):localStorage.removeItem(KS);use(o);return true}catch(e){return false}};
 const get=k=>view[k];
 

@@ -7,6 +7,7 @@ const shop = require('./_shop.js');
 const square = require('./_square.js');
 const ours = require('./_orders.js');
 const db = require('./_db.js');
+const login = require('./_login.js');
 const { edited } = require('../assets/sync.js');
 
 const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -89,12 +90,17 @@ module.exports = square.once(async (req, res) => {
     items.push({ id, n: S.name(m, q), q, p: m.price });
   }
   const total = items.reduce((n, i) => n + i.q * i.p, 0);
-  if (Math.abs(total - Number(b.total)) > 0.001) return no(db.isOn() ? `A price just changed. The total is now ${S.money(total)}. Please check it, then try again.` : `The total here is ${S.money(total)}, not ${S.money(Number(b.total) || 0)}. A price was changed in the dashboard, and test payments only know the starting prices.`, 409);
+  if (!(Math.abs(total - Number(b.total)) <= 0.001)) return no(db.isOn() ? `A price just changed. The total is now ${S.money(total)}. Please check it, then try again.` : `The total here is ${S.money(total)}, not ${S.money(Number(b.total) || 0)}. A price was changed in the dashboard, and test payments only know the starting prices.`, 409);
+
+  // an open checkout holds its treats for 15 minutes, so one person can't open so many that nobody else can order
+  const ip = login.ip(req);
+  try { if (db.isOn() && (await db.tries(ip, 'pay')).mine >= 15) return no('That’s a lot of orders in a row. Wait 15 minutes, then try again, or call us.', 429); } catch (err) { console.error('pay tries', err.message); }
 
   const h = S.PHRS(day), id = makeId();
   const note = [`Pickup any time from ${S.t12(h[0])} to ${S.t12(h[1])}`, who && `${who} is picking up`].filter(Boolean).join('. ');
   try {
     const l = await square.createLink({ id, day, name, phone: tel, who, open: h[0], note, items }, `https://${req.headers['x-forwarded-host'] || req.headers.host}`);
+    if (db.isOn()) await db.missed(ip, 'pay').catch(err => console.error('pay tries', err.message));
     if (!(await stillFits(l.sq, was.id, items, day, D))) {
       if (l.link) await square.dropLink(l.link, l.sq).catch(err => console.error('drop link', err.message));
       return no('Someone else got there a second before you. Nothing was charged. Please check what’s left.', 409);

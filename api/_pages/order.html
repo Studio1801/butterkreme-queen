@@ -86,7 +86,7 @@
 /* the stage once a day is chosen: the day is the headline */
 .chosen{padding:clamp(96px,7.6vw,112px) var(--gut) clamp(28px,2.6vw,38px)}
 .chosen p{font-size:18px;color:#4e2e35}.ch{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}.chosen .k{font-weight:600;color:var(--ganache)}
-.chosen h1{font-size:clamp(44px,5.6vw,92px);margin:8px 0 14px;outline:none}
+.chosen .h-xl{font-size:clamp(44px,5.6vw,92px);margin:8px 0 14px;outline:none}
 .chosen .btn{background:var(--sugar);color:var(--ganache);box-shadow:none}.chosen .btn:hover{background:var(--white)}
 .know dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(24px,3vw,48px);margin:18px 0 0}.know dt{font-weight:650}.know dd{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2)}.know dd a{font-weight:600;color:var(--ganache);text-underline-offset:.2em;white-space:nowrap}
 .jump{position:sticky;top:64px;z-index:6;display:flex;gap:8px;margin:0 0 0 calc(var(--gut)*-1);padding:14px 0 14px var(--gut);overflow-x:auto;scrollbar-width:none;background:var(--sugar)}.jump::-webkit-scrollbar{display:none}
@@ -120,7 +120,7 @@
   .jump{margin-right:calc(var(--gut)*-1);padding-right:var(--gut)}.cards{--c:4}.know dl{grid-template-columns:1fr 1fr}
   .done{grid-template-columns:1fr;padding-top:120px}.done-pic{width:100%;max-width:560px}.foot{padding-bottom:110px}
 }
-@media (max-width:860px){.chosen{text-align:center}.chosen h1{font-size:clamp(38px,11vw,62px)}.ch{justify-content:center}.sect h3,.know h2{text-align:center}}
+@media (max-width:860px){.chosen{text-align:center}.chosen .h-xl{font-size:clamp(38px,11vw,62px)}.ch{justify-content:center}.sect h3,.know h2{text-align:center}}
 }
 /* ---- phones ---- */
 @media (max-width:700px){
@@ -207,7 +207,7 @@
       <p class="note dk">Orders need <span data-lead>7 days</span>’ notice. <span data-quick></span></p>
       <p class="note ph" id="dayNote" aria-live="polite"></p>
     </div>
-    <div class="chosen" id="chosen" hidden><p class="k">Your pickup day</p><h1 class="h-xl" id="chDay" tabindex="-1"></h1><div class="ch"><p id="openFor"></p><button type="button" class="btn btn-sm" id="chBtn">Change day</button></div></div>
+    <div class="chosen" id="chosen" hidden><p class="k">Your pickup day</p><p class="h-xl" id="chDay" role="heading" aria-level="1" tabindex="-1"></p><div class="ch"><p id="openFor"></p><button type="button" class="btn btn-sm" id="chBtn">Change day</button></div></div>
   </section>
   <aside class="know" id="rules" aria-labelledby="h-know"><h2 id="h-know">Good to know</h2>
     <dl><div class="ph"><dt>Order ahead</dt><dd>Orders need <span data-lead>7 days</span>’ notice. <span data-quick></span></dd></div>

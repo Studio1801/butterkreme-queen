@@ -11,7 +11,7 @@ const device = require('./_device.js');
 module.exports = square.once(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).json({ error: 'Use GET.' }); }
-  if (!db.isOn()) return res.status(200).json({ on: false, orders: [] });
+  if (!db.isOn()) return process.env.VERCEL ? device.gone(res) : res.status(200).json({ on: false, orders: [] });
   try {
     if (!(await device.ok(req))) return device.gone(res);
     const me = await login.isIn(req);

@@ -435,7 +435,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 /* ---------- simple pages (terms, privacy) ---------- */
 .doc{max-width:760px;margin:0 auto;padding:clamp(140px,14vw,200px) var(--gut) clamp(96px,10vw,150px)}
 .doc .h-xl{font-size:clamp(50px,7vw,96px)}
-.doc .intro{margin-top:24px}
+.doc .intro{margin:24px 0 0;text-align:left}
 .doc h2{font-size:26px;line-height:1.2;margin:44px 0 10px}
 .doc p{color:var(--ink-2);max-width:62ch}
 .doc ul{margin:0;padding-left:22px;max-width:60ch;color:var(--ink-2)}.doc li{margin:0 0 8px;line-height:1.6}

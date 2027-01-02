@@ -12,7 +12,7 @@ const tile=(p,i,n)=>{const s=SPAN(i,n),a=!p.pic&&BKQC.ART[p.id],id=esc(p.id);ret
   <h3 id="tn-${id}">${esc(p.name)}</h3>
   ${p.desc?`<p class="tdesc">${esc(p.desc).replace(/\b\d+-inch/g,'<span class="nb">$&</span>')}</p>`:''}
   ${p.line?`<p class="tin">${esc(p.line)}</p>`:''}
-  ${a?`<img src="${a.src}" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}" loading="lazy" draggable="false">`:p.pic?`<img alt="${esc(p.name)}" draggable="false">`:''}
+  ${a?`<img src="${a.src}" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}" loading="lazy" draggable="false">`:p.pic?`<img${/^(\/|https:|assets)/.test(p.pic)?` src="${esc(p.pic)}"`:''} alt="${esc(p.name)}" loading="lazy" draggable="false">`:''}
 </article>`};
 
 /* ---------- videos ---------- */

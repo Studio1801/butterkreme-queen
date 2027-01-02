@@ -59,7 +59,7 @@ async function createLink(o, origin) {
     order: {
       location_id: c.at,
       reference_id: o.id,
-      metadata: { day: o.day, ...(o.who ? { who: o.who } : {}) },
+      metadata: { day: o.day, ...(o.who ? { who: o.who } : {}), ...(phone(o.phone) ? {} : { tel: o.phone }) }, // Square only takes plain numbers. One with an extension goes along as it was typed
       line_items: o.items.map(i => ({ metadata: { id: i.id }, name: i.n, quantity: String(i.q), base_price_money: { amount: Math.round(i.p * 100), currency: 'USD' } })),
       fulfillments: [{
         type: 'PICKUP', state: 'PROPOSED',

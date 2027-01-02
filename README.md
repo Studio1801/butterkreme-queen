@@ -53,6 +53,7 @@ Which Square the checkout uses is decided in `pick()` in `api/_square.js`: test 
 Same method as Grandma Vera's, without the item and stock sync. `api/pay.js` checks the order against her own menu and rules (`api/_shop.js` reads `assets/content.js` and `assets/shop.js`), `api/_square.js` makes Square's checkout page, and customers come back to `/order?paid=ID`. An order only counts once Square itself says it is paid.
 
 - Vercel settings: `SQUARE_ACCESS_TOKEN` (secret) and `SQUARE_LOCATION_ID`, both from the app's Sandbox side. Without them the order page keeps taking practice orders. Until real payments are switched on, no real card can be charged anywhere.
+- One address can open 15 checkouts in 15 minutes. Each one holds its treats, so without a limit one person could block a whole day.
 - Two people paying for the last one in the same second: once an order is held, `api/pay.js` looks again (`stillFits`). Whoever's hold was there first keeps it, and the other is stopped before they see Square.
 - Refunds are only made in Square. The dashboard reads them (`refunded` in `api/_square.js`), marks the order Refunded and takes it out of what to bake. There is no refund button, on purpose.
 - `api/orders.js` lists paid website orders from Square, and the dashboard asks for them every 15 seconds while it is open. So an order arrives even if the customer pays and never comes back. It holds names and phone numbers, so it needs an approved device, the login and the database. If one is missing it shows nothing.
