@@ -242,7 +242,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 .tile.p3 h3,.tile.photo h3{color:var(--sugar)}
 .tdesc{order:2;margin-top:20px;font-size:15px;line-height:1.5;max-width:31ch;opacity:.88}
 .tin{order:3;margin-top:12px;font-size:13px;font-weight:600;max-width:34ch;opacity:.92}
-.tst{order:0;display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(252,247,245,.66);color:var(--ganache);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tst{order:0;display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(252,247,245,.92);color:var(--ganache);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tst i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
 .tst.std,.tst:has(span:empty){display:none}
 .tst.in i{background:var(--ok);box-shadow:none;animation:breathe 2.2s var(--ez) 2}
@@ -435,7 +435,7 @@ button.tlink{border:0;cursor:pointer;padding:0 0 3px;font:inherit;font-weight:60
 /* ---------- simple pages (terms, privacy) ---------- */
 .doc{max-width:760px;margin:0 auto;padding:clamp(140px,14vw,200px) var(--gut) clamp(96px,10vw,150px)}
 .doc .h-xl{font-size:clamp(50px,7vw,96px)}
-.doc .intro{margin:24px 0 0;text-align:left}
+[data-c=phone]{white-space:nowrap}.doc .intro{margin:24px 0 0;text-align:left}
 .doc h2{font-size:26px;line-height:1.2;margin:44px 0 10px}
 .doc p{color:var(--ink-2);max-width:62ch}
 .doc ul{margin:0;padding-left:22px;max-width:60ch;color:var(--ink-2)}.doc li{margin:0 0 8px;line-height:1.6}
@@ -562,7 +562,7 @@ body.leaving{opacity:0}
   .tt-wrap{--d:min(66vw,calc(38*var(--vh)),420px);margin:calc(var(--d)*.07) 0 calc(var(--d)*.07)}
   .tt-ui{flex-direction:column;gap:8px}.tt-cap{text-align:center;min-width:0}.tt-cap>span{display:block}.tt-cap b::after{content:" "}
   .hero-copy{margin:20px auto 0;display:flex;flex-direction:column;align-items:center;max-width:440px;width:100%}
-  .hero-copy .acts{order:0;margin-top:0;width:100%;justify-content:center}.hero-copy .acts .tlink{display:none}.hero-copy .lede{order:2;margin-top:20px;font-size:17px;text-wrap:balance}.today{order:1}
+  .hero-copy .acts{order:0;margin-top:0;width:100%;justify-content:center}.hero-copy .acts .tlink{display:none}.hero-copy .lede{order:2;margin-top:20px;font-size:17px;text-wrap:balance}.today{order:1;display:block;text-wrap:balance}.today[hidden]{display:none}.today::before{display:inline-block;margin:0 9px 2px 0}
   .hfacts{display:block;margin-top:18px;padding-top:0;border:0}.hfacts div:not(:first-child),.hfacts dt{display:none}.hfacts dd{justify-content:center;margin:0;font:600 16px/1.4 var(--sans)}
 
   /* videos: only the title moves */

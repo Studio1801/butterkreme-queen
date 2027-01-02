@@ -499,7 +499,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cherry);cursor:point
   <div class="in">
     <div class="brand">
       <img src="assets/img/logo-crown.webp" alt="ButterKreme Queen logo" width="380" height="355" style="height:60px;width:auto;flex:none">
-      <div><b>ButterKreme Queen</b><br><span>Jackie's dashboard</span></div>
+      <div><b>ButterKreme Queen</b><br><span>Jackie’s dashboard</span></div>
     </div>
     <nav class="tabs" aria-label="Sections">
       <span class="tgl">Your shop</span><a href="#orders">Pre-order <em class="nb" id="attNb" aria-label="orders need attention" hidden></em></a><a href="#counter">Menu</a><a href="#catering">Catering</a><a href="#popups">Pop-up</a><a href="#site">Website <em class="nb" id="soldNb" hidden></em></a><i class="tabind" aria-hidden="true"></i>
@@ -649,7 +649,7 @@ if(window.BKQ_TOUR){const O=BKQ.days(60).filter(x=>x.open&&!BKQ.early(x.iso)).ma
   window.BKQ_TOUR.day=day;localStorage.setItem('bkq-orders-v1',JSON.stringify([o('T1',day,'Dana Brooks','8035550142',[it('buns-4',2),it('cake-carrot',1)]),o('T2',day,'Marcus Lee','8035550117',[it('buns-4',1),it('cookies-12',1)],{who:'His sister'}),o('T3',d0,'Priya Nair','8035550163',[it('cake-redvelvet',1)]),o('T4',d9,'Tom Rivera','8035550198',[it('plat-chewie',1),it('cookies-6',2)],{note:'Birthday on Sunday'})]))}
 
 window.BKQ_START=()=>{
-/* Jackie's dashboard: menu, website and days off. It all comes from assets/shop.js (BKQ), the same place the website reads.
+/* Jackie’s dashboard: menu, website and days off. It all comes from assets/shop.js (BKQ), the same place the website reads.
    Orders are tracked in Square. The order board, log an order, all orders and financials are kept in git at commit 59f2567.
    Only her own notes and settings for this screen are kept here, in bkq-dash-v1. */
 const {esc,DN,plus:add,gap}=BKQ,$=id=>document.getElementById(id),D=BKQ.day,wds=s=>BKQ.fmt(s);
